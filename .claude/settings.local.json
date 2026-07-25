@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(git --version)",
+      "Bash(pnpm --version)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm install *)",
+      "Bash(npx -y shadcn@latest init --yes --base-color neutral)",
+      "Bash(npx -y shadcn@latest init --help)",
+      "Bash(npx -y shadcn@latest init -b radix --rtl --no-monorepo --yes --css-variables)",
+      "Bash(npx -y shadcn@latest init -b radix -p nova --rtl --no-monorepo --yes --css-variables)",
+      "Bash(npx -y shadcn@latest add --all --yes)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm build *)",
+      "Bash(node -e \"const p=require\\('./node_modules/lucide-react/package.json'\\); console.log\\(p.version\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\); const s=fs.readFileSync\\('.next/server/chunks/ssr/_1qadg9-._.js','utf8'\\); console.log\\(JSON.stringify\\(s.slice\\(38050,38400\\)\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(npm view *)",
+      "Read(//c/Users/mohaa/AppData/Local/Temp/claude/**)",
+      "Bash(tar -xzf slot133.tgz package/dist/index.mjs -O)"
+    ]
+  }
+}

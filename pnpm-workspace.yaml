@@ -1,0 +1,18 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# react-slot 1.3.1 ships a React context without "use client", which breaks
+# Next.js RSC builds; 1.3.3 removed the context. Pin until radix-ui updates.
+overrides:
+  "@radix-ui/react-slot": ">=1.3.3"
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  sharp: true
+  unrs-resolver: true
+
+minimumReleaseAgeExclude:
+  - '@radix-ui/react-compose-refs@1.1.5'
+  - '@radix-ui/react-slot@1.3.3'
