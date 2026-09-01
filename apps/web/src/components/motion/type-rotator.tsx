@@ -92,7 +92,17 @@ export function TypeRotator({
        align-bottom keeps it sitting on the prefix's baseline rather than
        hanging off the line box's bottom edge, which is what an inline-grid
        does by default. */
-    <span className={cn("inline-grid align-bottom", className)}>
+    /* text-start, and it is load-bearing (founder: the word "starts and ends
+       in the middle" instead of right after "your"). The hero line is centred,
+       and `text-align` inherits — so inside a box held open at the LONGEST
+       word's width, every shorter word centred itself in that box. A four-letter
+       word floated a comfortable gap away from the prefix, a nine-letter one
+       nearly touched it, and each keystroke nudged the whole word leftward as
+       it grew. Reserving the width fixed the line breaking and left this second
+       drift behind it. Anchoring the cell to its start edge is what makes the
+       word begin at the same point every time: immediately after the prefix,
+       growing to the end, exactly as typing does. */
+    <span className={cn("inline-grid text-start align-bottom", className)}>
       {/* THE SIZERS. Invisible, un-announced, and never re-rendered by the
           loop — their only job is to be measured. `invisible` keeps them in
           layout (unlike `hidden`), which is the entire point. */}

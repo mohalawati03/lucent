@@ -1,23 +1,12 @@
 "use client"
 
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { motion } from "motion/react"
 import { useTranslations } from "next-intl"
 import { useTheme } from "@/components/theme-provider"
 
 import { Button } from "@/components/ui/button"
-
-/**
- * The two page grounds, spelled here because the reveal needs the INCOMING
- * theme's colour while the outgoing one is still applied — a token read off
- * the document would give the wrong half of the pair. These are Wool and
- * Night from globals.css (--frost / the dark --background); if either ever
- * moves, this pair moves with it.
- */
-const THEME_GROUND: Record<string, string> = {
-  light: "#faf8f4",
-  dark: "#0f1a2b",
-}
 
 const emptySubscribe = () => () => {}
 
@@ -120,75 +109,67 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
     const next = resolvedTheme === "dark" ? "light" : "dark"
     if (sound) playClick(lastSound)
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setTheme(next)
       return
     }
 
-    /* THE CIRCLE OPENS FROM THE ICON, ON EVERY DEVICE (founder, twice: "the
-       change should START from IT, not top left on mobile").
+    /* PERCENTAGES, NOT PIXELS — that is the whole fix (founder, three times).
 
-       This used to drive `::view-transition-new(root)` with a pixel clip-path.
-       The arithmetic was right — measured on a phone viewport the origin lands
-       exactly on the icon — but the pseudo-element is painted into the SNAPSHOT
-       CONTAINING BLOCK, and a mobile browser does not agree with the layout
-       viewport about where that box is or how big it is. Pixel coordinates
-       handed across that boundary land somewhere else, and no amount of picking
-       a better viewport property fixes it: the two frames are simply not the
-       same. Twice now it has been reported opening from the wrong corner.
+       The reveal drives `::view-transition-new(root)`, which is painted into
+       the SNAPSHOT CONTAINING BLOCK. On a desktop that block is the viewport
+       and pixel coordinates measured against the viewport land exactly right,
+       which is why this always looked correct there. On a phone the two are
+       different boxes — the snapshot block ignores the retractable browser
+       chrome that the layout viewport counts — so the same pixel numbers landed
+       somewhere else entirely, near a corner.
 
-       So the reveal no longer crosses that boundary. It is an ordinary fixed
-       element in the page's own coordinate space, clipped to a circle that
-       grows from the button. Nothing to disagree about: the same numbers that
-       measured the button position the circle.
+       Percentages are resolved by the browser AGAINST THE BOX IT IS PAINTING
+       INTO, whichever box that turns out to be. Handing it 92% / 88% instead of
+       358px / 744px means we never have to know: the circle opens from the same
+       relative point on every device, and the disagreement about pixel frames
+       stops mattering. This is why the earlier attempt to pick a better
+       viewport property could not have worked — no pixel is correct in both
+       frames at once.
 
-       The overlay is painted in the INCOMING theme's own ground, so when it has
-       covered the screen it is pixel-identical to the page about to appear
-       underneath it. The theme flips at that moment and the overlay is removed
-       on the next frame — the swap happens under a surface of exactly the
-       colour it is swapping to, so there is nothing to see. The trade against
-       View Transitions is that the growing circle shows the new GROUND rather
-       than the new page; over 620ms, against a hero that is mostly ground, that
-       reads as the light arriving, which is the effect this was always for. */
+       The radius is a percentage too. For circle(), 100% is the reference box's
+       diagonal over root two, so a corner needs about 141%; 150% clears it with
+       room to spare at every aspect ratio.
+
+       View Transitions are back because they reveal the REAL incoming page. The
+       element-based veil this replaces was predictable but showed a flat sheet
+       of the new ground and only then the content — "all the page becomes the
+       colour of the background, THEN it shows the changes". */
     const { top, left, width, height } = event.currentTarget.getBoundingClientRect()
-    const x = left + width / 2
-    const y = top + height / 2
     const viewW = document.documentElement.clientWidth
     const viewH = document.documentElement.clientHeight
-    const radius = Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y))
+    const xPct = ((left + width / 2) / viewW) * 100
+    const yPct = ((top + height / 2) / viewH) * 100
 
-    const veil = document.createElement("div")
-    veil.setAttribute("aria-hidden", "true")
-    veil.style.cssText = [
-      "position:fixed",
-      "inset:0",
-      "z-index:200",
-      "pointer-events:none",
-      // THE_GROUNDS below, not a token: --background is still the OUTGOING
-      // theme at this instant, so reading it would paint the veil the colour
-      // we are leaving and the screen would flash.
-      `background:${THEME_GROUND[next]}`,
-      `clip-path:circle(0px at ${x}px ${y}px)`,
-    ].join(";")
-    document.body.appendChild(veil)
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(next))
+    })
 
-    const animation = veil.animate(
-      {
-        clipPath: [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${radius}px at ${x}px ${y}px)`,
-        ],
-      },
-      { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-    )
-
-    const settle = () => {
-      setTheme(next)
-      // One frame with the veil still up: the theme lands under a surface of
-      // its own colour, so the swap itself is invisible.
-      requestAnimationFrame(() => requestAnimationFrame(() => veil.remove()))
-    }
-    animation.finished.then(settle).catch(settle)
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0% at ${xPct}% ${yPct}%)`,
+              `circle(150% at ${xPct}% ${yPct}%)`,
+            ],
+          },
+          {
+            duration: 650,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        )
+      })
+      .catch(() => {})
   }
 
   return (
