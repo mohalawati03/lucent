@@ -21,8 +21,10 @@ import { WHATSAPP_HREF, WhatsAppGlyph } from "./whatsapp"
  * offer next. Everything is logical-property RTL-safe, every animation is
  * guarded for reduced motion, and localStorage remembers only open/closed.
  *
- * Layering: the header is z-50, the intro bloom and skip link are z-100 —
- * the widget sits between at z-60, above every page surface, under the
+ * Layering: the header is z-50, the mobile menu's overlay and panel are z-70
+ * (a modal outranks a launcher — with the menu open the launcher used to sit
+ * on top of its own call to action), the intro bloom and skip link are z-100 —
+ * the widget sits at z-60, above every page surface, under the
  * skip UI.
  */
 
