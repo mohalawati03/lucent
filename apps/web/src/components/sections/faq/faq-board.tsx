@@ -44,7 +44,7 @@ export function FaqBoard({ groups }: { groups: FaqGroup[] }) {
       <div
         role="tablist"
         aria-orientation="vertical"
-        className="flex flex-wrap gap-2 lg:flex-col lg:gap-1"
+        className="flex flex-wrap justify-center gap-2 lg:flex-col lg:justify-start lg:gap-1"
       >
         {groups.map(({ key, label }) => {
           const selected = key === active

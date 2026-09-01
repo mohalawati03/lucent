@@ -1,12 +1,23 @@
 "use client"
 
 import * as React from "react"
-import { flushSync } from "react-dom"
 import { motion } from "motion/react"
 import { useTranslations } from "next-intl"
 import { useTheme } from "@/components/theme-provider"
 
 import { Button } from "@/components/ui/button"
+
+/**
+ * The two page grounds, spelled here because the reveal needs the INCOMING
+ * theme's colour while the outgoing one is still applied — a token read off
+ * the document would give the wrong half of the pair. These are Wool and
+ * Night from globals.css (--frost / the dark --background); if either ever
+ * moves, this pair moves with it.
+ */
+const THEME_GROUND: Record<string, string> = {
+  light: "#faf8f4",
+  dark: "#0f1a2b",
+}
 
 const emptySubscribe = () => () => {}
 
@@ -109,58 +120,75 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
     const next = resolvedTheme === "dark" ? "light" : "dark"
     if (sound) playClick(lastSound)
 
-    if (
-      !document.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTheme(next)
       return
     }
 
-    /* THE CIRCLE HAS TO OPEN FROM THE ICON (founder, phone pass: "the change
-       is not initiated from the icon itself, it's in another place").
+    /* THE CIRCLE OPENS FROM THE ICON, ON EVERY DEVICE (founder, twice: "the
+       change should START from IT, not top left on mobile").
 
-       Both numbers below have to be stated in the SAME box, and they were not.
-       `getBoundingClientRect()` measures against the layout viewport, but
-       `window.innerWidth/innerHeight` is the visual one — and on a phone those
-       two differ by the height of the retractable browser chrome, which is why
-       this only ever looked wrong on a phone. The reveal opened from a point
-       roughly a URL-bar above the icon the thumb had just touched.
+       This used to drive `::view-transition-new(root)` with a pixel clip-path.
+       The arithmetic was right — measured on a phone viewport the origin lands
+       exactly on the icon — but the pseudo-element is painted into the SNAPSHOT
+       CONTAINING BLOCK, and a mobile browser does not agree with the layout
+       viewport about where that box is or how big it is. Pixel coordinates
+       handed across that boundary land somewhere else, and no amount of picking
+       a better viewport property fixes it: the two frames are simply not the
+       same. Twice now it has been reported opening from the wrong corner.
 
-       `document.documentElement.clientWidth/clientHeight` is the layout
-       viewport: the same box the rect is measured in, and the same box
-       `::view-transition-new(root)` is painted into. Stating the origin and
-       the radius in one frame is the whole fix. It also drops the classic
-       scrollbar overshoot on desktop, where innerWidth counts a scrollbar that
-       a fixed inset does not. */
+       So the reveal no longer crosses that boundary. It is an ordinary fixed
+       element in the page's own coordinate space, clipped to a circle that
+       grows from the button. Nothing to disagree about: the same numbers that
+       measured the button position the circle.
+
+       The overlay is painted in the INCOMING theme's own ground, so when it has
+       covered the screen it is pixel-identical to the page about to appear
+       underneath it. The theme flips at that moment and the overlay is removed
+       on the next frame — the swap happens under a surface of exactly the
+       colour it is swapping to, so there is nothing to see. The trade against
+       View Transitions is that the growing circle shows the new GROUND rather
+       than the new page; over 620ms, against a hero that is mostly ground, that
+       reads as the light arriving, which is the effect this was always for. */
     const { top, left, width, height } = event.currentTarget.getBoundingClientRect()
-    const viewW = document.documentElement.clientWidth
-    const viewH = document.documentElement.clientHeight
     const x = left + width / 2
     const y = top + height / 2
+    const viewW = document.documentElement.clientWidth
+    const viewH = document.documentElement.clientHeight
     const radius = Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y))
 
-    const transition = document.startViewTransition(() => {
-      flushSync(() => setTheme(next))
-    })
+    const veil = document.createElement("div")
+    veil.setAttribute("aria-hidden", "true")
+    veil.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "z-index:200",
+      "pointer-events:none",
+      // THE_GROUNDS below, not a token: --background is still the OUTGOING
+      // theme at this instant, so reading it would paint the veil the colour
+      // we are leaving and the screen would flash.
+      `background:${THEME_GROUND[next]}`,
+      `clip-path:circle(0px at ${x}px ${y}px)`,
+    ].join(";")
+    document.body.appendChild(veil)
 
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${radius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 650,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        )
-      })
-      .catch(() => {})
+    const animation = veil.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+    )
+
+    const settle = () => {
+      setTheme(next)
+      // One frame with the veil still up: the theme lands under a surface of
+      // its own colour, so the swap itself is invisible.
+      requestAnimationFrame(() => requestAnimationFrame(() => veil.remove()))
+    }
+    animation.finished.then(settle).catch(settle)
   }
 
   return (

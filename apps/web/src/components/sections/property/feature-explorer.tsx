@@ -41,6 +41,7 @@ const NATIVE = { w: 1440, h: 900 }
  * are screenshots full of type, and past about six degrees the text inside
  * them starts to read as crooked rather than as fanned.
  */
+const AUTO_MS = 3000 // founder: one card every three seconds
 const SIDE = 2 // ranks visible either side of the centre — five cards in all
 const ROT_STEP = 4 // degrees per rank
 const X_STEP = 6.5 // percent of a card's own width per rank
@@ -84,10 +85,12 @@ function useCardLine() {
  * card names itself underneath the fan, and the only controls are the row
  * the founder asked for — dots for position, a small chevron either side.
  *
- * Nothing advances on its own. The old rotation existed because a tab rail
- * needed a reason to move; a fan the visitor drives with two arrows does
- * not, and a deck that keeps dealing itself while someone is reading the
- * screen under it is the opposite of calm.
+ * It advances itself every three seconds (founder), because the section is
+ * called "Watch it work" and a visitor who never touched it saw one screen.
+ * The moment anyone drives it — an arrow, a dot, an arrow key — the timer
+ * stops for good: a deck that keeps dealing itself while someone is reading
+ * the screen under it is the opposite of calm, and that objection is right
+ * about a READER, which is why touching it is what settles the argument.
  *
  * Every shot is a genuine capture of the workspace, and no capture is ever
  * labelled as something it is not.
@@ -111,6 +114,38 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
   const goTo = (index: number) => setActive(((index % count) + count) % count)
   const step = (delta: 1 | -1) => goTo(active + delta)
 
+  /* IT TURNS BY ITSELF (founder: "make a timer every 3 seconds to change the
+     image displayed"). The deck was only ever advanced by hand, so a visitor
+     who did not think to touch it saw one screen and moved on — the section is
+     called "Watch it work", and it was not working unless you worked it.
+     Every 3s the fan advances one card, wrapping at the end.
+
+     TOUCHING IT STOPS IT, permanently. `paused` is set by the arrows, the dots
+     and the keyboard alike, and is never unset: once a reader has said which
+     screen they want to look at, taking it away from them three seconds later
+     is the rudest thing this component could do. The carousel exists to start
+     a conversation, not to win it.
+
+     Off under reduced motion, where the deck does not animate at all, and the
+     interval is cleared on unmount and re-armed whenever `active` changes so a
+     manual step always gets a full 3s before the next automatic one. */
+  const [paused, setPaused] = React.useState(false)
+
+  React.useEffect(() => {
+    if (reduced || paused || count < 2) return
+    const id = window.setTimeout(() => {
+      setActive((i) => (i + 1) % count)
+    }, AUTO_MS)
+    return () => window.clearTimeout(id)
+  }, [reduced, paused, count, active])
+
+  /* Every manual control routes through this rather than calling goTo/step
+     directly, so there is one place that knows a human has taken over. */
+  const take = (run: () => void) => {
+    setPaused(true)
+    run()
+  }
+
   /* Where a card sits relative to the centre, on the SHORT way round the
      ring: the last card is at -1 from the first, not at +7, so cycling past
      the end never drags a card the whole width of the deck. */
@@ -131,10 +166,10 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowRight") {
       event.preventDefault()
-      step(rtl ? -1 : 1)
+      take(() => step(rtl ? -1 : 1))
     } else if (event.key === "ArrowLeft") {
       event.preventDefault()
-      step(rtl ? 1 : -1)
+      take(() => step(rtl ? 1 : -1))
     }
   }
 
@@ -285,7 +320,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
       <div className="mt-2 flex items-center justify-center gap-4">
         <button
           type="button"
-          onClick={() => step(-1)}
+          onClick={() => take(() => step(-1))}
           aria-label={t("previous")}
           /* pointer-coarse: the chevron grows to the 44px guideline on touch
              screens; the desktop keeps its 36px glass button */
@@ -305,7 +340,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
                 type="button"
                 aria-label={item.title}
                 aria-current={isActive ? "true" : undefined}
-                onClick={() => goTo(index)}
+                onClick={() => take(() => goTo(index))}
                 /* a taller and wider invisible hit area than the mark itself
                    (36px tall, 16px+ wide — the gap supplies the rest of the
                    WCAG 24px spacing), so the target is pressable without
@@ -329,7 +364,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
 
         <button
           type="button"
-          onClick={() => step(1)}
+          onClick={() => take(() => step(1))}
           aria-label={t("next")}
           className="glass inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-[translate] duration-250 hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:hover:translate-y-0 pointer-coarse:size-11"
         >

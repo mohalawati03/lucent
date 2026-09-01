@@ -41,13 +41,23 @@ export async function PropertyPricing() {
 
       <StaggerGroup stagger={0.07} className="-mt-24 flex flex-col items-center sm:-mt-32">
         <StaggerItem>
-          <ul className="flex max-w-3xl flex-wrap items-center justify-center gap-y-2">
+          {/* THE DOTS LEAVE ON A PHONE (founder: the list "isn't fully middle
+              aligned cause of the dot"). Each separator lives INSIDE the item
+              that follows it, which is correct on one line and wrong the moment
+              the list wraps: whichever item begins a new line carries a leading
+              dot, so that line is 18px wider on its start side than on its end
+              side and sits visibly off-centre under a centred heading. Below sm
+              the list wraps on nearly every line, so the dots go and the row
+              gap carries the separation instead — equal units, wrapping and
+              centring cleanly. From sm the list fits its lines and the dots
+              return, where they read as the ledger rule they were drawn as. */}
+          <ul className="flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-0">
             {INCLUDES.map((item, index) => (
               <li key={item} className="flex items-center">
                 {index > 0 ? (
                   <span
                     aria-hidden="true"
-                    className="bg-lumen/40 mx-3.5 size-1 rounded-full"
+                    className="bg-lumen/40 size-1 rounded-full max-sm:hidden sm:mx-3.5"
                   />
                 ) : null}
                 <span className="text-foreground/90 text-sm whitespace-nowrap">

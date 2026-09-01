@@ -286,7 +286,7 @@ export function PricingStage() {
         </div>
         <p
           aria-live="polite"
-          className="text-muted-foreground text-sm text-balance sm:text-base"
+          className="text-muted-foreground min-h-[4.8em] text-sm text-balance sm:min-h-[3.2em] sm:text-base"
         >
           {example}
         </p>
@@ -357,7 +357,7 @@ export function PricingStage() {
         >
           <p
             aria-live="polite"
-            className="text-muted-foreground text-sm text-balance sm:text-base"
+            className="text-muted-foreground min-h-[4.8em] text-sm text-balance sm:min-h-[3.2em] sm:text-base"
           >
             {example}
           </p>
