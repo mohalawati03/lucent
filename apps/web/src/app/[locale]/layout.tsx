@@ -1,12 +1,21 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Sans_Arabic, Inter, Jost } from "next/font/google"
+import { Instrument_Serif, Inter, Jost, Tajawal } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
-import { ThemeProvider } from "next-themes"
 
+import { ChatWidget } from "@/components/chat/widget"
+import { MotionProvider } from "@/components/motion/motion-provider"
+import { IdleOffscreen } from "@/components/motion/idle-offscreen"
+import { IntroBloom } from "@/components/shared/intro-bloom"
+import { JsonLd } from "@/components/shared/json-ld"
+import { SiteFooter } from "@/components/shared/site-footer"
+import { SiteHeader } from "@/components/shared/site-header"
+import { ThemeProvider } from "@/components/theme-provider"
 import { DirectionProvider } from "@/components/ui/direction"
+import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
+import { SITE_URL } from "@/lib/metadata"
 
 import "../globals.css"
 
@@ -20,9 +29,27 @@ const jost = Jost({
   variable: "--font-jost",
 })
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
+/* Instrument Serif: the headline accent only — two or three words per
+   headline, on a handful of headlines. A high-contrast display serif with a
+   drawn italic, so it differs from Jost in stroke modulation and axis at
+   once; one weight, loaded latin-only, and never used for Arabic (see
+   components/shared/accent.tsx). */
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  /* italic only: the accent is never set upright, so the roman file would be
+     dead weight on every page */
+  style: "italic",
+  variable: "--font-serif-accent",
+})
+
+/* Tajawal: a geometric-humanist Arabic that carries the same calm, airy
+   character as Jost, with light weights for the display type. latin too:
+   on rtl pages the Arabic-first stack also serves latin runs ("LUCENT",
+   "Tap Payments", prices). */
+const tajawal = Tajawal({
+  subsets: ["arabic", "latin"],
+  weight: ["200", "300", "400", "500", "700"],
   variable: "--font-arabic",
 })
 
@@ -39,11 +66,17 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "site" })
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
-      default: `${t("name")} — ${t("tagline")}`,
-      template: `%s — ${t("name")}`,
+      default: `${t("name")} · ${t("tagline")}`,
+      template: `%s · ${t("name")}`,
     },
     description: t("description"),
+    openGraph: {
+      siteName: t("name"),
+      type: "website",
+      locale,
+    },
   }
 }
 
@@ -61,25 +94,66 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   const dir = locale === "ar" ? "rtl" : "ltr"
+  /* Arabic never renders the serif accent (it takes Lumen at a lighter
+     weight instead), so the Arabic pages do not carry its variable. */
+  const fonts = [inter.variable, jost.variable, tajawal.variable]
+  if (locale !== "ar") fonts.push(instrumentSerif.variable)
   const messages = await getMessages()
+  const t = await getTranslations({ locale, namespace: "common" })
 
   return (
     <html
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${inter.variable} ${jost.variable} ${plexArabic.variable} h-full antialiased`}
+      className={`${fonts.join(" ")} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-svh flex-col">
+        {/* The no-flash theme init. A locale switch re-renders this whole
+            subtree, and React 19 logs a console error for every <script>
+            element it re-creates on the client — so the tag rides inside a
+            wrapper's innerHTML, which React inserts inert. The browser still
+            parses and RUNS it from the initial server HTML, before first
+            paint, which is the only time it matters; from hydration on, the
+            ThemeProvider owns the class. */}
+        <div
+          hidden
+          dangerouslySetInnerHTML={{
+            __html:
+              '<script>try{if(localStorage.theme==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}</script>',
+          }}
+        />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Lucent",
+            url: SITE_URL,
+            logo: `${SITE_URL}/icon.svg`,
+          }}
+        />
+        <a
+          href="#main"
+          className="focus:bg-background focus:text-foreground sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:px-4 focus:py-2 focus:shadow-md"
+        >
+          {t("skipToContent")}
+        </a>
         <NextIntlClientProvider messages={messages}>
           <DirectionProvider dir={dir}>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
-              {children}
+            <ThemeProvider>
+              <MotionProvider>
+                <IntroBloom />
+                <IdleOffscreen />
+                <SiteHeader />
+                {children}
+                <SiteFooter />
+                {/* the guided chat: fixed bottom-end launcher on every page,
+                    z-60 — over the sticky header (z-50), under the skip link
+                    and intro bloom (z-100). Fixed-position, so it neither
+                    joins the page flow nor interferes with scrolling. */}
+                <ChatWidget />
+                <Toaster />
+              </MotionProvider>
             </ThemeProvider>
           </DirectionProvider>
         </NextIntlClientProvider>

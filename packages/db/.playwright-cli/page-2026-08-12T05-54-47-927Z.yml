@@ -1,0 +1,30 @@
+- generic:
+  - main:
+    - generic:
+      - button [expanded]:
+        - generic: العربية
+      - button
+    - generic:
+      - paragraph: شركة المنارة لإدارة الأملاك
+      - heading [level=1]: تسجيل الدخول
+    - generic:
+      - generic:
+        - generic: البريد الإلكتروني
+        - textbox
+      - generic:
+        - generic: كلمة المرور
+        - textbox
+      - paragraph
+      - button: تسجيل الدخول
+      - button: أرسل لي رابط دخول بالبريد
+    - paragraph:
+      - link:
+        - /url: http://lvh.me
+        - text: مدعوم من لوسنت
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e27] [cursor=pointer]
+  - alert
+  - menu "اللغة" [active] [ref=e32]:
+    - group [ref=e33]:
+      - menuitemradio "English" [ref=e34] [cursor=pointer]
+      - menuitemradio [checked] [ref=e35] [cursor=pointer]

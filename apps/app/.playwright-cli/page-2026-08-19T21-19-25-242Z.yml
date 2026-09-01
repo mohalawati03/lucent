@@ -1,0 +1,471 @@
+- generic [active] [ref=f119e1]:
+  - generic [ref=f119e2]:
+    - link "تخطي إلى المحتوى" [ref=f119e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f119e4]:
+      - complementary "قائمة مساحة العمل" [ref=f119e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f119e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f119e9]:
+            - generic [ref=f119e10]: ش
+            - generic [ref=f119e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f119e12]:
+          - generic [ref=f119e13]:
+            - list [ref=f119e14]:
+              - listitem [ref=f119e15]:
+                - link "نظرة عامة" [ref=f119e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f119e24]:
+              - listitem [ref=f119e25]:
+                - link "المباني" [ref=f119e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f119e33]:
+                - link "الوحدات" [ref=f119e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f119e40]:
+                - link "المرافق" [ref=f119e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f119e46]:
+                - link "الصيانة" [ref=f119e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f119e52]:
+              - listitem [ref=f119e53]:
+                - link "الملاك" [ref=f119e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f119e59]:
+                - link "المستأجرون" [ref=f119e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f119e68]:
+                - link "العقود" [ref=f119e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f119e75]:
+              - listitem [ref=f119e76]:
+                - link "المدفوعات" [ref=f119e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f119e83]:
+                - link "الشيكات" [ref=f119e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f119e89]:
+                - link "المصروفات" [ref=f119e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f119e96]:
+              - listitem [ref=f119e97]:
+                - link "التقارير" [ref=f119e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f119e103]:
+                - link "الاستيراد والتصدير" [ref=f119e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f119e110]:
+                - link "الإعدادات" [ref=f119e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f119e117]:
+          - button "إظهار أسماء الأقسام" [ref=f119e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f119e123] [cursor=pointer]
+          - button "الحساب" [ref=f119e128] [cursor=pointer]:
+            - generic [ref=f119e129]: نا
+      - generic [ref=f119e132]:
+        - banner [ref=f119e133]:
+          - generic [ref=f119e135]:
+            - paragraph [ref=f119e136]: الصيانة
+            - paragraph [ref=f119e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f119e138]:
+            - 'button "النطاق: كل العقارات" [ref=f119e140] [cursor=pointer]':
+              - generic [ref=f119e145]: كل العقارات
+            - button "البحث في مساحة العمل (Ctrl+K)" [ref=f119e148] [cursor=pointer]:
+              - generic [ref=f119e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f119e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f119e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f119e162] [cursor=pointer]
+        - main [ref=f119e170]:
+          - generic [ref=f119e172]:
+            - generic [ref=f119e174]:
+              - generic [ref=f119e175]:
+                - heading "الصيانة" [level=1] [ref=f119e176]
+                - paragraph [ref=f119e177]: "كل طلبات الصيانة عبر مبانيك: من مفتوح، مرورًا بالإسناد والتنفيذ، إلى محلول ومغلق."
+              - link "طلب جديد" [ref=f119e179] [cursor=pointer]:
+                - /url: /maintenance/new
+            - region "عوامل التصفية" [ref=f119e180]:
+              - generic [ref=f119e181]:
+                - combobox "الحالة" [ref=f119e182] [cursor=pointer]
+                - combobox [ref=f119e185] [cursor=pointer]
+                - combobox "الأولوية" [ref=f119e186] [cursor=pointer]
+                - combobox [ref=f119e189] [cursor=pointer]
+                - combobox "المبنى" [ref=f119e190] [cursor=pointer]
+                - combobox [ref=f119e193] [cursor=pointer]
+                - group "العرض" [ref=f119e195]:
+                  - button "جدول" [pressed] [ref=f119e196] [cursor=pointer]
+                  - button "بطاقات" [ref=f119e198] [cursor=pointer]
+              - paragraph [ref=f119e201]: عرض 24 من 24
+            - region "الصيانة" [ref=f119e205]:
+              - table [ref=f119e206]:
+                - rowgroup [ref=f119e216]:
+                  - row [ref=f119e217]:
+                    - columnheader "الطلب" [ref=f119e218]
+                    - columnheader "الوحدة" [ref=f119e219]
+                    - columnheader "الأولوية" [ref=f119e220]
+                    - columnheader "الحالة" [ref=f119e221]
+                    - columnheader "المستأجر" [ref=f119e222]
+                    - columnheader "التكلفة" [ref=f119e223]
+                    - columnheader [ref=f119e224]:
+                      - button "أُبلغ ترتيب تصاعدي" [ref=f119e225] [cursor=pointer]:
+                        - text: أُبلغ
+                        - generic [ref=f119e228]: ترتيب تصاعدي
+                    - columnheader "إجراءات الصف" [ref=f119e229]
+                - rowgroup [ref=f119e231]:
+                  - row [ref=f119e232]:
+                    - cell [ref=f119e233]:
+                      - link "اختبار الصورة النهائي" [ref=f119e234] [cursor=pointer]:
+                        - /url: /maintenance/4f4ff8d1-2550-470a-96cf-9f8de017cbfb
+                    - cell "504 مساكن المعبيلة" [ref=f119e235]:
+                      - text: "504"
+                      - generic [ref=f119e236]: مساكن المعبيلة
+                    - cell [ref=f119e237]
+                    - cell [ref=f119e239]
+                    - cell "عبدالرحمن رحمن" [ref=f119e241]
+                    - cell "–" [ref=f119e242]
+                    - cell "11 أغسطس 2026" [ref=f119e243]
+                    - cell [ref=f119e244]:
+                      - button "إجراءات الطلب اختبار الصورة النهائي" [ref=f119e246] [cursor=pointer]
+                  - row [ref=f119e247]:
+                    - cell [ref=f119e248]:
+                      - link "صنبور المطبخ يسرّب" [ref=f119e249] [cursor=pointer]:
+                        - /url: /maintenance/9ba8d73a-47a3-4d3b-9422-23c39814d668
+                    - cell "504 مساكن المعبيلة" [ref=f119e250]:
+                      - text: "504"
+                      - generic [ref=f119e251]: مساكن المعبيلة
+                    - cell [ref=f119e252]
+                    - cell [ref=f119e254]
+                    - cell "عبدالرحمن رحمن" [ref=f119e256]
+                    - cell "‏45.500 OMR" [ref=f119e257]
+                    - cell "11 أغسطس 2026" [ref=f119e258]
+                    - cell [ref=f119e259]:
+                      - button "إجراءات الطلب صنبور المطبخ يسرّب" [ref=f119e261] [cursor=pointer]
+                  - row [ref=f119e262]:
+                    - cell [ref=f119e263]:
+                      - link "Lift stopping between floors" [ref=f119e264] [cursor=pointer]:
+                        - /url: /maintenance/b780a9a4-da4d-53f5-bc9e-1edd54a46473
+                    - cell "403 مساكن المعبيلة" [ref=f119e265]:
+                      - text: "403"
+                      - generic [ref=f119e266]: مساكن المعبيلة
+                    - cell [ref=f119e267]
+                    - cell [ref=f119e269]
+                    - cell "هلال المعمري" [ref=f119e271]
+                    - cell "–" [ref=f119e272]
+                    - cell "10 أغسطس 2026" [ref=f119e273]
+                    - cell [ref=f119e274]:
+                      - button "إجراءات الطلب Lift stopping between floors" [ref=f119e276] [cursor=pointer]
+                  - row [ref=f119e277]:
+                    - cell [ref=f119e278]:
+                      - link "Balcony railing loose" [ref=f119e279] [cursor=pointer]:
+                        - /url: /maintenance/766d27b9-d09b-5a8a-9a5d-6c98a813c57c
+                    - cell "202 بيت الزهراء" [ref=f119e280]:
+                      - text: "202"
+                      - generic [ref=f119e281]: بيت الزهراء
+                    - cell [ref=f119e282]
+                    - cell [ref=f119e284]
+                    - cell "أنيل نائير" [ref=f119e286]
+                    - cell "–" [ref=f119e287]
+                    - cell "7 أغسطس 2026" [ref=f119e288]
+                    - cell [ref=f119e289]:
+                      - button "إجراءات الطلب Balcony railing loose" [ref=f119e291] [cursor=pointer]
+                  - row [ref=f119e292]:
+                    - cell [ref=f119e293]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e294] [cursor=pointer]:
+                        - /url: /maintenance/24b0dbf5-3ce4-534f-ab51-f16ea84e4fba
+                    - cell "G2 بلازا بوشر" [ref=f119e295]:
+                      - text: G2
+                      - generic [ref=f119e296]: بلازا بوشر
+                    - cell [ref=f119e297]
+                    - cell [ref=f119e299]
+                    - cell "ديباك آير" [ref=f119e301]
+                    - cell "–" [ref=f119e302]
+                    - cell "4 أغسطس 2026" [ref=f119e303]
+                    - cell [ref=f119e304]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e306] [cursor=pointer]
+                  - row [ref=f119e307]:
+                    - cell [ref=f119e308]:
+                      - link "Bathroom water heater failed" [ref=f119e309] [cursor=pointer]:
+                        - /url: /maintenance/a3c2495d-38e6-5a47-9147-b271da10d681
+                    - cell "402 برج النور" [ref=f119e310]:
+                      - text: "402"
+                      - generic [ref=f119e311]: برج النور
+                    - cell [ref=f119e312]
+                    - cell [ref=f119e314]
+                    - cell "سامر حداد" [ref=f119e316]
+                    - cell "–" [ref=f119e317]
+                    - cell "31 يوليو 2026" [ref=f119e318]
+                    - cell [ref=f119e319]:
+                      - button "إجراءات الطلب Bathroom water heater failed" [ref=f119e321] [cursor=pointer]
+                  - row [ref=f119e322]:
+                    - cell [ref=f119e323]:
+                      - link "Kitchen sink leaking" [ref=f119e324] [cursor=pointer]:
+                        - /url: /maintenance/bb45a547-0024-5c1d-818c-adbb5fe0c21d
+                    - cell "103 مرتفعات الغبرة" [ref=f119e325]:
+                      - text: "103"
+                      - generic [ref=f119e326]: مرتفعات الغبرة
+                    - cell [ref=f119e327]
+                    - cell [ref=f119e329]
+                    - cell "عبدالرحمن حسين" [ref=f119e331]
+                    - cell "–" [ref=f119e332]
+                    - cell "28 يوليو 2026" [ref=f119e333]
+                    - cell [ref=f119e334]:
+                      - button "إجراءات الطلب Kitchen sink leaking" [ref=f119e336] [cursor=pointer]
+                  - row [ref=f119e337]:
+                    - cell [ref=f119e338]:
+                      - link "Balcony railing loose" [ref=f119e339] [cursor=pointer]:
+                        - /url: /maintenance/94beaa74-ca59-5530-ad40-c17dae177f33
+                    - cell "103 حدائق القرم" [ref=f119e340]:
+                      - text: "103"
+                      - generic [ref=f119e341]: حدائق القرم
+                    - cell [ref=f119e342]
+                    - cell [ref=f119e344]
+                    - cell "لاكشمي فارغيز" [ref=f119e346]
+                    - cell "–" [ref=f119e347]
+                    - cell "28 يوليو 2026" [ref=f119e348]
+                    - cell [ref=f119e349]:
+                      - button "إجراءات الطلب Balcony railing loose" [ref=f119e351] [cursor=pointer]
+                  - row [ref=f119e352]:
+                    - cell [ref=f119e353]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e354] [cursor=pointer]:
+                        - /url: /maintenance/10d5ba76-9d99-5543-98b5-f593b0bec3ac
+                    - cell "202 بلازا بوشر" [ref=f119e355]:
+                      - text: "202"
+                      - generic [ref=f119e356]: بلازا بوشر
+                    - cell [ref=f119e357]
+                    - cell [ref=f119e359]
+                    - cell "سامر النابلسي" [ref=f119e361]
+                    - cell "–" [ref=f119e362]
+                    - cell "25 يوليو 2026" [ref=f119e363]
+                    - cell [ref=f119e364]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e366] [cursor=pointer]
+                  - row [ref=f119e367]:
+                    - cell [ref=f119e368]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e369] [cursor=pointer]:
+                        - /url: /maintenance/0d1e2101-7c1a-5869-ac63-ef05bfb8d478
+                    - cell "303 مرتفعات الغبرة" [ref=f119e370]:
+                      - text: "303"
+                      - generic [ref=f119e371]: مرتفعات الغبرة
+                    - cell [ref=f119e372]
+                    - cell [ref=f119e374]
+                    - cell "بريا كومار" [ref=f119e376]
+                    - cell "‏98.000 OMR" [ref=f119e377]
+                    - cell "7 يوليو 2026" [ref=f119e378]
+                    - cell [ref=f119e379]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e381] [cursor=pointer]
+                  - row [ref=f119e382]:
+                    - cell [ref=f119e383]:
+                      - link "Main door lock jammed" [ref=f119e384] [cursor=pointer]:
+                        - /url: /maintenance/92212343-4589-56f7-9b01-9cf1c97a9b6e
+                    - cell "601 مساكن المعبيلة" [ref=f119e385]:
+                      - text: "601"
+                      - generic [ref=f119e386]: مساكن المعبيلة
+                    - cell [ref=f119e387]
+                    - cell [ref=f119e389]
+                    - cell "بدر العبري" [ref=f119e391]
+                    - cell "‏53.000 OMR" [ref=f119e392]
+                    - cell "3 يوليو 2026" [ref=f119e393]
+                    - cell [ref=f119e394]:
+                      - button "إجراءات الطلب Main door lock jammed" [ref=f119e396] [cursor=pointer]
+                  - row [ref=f119e397]:
+                    - cell [ref=f119e398]:
+                      - link "Main door lock jammed" [ref=f119e399] [cursor=pointer]:
+                        - /url: /maintenance/3f1f9af8-480c-57ae-b698-a786b662c4f1
+                    - cell "404 مرتفعات الغبرة" [ref=f119e400]:
+                      - text: "404"
+                      - generic [ref=f119e401]: مرتفعات الغبرة
+                    - cell [ref=f119e402]
+                    - cell [ref=f119e404]
+                    - cell "عائشة السعدي" [ref=f119e406]
+                    - cell "‏110.000 OMR" [ref=f119e407]
+                    - cell "3 يوليو 2026" [ref=f119e408]
+                    - cell [ref=f119e409]:
+                      - button "إجراءات الطلب Main door lock jammed" [ref=f119e411] [cursor=pointer]
+                  - row [ref=f119e412]:
+                    - cell [ref=f119e413]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e414] [cursor=pointer]:
+                        - /url: /maintenance/215f3a76-d54b-5415-979f-a2ae52c7e1a0
+                    - cell "104 مرتفعات الغبرة" [ref=f119e415]:
+                      - text: "104"
+                      - generic [ref=f119e416]: مرتفعات الغبرة
+                    - cell [ref=f119e417]
+                    - cell [ref=f119e419]
+                    - cell "شاهين رحمن" [ref=f119e421]
+                    - cell "‏203.000 OMR" [ref=f119e422]
+                    - cell "13 مايو 2026" [ref=f119e423]
+                    - cell [ref=f119e424]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e426] [cursor=pointer]
+                  - row [ref=f119e427]:
+                    - cell [ref=f119e428]:
+                      - link "Bathroom water heater failed" [ref=f119e429] [cursor=pointer]:
+                        - /url: /maintenance/c54cbade-938a-597f-becc-880f1affb1a6
+                    - cell "502 برج النور" [ref=f119e430]:
+                      - text: "502"
+                      - generic [ref=f119e431]: برج النور
+                    - cell [ref=f119e432]
+                    - cell [ref=f119e434]
+                    - cell "يوسف الفارسي" [ref=f119e436]
+                    - cell "‏43.000 OMR" [ref=f119e437]
+                    - cell "8 مايو 2026" [ref=f119e438]
+                    - cell [ref=f119e439]:
+                      - button "إجراءات الطلب Bathroom water heater failed" [ref=f119e441] [cursor=pointer]
+                  - row [ref=f119e442]:
+                    - cell [ref=f119e443]:
+                      - link "Lift stopping between floors" [ref=f119e444] [cursor=pointer]:
+                        - /url: /maintenance/cae05f0e-5808-57a2-8f34-b9e557a028a4
+                    - cell "302 بيت الزهراء" [ref=f119e445]:
+                      - text: "302"
+                      - generic [ref=f119e446]: بيت الزهراء
+                    - cell [ref=f119e447]
+                    - cell [ref=f119e449]
+                    - cell "سونيل شارما" [ref=f119e451]
+                    - cell "‏71.000 OMR" [ref=f119e452]
+                    - cell "28 مارس 2026" [ref=f119e453]
+                    - cell [ref=f119e454]:
+                      - button "إجراءات الطلب Lift stopping between floors" [ref=f119e456] [cursor=pointer]
+                  - row [ref=f119e457]:
+                    - cell [ref=f119e458]:
+                      - link "Window seal letting in dust" [ref=f119e459] [cursor=pointer]:
+                        - /url: /maintenance/a1fac0ba-e0cb-5763-888c-552d7dc51fe4
+                    - cell "402 مرتفعات الغبرة" [ref=f119e460]:
+                      - text: "402"
+                      - generic [ref=f119e461]: مرتفعات الغبرة
+                    - cell [ref=f119e462]
+                    - cell [ref=f119e464]
+                    - cell "أنيل توماس" [ref=f119e466]
+                    - cell "‏136.000 OMR" [ref=f119e467]
+                    - cell "10 مارس 2026" [ref=f119e468]
+                    - cell [ref=f119e469]:
+                      - button "إجراءات الطلب Window seal letting in dust" [ref=f119e471] [cursor=pointer]
+                  - row [ref=f119e472]:
+                    - cell [ref=f119e473]:
+                      - link "Corridor light not working" [ref=f119e474] [cursor=pointer]:
+                        - /url: /maintenance/a9db5154-0b45-58d0-909c-5f1ef2743cdb
+                    - cell "401 بيت الزهراء" [ref=f119e475]:
+                      - text: "401"
+                      - generic [ref=f119e476]: بيت الزهراء
+                    - cell [ref=f119e477]
+                    - cell [ref=f119e479]
+                    - cell "بدر الرواحي" [ref=f119e481]
+                    - cell "‏121.000 OMR" [ref=f119e482]
+                    - cell "23 فبراير 2026" [ref=f119e483]
+                    - cell [ref=f119e484]:
+                      - button "إجراءات الطلب Corridor light not working" [ref=f119e486] [cursor=pointer]
+                  - row [ref=f119e487]:
+                    - cell [ref=f119e488]:
+                      - link "Corridor light not working" [ref=f119e489] [cursor=pointer]:
+                        - /url: /maintenance/b386490b-718f-5727-a67a-4a3da2f3c400
+                    - cell "204 مرتفعات الغبرة" [ref=f119e490]:
+                      - text: "204"
+                      - generic [ref=f119e491]: مرتفعات الغبرة
+                    - cell [ref=f119e492]
+                    - cell [ref=f119e494]
+                    - cell "أسماء الهنائي" [ref=f119e496]
+                    - cell "‏87.000 OMR" [ref=f119e497]
+                    - cell "18 فبراير 2026" [ref=f119e498]
+                    - cell [ref=f119e499]:
+                      - button "إجراءات الطلب Corridor light not working" [ref=f119e501] [cursor=pointer]
+                  - row [ref=f119e502]:
+                    - cell [ref=f119e503]:
+                      - link "Main door lock jammed" [ref=f119e504] [cursor=pointer]:
+                        - /url: /maintenance/03992828-ec9e-5793-9abf-de104e655996
+                    - cell "401 حدائق القرم" [ref=f119e505]:
+                      - text: "401"
+                      - generic [ref=f119e506]: حدائق القرم
+                    - cell [ref=f119e507]
+                    - cell [ref=f119e509]
+                    - cell "عثمان مالك" [ref=f119e511]
+                    - cell "‏205.000 OMR" [ref=f119e512]
+                    - cell "15 فبراير 2026" [ref=f119e513]
+                    - cell [ref=f119e514]:
+                      - button "إجراءات الطلب Main door lock jammed" [ref=f119e516] [cursor=pointer]
+                  - row [ref=f119e517]:
+                    - cell [ref=f119e518]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e519] [cursor=pointer]:
+                        - /url: /maintenance/8f414f09-fc20-550c-ade1-7ef7781c2571
+                    - cell "203 بيت الزهراء" [ref=f119e520]:
+                      - text: "203"
+                      - generic [ref=f119e521]: بيت الزهراء
+                    - cell [ref=f119e522]
+                    - cell [ref=f119e524]
+                    - cell "عامر الزدجالي" [ref=f119e526]
+                    - cell "‏204.000 OMR" [ref=f119e527]
+                    - cell "13 فبراير 2026" [ref=f119e528]
+                    - cell [ref=f119e529]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e531] [cursor=pointer]
+                  - row [ref=f119e532]:
+                    - cell [ref=f119e533]:
+                      - link "Water pump making noise" [ref=f119e534] [cursor=pointer]:
+                        - /url: /maintenance/631fff0f-281e-5252-b302-0a8e62bab4a5
+                    - cell "G1 بلازا بوشر" [ref=f119e535]:
+                      - text: G1
+                      - generic [ref=f119e536]: بلازا بوشر
+                    - cell [ref=f119e537]
+                    - cell [ref=f119e539]
+                    - cell "زاهر العبري" [ref=f119e541]
+                    - cell "‏61.000 OMR" [ref=f119e542]
+                    - cell "20 ديسمبر 2025" [ref=f119e543]
+                    - cell [ref=f119e544]:
+                      - button "إجراءات الطلب Water pump making noise" [ref=f119e546] [cursor=pointer]
+                  - row [ref=f119e547]:
+                    - cell [ref=f119e548]:
+                      - link "Damp patch on bedroom ceiling" [ref=f119e549] [cursor=pointer]:
+                        - /url: /maintenance/0b54d0cf-dea5-5b83-8342-c2e543f6d61b
+                    - cell "G1 برج النور" [ref=f119e550]:
+                      - text: G1
+                      - generic [ref=f119e551]: برج النور
+                    - cell [ref=f119e552]
+                    - cell [ref=f119e554]
+                    - cell "يارا النابلسي" [ref=f119e556]
+                    - cell "‏151.000 OMR" [ref=f119e557]
+                    - cell "18 ديسمبر 2025" [ref=f119e558]
+                    - cell [ref=f119e559]:
+                      - button "إجراءات الطلب Damp patch on bedroom ceiling" [ref=f119e561] [cursor=pointer]
+                  - row [ref=f119e562]:
+                    - cell [ref=f119e563]:
+                      - link "Window seal letting in dust" [ref=f119e564] [cursor=pointer]:
+                        - /url: /maintenance/143b1f68-20d9-5b63-bbcd-074924e56a87
+                    - cell "101 بيت الزهراء" [ref=f119e565]:
+                      - text: "101"
+                      - generic [ref=f119e566]: بيت الزهراء
+                    - cell [ref=f119e567]
+                    - cell [ref=f119e569]
+                    - cell "رنا حداد" [ref=f119e571]
+                    - cell "‏131.000 OMR" [ref=f119e572]
+                    - cell "7 ديسمبر 2025" [ref=f119e573]
+                    - cell [ref=f119e574]:
+                      - button "إجراءات الطلب Window seal letting in dust" [ref=f119e576] [cursor=pointer]
+                  - row [ref=f119e577]:
+                    - cell [ref=f119e578]:
+                      - link "Water pump making noise" [ref=f119e579] [cursor=pointer]:
+                        - /url: /maintenance/9d57a6d2-a61e-59d8-9a7e-eac35dbbe4ba
+                    - cell "103 بلازا بوشر" [ref=f119e580]:
+                      - text: "103"
+                      - generic [ref=f119e581]: بلازا بوشر
+                    - cell [ref=f119e582]
+                    - cell [ref=f119e584]
+                    - cell "أمل الجابري" [ref=f119e586]
+                    - cell "‏189.000 OMR" [ref=f119e587]
+                    - cell "7 نوفمبر 2025" [ref=f119e588]
+                    - cell [ref=f119e589]:
+                      - button "إجراءات الطلب Water pump making noise" [ref=f119e591] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f119e593]:
+              - paragraph [ref=f119e594]: عرض 24 من 24
+              - generic [ref=f119e595]:
+                - group "صفوف في الصفحة" [ref=f119e596]:
+                  - generic [ref=f119e598]:
+                    - link "25" [ref=f119e599] [cursor=pointer]:
+                      - /url: /maintenance?size=25
+                    - link "50" [ref=f119e600] [cursor=pointer]:
+                      - /url: /maintenance
+                    - link "100" [ref=f119e601] [cursor=pointer]:
+                      - /url: /maintenance?size=100
+                - generic [ref=f119e602]:
+                  - button "السابق" [disabled] [ref=f119e603]
+                  - button "التالي" [disabled] [ref=f119e606]
+        - contentinfo [ref=f119e609]:
+          - link "مدعوم من لوسنت" [ref=f119e610] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f119e616] [cursor=pointer]
+  - alert [ref=f119e620]

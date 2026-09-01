@@ -1,0 +1,47 @@
+- generic [active] [ref=f34e1]:
+  - generic [ref=f34e2]:
+    - link "تخطي إلى المحتوى" [ref=f34e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f34e4]:
+      - banner [ref=f34e5]:
+        - button "فتح القائمة" [ref=f34e6] [cursor=pointer]
+        - link "شركة المنارة لإدارة الأملاك" [ref=f34e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f34e9]:
+            - generic [ref=f34e10]: ش
+            - generic [ref=f34e11]: شركة المنارة لإدارة الأملاك
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f34e12] [cursor=pointer]
+        - generic [ref=f34e17]:
+          - button "اللغة" [ref=f34e18] [cursor=pointer]
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f34e19] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f34e21] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f34e25]:
+        - generic [ref=f34e26]:
+          - heading "لوحة المعلومات" [level=1] [ref=f34e29]
+          - generic [ref=f34e30]:
+            - generic [ref=f34e31]:
+              - generic [ref=f34e32] [cursor=pointer]: الفترة
+              - combobox "الفترة" [ref=f34e33] [cursor=pointer]:
+                - option "هذا الشهر" [selected]
+                - option "الشهر الماضي"
+                - option "آخر 3 أشهر"
+                - option "آخر 12 شهرا"
+                - option "هذا العام"
+            - generic [ref=f34e34]:
+              - generic [ref=f34e35] [cursor=pointer]: المبنى
+              - combobox "المبنى" [ref=f34e36] [cursor=pointer]:
+                - option "كل المباني" [selected]
+                - option "مرتفعات الغبرة"
+                - option "برج النور"
+                - option "بيت الزهراء"
+                - option "بلازا بوشر"
+                - option "مساكن المعبيلة"
+                - option "حدائق القرم"
+      - contentinfo [ref=f34e115]:
+        - link "مدعوم من لوسنت" [ref=f34e116] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f34e117] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f34e124] [cursor=pointer]
+  - alert [ref=f34e128]

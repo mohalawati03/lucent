@@ -1,0 +1,118 @@
+/*
+ * The responsive layer (Phase 2). Shared utilities the whole app opts into,
+ * so phone and tablet behaviour is one system rather than per-page
+ * improvisation. Everything here is logical-property CSS, so every rule
+ * mirrors in RTL by construction. Imported once from globals.css.
+ *
+ * Breakpoints match the app's contract: sm 40rem/640, md 48rem/768,
+ * lg 64rem/1024. lg-and-up is the untouched desktop experience.
+ */
+
+@layer components {
+  /*
+   * The form field grid every form already hand-writes as
+   * `grid grid-cols-1 gap-4 sm:grid-cols-2`: one column on a phone, two from
+   * sm up. Named once so a new form cannot get it slightly wrong.
+   */
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @media (width >= 40rem) {
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /*
+   * The action row of a long form (the contract form above all). On a laptop
+   * it is the plain row it is today; below lg it sticks to the bottom of the
+   * viewport so Save is reachable without scrolling past every field, with a
+   * safe-area allowance for phones with a home indicator. bg-card because the
+   * rows live inside a Card and sticky keeps them within it.
+   */
+  @media (width < 64rem) {
+    .sticky-submit {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 20;
+      background-color: var(--card);
+      border-block-start: 1px solid var(--border);
+      padding-block: 0.75rem;
+      padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/*
+ * Working sticky table headers (phase 3), opted into per table via
+ * TableScroller's `stickyHeader` prop: the scroll viewport takes the vertical
+ * scroll, so the header cells genuinely stick under the page chrome while the
+ * rows pan beneath them, desktop and phone. Sticking the th (not only the
+ * thead) is the cross-engine-reliable form; the background is restated on the
+ * cell because a stuck cell paints over rows and must be opaque in both
+ * themes, and the collapsed border a stuck header row loses is redrawn as an
+ * inset shadow. Logical properties throughout, so RTL mirrors by
+ * construction. Print keeps the plain flowing table (the viewport's
+ * max-height is lifted by the component's print classes).
+ */
+@media screen {
+  [data-slot="table-scroller"][data-sticky-header] :where(thead th) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    /* THE BAND IS THE CARD, not a grey. A stuck cell must be opaque or the
+       rows print through it, and until now it was painted --muted: a tinted
+       strip in the one design the redesign removed the tinted strip from. It
+       is now the table's own surface, so a stuck header is invisible as a
+       band and legible as a header. --table-band lets a table on some other
+       surface state its own, which nothing does today. */
+    background-color: var(--table-band, var(--card));
+    box-shadow: inset 0 -1px 0 var(--hairline);
+  }
+}
+
+/*
+ * The list-toolbar filter popover (phase 3) reuses each list's existing
+ * filter component unchanged. Those components lay themselves out as an
+ * inline `flex flex-wrap items-end gap-3 pb-4` row with intrinsic-width
+ * (`w-auto`) controls — right for a full-width band, cramped inside a
+ * 20rem panel. Unlayered rules (which outrank the layered utilities) reshape
+ * whatever filter component the panel hosts into a single-column stack of
+ * full-width controls, without touching the components themselves.
+ */
+[data-slot="list-filter-panel"] > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-block-end: 0;
+}
+[data-slot="list-filter-panel"] :where(select, input) {
+  inline-size: 100%;
+}
+[data-slot="list-filter-panel"] :where(button[type="button"]) {
+  justify-self: start;
+  padding-block-end: 0;
+}
+
+/*
+ * Touch row sizing for every table living in a TableScroller
+ * (components/shared/table-scroller.tsx). Keyed on the primary pointer, not
+ * the viewport: a phone or tablet gets ~44px rows and 20px checkboxes, a
+ * laptop at any width keeps the dense py-2 rows exactly as they are (§12).
+ *
+ * Unlayered on purpose: the cells carry `py-2` as a utility, and only an
+ * unlayered rule outranks a layered one; :where() keeps specificity at zero
+ * so any future unlayered override still wins.
+ */
+@media (pointer: coarse) {
+  [data-slot="table-scroller"] :where(th, td) {
+    padding-block: 0.75rem;
+  }
+  [data-slot="table-scroller"] :where(input[type="checkbox"], input[type="radio"]) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}

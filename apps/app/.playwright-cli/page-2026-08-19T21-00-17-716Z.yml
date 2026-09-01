@@ -1,0 +1,152 @@
+- generic [active] [ref=f50e1]:
+  - generic [ref=f50e2]:
+    - link "Skip to content" [ref=f50e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f50e4]:
+      - complementary "Workspace navigation" [ref=f50e6]:
+        - link "Al Manara Property Management" [ref=f50e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f50e9]:
+            - generic [ref=f50e10]: A
+            - generic [ref=f50e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f50e12]:
+          - generic [ref=f50e13]:
+            - list [ref=f50e14]:
+              - listitem [ref=f50e15]:
+                - link "Overview" [ref=f50e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f50e24]:
+              - listitem [ref=f50e25]:
+                - link "Buildings" [ref=f50e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f50e33]:
+                - link "Units" [ref=f50e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f50e40]:
+                - link "Utilities" [ref=f50e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f50e46]:
+                - link "Maintenance" [ref=f50e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f50e52]:
+              - listitem [ref=f50e53]:
+                - link "Owners" [ref=f50e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f50e59]:
+                - link "Tenants" [ref=f50e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f50e68]:
+                - link "Contracts" [ref=f50e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f50e75]:
+              - listitem [ref=f50e76]:
+                - link "Payments" [ref=f50e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f50e83]:
+                - link "Cheques" [ref=f50e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f50e89]:
+                - link "Expenses" [ref=f50e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f50e96]:
+              - listitem [ref=f50e97]:
+                - link "Reports" [ref=f50e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f50e103]:
+                - link "Import and export" [ref=f50e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f50e110]:
+                - link "Settings" [ref=f50e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f50e117]:
+          - button "Show section names" [ref=f50e118] [cursor=pointer]
+          - button "Sign out" [ref=f50e123] [cursor=pointer]
+          - button "Account" [ref=f50e128] [cursor=pointer]:
+            - generic [ref=f50e129]: NA
+      - generic [ref=f50e132]:
+        - banner [ref=f50e133]:
+          - generic [ref=f50e135]:
+            - paragraph [ref=f50e136]: Cheques
+            - paragraph [ref=f50e137]: Al Manara Property Management
+          - generic [ref=f50e138]:
+            - 'button "Scope: All properties" [ref=f50e140] [cursor=pointer]':
+              - generic [ref=f50e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f50e148] [cursor=pointer]:
+              - generic [ref=f50e149]: Search by name, phone, or number
+            - button "Create new" [ref=f50e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f50e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f50e162] [cursor=pointer]
+        - main [ref=f50e170]:
+          - generic [ref=f50e172]:
+            - generic [ref=f50e173]:
+              - generic [ref=f50e174]:
+                - generic [ref=f50e175]:
+                  - heading "Cheques" [level=1] [ref=f50e176]
+                  - paragraph [ref=f50e177]: "Every cheque across your buildings: from pending to cleared, or through a bounce and its replacement."
+                - group "Cheque views" [ref=f50e179]:
+                  - link "List" [ref=f50e180] [cursor=pointer]:
+                    - /url: /cheques
+                  - link "Calendar" [ref=f50e181] [cursor=pointer]:
+                    - /url: /cheques/calendar
+              - separator [ref=f50e182]
+            - region "Needs attention" [ref=f50e183]:
+              - generic [ref=f50e184]:
+                - generic [ref=f50e185]: Needs attention
+                - link "21 overdue" [ref=f50e186] [cursor=pointer]:
+                  - /url: /cheques?bank=ZZZ&due=overdue
+                - link "11 due within 7 days" [ref=f50e188] [cursor=pointer]:
+                  - /url: /cheques?bank=ZZZ&due=week
+              - paragraph [ref=f50e190]: These alerts are a live view of what is due. Email and in-app reminders are sent automatically as each due date approaches.
+            - region "Filters" [ref=f50e191]:
+              - generic [ref=f50e192]:
+                - combobox "Status" [ref=f50e193] [cursor=pointer]
+                - combobox [ref=f50e196] [cursor=pointer]
+                - button "Due date" [ref=f50e197] [cursor=pointer]
+                - combobox "Building" [ref=f50e203] [cursor=pointer]
+                - combobox [ref=f50e206] [cursor=pointer]
+                - combobox "Bank" [ref=f50e207] [cursor=pointer]
+                - combobox [ref=f50e210] [cursor=pointer]
+                - button "Owner" [ref=f50e211] [cursor=pointer]:
+                  - generic [ref=f50e212]: All owners
+                - group "View" [ref=f50e216]:
+                  - button "Table" [pressed] [ref=f50e217] [cursor=pointer]
+                  - button "Cards" [ref=f50e219] [cursor=pointer]
+              - generic [ref=f50e221]:
+                - generic [ref=f50e222]:
+                  - generic [ref=f50e223]:
+                    - generic [ref=f50e224]: Bank
+                    - generic [ref=f50e225]: ZZZ
+                  - button "Clear Bank" [ref=f50e226] [cursor=pointer]
+                - button "Clear all" [ref=f50e230] [cursor=pointer]
+                - paragraph [ref=f50e234]: Showing 0 of 0
+            - region "Cheques" [ref=f50e237]:
+              - table [ref=f50e238]:
+                - rowgroup [ref=f50e249]:
+                  - row [ref=f50e250]:
+                    - columnheader [ref=f50e251]:
+                      - checkbox "Select all cheques on this page" [ref=f50e252] [cursor=pointer]
+                      - checkbox
+                    - columnheader "Number" [ref=f50e253]
+                    - columnheader [ref=f50e254]:
+                      - button "Due Sort descending" [ref=f50e255] [cursor=pointer]:
+                        - text: Due
+                        - generic [ref=f50e258]: Sort descending
+                    - columnheader "Amount" [ref=f50e259]
+                    - columnheader "Status" [ref=f50e260]
+                    - columnheader "Tenant" [ref=f50e261]
+                    - columnheader "Unit" [ref=f50e262]
+                    - columnheader "Bank" [ref=f50e263]
+                    - columnheader "Row actions" [ref=f50e264]
+                - rowgroup [ref=f50e266]:
+                  - row [ref=f50e267]:
+                    - cell [ref=f50e268]:
+                      - generic [ref=f50e269]:
+                        - heading "No cheques match" [level=2] [ref=f50e270]
+                        - paragraph [ref=f50e271]: No cheque matches these filters. Clear a filter to widen the search.
+        - contentinfo [ref=f50e272]:
+          - link "Powered by Lucent" [ref=f50e273] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f50e279] [cursor=pointer]
+  - alert [ref=f50e283]

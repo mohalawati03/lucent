@@ -1,0 +1,846 @@
+- generic [active] [ref=f131e1]:
+  - generic [ref=f131e2]:
+    - link "Skip to content" [ref=f131e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f131e4]:
+      - complementary "Workspace navigation" [ref=f131e6]:
+        - link "Al Manara Property Management" [ref=f131e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f131e9]:
+            - generic [ref=f131e10]: A
+            - generic [ref=f131e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f131e12]:
+          - generic [ref=f131e13]:
+            - list [ref=f131e14]:
+              - listitem [ref=f131e15]:
+                - link "Overview" [ref=f131e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f131e24]:
+              - listitem [ref=f131e25]:
+                - link "Buildings" [ref=f131e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f131e33]:
+                - link "Units" [ref=f131e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f131e40]:
+                - link "Utilities" [ref=f131e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f131e46]:
+                - link "Maintenance" [ref=f131e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f131e52]:
+              - listitem [ref=f131e53]:
+                - link "Owners" [ref=f131e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f131e59]:
+                - link "Tenants" [ref=f131e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f131e68]:
+                - link "Contracts" [ref=f131e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f131e75]:
+              - listitem [ref=f131e76]:
+                - link "Payments" [ref=f131e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f131e83]:
+                - link "Cheques" [ref=f131e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f131e89]:
+                - link "Expenses" [ref=f131e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f131e96]:
+              - listitem [ref=f131e97]:
+                - link "Reports" [ref=f131e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f131e103]:
+                - link "Import and export" [ref=f131e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f131e110]:
+                - link "Settings" [ref=f131e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f131e117]:
+          - button "Show section names" [ref=f131e118] [cursor=pointer]
+          - button "Sign out" [ref=f131e123] [cursor=pointer]
+          - button "Account" [ref=f131e128] [cursor=pointer]:
+            - generic [ref=f131e129]: NA
+      - generic [ref=f131e132]:
+        - banner [ref=f131e133]:
+          - generic [ref=f131e135]:
+            - paragraph [ref=f131e136]: Payments
+            - paragraph [ref=f131e137]: Al Manara Property Management
+          - generic [ref=f131e138]:
+            - 'button "Scope: All properties" [ref=f131e140] [cursor=pointer]':
+              - generic [ref=f131e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f131e148] [cursor=pointer]:
+              - generic [ref=f131e149]: Search by name, phone, or number
+            - button "Create new" [ref=f131e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f131e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f131e162] [cursor=pointer]
+        - main [ref=f131e170]:
+          - generic [ref=f131e172]:
+            - generic [ref=f131e174]:
+              - generic [ref=f131e175]:
+                - heading "Payments" [level=1] [ref=f131e176]
+                - paragraph [ref=f131e177]: Every payment received across your buildings, each with a numbered receipt.
+              - generic [ref=f131e178]:
+                - link "Confirm transfers" [ref=f131e179] [cursor=pointer]:
+                  - /url: /payments/confirm
+                - link "Record payment" [ref=f131e180] [cursor=pointer]:
+                  - /url: /payments/new
+            - generic [ref=f131e181]:
+              - generic [ref=f131e182]:
+                - generic [ref=f131e183]: "637"
+                - generic [ref=f131e184]: Payments
+              - generic [ref=f131e185]:
+                - generic [ref=f131e186]: OMR 455,118.000
+                - generic [ref=f131e187]: Total
+            - region "Filters" [ref=f131e188]:
+              - generic [ref=f131e189]:
+                - searchbox "Search" [ref=f131e191]
+                - combobox "Method" [ref=f131e192] [cursor=pointer]
+                - combobox [ref=f131e195] [cursor=pointer]
+                - button "Received" [ref=f131e196] [cursor=pointer]
+                - combobox "Building" [ref=f131e202] [cursor=pointer]
+                - combobox [ref=f131e205] [cursor=pointer]
+                - group "View" [ref=f131e207]:
+                  - button "Table" [pressed] [ref=f131e208] [cursor=pointer]
+                  - button "Cards" [ref=f131e210] [cursor=pointer]
+              - paragraph [ref=f131e213]: Showing 50 of 637
+            - region "Payments" [ref=f131e217]:
+              - table [ref=f131e218]:
+                - rowgroup [ref=f131e228]:
+                  - row [ref=f131e229]:
+                    - columnheader "Receipt" [ref=f131e230]
+                    - columnheader [ref=f131e231]:
+                      - button "Date Sort ascending" [ref=f131e232] [cursor=pointer]:
+                        - text: Date
+                        - generic [ref=f131e235]: Sort ascending
+                    - columnheader "Amount" [ref=f131e236]
+                    - columnheader "Method" [ref=f131e237]
+                    - columnheader "Tenant" [ref=f131e238]
+                    - columnheader "Unit" [ref=f131e239]
+                    - columnheader "Reference" [ref=f131e240]
+                    - columnheader "Row actions" [ref=f131e241]
+                - rowgroup [ref=f131e243]:
+                  - row [ref=f131e244]:
+                    - cell [ref=f131e245]:
+                      - link "MNR-0637" [ref=f131e246] [cursor=pointer]:
+                        - /url: /payments/8ac24e4c-ef59-59ae-8dd4-2cd08fa9f978
+                    - cell "14 Aug 2026" [ref=f131e247]
+                    - cell "OMR 175.000" [ref=f131e248]
+                    - cell [ref=f131e249]
+                    - cell "Amal Al Farsi" [ref=f131e251]
+                    - cell "201 Mawaleh Residences" [ref=f131e252]:
+                      - text: "201"
+                      - generic [ref=f131e253]: Mawaleh Residences
+                    - cell "–" [ref=f131e254]
+                    - cell [ref=f131e255]:
+                      - button "Actions for receipt MNR-0637" [ref=f131e257] [cursor=pointer]
+                  - row [ref=f131e258]:
+                    - cell [ref=f131e259]:
+                      - link "MNR-0636" [ref=f131e260] [cursor=pointer]:
+                        - /url: /payments/d3c1bc51-6a22-57c0-875f-dc5bb300869a
+                    - cell "9 Aug 2026" [ref=f131e261]
+                    - cell "OMR 270.000" [ref=f131e262]
+                    - cell [ref=f131e263]
+                    - cell "Faisal Malik" [ref=f131e265]
+                    - cell "603 Mawaleh Residences" [ref=f131e266]:
+                      - text: "603"
+                      - generic [ref=f131e267]: Mawaleh Residences
+                    - cell "950004" [ref=f131e268]
+                    - cell [ref=f131e269]:
+                      - button "Actions for receipt MNR-0636" [ref=f131e271] [cursor=pointer]
+                  - row [ref=f131e272]:
+                    - cell [ref=f131e273]:
+                      - link "MNR-0635" [ref=f131e274] [cursor=pointer]:
+                        - /url: /payments/bc0036c1-57c5-50cd-8662-9d87347477c0
+                    - cell "9 Aug 2026" [ref=f131e275]
+                    - cell "OMR 395.000" [ref=f131e276]
+                    - cell [ref=f131e277]
+                    - cell "Samer Al Khatib" [ref=f131e279]
+                    - cell "102 Qurum Gardens" [ref=f131e280]:
+                      - text: "102"
+                      - generic [ref=f131e281]: Qurum Gardens
+                    - cell "–" [ref=f131e282]
+                    - cell [ref=f131e283]:
+                      - button "Actions for receipt MNR-0635" [ref=f131e285] [cursor=pointer]
+                  - row [ref=f131e286]:
+                    - cell [ref=f131e287]:
+                      - link "MNR-0634" [ref=f131e288] [cursor=pointer]:
+                        - /url: /payments/9b3d9754-ecb9-5f91-bdd0-a73eb0193e45
+                    - cell "9 Aug 2026" [ref=f131e289]
+                    - cell "OMR 795.000" [ref=f131e290]
+                    - cell [ref=f131e291]
+                    - cell "Rajesh Iyer" [ref=f131e293]
+                    - cell "201 Bait Al Zahra" [ref=f131e294]:
+                      - text: "201"
+                      - generic [ref=f131e295]: Bait Al Zahra
+                    - cell "–" [ref=f131e296]
+                    - cell [ref=f131e297]:
+                      - button "Actions for receipt MNR-0634" [ref=f131e299] [cursor=pointer]
+                  - row [ref=f131e300]:
+                    - cell [ref=f131e301]:
+                      - link "MNR-0633" [ref=f131e302] [cursor=pointer]:
+                        - /url: /payments/a21f5b8b-ae4f-5efb-a867-2f0caad1c4da
+                    - cell "8 Aug 2026" [ref=f131e303]
+                    - cell "OMR 175.000" [ref=f131e304]
+                    - cell [ref=f131e305]
+                    - cell "Muna Al Shukaili" [ref=f131e307]
+                    - cell "404 Mawaleh Residences" [ref=f131e308]:
+                      - text: "404"
+                      - generic [ref=f131e309]: Mawaleh Residences
+                    - cell "–" [ref=f131e310]
+                    - cell [ref=f131e311]:
+                      - button "Actions for receipt MNR-0633" [ref=f131e313] [cursor=pointer]
+                  - row [ref=f131e314]:
+                    - cell [ref=f131e315]:
+                      - link "MNR-0632" [ref=f131e316] [cursor=pointer]:
+                        - /url: /payments/5bf03447-dce2-557c-9381-f1177709390d
+                    - cell "4 Aug 2026" [ref=f131e317]
+                    - cell "OMR 310.000" [ref=f131e318]
+                    - cell [ref=f131e319]
+                    - cell "Sultan Al Hajri" [ref=f131e321]
+                    - cell "202 Al Ghubra Heights" [ref=f131e322]:
+                      - text: "202"
+                      - generic [ref=f131e323]: Al Ghubra Heights
+                    - cell "–" [ref=f131e324]
+                    - cell [ref=f131e325]:
+                      - button "Actions for receipt MNR-0632" [ref=f131e327] [cursor=pointer]
+                  - row [ref=f131e328]:
+                    - cell [ref=f131e329]:
+                      - link "MNR-0631" [ref=f131e330] [cursor=pointer]:
+                        - /url: /payments/22f8fc45-9b9b-59ce-8d0d-b55c4b632e5b
+                    - cell "4 Aug 2026" [ref=f131e331]
+                    - cell "OMR 415.000" [ref=f131e332]
+                    - cell [ref=f131e333]
+                    - cell "Abdul Rahman Hossain" [ref=f131e335]
+                    - cell "103 Al Ghubra Heights" [ref=f131e336]:
+                      - text: "103"
+                      - generic [ref=f131e337]: Al Ghubra Heights
+                    - cell "–" [ref=f131e338]
+                    - cell [ref=f131e339]:
+                      - button "Actions for receipt MNR-0631" [ref=f131e341] [cursor=pointer]
+                  - row [ref=f131e342]:
+                    - cell [ref=f131e343]:
+                      - link "MNR-0630" [ref=f131e344] [cursor=pointer]:
+                        - /url: /payments/639a3df3-8deb-546d-9da2-33ba8ae13c7f
+                    - cell "2 Aug 2026" [ref=f131e345]
+                    - cell "OMR 170.000" [ref=f131e346]
+                    - cell [ref=f131e347]
+                    - cell "Suresh Kumar" [ref=f131e349]
+                    - cell "401 Mawaleh Residences" [ref=f131e350]:
+                      - text: "401"
+                      - generic [ref=f131e351]: Mawaleh Residences
+                    - cell "–" [ref=f131e352]
+                    - cell [ref=f131e353]:
+                      - button "Actions for receipt MNR-0630" [ref=f131e355] [cursor=pointer]
+                  - row [ref=f131e356]:
+                    - cell [ref=f131e357]:
+                      - link "MNR-0629" [ref=f131e358] [cursor=pointer]:
+                        - /url: /payments/3068c496-9fa6-589e-b11d-49cf569280c7
+                    - cell "2 Aug 2026" [ref=f131e359]
+                    - cell "OMR 160.000" [ref=f131e360]
+                    - cell [ref=f131e361]
+                    - cell "Yousuf Al Saadi" [ref=f131e363]
+                    - cell "503 Bait Al Zahra" [ref=f131e364]:
+                      - text: "503"
+                      - generic [ref=f131e365]: Bait Al Zahra
+                    - cell "–" [ref=f131e366]
+                    - cell [ref=f131e367]:
+                      - button "Actions for receipt MNR-0629" [ref=f131e369] [cursor=pointer]
+                  - row [ref=f131e370]:
+                    - cell [ref=f131e371]:
+                      - link "MNR-0628" [ref=f131e372] [cursor=pointer]:
+                        - /url: /payments/72bf9360-30f9-5cae-aa46-e99ea930f164
+                    - cell "1 Aug 2026" [ref=f131e373]
+                    - cell "OMR 315.000" [ref=f131e374]
+                    - cell [ref=f131e375]
+                    - cell "Nasser Al Wahaibi" [ref=f131e377]
+                    - cell "102 Al Noor Tower" [ref=f131e378]:
+                      - text: "102"
+                      - generic [ref=f131e379]: Al Noor Tower
+                    - cell "616076" [ref=f131e380]
+                    - cell [ref=f131e381]:
+                      - button "Actions for receipt MNR-0628" [ref=f131e383] [cursor=pointer]
+                  - row [ref=f131e384]:
+                    - cell [ref=f131e385]:
+                      - link "MNR-0627" [ref=f131e386] [cursor=pointer]:
+                        - /url: /payments/4c67c21f-cab6-59d1-bf7c-4e0dddac01de
+                    - cell "1 Aug 2026" [ref=f131e387]
+                    - cell "OMR 495.000" [ref=f131e388]
+                    - cell [ref=f131e389]
+                    - cell "Sunil Sharma" [ref=f131e391]
+                    - cell "302 Bait Al Zahra" [ref=f131e392]:
+                      - text: "302"
+                      - generic [ref=f131e393]: Bait Al Zahra
+                    - cell "–" [ref=f131e394]
+                    - cell [ref=f131e395]:
+                      - button "Actions for receipt MNR-0627" [ref=f131e397] [cursor=pointer]
+                  - row [ref=f131e398]:
+                    - cell [ref=f131e399]:
+                      - link "MNR-0626" [ref=f131e400] [cursor=pointer]:
+                        - /url: /payments/2ef35555-74d9-584e-8af4-66f4d8d6c234
+                    - cell "1 Aug 2026" [ref=f131e401]
+                    - cell "OMR 260.000" [ref=f131e402]
+                    - cell [ref=f131e403]
+                    - cell "Faisal Sheikh" [ref=f131e405]
+                    - cell "102 Mawaleh Residences" [ref=f131e406]:
+                      - text: "102"
+                      - generic [ref=f131e407]: Mawaleh Residences
+                    - cell "564573" [ref=f131e408]
+                    - cell [ref=f131e409]:
+                      - button "Actions for receipt MNR-0626" [ref=f131e411] [cursor=pointer]
+                  - row [ref=f131e412]:
+                    - cell [ref=f131e413]:
+                      - link "MNR-0625" [ref=f131e414] [cursor=pointer]:
+                        - /url: /payments/88ef8ad1-3151-504d-93c2-6df5dc4a2adf
+                    - cell "30 Jul 2026" [ref=f131e415]
+                    - cell "OMR 576.000" [ref=f131e416]
+                    - cell [ref=f131e417]
+                    - cell "Badr Al Rawahi" [ref=f131e419]
+                    - cell "401 Bait Al Zahra" [ref=f131e420]:
+                      - text: "401"
+                      - generic [ref=f131e421]: Bait Al Zahra
+                    - cell "–" [ref=f131e422]
+                    - cell [ref=f131e423]:
+                      - button "Actions for receipt MNR-0625" [ref=f131e425] [cursor=pointer]
+                  - row [ref=f131e426]:
+                    - cell [ref=f131e427]:
+                      - link "MNR-0624" [ref=f131e428] [cursor=pointer]:
+                        - /url: /payments/e9c1a714-2fb4-513e-9d84-3843a04f6f57
+                    - cell "29 Jul 2026" [ref=f131e429]
+                    - cell "OMR 62.000" [ref=f131e430]
+                    - cell [ref=f131e431]
+                    - cell "Majid Al Farsi" [ref=f131e433]
+                    - cell "102 Bait Al Zahra" [ref=f131e434]:
+                      - text: "102"
+                      - generic [ref=f131e435]: Bait Al Zahra
+                    - cell "–" [ref=f131e436]
+                    - cell [ref=f131e437]:
+                      - button "Actions for receipt MNR-0624" [ref=f131e439] [cursor=pointer]
+                  - row [ref=f131e440]:
+                    - cell [ref=f131e441]:
+                      - link "MNR-0623" [ref=f131e442] [cursor=pointer]:
+                        - /url: /payments/92074dd1-7825-51aa-967e-17dcdceda1b6
+                    - cell "29 Jul 2026" [ref=f131e443]
+                    - cell "OMR 1,410.000" [ref=f131e444]
+                    - cell [ref=f131e445]
+                    - cell "Nadia Malik" [ref=f131e447]
+                    - cell "204 Al Noor Tower" [ref=f131e448]:
+                      - text: "204"
+                      - generic [ref=f131e449]: Al Noor Tower
+                    - cell "185076" [ref=f131e450]
+                    - cell [ref=f131e451]:
+                      - button "Actions for receipt MNR-0623" [ref=f131e453] [cursor=pointer]
+                  - row [ref=f131e454]:
+                    - cell [ref=f131e455]:
+                      - link "MNR-0622" [ref=f131e456] [cursor=pointer]:
+                        - /url: /payments/07f3e0a3-ddb6-534e-bffa-831ea783429b
+                    - cell "29 Jul 2026" [ref=f131e457]
+                    - cell "OMR 315.000" [ref=f131e458]
+                    - cell [ref=f131e459]
+                    - cell "Yousuf Al Amri" [ref=f131e461]
+                    - cell "602 Al Noor Tower" [ref=f131e462]:
+                      - text: "602"
+                      - generic [ref=f131e463]: Al Noor Tower
+                    - cell "–" [ref=f131e464]
+                    - cell [ref=f131e465]:
+                      - button "Actions for receipt MNR-0622" [ref=f131e467] [cursor=pointer]
+                  - row [ref=f131e468]:
+                    - cell [ref=f131e469]:
+                      - link "MNR-0621" [ref=f131e470] [cursor=pointer]:
+                        - /url: /payments/6c3318ea-05ea-55d4-ac95-850164882167
+                    - cell "28 Jul 2026" [ref=f131e471]
+                    - cell "OMR 3,600.000" [ref=f131e472]
+                    - cell [ref=f131e473]
+                    - cell "Deepak Joseph" [ref=f131e475]
+                    - cell "304 Bausher Plaza" [ref=f131e476]:
+                      - text: "304"
+                      - generic [ref=f131e477]: Bausher Plaza
+                    - cell "877576" [ref=f131e478]
+                    - cell [ref=f131e479]:
+                      - button "Actions for receipt MNR-0621" [ref=f131e481] [cursor=pointer]
+                  - row [ref=f131e482]:
+                    - cell [ref=f131e483]:
+                      - link "MNR-0620" [ref=f131e484] [cursor=pointer]:
+                        - /url: /payments/e5bc0796-2c0e-50c6-995f-107ffdade41e
+                    - cell "27 Jul 2026" [ref=f131e485]
+                    - cell "OMR 1,560.000" [ref=f131e486]
+                    - cell [ref=f131e487]
+                    - cell "Rahma Al Kindi" [ref=f131e489]
+                    - cell "504 Qurum Gardens" [ref=f131e490]:
+                      - text: "504"
+                      - generic [ref=f131e491]: Qurum Gardens
+                    - cell "209723" [ref=f131e492]
+                    - cell [ref=f131e493]:
+                      - button "Actions for receipt MNR-0620" [ref=f131e495] [cursor=pointer]
+                  - row [ref=f131e496]:
+                    - cell [ref=f131e497]:
+                      - link "MNR-0619" [ref=f131e498] [cursor=pointer]:
+                        - /url: /payments/af63025d-ff5e-5403-801f-1f9db83f2dac
+                    - cell "27 Jul 2026" [ref=f131e499]
+                    - cell "OMR 340.000" [ref=f131e500]
+                    - cell [ref=f131e501]
+                    - cell "Zahir Al Abri" [ref=f131e503]
+                    - cell "G1 Bausher Plaza" [ref=f131e504]:
+                      - text: G1
+                      - generic [ref=f131e505]: Bausher Plaza
+                    - cell "192220" [ref=f131e506]
+                    - cell [ref=f131e507]:
+                      - button "Actions for receipt MNR-0619" [ref=f131e509] [cursor=pointer]
+                  - row [ref=f131e510]:
+                    - cell [ref=f131e511]:
+                      - link "MNR-0618" [ref=f131e512] [cursor=pointer]:
+                        - /url: /payments/82c5463e-78af-59da-9ee2-71a0cb21f027
+                    - cell "27 Jul 2026" [ref=f131e513]
+                    - cell "OMR 1,005.000" [ref=f131e514]
+                    - cell [ref=f131e515]
+                    - cell "Hala Zaki" [ref=f131e517]
+                    - cell "202 Al Noor Tower" [ref=f131e518]:
+                      - text: "202"
+                      - generic [ref=f131e519]: Al Noor Tower
+                    - cell "861597" [ref=f131e520]
+                    - cell [ref=f131e521]:
+                      - button "Actions for receipt MNR-0618" [ref=f131e523] [cursor=pointer]
+                  - row [ref=f131e524]:
+                    - cell [ref=f131e525]:
+                      - link "MNR-0617" [ref=f131e526] [cursor=pointer]:
+                        - /url: /payments/e942dc17-aa82-53c0-b3f0-b62e1dff3161
+                    - cell "26 Jul 2026" [ref=f131e527]
+                    - cell "OMR 320.000" [ref=f131e528]
+                    - cell [ref=f131e529]
+                    - cell "Shahin Hossain" [ref=f131e531]
+                    - cell "G4 Bausher Plaza" [ref=f131e532]:
+                      - text: G4
+                      - generic [ref=f131e533]: Bausher Plaza
+                    - cell "–" [ref=f131e534]
+                    - cell [ref=f131e535]:
+                      - button "Actions for receipt MNR-0617" [ref=f131e537] [cursor=pointer]
+                  - row [ref=f131e538]:
+                    - cell [ref=f131e539]:
+                      - link "MNR-0616" [ref=f131e540] [cursor=pointer]:
+                        - /url: /payments/e780993c-545a-555b-a018-678f9513120a
+                    - cell "26 Jul 2026" [ref=f131e541]
+                    - cell "OMR 1,320.000" [ref=f131e542]
+                    - cell [ref=f131e543]
+                    - cell "Priya Kumar" [ref=f131e545]
+                    - cell "303 Al Ghubra Heights" [ref=f131e546]:
+                      - text: "303"
+                      - generic [ref=f131e547]: Al Ghubra Heights
+                    - cell "932582" [ref=f131e548]
+                    - cell [ref=f131e549]:
+                      - button "Actions for receipt MNR-0616" [ref=f131e551] [cursor=pointer]
+                  - row [ref=f131e552]:
+                    - cell [ref=f131e553]:
+                      - link "MNR-0615" [ref=f131e554] [cursor=pointer]:
+                        - /url: /payments/be48f4e0-9275-5823-882b-e3595178d86e
+                    - cell "26 Jul 2026" [ref=f131e555]
+                    - cell "OMR 3,420.000" [ref=f131e556]
+                    - cell [ref=f131e557]
+                    - cell "Khalid Al Nabhani" [ref=f131e559]
+                    - cell "701 Al Ghubra Heights" [ref=f131e560]:
+                      - text: "701"
+                      - generic [ref=f131e561]: Al Ghubra Heights
+                    - cell "–" [ref=f131e562]
+                    - cell [ref=f131e563]:
+                      - button "Actions for receipt MNR-0615" [ref=f131e565] [cursor=pointer]
+                  - row [ref=f131e566]:
+                    - cell [ref=f131e567]:
+                      - link "MNR-0614" [ref=f131e568] [cursor=pointer]:
+                        - /url: /payments/309ceab1-a20b-5ded-b823-087a36423428
+                    - cell "26 Jul 2026" [ref=f131e569]
+                    - cell "OMR 480.000" [ref=f131e570]
+                    - cell [ref=f131e571]
+                    - cell "Amer Al Zadjali" [ref=f131e573]
+                    - cell "203 Bait Al Zahra" [ref=f131e574]:
+                      - text: "203"
+                      - generic [ref=f131e575]: Bait Al Zahra
+                    - cell "228665" [ref=f131e576]
+                    - cell [ref=f131e577]:
+                      - button "Actions for receipt MNR-0614" [ref=f131e579] [cursor=pointer]
+                  - row [ref=f131e580]:
+                    - cell [ref=f131e581]:
+                      - link "MNR-0613" [ref=f131e582] [cursor=pointer]:
+                        - /url: /payments/744ab901-ff1a-50a4-86b6-4147d8e8ae89
+                    - cell "25 Jul 2026" [ref=f131e583]
+                    - cell "OMR 440.000" [ref=f131e584]
+                    - cell [ref=f131e585]
+                    - cell "Yara Haddad" [ref=f131e587]
+                    - cell "604 Al Noor Tower" [ref=f131e588]:
+                      - text: "604"
+                      - generic [ref=f131e589]: Al Noor Tower
+                    - cell "713831" [ref=f131e590]
+                    - cell [ref=f131e591]:
+                      - button "Actions for receipt MNR-0613" [ref=f131e593] [cursor=pointer]
+                  - row [ref=f131e594]:
+                    - cell [ref=f131e595]:
+                      - link "MNR-0612" [ref=f131e596] [cursor=pointer]:
+                        - /url: /payments/99587c39-2839-5a66-a124-cdc0cc7d1066
+                    - cell "24 Jul 2026" [ref=f131e597]
+                    - cell "OMR 220.000" [ref=f131e598]
+                    - cell [ref=f131e599]
+                    - cell "Nasser Al Mahrouqi" [ref=f131e601]
+                    - cell "103 Al Noor Tower" [ref=f131e602]:
+                      - text: "103"
+                      - generic [ref=f131e603]: Al Noor Tower
+                    - cell "417906" [ref=f131e604]
+                    - cell [ref=f131e605]:
+                      - button "Actions for receipt MNR-0612" [ref=f131e607] [cursor=pointer]
+                  - row [ref=f131e608]:
+                    - cell [ref=f131e609]:
+                      - link "MNR-0611" [ref=f131e610] [cursor=pointer]:
+                        - /url: /payments/5601631c-fe86-5b82-8041-22b9767b9ed1
+                    - cell "24 Jul 2026" [ref=f131e611]
+                    - cell "OMR 780.000" [ref=f131e612]
+                    - cell [ref=f131e613]
+                    - cell "Deepak Menon" [ref=f131e615]
+                    - cell "604 Bait Al Zahra" [ref=f131e616]:
+                      - text: "604"
+                      - generic [ref=f131e617]: Bait Al Zahra
+                    - cell "660278" [ref=f131e618]
+                    - cell [ref=f131e619]:
+                      - button "Actions for receipt MNR-0611" [ref=f131e621] [cursor=pointer]
+                  - row [ref=f131e622]:
+                    - cell [ref=f131e623]:
+                      - link "MNR-0610" [ref=f131e624] [cursor=pointer]:
+                        - /url: /payments/5ef74740-c176-5f96-a092-30f0bad26ec1
+                    - cell "22 Jul 2026" [ref=f131e625]
+                    - cell "OMR 180.000" [ref=f131e626]
+                    - cell [ref=f131e627]
+                    - cell "Abdul Rahman Rahman" [ref=f131e629]
+                    - cell "504 Mawaleh Residences" [ref=f131e630]:
+                      - text: "504"
+                      - generic [ref=f131e631]: Mawaleh Residences
+                    - cell "701408" [ref=f131e632]
+                    - cell [ref=f131e633]:
+                      - button "Actions for receipt MNR-0610" [ref=f131e635] [cursor=pointer]
+                  - row [ref=f131e636]:
+                    - cell [ref=f131e637]:
+                      - link "MNR-0609" [ref=f131e638] [cursor=pointer]:
+                        - /url: /payments/18aa102c-c6a0-57c9-ad6a-4144675de095
+                    - cell "22 Jul 2026" [ref=f131e639]
+                    - cell "OMR 960.000" [ref=f131e640]
+                    - cell [ref=f131e641]
+                    - cell "Deepak Iyer" [ref=f131e643]
+                    - cell "G2 Bausher Plaza" [ref=f131e644]:
+                      - text: G2
+                      - generic [ref=f131e645]: Bausher Plaza
+                    - cell "662423" [ref=f131e646]
+                    - cell [ref=f131e647]:
+                      - button "Actions for receipt MNR-0609" [ref=f131e649] [cursor=pointer]
+                  - row [ref=f131e650]:
+                    - cell [ref=f131e651]:
+                      - link "MNR-0608" [ref=f131e652] [cursor=pointer]:
+                        - /url: /payments/09908107-d354-5958-bc86-6f90fe3e97e5
+                    - cell "22 Jul 2026" [ref=f131e653]
+                    - cell "OMR 1,470.000" [ref=f131e654]
+                    - cell [ref=f131e655]
+                    - cell "Asif Sheikh" [ref=f131e657]
+                    - cell "104 Al Noor Tower" [ref=f131e658]:
+                      - text: "104"
+                      - generic [ref=f131e659]: Al Noor Tower
+                    - cell "498316" [ref=f131e660]
+                    - cell [ref=f131e661]:
+                      - button "Actions for receipt MNR-0608" [ref=f131e663] [cursor=pointer]
+                  - row [ref=f131e664]:
+                    - cell [ref=f131e665]:
+                      - link "MNR-0607" [ref=f131e666] [cursor=pointer]:
+                        - /url: /payments/dbd93048-35a2-5972-98d2-8a4b9355b4b7
+                    - cell "21 Jul 2026" [ref=f131e667]
+                    - cell "OMR 200.000" [ref=f131e668]
+                    - cell [ref=f131e669]
+                    - cell "Nadia Qureshi" [ref=f131e671]
+                    - cell "704 Al Ghubra Heights" [ref=f131e672]:
+                      - text: "704"
+                      - generic [ref=f131e673]: Al Ghubra Heights
+                    - cell "590049" [ref=f131e674]
+                    - cell [ref=f131e675]:
+                      - button "Actions for receipt MNR-0607" [ref=f131e677] [cursor=pointer]
+                  - row [ref=f131e678]:
+                    - cell [ref=f131e679]:
+                      - link "MNR-0606" [ref=f131e680] [cursor=pointer]:
+                        - /url: /payments/4df26728-3851-5df8-adaf-31616c7cdd9d
+                    - cell "21 Jul 2026" [ref=f131e681]
+                    - cell "OMR 180.000" [ref=f131e682]
+                    - cell [ref=f131e683]
+                    - cell "Manoj Menon" [ref=f131e685]
+                    - cell "304 Mawaleh Residences" [ref=f131e686]:
+                      - text: "304"
+                      - generic [ref=f131e687]: Mawaleh Residences
+                    - cell "237068" [ref=f131e688]
+                    - cell [ref=f131e689]:
+                      - button "Actions for receipt MNR-0606" [ref=f131e691] [cursor=pointer]
+                  - row [ref=f131e692]:
+                    - cell [ref=f131e693]:
+                      - link "MNR-0605" [ref=f131e694] [cursor=pointer]:
+                        - /url: /payments/3d49c980-0481-5fad-b075-837641e043c7
+                    - cell "21 Jul 2026" [ref=f131e695]
+                    - cell "OMR 260.000" [ref=f131e696]
+                    - cell [ref=f131e697]
+                    - cell "Faisal Sheikh" [ref=f131e699]
+                    - cell "102 Mawaleh Residences" [ref=f131e700]:
+                      - text: "102"
+                      - generic [ref=f131e701]: Mawaleh Residences
+                    - cell "950001" [ref=f131e702]
+                    - cell [ref=f131e703]:
+                      - button "Actions for receipt MNR-0605" [ref=f131e705] [cursor=pointer]
+                  - row [ref=f131e706]:
+                    - cell [ref=f131e707]:
+                      - link "MNR-0604" [ref=f131e708] [cursor=pointer]:
+                        - /url: /payments/31eeb7a3-0736-53e0-b2a0-886b6cb2e7e0
+                    - cell "21 Jul 2026" [ref=f131e709]
+                    - cell "OMR 795.000" [ref=f131e710]
+                    - cell [ref=f131e711]
+                    - cell "Ali Al Rawahi" [ref=f131e713]
+                    - cell "103 Mawaleh Residences" [ref=f131e714]:
+                      - text: "103"
+                      - generic [ref=f131e715]: Mawaleh Residences
+                    - cell "–" [ref=f131e716]
+                    - cell [ref=f131e717]:
+                      - button "Actions for receipt MNR-0604" [ref=f131e719] [cursor=pointer]
+                  - row [ref=f131e720]:
+                    - cell [ref=f131e721]:
+                      - link "MNR-0603" [ref=f131e722] [cursor=pointer]:
+                        - /url: /payments/a75e5c9f-3b85-5ae4-b512-b6bc2b96ad49
+                    - cell "20 Jul 2026" [ref=f131e723]
+                    - cell "OMR 870.000" [ref=f131e724]
+                    - cell [ref=f131e725]
+                    - cell "Ahmed Zaki" [ref=f131e727]
+                    - cell "104 Bausher Plaza" [ref=f131e728]:
+                      - text: "104"
+                      - generic [ref=f131e729]: Bausher Plaza
+                    - cell "101258" [ref=f131e730]
+                    - cell [ref=f131e731]:
+                      - button "Actions for receipt MNR-0603" [ref=f131e733] [cursor=pointer]
+                  - row [ref=f131e734]:
+                    - cell [ref=f131e735]:
+                      - link "MNR-0602" [ref=f131e736] [cursor=pointer]:
+                        - /url: /payments/a6382d35-fe0f-5c4a-a12b-3b9167ce9177
+                    - cell "20 Jul 2026" [ref=f131e737]
+                    - cell "OMR 945.000" [ref=f131e738]
+                    - cell [ref=f131e739]
+                    - cell "Aisha Al Hajri" [ref=f131e741]
+                    - cell "101 Al Ghubra Heights" [ref=f131e742]:
+                      - text: "101"
+                      - generic [ref=f131e743]: Al Ghubra Heights
+                    - cell "908862" [ref=f131e744]
+                    - cell [ref=f131e745]:
+                      - button "Actions for receipt MNR-0602" [ref=f131e747] [cursor=pointer]
+                  - row [ref=f131e748]:
+                    - cell [ref=f131e749]:
+                      - link "MNR-0601" [ref=f131e750] [cursor=pointer]:
+                        - /url: /payments/5d9d0681-ff8d-5f70-bed8-50ab63778900
+                    - cell "20 Jul 2026" [ref=f131e751]
+                    - cell "OMR 495.000" [ref=f131e752]
+                    - cell [ref=f131e753]
+                    - cell "Priya Joseph" [ref=f131e755]
+                    - cell "502 Bait Al Zahra" [ref=f131e756]:
+                      - text: "502"
+                      - generic [ref=f131e757]: Bait Al Zahra
+                    - cell "101616" [ref=f131e758]
+                    - cell [ref=f131e759]:
+                      - button "Actions for receipt MNR-0601" [ref=f131e761] [cursor=pointer]
+                  - row [ref=f131e762]:
+                    - cell [ref=f131e763]:
+                      - link "MNR-0600" [ref=f131e764] [cursor=pointer]:
+                        - /url: /payments/be65821a-a15f-5ad4-b903-ba649a25e870
+                    - cell "19 Jul 2026" [ref=f131e765]
+                    - cell "OMR 345.000" [ref=f131e766]
+                    - cell [ref=f131e767]
+                    - cell "Daniel Ellis" [ref=f131e769]
+                    - cell "202 Qurum Gardens" [ref=f131e770]:
+                      - text: "202"
+                      - generic [ref=f131e771]: Qurum Gardens
+                    - cell "950002" [ref=f131e772]
+                    - cell [ref=f131e773]:
+                      - button "Actions for receipt MNR-0600" [ref=f131e775] [cursor=pointer]
+                  - row [ref=f131e776]:
+                    - cell [ref=f131e777]:
+                      - link "MNR-0599" [ref=f131e778] [cursor=pointer]:
+                        - /url: /payments/e92ad092-68fa-530d-90be-c273f5858c34
+                    - cell "18 Jul 2026" [ref=f131e779]
+                    - cell "OMR 975.000" [ref=f131e780]
+                    - cell [ref=f131e781]
+                    - cell "Sunil Kumar" [ref=f131e783]
+                    - cell "301 Al Noor Tower" [ref=f131e784]:
+                      - text: "301"
+                      - generic [ref=f131e785]: Al Noor Tower
+                    - cell "650080" [ref=f131e786]
+                    - cell [ref=f131e787]:
+                      - button "Actions for receipt MNR-0599" [ref=f131e789] [cursor=pointer]
+                  - row [ref=f131e790]:
+                    - cell [ref=f131e791]:
+                      - link "MNR-0598" [ref=f131e792] [cursor=pointer]:
+                        - /url: /payments/9888a53b-33de-5239-8ac3-35eeb91cce5d
+                    - cell "18 Jul 2026" [ref=f131e793]
+                    - cell "OMR 520.000" [ref=f131e794]
+                    - cell [ref=f131e795]
+                    - cell "Sharifa Al Jabri" [ref=f131e797]
+                    - cell "101 Qurum Gardens" [ref=f131e798]:
+                      - text: "101"
+                      - generic [ref=f131e799]: Qurum Gardens
+                    - cell "338804" [ref=f131e800]
+                    - cell [ref=f131e801]:
+                      - button "Actions for receipt MNR-0598" [ref=f131e803] [cursor=pointer]
+                  - row [ref=f131e804]:
+                    - cell [ref=f131e805]:
+                      - link "MNR-0597" [ref=f131e806] [cursor=pointer]:
+                        - /url: /payments/5e858123-3538-5548-8d9b-147e987a02f2
+                    - cell "18 Jul 2026" [ref=f131e807]
+                    - cell "OMR 930.000" [ref=f131e808]
+                    - cell [ref=f131e809]
+                    - cell "Samer Nabulsi" [ref=f131e811]
+                    - cell "202 Bausher Plaza" [ref=f131e812]:
+                      - text: "202"
+                      - generic [ref=f131e813]: Bausher Plaza
+                    - cell "829977" [ref=f131e814]
+                    - cell [ref=f131e815]:
+                      - button "Actions for receipt MNR-0597" [ref=f131e817] [cursor=pointer]
+                  - row [ref=f131e818]:
+                    - cell [ref=f131e819]:
+                      - link "MNR-0596" [ref=f131e820] [cursor=pointer]:
+                        - /url: /payments/c7d27af1-c01c-584d-b3d5-a8fcca71aacb
+                    - cell "17 Jul 2026" [ref=f131e821]
+                    - cell "OMR 260.000" [ref=f131e822]
+                    - cell [ref=f131e823]
+                    - cell "Buthaina Al Rashdi" [ref=f131e825]
+                    - cell "203 Mawaleh Residences" [ref=f131e826]:
+                      - text: "203"
+                      - generic [ref=f131e827]: Mawaleh Residences
+                    - cell "370972" [ref=f131e828]
+                    - cell [ref=f131e829]:
+                      - button "Actions for receipt MNR-0596" [ref=f131e831] [cursor=pointer]
+                  - row [ref=f131e832]:
+                    - cell [ref=f131e833]:
+                      - link "MNR-0595" [ref=f131e834] [cursor=pointer]:
+                        - /url: /payments/b58005f0-77bf-579c-82b3-8ff189fe13b6
+                    - cell "17 Jul 2026" [ref=f131e835]
+                    - cell "OMR 765.000" [ref=f131e836]
+                    - cell [ref=f131e837]
+                    - cell "Amal Al Riyami" [ref=f131e839]
+                    - cell "304 Bait Al Zahra" [ref=f131e840]:
+                      - text: "304"
+                      - generic [ref=f131e841]: Bait Al Zahra
+                    - cell "599473" [ref=f131e842]
+                    - cell [ref=f131e843]:
+                      - button "Actions for receipt MNR-0595" [ref=f131e845] [cursor=pointer]
+                  - row [ref=f131e846]:
+                    - cell [ref=f131e847]:
+                      - link "MNR-0594" [ref=f131e848] [cursor=pointer]:
+                        - /url: /payments/f684e356-c8fc-5899-918b-11d79cd2243c
+                    - cell "16 Jul 2026" [ref=f131e849]
+                    - cell "OMR 375.000" [ref=f131e850]
+                    - cell [ref=f131e851]
+                    - cell "Lakshmi Varghese" [ref=f131e853]
+                    - cell "103 Qurum Gardens" [ref=f131e854]:
+                      - text: "103"
+                      - generic [ref=f131e855]: Qurum Gardens
+                    - cell "774876" [ref=f131e856]
+                    - cell [ref=f131e857]:
+                      - button "Actions for receipt MNR-0594" [ref=f131e859] [cursor=pointer]
+                  - row [ref=f131e860]:
+                    - cell [ref=f131e861]:
+                      - link "MNR-0593" [ref=f131e862] [cursor=pointer]:
+                        - /url: /payments/7ff4ff0e-a2e2-5216-bd18-7d59055d2623
+                    - cell "16 Jul 2026" [ref=f131e863]
+                    - cell "OMR 930.000" [ref=f131e864]
+                    - cell [ref=f131e865]
+                    - cell "Deepak Thomas" [ref=f131e867]
+                    - cell "204 Bausher Plaza" [ref=f131e868]:
+                      - text: "204"
+                      - generic [ref=f131e869]: Bausher Plaza
+                    - cell "371539" [ref=f131e870]
+                    - cell [ref=f131e871]:
+                      - button "Actions for receipt MNR-0593" [ref=f131e873] [cursor=pointer]
+                  - row [ref=f131e874]:
+                    - cell [ref=f131e875]:
+                      - link "MNR-0592" [ref=f131e876] [cursor=pointer]:
+                        - /url: /payments/9bbbd1a7-0bc3-51ab-969b-6d4450f94c1f
+                    - cell "15 Jul 2026" [ref=f131e877]
+                    - cell "OMR 915.000" [ref=f131e878]
+                    - cell [ref=f131e879]
+                    - cell "Rajesh Reddy" [ref=f131e881]
+                    - cell "302 Bausher Plaza" [ref=f131e882]:
+                      - text: "302"
+                      - generic [ref=f131e883]: Bausher Plaza
+                    - cell "564019" [ref=f131e884]
+                    - cell [ref=f131e885]:
+                      - button "Actions for receipt MNR-0592" [ref=f131e887] [cursor=pointer]
+                  - row [ref=f131e888]:
+                    - cell [ref=f131e889]:
+                      - link "MNR-0591" [ref=f131e890] [cursor=pointer]:
+                        - /url: /payments/72294571-98ee-5b8e-ba58-36d407f9ba9c
+                    - cell "15 Jul 2026" [ref=f131e891]
+                    - cell "OMR 930.000" [ref=f131e892]
+                    - cell [ref=f131e893]
+                    - cell "Vinod Sharma" [ref=f131e895]
+                    - cell "501 Al Ghubra Heights" [ref=f131e896]:
+                      - text: "501"
+                      - generic [ref=f131e897]: Al Ghubra Heights
+                    - cell "415455" [ref=f131e898]
+                    - cell [ref=f131e899]:
+                      - button "Actions for receipt MNR-0591" [ref=f131e901] [cursor=pointer]
+                  - row [ref=f131e902]:
+                    - cell [ref=f131e903]:
+                      - link "MNR-0590" [ref=f131e904] [cursor=pointer]:
+                        - /url: /payments/4320540f-3052-545f-b4c8-400bc5aa42d7
+                    - cell "15 Jul 2026" [ref=f131e905]
+                    - cell "OMR 1,410.000" [ref=f131e906]
+                    - cell [ref=f131e907]
+                    - cell "Muna Al Jabri" [ref=f131e909]
+                    - cell "503 Al Ghubra Heights" [ref=f131e910]:
+                      - text: "503"
+                      - generic [ref=f131e911]: Al Ghubra Heights
+                    - cell "423148" [ref=f131e912]
+                    - cell [ref=f131e913]:
+                      - button "Actions for receipt MNR-0590" [ref=f131e915] [cursor=pointer]
+                  - row [ref=f131e916]:
+                    - cell [ref=f131e917]:
+                      - link "MNR-0589" [ref=f131e918] [cursor=pointer]:
+                        - /url: /payments/0509d4e0-e844-59c4-925b-b9feae7aed6c
+                    - cell "15 Jul 2026" [ref=f131e919]
+                    - cell "OMR 190.000" [ref=f131e920]
+                    - cell [ref=f131e921]
+                    - cell "Shahin Rahman" [ref=f131e923]
+                    - cell "104 Al Ghubra Heights" [ref=f131e924]:
+                      - text: "104"
+                      - generic [ref=f131e925]: Al Ghubra Heights
+                    - cell "859089" [ref=f131e926]
+                    - cell [ref=f131e927]:
+                      - button "Actions for receipt MNR-0589" [ref=f131e929] [cursor=pointer]
+                  - row [ref=f131e930]:
+                    - cell [ref=f131e931]:
+                      - link "MNR-0588" [ref=f131e932] [cursor=pointer]:
+                        - /url: /payments/8fe93d84-1404-5d0b-a578-2101480409d3
+                    - cell "14 Jul 2026" [ref=f131e933]
+                    - cell "OMR 340.000" [ref=f131e934]
+                    - cell [ref=f131e935]
+                    - cell "Mostafa Fouad" [ref=f131e937]
+                    - cell "503 Qurum Gardens" [ref=f131e938]:
+                      - text: "503"
+                      - generic [ref=f131e939]: Qurum Gardens
+                    - cell "705758" [ref=f131e940]
+                    - cell [ref=f131e941]:
+                      - button "Actions for receipt MNR-0588" [ref=f131e943] [cursor=pointer]
+            - navigation "Pagination" [ref=f131e945]:
+              - paragraph [ref=f131e946]: Showing 50 of 637
+              - generic [ref=f131e947]:
+                - group "Rows per page" [ref=f131e948]:
+                  - generic [ref=f131e950]:
+                    - link "25" [ref=f131e951] [cursor=pointer]:
+                      - /url: /payments?size=25
+                    - link "50" [ref=f131e952] [cursor=pointer]:
+                      - /url: /payments
+                    - link "100" [ref=f131e953] [cursor=pointer]:
+                      - /url: /payments?size=100
+                - generic [ref=f131e954]:
+                  - button "Previous" [disabled] [ref=f131e955]
+                  - link "Next" [ref=f131e958] [cursor=pointer]:
+                    - /url: /payments?after=eyJyIjoiMjAyNi0wNy0xNFQxMToyMDowMCswMDowMCIsImlkIjoiOGZlOTNkODQtMTQwNC01ZDBiLWE1NzgtMjEwMTQ4MDQwOWQzIn0
+        - contentinfo [ref=f131e961]:
+          - link "Powered by Lucent" [ref=f131e962] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f131e968] [cursor=pointer]
+  - alert [ref=f131e972]

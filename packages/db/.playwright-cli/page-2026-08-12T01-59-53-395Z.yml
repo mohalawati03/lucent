@@ -1,0 +1,619 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e64]:
+    - link "Skip to content" [ref=e65] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=e67]:
+      - link "Al Manara Property Management" [ref=e69] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e70]:
+          - generic [ref=e71]: A
+          - generic [ref=e72]: Al Manara Property Management
+      - navigation [ref=e73]:
+        - generic [ref=e74]:
+          - heading "Systems" [level=2] [ref=e75]
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link "Property" [ref=e78] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=e79]:
+              - link "Explore more" [ref=e80] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=e84]:
+          - heading "Property" [level=2] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - link "Overview" [ref=e88] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=e89]:
+              - link "Buildings" [ref=e90] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=e91]:
+              - link "Units" [ref=e92] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=e93]:
+              - link "Utilities" [ref=e94] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=e95]:
+              - link "Owners" [ref=e96] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=e97]:
+              - link "Tenants" [ref=e98] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=e99]:
+              - link "Contracts" [ref=e100] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=e101]:
+              - link "Cheques" [ref=e102] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=e103]:
+              - link "Payments" [ref=e104] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=e105]:
+              - link "Maintenance" [ref=e106] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=e107]:
+              - link "Expenses" [ref=e108] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=e109]:
+              - link "Reports" [ref=e110] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=e111]:
+              - link "Import and export" [ref=e112] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=e113]:
+              - link "Settings" [ref=e114] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=e115]:
+        - generic [ref=e116]:
+          - paragraph [ref=e117]: سلطان الفارسي
+          - paragraph [ref=e118]: Manager
+        - generic [ref=e119]:
+          - group "Appearance" [ref=e121]:
+            - button "Light" [pressed] [ref=e122] [cursor=pointer]
+            - button "Dark" [ref=e123] [cursor=pointer]
+            - button "System" [ref=e124] [cursor=pointer]
+          - group "Language" [ref=e126]:
+            - button "English" [pressed] [ref=e127] [cursor=pointer]
+            - button "العربية" [ref=e128] [cursor=pointer]
+        - button "Sign out" [ref=e130] [cursor=pointer]
+    - generic [ref=e131]:
+      - banner [ref=e132]:
+        - button "Search by name, phone, or number Ctrl K" [ref=e133] [cursor=pointer]:
+          - generic [ref=e137]: Search by name, phone, or number
+          - generic [ref=e138]:
+            - text: Ctrl
+            - generic [ref=e139]: K
+        - generic [ref=e140]:
+          - button "Language" [ref=e141] [cursor=pointer]:
+            - generic [ref=e142]: English
+          - button "Toggle light or dark theme" [ref=e143] [cursor=pointer]
+          - button "3 unread notifications" [ref=e145] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=e149]:
+        - generic [ref=e150]:
+          - heading "Dashboard" [level=1] [ref=e153]
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - generic [ref=e156] [cursor=pointer]: Period
+              - combobox "Period" [ref=e157] [cursor=pointer]:
+                - option "This month" [selected]
+                - option "Last month"
+                - option "Last 3 months"
+                - option "Last 12 months"
+                - option "This year"
+            - generic [ref=e158]:
+              - generic [ref=e159] [cursor=pointer]: Building
+              - combobox "Building" [ref=e160] [cursor=pointer]:
+                - option "All buildings" [selected]
+                - option "Al Ghubra Heights"
+                - option "Al Noor Tower"
+                - option "Bait Al Zahra"
+                - option "Bausher Plaza"
+                - option "Mawaleh Residences"
+                - option "Qurum Gardens"
+          - region [ref=e161]:
+            - heading "Key figures" [level=2] [ref=e162]
+            - generic [ref=e163]:
+              - link "Collected this month OMR 3,935.000 80% vs last month" [ref=e164] [cursor=pointer]:
+                - /url: /property/payments?from=2026-08-01&to=2026-08-31
+                - generic [ref=e165]: Collected this month
+                - generic [ref=e171]: OMR 3,935.000
+                - generic [ref=e173]: 80% vs last month
+              - link "Outstanding now OMR 9,787.000" [ref=e179] [cursor=pointer]:
+                - /url: /property/contracts
+                - generic [ref=e180]: Outstanding now
+                - generic [ref=e186]: OMR 9,787.000
+              - link "Occupancy rate 90% 128 of 142" [ref=e189] [cursor=pointer]:
+                - /url: /property/units
+                - generic [ref=e190]: Occupancy rate
+                - generic [ref=e195]:
+                  - generic [ref=e196]: 90%
+                  - generic [ref=e197]: 128 of 142
+              - link "Due this week OMR 3,485.000 8 items" [ref=e199] [cursor=pointer]:
+                - /url: /property/cheques
+                - generic [ref=e200]: Due this week
+                - generic [ref=e207]:
+                  - generic [ref=e208]: OMR 3,485.000
+                  - generic [ref=e209]: 8 items
+          - region [ref=e211]:
+            - heading "Needs attention" [level=2] [ref=e212]
+            - list [ref=e213]:
+              - listitem [ref=e214]:
+                - link "3 cheques bounced OMR 1,245.000 Follow up" [ref=e215] [cursor=pointer]:
+                  - /url: /property/cheques?status=bounced
+                  - generic [ref=e220]: 3 cheques bounced
+                  - generic [ref=e221]:
+                    - generic [ref=e222]: OMR 1,245.000
+                    - generic [ref=e223]: Follow up
+              - listitem [ref=e226]:
+                - link "5 rent payments overdue OMR 3,030.000 View" [ref=e227] [cursor=pointer]:
+                  - /url: /property/contracts?overdue=1
+                  - generic [ref=e232]: 5 rent payments overdue
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: OMR 3,030.000
+                    - generic [ref=e235]: View
+              - listitem [ref=e238]:
+                - link "9 cheques ready to deposit OMR 4,880.000 Mark deposited" [ref=e239] [cursor=pointer]:
+                  - /url: /property/cheques?status=pending&ready=1
+                  - generic [ref=e243]: 9 cheques ready to deposit
+                  - generic [ref=e244]:
+                    - generic [ref=e245]: OMR 4,880.000
+                    - generic [ref=e246]: Mark deposited
+              - listitem [ref=e249]:
+                - link "10 contracts expiring within 30 days Renew" [ref=e250] [cursor=pointer]:
+                  - /url: /property/contracts?expiring=soon
+                  - generic [ref=e257]: 10 contracts expiring within 30 days
+                  - generic [ref=e258]: Renew
+              - listitem [ref=e262]:
+                - link "8 maintenance requests open Assign" [ref=e263] [cursor=pointer]:
+                  - /url: /property/maintenance?status=active
+                  - generic [ref=e267]: 8 maintenance requests open
+                  - generic [ref=e268]: Assign
+              - listitem [ref=e272]:
+                - link "3 units vacant over 30 days View" [ref=e273] [cursor=pointer]:
+                  - /url: /property/units?status=vacant&over30=1
+                  - generic [ref=e278]: 3 units vacant over 30 days
+                  - generic [ref=e279]: View
+          - generic [ref=e283]:
+            - region "Analytics" [ref=e284]:
+              - generic [ref=e285]:
+                - generic [ref=e286]: "Collections: expected vs collected"
+                - generic [ref=e288]:
+                  - generic [ref=e289]:
+                    - generic [ref=e290]:
+                      - generic [ref=e291]: Collected
+                      - generic [ref=e293]: Expected
+                    - img "Expected versus collected rent over 1 month." [ref=e295]:
+                      - application [ref=e298]:
+                        - generic [ref=e315]:
+                          - generic [ref=e316]: Aug
+                          - generic [ref=e319]:
+                            - generic [ref=e320]: "0"
+                            - generic [ref=e322]: 6.5K
+                            - generic [ref=e324]: 13K
+                            - generic [ref=e326]: 19.5K
+                            - generic [ref=e328]: 26K
+                  - table [ref=e330]:
+                    - caption [ref=e331]: Expected versus collected rent, by month
+                    - rowgroup [ref=e332]:
+                      - row [ref=e333]:
+                        - columnheader "Month" [ref=e334]
+                        - columnheader "Expected" [ref=e335]
+                        - columnheader "Collected" [ref=e336]
+                    - rowgroup [ref=e337]:
+                      - row [ref=e338]:
+                        - rowheader "August 2026" [ref=e339]
+                        - cell "25,795.000 OMR" [ref=e340]
+                        - cell "3,935.000 OMR" [ref=e341]
+              - generic [ref=e342]:
+                - generic [ref=e343]: Occupancy trend
+                - generic [ref=e345]:
+                  - img "Occupancy rate over 1 month." [ref=e346]:
+                    - application [ref=e349]:
+                      - generic [ref=e356]:
+                        - generic [ref=e357]: Aug
+                        - generic [ref=e360]:
+                          - generic [ref=e361]: 0%
+                          - generic [ref=e363]: 25%
+                          - generic [ref=e365]: 50%
+                          - generic [ref=e367]: 75%
+                          - generic [ref=e369]: 100%
+                  - table [ref=e371]:
+                    - caption [ref=e372]: Occupancy rate, by month
+                    - rowgroup [ref=e373]:
+                      - row [ref=e374]:
+                        - columnheader "Month" [ref=e375]
+                        - columnheader "Occupancy" [ref=e376]
+                    - rowgroup [ref=e377]:
+                      - row [ref=e378]:
+                        - rowheader "August 2026" [ref=e379]
+                        - cell "92%" [ref=e380]
+                  - paragraph [ref=e381]: Estimated from active contracts against the unit count. A fuller trend appears as more months are recorded.
+              - generic [ref=e382]:
+                - generic [ref=e383]: Income by building
+                - generic [ref=e385]:
+                  - img "Collected income by building, 6 buildings." [ref=e386]:
+                    - application [ref=e389]:
+                      - generic [ref=e425]:
+                        - generic [ref=e426]:
+                          - generic [ref=e427]: "0"
+                          - generic [ref=e429]: 20K
+                          - generic [ref=e431]: 40K
+                          - generic [ref=e433]: 60K
+                          - generic [ref=e435]: 80K
+                        - generic [ref=e437]:
+                          - generic [ref=e438]: QurumGardens
+                          - generic [ref=e440]: Al Noor Tower
+                          - generic [ref=e442]: Al GhubraHeights
+                          - generic [ref=e444]: Bausher Plaza
+                          - generic [ref=e446]: MawalehResidences
+                          - generic [ref=e448]: Bait Al Zahra
+                  - table [ref=e450]:
+                    - caption [ref=e451]: Collected income, by building
+                    - rowgroup [ref=e452]:
+                      - row [ref=e453]:
+                        - columnheader "Building" [ref=e454]
+                        - columnheader "Collected" [ref=e455]
+                    - rowgroup [ref=e456]:
+                      - row [ref=e457]:
+                        - rowheader "Qurum Gardens" [ref=e458]
+                        - cell "75,380.000 OMR" [ref=e459]
+                      - row [ref=e460]:
+                        - rowheader "Al Noor Tower" [ref=e461]
+                        - cell "67,765.000 OMR" [ref=e462]
+                      - row [ref=e463]:
+                        - rowheader "Al Ghubra Heights" [ref=e464]
+                        - cell "57,865.000 OMR" [ref=e465]
+                      - row [ref=e466]:
+                        - rowheader "Bausher Plaza" [ref=e467]
+                        - cell "52,775.000 OMR" [ref=e468]
+                      - row [ref=e469]:
+                        - rowheader "Mawaleh Residences" [ref=e470]
+                        - cell "44,760.000 OMR" [ref=e471]
+                      - row [ref=e472]:
+                        - rowheader "Bait Al Zahra" [ref=e473]
+                        - cell "38,878.000 OMR" [ref=e474]
+            - generic [ref=e476]:
+              - generic [ref=e477]: Next 30 days
+              - list [ref=e480]:
+                - listitem [ref=e481]:
+                  - paragraph [ref=e482]: Wed 12 Aug
+                  - list [ref=e483]:
+                    - listitem [ref=e484]:
+                      - link "2 cheques due 1,260.000 OMR" [ref=e485] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-12&to=2026-08-12
+                        - generic [ref=e490]: 2 cheques due
+                        - generic [ref=e491]: 1,260.000 OMR
+                    - listitem [ref=e492]:
+                      - link "rent due ×2 1,260.000 OMR" [ref=e493] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e499]: rent due ×2
+                        - generic [ref=e500]: 1,260.000 OMR
+                - listitem [ref=e501]:
+                  - paragraph [ref=e502]: Thu 13 Aug
+                  - list [ref=e503]:
+                    - listitem [ref=e504]:
+                      - link "1 cheque due 260.000 OMR" [ref=e505] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-13&to=2026-08-13
+                        - generic [ref=e510]: 1 cheque due
+                        - generic [ref=e511]: 260.000 OMR
+                    - listitem [ref=e512]:
+                      - link "rent due ×2 755.000 OMR" [ref=e513] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e519]: rent due ×2
+                        - generic [ref=e520]: 755.000 OMR
+                - listitem [ref=e521]:
+                  - paragraph [ref=e522]: Fri 14 Aug
+                  - list [ref=e523]:
+                    - listitem [ref=e524]:
+                      - link "1 cheque due 520.000 OMR" [ref=e525] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-14&to=2026-08-14
+                        - generic [ref=e530]: 1 cheque due
+                        - generic [ref=e531]: 520.000 OMR
+                    - listitem [ref=e532]:
+                      - link "rent due 520.000 OMR" [ref=e533] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e539]: rent due
+                        - generic [ref=e540]: 520.000 OMR
+                - listitem [ref=e541]:
+                  - paragraph [ref=e542]: Sun 16 Aug
+                  - list [ref=e543]:
+                    - listitem [ref=e544]:
+                      - link "2 cheques due 380.000 OMR" [ref=e545] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-16&to=2026-08-16
+                        - generic [ref=e550]: 2 cheques due
+                        - generic [ref=e551]: 380.000 OMR
+                    - listitem [ref=e552]:
+                      - link "rent due ×2 380.000 OMR" [ref=e553] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e559]: rent due ×2
+                        - generic [ref=e560]: 380.000 OMR
+                - listitem [ref=e561]:
+                  - paragraph [ref=e562]: Tue 18 Aug
+                  - list [ref=e563]:
+                    - listitem [ref=e564]:
+                      - link "2 cheques due 1,065.000 OMR" [ref=e565] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-18&to=2026-08-18
+                        - generic [ref=e570]: 2 cheques due
+                        - generic [ref=e571]: 1,065.000 OMR
+                    - listitem [ref=e572]:
+                      - link "rent due ×2 1,065.000 OMR" [ref=e573] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e579]: rent due ×2
+                        - generic [ref=e580]: 1,065.000 OMR
+                - listitem [ref=e581]:
+                  - paragraph [ref=e582]: Wed 19 Aug
+                  - list [ref=e583]:
+                    - listitem [ref=e584]:
+                      - link "1 cheque due 220.000 OMR" [ref=e585] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-19&to=2026-08-19
+                        - generic [ref=e590]: 1 cheque due
+                        - generic [ref=e591]: 220.000 OMR
+                    - listitem [ref=e592]:
+                      - link "rent due 220.000 OMR" [ref=e593] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e599]: rent due
+                        - generic [ref=e600]: 220.000 OMR
+                - listitem [ref=e601]:
+                  - paragraph [ref=e602]: Fri 21 Aug
+                  - list [ref=e603]:
+                    - listitem [ref=e604]:
+                      - link "rent due 1,410.000 OMR" [ref=e605] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e611]: rent due
+                        - generic [ref=e612]: 1,410.000 OMR
+                - listitem [ref=e613]:
+                  - paragraph [ref=e614]: Sat 22 Aug
+                  - list [ref=e615]:
+                    - listitem [ref=e616]:
+                      - link "2 cheques due 1,880.000 OMR" [ref=e617] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-22&to=2026-08-22
+                        - generic [ref=e622]: 2 cheques due
+                        - generic [ref=e623]: 1,880.000 OMR
+                    - listitem [ref=e624]:
+                      - link "rent due ×2 1,880.000 OMR" [ref=e625] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e631]: rent due ×2
+                        - generic [ref=e632]: 1,880.000 OMR
+                - listitem [ref=e633]:
+                  - paragraph [ref=e634]: Sun 23 Aug
+                  - list [ref=e635]:
+                    - listitem [ref=e636]:
+                      - link "1 cheque due 340.000 OMR" [ref=e637] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-23&to=2026-08-23
+                        - generic [ref=e642]: 1 cheque due
+                        - generic [ref=e643]: 340.000 OMR
+                    - listitem [ref=e644]:
+                      - link "rent due ×2 1,240.000 OMR" [ref=e645] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e651]: rent due ×2
+                        - generic [ref=e652]: 1,240.000 OMR
+                - listitem [ref=e653]:
+                  - paragraph [ref=e654]: Mon 24 Aug
+                  - list [ref=e655]:
+                    - listitem [ref=e656]:
+                      - link "2 cheques due 615.000 OMR" [ref=e657] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-24&to=2026-08-24
+                        - generic [ref=e662]: 2 cheques due
+                        - generic [ref=e663]: 615.000 OMR
+                    - listitem [ref=e664]:
+                      - link "rent due ×2 615.000 OMR" [ref=e665] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e671]: rent due ×2
+                        - generic [ref=e672]: 615.000 OMR
+                - listitem [ref=e673]:
+                  - paragraph [ref=e674]: Tue 25 Aug
+                  - list [ref=e675]:
+                    - listitem [ref=e676]:
+                      - link "1 cheque due 1,620.000 OMR" [ref=e677] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-25&to=2026-08-25
+                        - generic [ref=e682]: 1 cheque due
+                        - generic [ref=e683]: 1,620.000 OMR
+                    - listitem [ref=e684]:
+                      - link "rent due ×3 2,255.000 OMR" [ref=e685] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e691]: rent due ×3
+                        - generic [ref=e692]: 2,255.000 OMR
+                - listitem [ref=e693]:
+                  - paragraph [ref=e694]: Wed 26 Aug
+                  - list [ref=e695]:
+                    - listitem [ref=e696]:
+                      - link "3 cheques due 2,510.000 OMR" [ref=e697] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-26&to=2026-08-26
+                        - generic [ref=e702]: 3 cheques due
+                        - generic [ref=e703]: 2,510.000 OMR
+                    - listitem [ref=e704]:
+                      - link "rent due ×3 2,510.000 OMR" [ref=e705] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e711]: rent due ×3
+                        - generic [ref=e712]: 2,510.000 OMR
+                - listitem [ref=e713]:
+                  - paragraph [ref=e714]: Thu 27 Aug
+                  - list [ref=e715]:
+                    - listitem [ref=e716]:
+                      - link "2 cheques due 1,440.000 OMR" [ref=e717] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-27&to=2026-08-27
+                        - generic [ref=e722]: 2 cheques due
+                        - generic [ref=e723]: 1,440.000 OMR
+                    - listitem [ref=e724]:
+                      - link "rent due ×2 1,440.000 OMR" [ref=e725] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e731]: rent due ×2
+                        - generic [ref=e732]: 1,440.000 OMR
+                - listitem [ref=e733]:
+                  - paragraph [ref=e734]: Fri 28 Aug
+                  - list [ref=e735]:
+                    - listitem [ref=e736]:
+                      - link "2 cheques due 1,725.000 OMR" [ref=e737] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-28&to=2026-08-28
+                        - generic [ref=e742]: 2 cheques due
+                        - generic [ref=e743]: 1,725.000 OMR
+                    - listitem [ref=e744]:
+                      - link "rent due ×3 1,885.000 OMR" [ref=e745] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e751]: rent due ×3
+                        - generic [ref=e752]: 1,885.000 OMR
+                - listitem [ref=e753]:
+                  - paragraph [ref=e754]: Sat 29 Aug
+                  - list [ref=e755]:
+                    - listitem [ref=e756]:
+                      - link "2 cheques due 1,550.000 OMR" [ref=e757] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-29&to=2026-08-29
+                        - generic [ref=e762]: 2 cheques due
+                        - generic [ref=e763]: 1,550.000 OMR
+                    - listitem [ref=e764]:
+                      - link "1 contract ends" [ref=e765] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                    - listitem [ref=e772]:
+                      - link "rent due ×2 1,550.000 OMR" [ref=e773] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e779]: rent due ×2
+                        - generic [ref=e780]: 1,550.000 OMR
+                - listitem [ref=e781]:
+                  - paragraph [ref=e782]: Mon 31 Aug
+                  - list [ref=e783]:
+                    - listitem [ref=e784]:
+                      - link "1 cheque due 280.000 OMR" [ref=e785] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-31&to=2026-08-31
+                        - generic [ref=e790]: 1 cheque due
+                        - generic [ref=e791]: 280.000 OMR
+                    - listitem [ref=e792]:
+                      - link "rent due ×2 695.000 OMR" [ref=e793] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e799]: rent due ×2
+                        - generic [ref=e800]: 695.000 OMR
+                - listitem [ref=e801]:
+                  - paragraph [ref=e802]: Tue 1 Sept
+                  - list [ref=e803]:
+                    - listitem [ref=e804]:
+                      - link "1 contract ends" [ref=e805] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                - listitem [ref=e812]:
+                  - paragraph [ref=e813]: Wed 2 Sept
+                  - list [ref=e814]:
+                    - listitem [ref=e815]:
+                      - link "1 cheque due 155.000 OMR" [ref=e816] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-02&to=2026-09-02
+                        - generic [ref=e821]: 1 cheque due
+                        - generic [ref=e822]: 155.000 OMR
+                    - listitem [ref=e823]:
+                      - link "rent due ×4 2,540.000 OMR" [ref=e824] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e830]: rent due ×4
+                        - generic [ref=e831]: 2,540.000 OMR
+                - listitem [ref=e832]:
+                  - paragraph [ref=e833]: Thu 3 Sept
+                  - list [ref=e834]:
+                    - listitem [ref=e835]:
+                      - link "rent due 310.000 OMR" [ref=e836] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e842]: rent due
+                        - generic [ref=e843]: 310.000 OMR
+                - listitem [ref=e844]:
+                  - paragraph [ref=e845]: Fri 4 Sept
+                  - list [ref=e846]:
+                    - listitem [ref=e847]:
+                      - link "1 cheque due 915.000 OMR" [ref=e848] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-04&to=2026-09-04
+                        - generic [ref=e853]: 1 cheque due
+                        - generic [ref=e854]: 915.000 OMR
+                    - listitem [ref=e855]:
+                      - link "1 contract ends" [ref=e856] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                    - listitem [ref=e863]:
+                      - link "rent due ×3 2,970.000 OMR" [ref=e864] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e870]: rent due ×3
+                        - generic [ref=e871]: 2,970.000 OMR
+                - listitem [ref=e872]:
+                  - paragraph [ref=e873]: Sat 5 Sept
+                  - list [ref=e874]:
+                    - listitem [ref=e875]:
+                      - link "1 cheque due 320.000 OMR" [ref=e876] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-05&to=2026-09-05
+                        - generic [ref=e881]: 1 cheque due
+                        - generic [ref=e882]: 320.000 OMR
+                    - listitem [ref=e883]:
+                      - link "rent due 320.000 OMR" [ref=e884] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e890]: rent due
+                        - generic [ref=e891]: 320.000 OMR
+                - listitem [ref=e892]:
+                  - paragraph [ref=e893]: Sun 6 Sept
+                  - list [ref=e894]:
+                    - listitem [ref=e895]:
+                      - link "1 contract ends" [ref=e896] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                - listitem [ref=e903]:
+                  - paragraph [ref=e904]: Mon 7 Sept
+                  - list [ref=e905]:
+                    - listitem [ref=e906]:
+                      - link "1 cheque due 1,365.000 OMR" [ref=e907] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-07&to=2026-09-07
+                        - generic [ref=e912]: 1 cheque due
+                        - generic [ref=e913]: 1,365.000 OMR
+                    - listitem [ref=e914]:
+                      - link "rent due 1,365.000 OMR" [ref=e915] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e921]: rent due
+                        - generic [ref=e922]: 1,365.000 OMR
+                - listitem [ref=e923]:
+                  - paragraph [ref=e924]: Tue 8 Sept
+                  - list [ref=e925]:
+                    - listitem [ref=e926]:
+                      - link "3 cheques due 1,805.000 OMR" [ref=e927] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-08&to=2026-09-08
+                        - generic [ref=e932]: 3 cheques due
+                        - generic [ref=e933]: 1,805.000 OMR
+                    - listitem [ref=e934]:
+                      - link "rent due ×3 1,805.000 OMR" [ref=e935] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e941]: rent due ×3
+                        - generic [ref=e942]: 1,805.000 OMR
+                - listitem [ref=e943]:
+                  - paragraph [ref=e944]: Wed 9 Sept
+                  - list [ref=e945]:
+                    - listitem [ref=e946]:
+                      - link "2 cheques due 985.000 OMR" [ref=e947] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-09&to=2026-09-09
+                        - generic [ref=e952]: 2 cheques due
+                        - generic [ref=e953]: 985.000 OMR
+                    - listitem [ref=e954]:
+                      - link "rent due ×3 1,160.000 OMR" [ref=e955] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e961]: rent due ×3
+                        - generic [ref=e962]: 1,160.000 OMR
+                - listitem [ref=e963]:
+                  - paragraph [ref=e964]: Thu 10 Sept
+                  - list [ref=e965]:
+                    - listitem [ref=e966]:
+                      - link "1 cheque due 370.000 OMR" [ref=e967] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-10&to=2026-09-10
+                        - generic [ref=e972]: 1 cheque due
+                        - generic [ref=e973]: 370.000 OMR
+                    - listitem [ref=e974]:
+                      - link "rent due 370.000 OMR" [ref=e975] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e981]: rent due
+                        - generic [ref=e982]: 370.000 OMR
+                - listitem [ref=e983]:
+                  - paragraph [ref=e984]: Fri 11 Sept
+                  - list [ref=e985]:
+                    - listitem [ref=e986]:
+                      - link "1 cheque due 190.000 OMR" [ref=e987] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-11&to=2026-09-11
+                        - generic [ref=e992]: 1 cheque due
+                        - generic [ref=e993]: 190.000 OMR
+                    - listitem [ref=e994]:
+                      - link "rent due 190.000 OMR" [ref=e995] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e1001]: rent due
+                        - generic [ref=e1002]: 190.000 OMR
+      - contentinfo [ref=e1003]:
+        - link "Powered by Lucent" [ref=e1004] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=e1005] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e33] [cursor=pointer]
+  - alert [ref=e37]: Dashboard · Al Manara Property Management
+  - generic [ref=e1007]: Qurum Gardens

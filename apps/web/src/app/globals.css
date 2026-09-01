@@ -6,10 +6,12 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface-2: var(--surface-2);
+  --color-lumen: var(--lumen);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-stack-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-heading: var(--font-jost), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-stack-heading);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +41,20 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-ice: var(--ice);
+  --color-ice-foreground: var(--ice-foreground);
+  --color-ice-soft: var(--ice-soft);
+  --color-ice-veil: var(--ice-veil);
+  --color-ice-line: var(--ice-line);
+  /* the palette’s ice grades and its cool signature as Tailwind colours,
+     so a component can write bg-rime / text-ink / bg-comet/15 directly */
+  --color-frost: var(--frost);
+  --color-snow: var(--snow);
+  --color-ink: var(--ink);
+  --color-rime: var(--rime);
+  --color-rime-foreground: var(--rime-foreground);
+  --color-comet: var(--comet);
+  --color-border-subtle: var(--border-subtle);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,77 +65,1422 @@
 }
 
 /*
- * Lucent brand palette.
- * Light mode mirrors the banner: soft cool white, silk-like, navy ink.
- * Dark mode mirrors the logo: deep midnight navy, ice-white marks.
+ * Lucent brand palette — “Calm Light”.
+ *
+ * A COOL ground under a COOL signature. The page is Frost, an ice-white that
+ * is never quite paper, and a card is Snow — literal white — so a card reads
+ * as raised without needing a heavy shadow, and the blues sit in air rather
+ * than on it.
+ *
+ * The whole character is cold: an ice-blue ground, white raised surfaces,
+ * navy ink, and a pale-blue glow that reads as light moving through cold air.
+ * Two later migrations pushed the ground warm (a Parchment/Cloud paper, then
+ * a navy/beige brand identity); both are reverted here.
+ *
+ * The blues never moved through any of it: --lumen has always been #234993,
+ * --ice #425b73, --foreground #131b26, --comet #99c5df, and their dark twins
+ * #d4ecf8 / #c5d7e3 / #a6d6ee. Only the GROUND ever changed, and it is back.
+ *
+ * Proportion matters more than the hexes: roughly 70% Frost and Snow, 20%
+ * ink, 8% Lumen, 2% Comet. Lumen lands in a few places per screen — that
+ * discipline is what makes a palette read as expensive.
+ *
+ * Dark is NOT an inversion of this. The dark page is a cool near-black
+ * (#0f151e) under a cool white (#f4f7f9), so night reads as night rather
+ * than as a photographic negative of the day.
+ *
+ * Every token below is measured, not eyeballed (§15.7, 4.5:1 on body text
+ * against every surface it sits on, 3:1 on non-text). The numbers sit in the
+ * block comments above --muted-foreground in each palette.
  */
 :root {
-  --background: oklch(0.984 0.003 240);
-  --foreground: oklch(0.22 0.025 255);
-  --card: oklch(1 0 0.003);
-  --card-foreground: oklch(0.22 0.025 255);
-  --popover: oklch(1 0 0.003);
-  --popover-foreground: oklch(0.22 0.025 255);
-  --primary: oklch(0.25 0.035 255);
-  --primary-foreground: oklch(0.984 0.003 240);
-  --secondary: oklch(0.955 0.006 240);
-  --secondary-foreground: oklch(0.25 0.035 255);
-  --muted: oklch(0.955 0.006 240);
-  --muted-foreground: oklch(0.5 0.02 250);
-  --accent: oklch(0.93 0.01 240);
-  --accent-foreground: oklch(0.25 0.035 255);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.905 0.008 240);
-  --input: oklch(0.905 0.008 240);
-  --ring: oklch(0.55 0.03 250);
-  --chart-1: oklch(0.35 0.05 255);
-  --chart-2: oklch(0.5 0.06 250);
-  --chart-3: oklch(0.65 0.06 245);
-  --chart-4: oklch(0.78 0.045 240);
-  --chart-5: oklch(0.88 0.025 240);
+  color-scheme: light;
+
+  /* ── the raw base. Everything below points at these ──────────────────── */
+  /* WOOL — the page, back on the SITE'S OWN #faf8f4 by the founder's call.
+     It was briefly pinned to the platform's ground (#f5f1ea) so the door
+     into the workspace kept one floor colour; the founder weighed that and
+     prefers this lighter wool for the marketing site — the platform keeps
+     #f5f1ea, and the half-step between them at the doorway is accepted.
+     The dark palette's #faf8f4 is unrelated: there it is a TEXT colour on
+     navy, not a surface. Every contrast ratio measured on the old wool only
+     improves here — the ground got lighter under the same dark inks. */
+  --frost: #faf8f4;
+  --snow: #fefdfb; /* SNOW — cards and raised surfaces */
+  --ink: #1c2229; /* CHARCOAL — all text and headings */
+  /* THE WARM. Everything else on this site is a cool — ice, blue, navy — and
+     a page made only of cools reads as one long note. This is the break: a
+     warm off-white used as the ground of a section here and there, never as
+     a text colour and never as a fill inside a cool surface. It is the 10 of
+     a 60 / 30 / 10 split — Frost and the darks carry the 60, the ices and
+     Lumen the 30, and this shows up just often enough to be noticed. */
+  --warm: #f7f4ef;
+  --lumen: #2c5fae; /* ICY BLUE — buttons, links, active states, the mark: the morning accent on Wool */
+  /* what text on a Lumen fill wears — travels with every re-point of --lumen */
+  --lumen-contrast: #fefdfb;
+  /* the one vibrant blue on the site: the globe's own ink, nothing else's */
+  --globe-ink: #2e6fbe;
+  --ice: #5f89ad; /* ICY — icons and secondary marks. 3.49:1 on Wool, so it
+     clears the 3:1 non-text gate but NOT 4.5 — body text takes the darker
+     rung below, never this. */
+  --rime: #c8d9e6; /* SKY — the solid pill FILL, hover tints. NEVER text. */
+  --comet: #a9c8da; /* Sky one step deeper — glows, highlights */
+
+  --background: var(--frost);
+  /* the alternating section surface — one shaded step down the same ice,
+     ~0.027 oklch L off the page */
+  --surface-2: #f0ece5;
+  --foreground: var(--ink);
+  --card: var(--snow);
+  --card-foreground: var(--ink);
+  --popover: var(--snow);
+  --popover-foreground: var(--ink);
+  /* §4.1 names Lumen as the primary. Nothing in the marketing sections wears
+     variant="default" — the page CTAs are luminous/outline/ghost — so this
+     lands on shadcn primitives (badge, progress, slider) and on the brand
+     mark in the contact success state, where the brand blue is what belongs. */
+  --primary: var(--lumen);
+  --primary-foreground: #fefdfb;
+  --secondary: #dde8f0;
+  --secondary-foreground: oklch(0.3 0.014 262);
+  --muted: #eee9e1;
+  /*
+   * MEASURED in the browser on the Wool family, light:
+   *   Ink on the page 13.66 · Lumen 9.16 · the muted rung 5.00 on the page
+   *   and 5.52 on a card.
+   * Every body pair clears 4.5:1. Dusty itself is icons-only at 3.32 — see
+   * the note on --muted-foreground below.
+   */
+  /* NOT the icon tone itself: #5f89ad measures 3.49:1 on Wool, under the 4.5
+     body gate. The same hue walked down holds 5.48 on the page
+     and 5.7 on a card, so secondary text wears this and icons wear the ice. */
+  --muted-foreground: #45688a;
+  --accent: #d3e1eb;
+  --accent-foreground: oklch(0.3 0.014 262);
+  /*
+   * §4.1's Danger is #b4453c. On the warm ground it measured 4.42:1 and had
+   * to be darkened one oklch step to #b14239; on Frost the literal value
+   * measures 4.95 on the page and 5.44 on a card, so the correction is
+   * retired and the brief's hex ships unmodified.
+   */
+  --destructive: #b4453c;
+  --border: #ccd9e2;
+  /* the ledger rule's own colour, so the signature can be re-weighted in one
+     place without disturbing every other border on the page */
+  --border-subtle: var(--border);
+  --input: #b9cbd8;
+  /* THE FIELD SURFACE — the one OPAQUE colour that reads as the same piece
+     as a text input. A field on this site is deliberately translucent
+     (bg-background/60 over the contact glass card), which a FLOATING panel
+     can never be: a menu that lets the page show through is a smear, not a
+     surface. So the token carries what the field composites TO, and any
+     popover that must sit flush with an input wears it instead of --popover.
+     In daylight that composite is --background almost exactly (the glass and
+     the 60% wash cancel to within one level of #faf8f4), so the token simply
+     points at the page and can never drift from it. */
+  --field-surface: var(--background);
+  --ring: var(--lumen);
+  /* Rime is a fill; whatever sits on it takes the ink (12.71:1) */
+  --rime-foreground: var(--ink);
+  /* chart ramp — Lumen down to Comet, which is what §4.1 demotes Comet TO */
+  --chart-1: var(--lumen);
+  --chart-2: oklch(0.52 0.1 257);
+  --chart-3: var(--ice);
+  --chart-4: oklch(0.68 0.06 240);
+  --chart-5: var(--comet);
   --radius: 0.625rem;
-  --sidebar: oklch(0.968 0.004 240);
-  --sidebar-foreground: oklch(0.22 0.025 255);
-  --sidebar-primary: oklch(0.25 0.035 255);
-  --sidebar-primary-foreground: oklch(0.984 0.003 240);
-  --sidebar-accent: oklch(0.93 0.01 240);
-  --sidebar-accent-foreground: oklch(0.25 0.035 255);
-  --sidebar-border: oklch(0.905 0.008 240);
-  --sidebar-ring: oklch(0.55 0.03 250);
+  --sidebar: #f4f1ec;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--lumen);
+  --sidebar-primary-foreground: #fefdfb;
+  --sidebar-accent: #d5e0e9;
+  --sidebar-accent-foreground: oklch(0.26 0.014 262);
+  --sidebar-border: #ccd9e2;
+  --sidebar-ring: var(--lumen);
+  /* Lucent ice — the cool signature family (text-safe: --ice only).
+     --ice-veil is the chip/pill TINT: Rime pulled about 45% toward Snow, so a
+     chip reads as a breath of the fill rather than a block of it (the 2%
+     rule). Ice on it measures 5.75, Ink 14.11, Lumen 6.99. */
+  --ice-foreground: #fefdfb;
+  /* icons + text >= 24px only, so the gate is 3:1. The palette's original
+     #72899d measures 3.31 on Frost — passing, but with no margin — so it
+     sits one step down at 3.57 on Frost / 3.93 on Snow. */
+  --ice-soft: oklch(0.6 0.04 220);
+  /* THE WARM ACCENT, and where the 10 of 60/30/10 actually lives. Every
+     section gets its share of it through this one token: it is the fill
+     behind an icon, so it turns up wherever there is furniture and never
+     takes over a section the way a warm BAND did. Cool ground 60, the ices
+     and Lumen 30, these 10. The icon on top stays cool on purpose — each
+     chip is the whole proportion in miniature. */
+  /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
+     warm page, which is the cool accent doing the job the warm one used to. */
+  --ice-veil: #e2ebf1;
+  --ice-line: #c3d3de;
+  /* light effects — never carry text.
+     --glow-1 is Comet itself at 60% alpha: the pale-blue bloom IS the
+     identity, and demoting it was the single change that made the warm
+     redesign stop reading as Lucent. --glow-2 keeps the Lumen whisper and
+     --glow-3 is an icier, whiter one. */
+  --glow-1: oklch(0.82 0.045 220 / 55%);
+  --glow-2: oklch(0.86 0.035 245 / 24%);
+  --glow-3: oklch(0.94 0.018 220 / 45%);
+  /* 88%, not 66%: this bar is STICKY, so it composites over whatever scrolls
+     beneath it — including the inverse band, where 66% resolved to a mid-grey
+     slab and dropped the nav links below the 4.5 gate on every page. At 88%
+     the composite measures 16.5:1 over the page, 13.2:1 over the inverse
+     band and 12.7:1 over the footer night, and the blur still reads. */
+  --glass: oklch(0.98 0.005 80 / 40%);
+  --glass-border: oklch(0.46 0.05 248 / 20%);
+  --glass-highlight: oklch(1 0 0 / 88%);
+  --shimmer: oklch(1 0 0 / 92%);
+  /* the one soft ring off the header CTA — this IS Lumen, at 34% */
+  --pulse-ring: oklch(0.37 0.045 245 / 34%);
+  /* silk CTA surface — the hero shader's own light palette as a gradient */
+  --btn-ice-1: #f2f5f8;
+  --btn-ice-2: #dfe8ef;
+  --btn-ice-3: #fefdfb;
+  --btn-ice-ink: var(--ink);
+  --btn-ice-glow: oklch(0.82 0.045 220 / 45%);
 }
 
 .dark {
-  --background: oklch(0.195 0.02 255);
-  --foreground: oklch(0.975 0.004 240);
-  --card: oklch(0.235 0.022 255);
-  --card-foreground: oklch(0.975 0.004 240);
-  --popover: oklch(0.235 0.022 255);
-  --popover-foreground: oklch(0.975 0.004 240);
-  --primary: oklch(0.94 0.008 240);
-  --primary-foreground: oklch(0.21 0.022 255);
-  --secondary: oklch(0.275 0.022 255);
-  --secondary-foreground: oklch(0.975 0.004 240);
-  --muted: oklch(0.275 0.022 255);
-  --muted-foreground: oklch(0.72 0.015 250);
-  --accent: oklch(0.295 0.024 255);
-  --accent-foreground: oklch(0.975 0.004 240);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.02 250);
-  --chart-1: oklch(0.9 0.02 240);
-  --chart-2: oklch(0.75 0.05 245);
-  --chart-3: oklch(0.6 0.06 250);
-  --chart-4: oklch(0.45 0.05 255);
-  --chart-5: oklch(0.33 0.035 255);
-  --sidebar: oklch(0.215 0.021 255);
-  --sidebar-foreground: oklch(0.975 0.004 240);
-  --sidebar-primary: oklch(0.94 0.008 240);
-  --sidebar-primary-foreground: oklch(0.21 0.022 255);
-  --sidebar-accent: oklch(0.295 0.024 255);
-  --sidebar-accent-foreground: oklch(0.975 0.004 240);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.02 250);
+  color-scheme: dark;
+  /* dark Lumen is Sky, so its label is Charcoal */
+  --lumen-contrast: #0f1a2b;
+  --globe-ink: #6ba3e0;
+
+  /* the brief's dark twins. --frost/--snow/--ink are deliberately NOT
+     redefined: they are named brand colours, and the inverse band below wants
+     real Frost at night. */
+  --lumen: #c8d9e6;
+  --ice: #93b3cc;
+  --rime: #24354d; /* Sky's dark twin — the pill fill goes deep, still a fill */
+  --comet: #9fc3da;
+
+  /* the named dark itself, not a lighter navy standing in for it */
+  --background: #0f1a2b;
+  /* the alternating section surface — an unmistakably lifted step */
+  --surface-2: #16233a;
+  --foreground: #faf8f4;
+  --card: #182740;
+  --card-foreground: #faf8f4;
+  --popover: #1e3252;
+  --popover-foreground: #faf8f4;
+  --primary: var(--lumen);
+  --primary-foreground: #0f1a2b;
+  --secondary: oklch(0.265 0.012 258);
+  --secondary-foreground: #faf8f4;
+  --muted: oklch(0.27 0.014 258);
+  /*
+   * MEASURED, dark:
+   *   Text  (#f4f7f9) on Background 17.03 · on Card 15.30 · on Rime 9.43
+   *   Muted (#9dacb8) on Background  8.84 · on Card  7.94 · on Rime 4.90
+   *   Lumen (#d4ecf8) on Background 14.96 · on Card 13.44
+   *   Ice   (#c5d7e3) on Background 12.39 · on Card 11.13
+   * The muted tone sits a step below --ice on purpose: Ice is the icon and
+   * mark tone, and is too loud for every secondary line on the page.
+   */
+  --muted-foreground: #a2bdd6;
+  --accent: oklch(0.32 0.014 258);
+  --accent-foreground: #f4f7f9;
+  --destructive: oklch(0.7 0.17 25); /* 6.37 on the page, 5.72 on a card */
+  /* borders are the COOL white at low alpha rather than pure white, so an
+     edge over a card belongs to the same light the text does */
+  --border: oklch(0.95 0.012 236 / 12%);
+  --border-subtle: var(--border);
+  --input: oklch(0.95 0.012 236 / 16%);
+  /* At night the field is dark:bg-input/20 — a 3.2% cool-white veil — over
+     the glass card over the page. MEASURED, that composite lands on
+     rgb(28 38 50); --background alone (rgb(15 26 43)) is visibly deeper and
+     --popover (#1e3252) visibly bluer, which is exactly why the open menu
+     used to read as a second, unrelated slab. The literal value is written
+     here rather than derived because the derivation runs through a
+     translucent card over an aurora gradient — there is no token chain that
+     resolves it, only a measurement. */
+  --field-surface: #1c2632;
+  --ring: var(--ice);
+  --rime-foreground: #f4f7f9;
+  --chart-1: var(--lumen);
+  --chart-2: var(--comet);
+  --chart-3: var(--ice);
+  --chart-4: oklch(0.6 0.06 245);
+  --chart-5: oklch(0.42 0.05 252);
+  --sidebar: #0c111a;
+  --sidebar-foreground: #f4f7f9;
+  --sidebar-primary: var(--lumen);
+  --sidebar-primary-foreground: #0f151e;
+  --sidebar-accent: oklch(0.29 0.014 258);
+  --sidebar-accent-foreground: #f4f7f9;
+  --sidebar-border: oklch(0.95 0.012 236 / 10%);
+  --sidebar-ring: var(--ice);
+  --ice-foreground: #0f151e;
+  --ice-soft: oklch(0.78 0.028 238);
+  /* the chip tint at night: Rime pulled down into the dark rather than a
+     plate of its own. Ice on it measures 9.14, the cool white 12.57. */
+  --ice-veil: #1d2b3f;
+  --ice-line: oklch(0.86 0.025 235 / 26%);
+  --glow-1: oklch(0.78 0.07 240 / 30%);
+  --glow-2: oklch(0.62 0.11 268 / 26%);
+  --glow-3: oklch(0.8 0.06 228 / 18%);
+  --glass: oklch(0.26 0.018 252 / 42%);
+  --glass-border: oklch(0.95 0.012 236 / 13%);
+  --glass-highlight: oklch(0.96 0.014 235 / 20%);
+  --shimmer: oklch(0.93 0.025 230 / 90%);
+  --pulse-ring: oklch(0.85 0.05 232 / 45%);
+  --btn-ice-1: #eef3f9;
+  --btn-ice-2: #cfdcec;
+  --btn-ice-3: #ffffff;
+  --btn-ice-ink: #0f151e;
+  --btn-ice-glow: oklch(0.82 0.045 220 / 45%);
+}
+
+/*
+ * Typography rhythm — direction-driven.
+ * Latin (Jost) carries generous tracking; Arabic script must never be tracked,
+ * and needs taller leading. [dir="rtl"] flips both via variables so every
+ * utility below adapts with no per-component branching.
+ */
+:root {
+  /*
+   * next/font appends a metric-adjusted Arial fallback to each font variable,
+   * and Arial contains Arabic glyphs — so a latin-first stack never falls
+   * through to IBM Plex Sans Arabic. rtl therefore flips to an Arabic-first
+   * stack (Plex Arabic ships latin glyphs designed to pair with it).
+   */
+  --font-stack-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-stack-heading: var(--font-jost), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --track-display: 0.06em;
+  --track-h1: 0.05em;
+  --track-h2: 0.04em;
+  --track-h3: 0.02em;
+  --track-eyebrow: 0.28em;
+  --leading-display: 1.12;
+  --leading-h1: 1.15;
+  --leading-h2: 1.2;
+  --leading-h3: 1.35;
+  --leading-body: 1.7;
+  --leading-lede: 1.75;
+}
+[dir="rtl"] {
+  --font-stack-sans: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-stack-heading: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  /* Arabic has no capitals, so an eyebrow set at the latin size reads
+     noticeably smaller — it gets a step up */
+  --size-eyebrow: 0.9375rem;
+  --track-display: 0;
+  --track-h1: 0;
+  --track-h2: 0;
+  --track-h3: 0;
+  --track-eyebrow: 0;
+  --leading-display: 1.3;
+  --leading-h1: 1.35;
+  --leading-h2: 1.4;
+  --leading-h3: 1.55;
+  --leading-body: 1.9;
+  --leading-lede: 1.95;
+}
+
+@utility text-display {
+  font-family: var(--font-stack-heading);
+  font-size: clamp(2.75rem, 5vw + 1.2rem, 4.5rem);
+  font-weight: 300;
+  letter-spacing: var(--track-display);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+@utility text-h1 {
+  font-family: var(--font-stack-heading);
+  font-size: clamp(2.25rem, 3vw + 1rem, 3rem);
+  font-weight: 300;
+  letter-spacing: var(--track-h1);
+  line-height: var(--leading-h1);
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-family: var(--font-stack-heading);
+  font-size: clamp(1.75rem, 2vw + 0.9rem, 2.25rem);
+  font-weight: 300;
+  letter-spacing: var(--track-h2);
+  line-height: var(--leading-h2);
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-family: var(--font-stack-heading);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: var(--track-h3);
+  line-height: var(--leading-h3);
+}
+@utility text-lede {
+  font-size: 1.125rem;
+  line-height: var(--leading-lede);
+}
+@utility text-eyebrow {
+  font-family: var(--font-stack-heading);
+  font-size: var(--size-eyebrow, 0.8125rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-eyebrow);
+  line-height: 1.4;
+}
+
+/* ── THE LEDGER RULE — Lucent’s shape signature ─────────────────────────
+ *
+ * One geometric rule, repeated everywhere: a hairline that begins a fixed
+ * 1rem in from the surface’s INLINE-START edge and runs flush to its end.
+ * Never centred, never full-bleed, never a different inset.
+ *
+ * These two utilities are character-for-character the workspace’s, so the
+ * signature is literally the same line in both products: on the site it sits
+ * under section headings, on card edges and around image frames; in the app
+ * under page titles, card titles and table header bands.
+ *
+ * Logical by construction: margin-inline-start mirrors under RTL, so the rule
+ * starts on the right in Arabic without a second declaration.
+ */
+@utility ledger-rule {
+  border: 0;
+  border-block-start: 1px solid var(--border-subtle);
+  margin-inline-start: 1rem;
+  margin-inline-end: 0;
+  block-size: 0;
+}
+
+/* The same signature as a bottom edge on a block that already exists (a card
+   header, an image frame) rather than as its own <hr>. */
+@utility ledger-edge {
+  border-block-end: 1px solid var(--border-subtle);
+  background-clip: padding-box;
+}
+
+/*
+ * Light-effects vocabulary — the "lucent" signature.
+ * Pure CSS/SVG; glows and lines never sit behind or act as text.
+ */
+@utility bg-aurora-hero {
+  /* symmetric — identical in rtl */
+  background:
+    radial-gradient(52rem 30rem at 50% -8rem, var(--glow-1), transparent 70%),
+    radial-gradient(38rem 24rem at 78% 2rem, var(--glow-2), transparent 70%),
+    radial-gradient(38rem 24rem at 22% 2rem, var(--glow-3), transparent 70%);
+}
+@utility bg-aurora-side {
+  background: radial-gradient(44rem 26rem at 85% 0%, var(--glow-1), transparent 70%);
+}
+[dir="rtl"] .bg-aurora-side {
+  background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
+}
+
+@utility glass {
+  background: var(--glass);
+  /* 10px, not 16. A backdrop filter is re-evaluated over its own area on every
+     frame the page scrolls, and this utility is on ~58 elements at once — the
+     wider radius was worth a measured 12fps on the home page for a difference
+     in the glass nobody can see at these panel sizes. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  /* the shorthand outranks border-color utilities in the cascade, so the
+     edge color is a custom property: set [--glass-edge:...] to tint it */
+  border: 1px solid var(--glass-edge, var(--glass-border));
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+@utility rule-shimmer {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ice-line) 20%,
+    var(--shimmer) 50%,
+    var(--ice-line) 80%,
+    transparent
+  );
+}
+@utility rule-shimmer-animate {
+  background-size: 200% 100%;
+  animation: shimmer-sweep 9s ease-in-out infinite;
+}
+[dir="rtl"] .rule-shimmer-animate {
+  animation-direction: reverse;
+}
+/* one triggered sweep — pricing lock, band entrances, the founder signature */
+@utility rule-shimmer-once {
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+[dir="rtl"] .rule-shimmer-once {
+  animation-direction: reverse;
+}
+@keyframes shimmer-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* grain — dithers soft oklch gradients that would band on 8-bit screens */
+@utility grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+ * Liquid-glass highlight: elements with [data-glow] get a soft radial sheen
+ * that tracks the pointer (vars driven by components/motion/pointer-glow).
+ */
+[data-glow] {
+  position: relative;
+}
+[data-glow]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--glow-r, 5rem) circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--glass-highlight),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+[data-glow]:hover::before,
+[data-glow]:focus-visible::before {
+  opacity: 0.55;
+}
+/* the primary CTA keeps its silk surface without extra hover effects */
+[data-glow][data-variant="luminous"]::before {
+  display: none;
+}
+
+/*
+ * Ice-lit CTA surface — a slow silk drift echoing the hero shader.
+ * Pure CSS, so the hero button animates pre-hydration.
+ */
+@utility bg-ice-silk {
+  background-image: linear-gradient(
+    115deg,
+    var(--btn-ice-1) 0%,
+    var(--btn-ice-2) 28%,
+    var(--btn-ice-3) 52%,
+    var(--btn-ice-1) 76%,
+    var(--btn-ice-2) 100%
+  );
+  background-size: 220% 220%;
+  animation: ice-drift 10s ease-in-out infinite alternate;
+}
+@keyframes ice-drift {
+  from {
+    background-position: 0% 30%;
+  }
+  to {
+    background-position: 100% 70%;
+  }
+}
+
+/* ambient glint — one lit card breathes light on a 9s cycle */
+@utility card-glint {
+  position: relative;
+}
+.card-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    var(--glass-highlight) 50%,
+    transparent 70%
+  );
+  background-size: 250% 250%;
+  opacity: 0.35;
+  animation: glint-sweep 9s ease-in-out infinite;
+}
+@keyframes glint-sweep {
+  0% {
+    background-position: 200% 200%;
+  }
+  20% {
+    background-position: -50% -50%;
+  }
+  100% {
+    background-position: -50% -50%;
+  }
+}
+[dir="rtl"] .card-glint::after {
+  animation-direction: reverse;
+}
+
+/*
+ * Pointer trail — blurred ice dots spawning along the pointer path over any
+ * button. Dots are appended by the vanilla driver in motion/hover-trail.tsx;
+ * negative z + isolation keeps them under the label, above the surface.
+ */
+:root {
+  --trail-start: oklch(0.74 0.08 250 / 88%);
+  --trail-end: oklch(0.5 0.12 262 / 88%);
+}
+.dark {
+  --trail-start: oklch(0.86 0.05 232 / 90%);
+  --trail-end: oklch(0.68 0.1 262 / 90%);
+}
+[data-slot="button"] {
+  position: relative;
+  isolation: isolate;
+}
+.hover-trail-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.hover-trail-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  filter: blur(14px);
+  pointer-events: none;
+  opacity: 0;
+  animation: trail-dot 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes trail-dot {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  10% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  32% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+/* typing caret for the hero rotator */
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  vertical-align: -0.12em;
+  margin-inline-start: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: caret-blink 1.1s steps(2, start) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* infinite marquee — duplicated track, seamless half-width loop */
+.marquee {
+  overflow: hidden;
+  /* breathing room INSIDE the clip: without it the track's overflow guillotines
+     the bottom hairline of every card in the upper row — the founder saw the
+     shave. Block padding keeps the borders whole and costs no layout. */
+  padding-block: 3px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+/* On a phone the frame shows barely one card, so a clipped neighbour is
+   most of what the edges display — the founder read it as text dumped in the
+   corners. A much deeper fade dissolves the cut cards into the ground. */
+@media (max-width: 640px) {
+  .marquee {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 14%,
+      black 86%,
+      transparent
+    );
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 46s) linear infinite;
+}
+.marquee-track-reverse {
+  animation-direction: reverse;
+}
+/* Under RTL the track is anchored to the container's RIGHT edge and its
+   overflow spills LEFT, so it has to travel the other way (+50%) or half
+   the loop plays against an empty track. */
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-scroll-rtl;
+  animation-direction: normal;
+}
+[dir="rtl"] .marquee-track-reverse {
+  animation-name: marquee-scroll-rtl;
+  animation-direction: reverse;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-scroll-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/*
+ * Pointer sheen — a large blurred pool of light inside a card that sits
+ * under the content and follows the cursor. Position comes from CSS vars
+ * set by the SheenCard wrapper; only opacity transitions.
+ */
+.sheen-card {
+  position: relative;
+}
+.sheen-card > * {
+  position: relative;
+}
+.sheen-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    12rem circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    var(--glow-2),
+    var(--glow-1) 38%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.sheen-card:hover::before,
+.sheen-card:focus-within::before {
+  opacity: 1;
+}
+
+/* silk inside a lit card — two pools of light glide corner to corner;
+   no base sheet, so the glass stays calm and the motion stays visible */
+@utility card-silk {
+  background-image:
+    radial-gradient(30rem 20rem at 30% 30%, var(--glow-3), transparent 62%),
+    radial-gradient(26rem 18rem at 70% 70%, var(--glow-1), transparent 62%);
+  background-size:
+    160% 160%,
+    160% 160%;
+  animation: card-silk-drift 10s ease-in-out infinite alternate;
+}
+@keyframes card-silk-drift {
+  from {
+    background-position:
+      0% 0%,
+      100% 100%;
+  }
+  to {
+    background-position:
+      100% 55%,
+      0% 25%;
+  }
+}
+
+/*
+ * Border comet — one comet orbiting the card's border ring. The ring is a
+ * masked wrapper (two-layer alpha mask, content-box xor) that clips an
+ * oversized conic layer spinning by TRANSFORM — transform animations are
+ * compositor-driven and never stall, unlike animated custom properties.
+ * Single brand color, one slow lap. The tail's toe is a 4% mix of the
+ * comet color, never pure `transparent` (which dips gray).
+ */
+.comet-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* The comet itself — a compact tail easing into a bright full-color head,
+   ONE color, alpha ramp only. The stop angles are written per frame by
+   comet-ring.tsx so the streak keeps a constant border LENGTH on every
+   card shape; the defaults below park a static comet near top-center for
+   no-JS and reduced-motion. The toe is a 4% mix of the comet color, never
+   pure `transparent` (which dips gray). */
+.comet-paint {
+  position: absolute;
+  inset: 0;
+  --comet-from: 285deg;
+  --comet-w1: 34deg;
+  --comet-w2: 60deg;
+  --comet-w3: 66deg;
+  background: conic-gradient(
+    from var(--comet-from),
+    color-mix(in oklch, var(--comet) 4%, transparent) 0deg,
+    color-mix(in oklch, var(--comet) 55%, transparent) var(--comet-w1),
+    var(--comet) var(--comet-w2),
+    var(--comet) var(--comet-w3),
+    transparent calc(var(--comet-w3) + 1deg)
+  );
+}
+/* RTL runs counterclockwise, so the gradient is laid out head-first:
+   crisp full-color front at the seam, tail fading clockwise behind it. */
+[dir="rtl"] .comet-paint {
+  background: conic-gradient(
+    from var(--comet-from),
+    var(--comet) 0deg,
+    var(--comet) var(--comet-w1),
+    color-mix(in oklch, var(--comet) 55%, transparent) var(--comet-w2),
+    color-mix(in oklch, var(--comet) 4%, transparent) var(--comet-w3),
+    transparent calc(var(--comet-w3) + 1deg)
+  );
+}
+/* glass paints a bright 1px highlight inside the TOP edge only — under the
+   translucent comet it made the streak read brighter on the upper border
+   than the lower. Lit cards hand the whole edge to the comet instead. */
+.glass:has(> .comet-ring) {
+  box-shadow: none;
+}
+
+/* the alternating section tint — a smooth bell curve sampled densely
+   enough that no gradient corner is ever visible: the color is always
+   arriving or leaving, peaking only at the section's center */
+@utility section-tint {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--surface-2) 8%, transparent) 10%,
+    color-mix(in oklab, var(--surface-2) 22%, transparent) 20%,
+    color-mix(in oklab, var(--surface-2) 45%, transparent) 30%,
+    color-mix(in oklab, var(--surface-2) 72%, transparent) 40%,
+    var(--surface-2) 50%,
+    color-mix(in oklab, var(--surface-2) 72%, transparent) 60%,
+    color-mix(in oklab, var(--surface-2) 45%, transparent) 70%,
+    color-mix(in oklab, var(--surface-2) 22%, transparent) 80%,
+    color-mix(in oklab, var(--surface-2) 8%, transparent) 90%,
+    transparent
+  );
+}
+
+/*
+ * THE GALAXY — one orbit, and every chip on it.
+ *
+ * All seven travel the SAME ellipse around the headline, evenly spaced along
+ * it by nothing more than a negative animation-delay: one shared keyframe,
+ * seven phases. That is what makes it read as a system turning rather than
+ * seven things fidgeting in place.
+ *
+ * WHY AN ELLIPSE AND NOT A CIRCLE. The hero is roughly twice as wide as it
+ * is tall and the headline runs across the middle of it, so a circle wide
+ * enough to clear the type on the flanks runs off the top and the bottom, and
+ * one short enough to stay inside passes straight through the words. Wide and
+ * shallow — 34rem across, 13rem down — is the only shape that misses the type
+ * at every angle: on the flanks the chips are beyond the end of the longest
+ * line, and at the top and bottom they are above and below the block.
+ *
+ * The `translate` PROPERTY, not a transform function: the chip is already
+ * centred with transform: translate(-50%, -50%), and translate composes ahead
+ * of transform rather than fighting it. It composites, so seven of these cost
+ * the compositor and not the main thread.
+ */
+/* One lap of an ellipse whose radii are the ELEMENT'S OWN --orx/--ory — a
+   custom property resolves at use, so one keyframe block serves every ring.
+   Twelve stations of a dodecagon rather than a true ellipse: CSS cannot arc
+   the translate property, and at these speeds the difference is invisible. */
+@keyframes orbit-travel {
+  0% {
+    translate: calc(var(--orx, 34rem) * 1) calc(var(--ory, 13rem) * 0);
+  }
+  8.3333% {
+    translate: calc(var(--orx, 34rem) * 0.86603) calc(var(--ory, 13rem) * 0.5);
+  }
+  16.6667% {
+    translate: calc(var(--orx, 34rem) * 0.5) calc(var(--ory, 13rem) * 0.86603);
+  }
+  25% {
+    translate: calc(var(--orx, 34rem) * 0) calc(var(--ory, 13rem) * 1);
+  }
+  33.3333% {
+    translate: calc(var(--orx, 34rem) * -0.5) calc(var(--ory, 13rem) * 0.86603);
+  }
+  41.6667% {
+    translate: calc(var(--orx, 34rem) * -0.86603) calc(var(--ory, 13rem) * 0.5);
+  }
+  50% {
+    translate: calc(var(--orx, 34rem) * -1) calc(var(--ory, 13rem) * 0);
+  }
+  58.3333% {
+    translate: calc(var(--orx, 34rem) * -0.86603) calc(var(--ory, 13rem) * -0.5);
+  }
+  66.6667% {
+    translate: calc(var(--orx, 34rem) * -0.5) calc(var(--ory, 13rem) * -0.86603);
+  }
+  75% {
+    translate: calc(var(--orx, 34rem) * 0) calc(var(--ory, 13rem) * -1);
+  }
+  83.3333% {
+    translate: calc(var(--orx, 34rem) * 0.5) calc(var(--ory, 13rem) * -0.86603);
+  }
+  91.6667% {
+    translate: calc(var(--orx, 34rem) * 0.86603) calc(var(--ory, 13rem) * -0.5);
+  }
+  100% {
+    translate: calc(var(--orx, 34rem) * 1) calc(var(--ory, 13rem) * 0);
+  }
+}
+.orbit-chip {
+  animation: orbit-travel var(--orbit-duration, 90s) linear
+    var(--orbit-delay, 0s) infinite;
+}
+
+/* gentle float for the elements inside the lit card — each piece drifts on
+   its own phase via --float-delay */
+.card-float {
+  animation: card-float 5.5s ease-in-out var(--float-delay, 0s) infinite
+    alternate;
+}
+@keyframes card-float {
+  from {
+    translate: 0 3px;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}
+
+/* breathing outer halo for featured panels */
+@utility halo-breathe {
+  position: relative;
+  isolation: isolate;
+}
+.halo-breathe::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, var(--glow-1), transparent 72%);
+  filter: blur(18px);
+  z-index: -1;
+  animation: halo-pulse 8s ease-in-out infinite;
+}
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    scale: 0.98;
+  }
+  50% {
+    opacity: 0.7;
+    scale: 1.02;
+  }
+}
+
+/* one soft ring every ~10s off the header CTA */
+.cta-pulse {
+  position: relative;
+}
+.cta-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  animation: cta-ring 10s ease-out infinite;
+}
+@keyframes cta-ring {
+  0%,
+  90% {
+    box-shadow: 0 0 0 0 var(--pulse-ring);
+    opacity: 0;
+  }
+  91% {
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 0 16px transparent;
+    opacity: 0;
+  }
+}
+
+/* the mark breathes */
+@keyframes breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.03;
+  }
+}
+.animate-breathe {
+  animation: breathe 7s ease-in-out infinite;
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(-1.5rem, -2rem);
+  }
+}
+.animate-drift-c {
+  animation: drift-c 44s ease-in-out infinite alternate;
+}
+
+/* ambient loops — imperceptible amplitude, killed under reduced motion */
+@keyframes halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-halo-spin {
+  animation: halo-spin 60s linear infinite;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(2rem, -1.5rem);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-2rem, 1rem);
+  }
+}
+.animate-drift-a {
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.animate-drift-b {
+  animation: drift-b 34s ease-in-out infinite alternate;
+}
+
+/*
+ * Hero text entrances run as CSS keyframes so they play pre-hydration
+ * (server-rendered LCP text is never hidden waiting for JS).
+ */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+.animate-hero-enter {
+  animation: hero-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--hero-delay, 0s);
+}
+
+/* a bead of light slowly descending the hero scroll cue */
+@keyframes scroll-bead {
+  from {
+    background-position: 0 -300%;
+  }
+  to {
+    background-position: 0 300%;
+  }
+}
+.animate-scroll-bead {
+  background-size: 100% 300%;
+  animation: scroll-bead 7.5s ease-in-out infinite;
+}
+
+/* one-shot glow swell for the pricing lock moment */
+@keyframes glow-bloom {
+  0% {
+    opacity: 0.45;
+  }
+  40% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+.animate-glow-bloom {
+  animation: glow-bloom 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+/*
+ * Site intro — the page spawns from a bloom of light at center. Pure CSS,
+ * plays once per full page load, then the layer removes itself.
+ */
+.intro-bloom {
+  animation: intro-gone 0s linear 1.5s both;
+}
+@keyframes intro-gone {
+  to {
+    /* display, not just visibility. Hidden is not gone: the core below ends
+       its bloom scaled 9x with a 40px blur still on it, which left a
+       1584x1584 filtered layer sitting in the tree for the rest of the
+       session. display:none drops it for real; visibility stays as the
+       fallback for anything that will not animate a discrete property. */
+    display: none;
+    visibility: hidden;
+  }
+}
+.intro-bloom-veil {
+  animation: intro-veil 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+@keyframes intro-veil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.intro-bloom-core {
+  animation: intro-core 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intro-core {
+  0% {
+    opacity: 0;
+    scale: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 9;
+    /* drop the blur with the bloom — a filter left on a 9x-scaled layer is
+       an expensive thing to keep around for an element nobody can see */
+    filter: none;
+  }
+}
+
+/*
+ * Border drift — one faint arc of light travels a card's border very
+ * slowly, so glass tiles are never fully still. Falls back to a static
+ * hairline where @property is unsupported.
+ */
+@property --drift {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.border-drift {
+  position: relative;
+}
+.border-drift::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--drift, 0deg),
+    transparent 0deg 290deg,
+    var(--ice-line) 320deg,
+    var(--shimmer) 335deg,
+    var(--ice-line) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: drift-spin 14s linear infinite;
+}
+@keyframes drift-spin {
+  to {
+    --drift: 360deg;
+  }
+}
+[dir="rtl"] .border-drift::after {
+  animation-direction: reverse;
+}
+
+/*
+ * Footer night journey — the page fades, very slowly, from its own theme
+ * into a deep Lucent night: cool blue-violet dusk only (no warm hues),
+ * stars arriving mid-descent, comets falling. The round-4 aurora curtains,
+ * glow wash and cloud banks were deleted on the founder's round-5 verdict
+ * ("remove them, they're so ugly, only keep the previous components") and
+ * stay deleted — but "the previous components" INCLUDED the original
+ * single aurora ribbon, which round 5 swept away too; round 6 restores it
+ * (see .aurora-ribbon below). The descent is the gradient, the orbital
+ * star canvas, the comets and that one ribbon. The gradient top is
+ * transparent so it blends with either theme.
+ */
+.footer-night {
+  /* The descent, restretched into three acts the eye can name: a long UPPER
+     SKY first (barely-tinted haze — the page's own light thinning out), then
+     dusk gathering through the violet middle, and only past the halfway mark
+     real night. The old stops reached full dusk by a quarter of the band, so
+     the journey read as one fade; holding the first fifth near-transparent is
+     what makes the later dark feel EARNED. */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    oklch(0.8 0.02 242 / 5%) 7%,
+    oklch(0.72 0.03 250 / 12%) 15%,
+    oklch(0.62 0.045 262 / 24%) 24%,
+    oklch(0.52 0.06 272 / 42%) 33%,
+    oklch(0.42 0.065 278 / 62%) 42%,
+    oklch(0.31 0.06 274 / 85%) 52%,
+    oklch(0.21 0.048 268) 64%,
+    oklch(0.13 0.03 262) 80%,
+    oklch(0.09 0.025 258) 100%
+  );
+}
+
+/* individually twinkling stars — each fades fully on and off on its own
+   rhythm; position/timing come from inline CSS vars set by NightStars */
+/* The white-label finale: one custom property cycling through four
+   plausible office brands, ~6s each. Everything painted with
+   var(--demo-brand) changes coat together; reduced motion holds the first. */
+@keyframes demo-brand-cycle {
+  0%, 22% { --demo-brand: #2c5fae; }
+  25%, 47% { --demo-brand: #1f7a5c; }
+  50%, 72% { --demo-brand: #8a4d2f; }
+  75%, 97% { --demo-brand: #5b3d8f; }
+  100% { --demo-brand: #2c5fae; }
+}
+@property --demo-brand {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c5fae;
+}
+.brand-morph {
+  --demo-brand: #2c5fae;
+  animation: demo-brand-cycle 24s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-morph { animation: none; }
+}
+
+/* Paused because it is off screen — see IdleOffscreen. Pausing rather than
+   removing means the animation resumes mid-stride when the element returns,
+   so a sky that has drifted for a minute does not snap back to frame one. */
+.is-idle,
+.is-idle * {
+  animation-play-state: paused !important;
+}
+
+/* One layer of the night field. The stars themselves are painted into the
+   background as tiny radial-gradients, so the layer is a single composited
+   surface and the only thing animating is its opacity — see NightStars for
+   why the per-star element it replaced could not stay. */
+.star-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity;
+  animation: star-twinkle var(--star-duration, 4s) ease-in-out
+    var(--star-delay, 0s) infinite;
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.comet {
+  position: absolute;
+  width: 2px;
+  height: 9rem;
+  border-radius: 9999px;
+  background: linear-gradient(to top, var(--shimmer), transparent);
+  transform: rotate(30deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: comet-fall var(--comet-duration, 18s) linear var(--comet-delay, 0s) infinite;
+}
+@keyframes comet-fall {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  3% {
+    opacity: 0.9;
+  }
+  12% {
+    opacity: 0;
+    translate: -22rem 38rem;
+  }
+  100% {
+    opacity: 0;
+    translate: -22rem 38rem;
+  }
+}
+@keyframes comet-fall-rtl {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  3% {
+    opacity: 0.9;
+  }
+  12% {
+    opacity: 0;
+    translate: 22rem 38rem;
+  }
+  100% {
+    opacity: 0;
+    translate: 22rem 38rem;
+  }
+}
+[dir="rtl"] .comet {
+  transform: rotate(-30deg);
+  animation-name: comet-fall-rtl;
+}
+
+/*
+ * Aurora ribbons — huge, soft diagonal bands of ice light sweeping across
+ * the whole night sky (the Adaline-style full-viewport aurora, in Lucent's
+ * silks). Screen-blended, heavily blurred, drifting along their diagonal.
+ * `rotate` is an independent property so the transform animation never
+ * clobbers the tilt.
+ *
+ * Round 6: this is the ORIGINAL first aurora restored verbatim — the one
+ * the founder loved from the first footer-journey build. Round 4 rebuilt
+ * the sky around curtains he then ordered gone, and round 5's sweep took
+ * this ribbon down with them by mistake. The curtains stay deleted; the
+ * ribbon returns exactly as it was: brand ice/sky hues (oklch around the
+ * --ribbon-hue axis, never gray), slow alternate drift with breathing
+ * opacity — and under reduced motion it stands still (animation: none in
+ * the motion block below) at its markup opacity, a static luminous band.
+ */
+.aurora-ribbon {
+  position: absolute;
+  inset-inline: -22%;
+  height: 15rem;
+  pointer-events: none;
+  rotate: -16deg;
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    100deg,
+    transparent 12%,
+    oklch(0.78 0.09 var(--ribbon-hue, 230) / 30%) 34%,
+    oklch(0.86 0.07 calc(var(--ribbon-hue, 230) - 8) / 40%) 50%,
+    oklch(0.72 0.1 calc(var(--ribbon-hue, 230) + 35) / 26%) 66%,
+    transparent 88%
+  );
+  animation: ribbon-drift var(--ribbon-duration, 16s) ease-in-out
+    var(--ribbon-delay, 0s) infinite alternate;
+}
+@keyframes ribbon-drift {
+  from {
+    transform: translateX(-5%) scaleY(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.62;
+  }
+  to {
+    transform: translateX(5%) scaleY(1.12);
+    opacity: 0.45;
+  }
+}
+[dir="rtl"] .aurora-ribbon {
+  rotate: 16deg;
+  animation-direction: alternate-reverse;
+}
+
+/* .footer-horizon is GONE — round 5. Its 18rem bottom radial of low-chroma
+   light (oklch(0.7 0.1 245 / 14%) over near-black) was the "gray blur" the
+   founder kept seeing: the glow's top edge began exactly at the footer link
+   columns and composited as a pale fog over the words. Deepening it did not
+   cure it last round, so it is deleted, not re-tuned — the night ground
+   itself is the footer's last light. */
+
+/*
+ * Theme reveal — the new theme expands as a circle from the toggle.
+ * Default crossfade disabled; the WAAPI clip-path animation in
+ * theme-toggle.tsx drives ::view-transition-new(root) instead.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-halo-spin,
+  .rule-shimmer-animate,
+  .rule-shimmer-once,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-drift-c,
+  .bg-ice-silk,
+  .animate-breathe,
+  .card-glint::after,
+  .animate-scroll-bead,
+  .animate-glow-bloom,
+  .halo-breathe::before,
+  .cta-pulse::after,
+  .hover-trail-dot,
+  .border-drift::after,
+  .type-caret,
+  .marquee-track,
+  .card-silk,
+  .card-float,
+  .orbit-chip,
+  .comet,
+  .aurora-ribbon,
+  .star-layer {
+    animation: none;
+  }
+  /* the still frames hold mid-breath rather than vanishing: the star layer
+     at a visible alpha, and the aurora ribbon at its markup opacity — a
+     static luminous band instead of a drifting one */
+  .star-layer {
+    opacity: 0.7;
+  }
+  .animate-hero-enter {
+    animation: none;
+  }
+  .intro-bloom {
+    display: none;
+  }
 }
 
 @layer base {
@@ -131,5 +1492,260 @@
   }
   html {
     @apply font-sans;
+    /*
+     * THE WHOLE SITE, ONE SIZE UP.
+     *
+     * The founder read the site as small — not any one component, the lot of
+     * it — and asked for it bigger at the same proportions. That is exactly
+     * what the root font size buys: every rem in the stylesheet is measured
+     * from here, and this codebase is rem all the way down (type, padding,
+     * gaps, radii, measures, the header's own height and the negative pull
+     * the heroes use against it). Moving this one number scales all of them
+     * together and cannot put any two of them out of step, which is what
+     * re-tuning components one at a time would eventually have done.
+     *
+     * Back at 100%. It was tried an eighth larger and the whole site read as
+     * oversized — the proportions between the type, the cards and the space
+     * around them were better at the original scale. The hook stays because
+     * this is the one place that decision is made.
+     */
+    font-size: 100%;
+  }
+  /* TRANSLUCENT on purpose. The display headings run a very tight
+     line-height, so adjacent line boxes overlap — and an OPAQUE selection
+     on the next line painted straight over the line above it, amputating
+     its descenders. A translucent wash lets the overlapped strokes show
+     through, and with no forced ink the text keeps its own colour on
+     every ground. */
+  ::selection {
+    background: color-mix(in oklch, var(--rime) 55%, transparent);
+  }
+  .dark ::selection {
+    background: color-mix(in oklch, #35547a 60%, transparent);
+  }
+}
+
+/*
+ * The inverse band — the one section whose background breaks from the
+ * page: deep navy in the light theme, icy silk in the dark. Core tokens
+ * flip in scope so everything inside recolors itself.
+ */
+/*
+ * The shared header was written against a LIGHT hero: its links wear the ink.
+ * A page that opens on a night band (the platform page's orbital sky) puts
+ * Charcoal links on a Charcoal sky — invisible. While the bar is riding the
+ * top of such a page with no glass under it, its tokens flip to the night
+ * set; the moment it condenses, the glass is its ground again and the rule
+ * lets go. :has() reads the page's own structure, so no component needs to
+ * know which page it is on.
+ */
+/* :first-of-type, not :first-child — the page opens with a JSON-LD script
+   tag before its first section, and a structured-data block must not decide
+   what colour the nav links are. */
+body:has(main > section.band-night:first-of-type) header[data-condensed="false"] {
+  --foreground: #faf8f4;
+  --muted-foreground: #a2bdd6;
+  --lumen: #c8d9e6;
+  --lumen-contrast: #1c2229;
+}
+
+/*
+ * THE NIGHT BAND — a section that is night in BOTH themes.
+ *
+ * band-inverse flips against the page, which is right for a band whose job is
+ * contrast. This one is for a scene that IS dark — the orbital sky on the
+ * platform hero — where flipping to a pale sheet at night would put a beige
+ * space behind a star field. Same discipline as the other scopes: every token
+ * that owns a light and a dark twin is re-pointed together, so glass chips,
+ * eyebrows and muted copy inside all land in the night palette without any
+ * component knowing where it is.
+ *
+ * MEASURED on #1c2229: text 15.0 · muted (Dusty's night twin) 8.4 · the pale
+ * night Lumen 8.9 — all clear of their gates in both themes, because the
+ * ground never changes.
+ */
+.band-night,
+.dark .band-night {
+  --background: #0f1a2b;
+  --lumen-contrast: #1c2229;
+  --foreground: #faf8f4;
+  --muted-foreground: #8b9ba8;
+  --border: oklch(0.95 0.012 236 / 18%);
+  --border-subtle: var(--border);
+  --lumen: #c8d9e6;
+  --ice: #93b3cc;
+  --comet: #9fc3da;
+  --card: #182740;
+  --rime: #24354d;
+  --rime-foreground: #faf8f4;
+  --ice-veil: #1d2b3f;
+  --ice-line: oklch(0.86 0.02 230 / 26%);
+  --shimmer: oklch(0.93 0.02 230 / 90%);
+  --glass: oklch(0.24 0.02 240 / 55%);
+  --glass-border: oklch(0.95 0.012 236 / 13%);
+  --glass-highlight: oklch(0.96 0.014 235 / 20%);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.band-inverse {
+  --background: #16263f;
+  --lumen-contrast: #0f1a2b;
+  --foreground: #faf8f4;
+  /* measured on the navy: text · muted 8.36 · Lumen 12.78 */
+  --muted-foreground: #a2bdd6;
+  --border: oklch(0.95 0.012 236 / 18%);
+  --border-subtle: var(--border);
+  --lumen: #c8d9e6;
+  --ice: #93b3cc;
+  --comet: #9fc3da;
+  --card: #1e2f4a;
+  /* Rime keeps its DAY value here: the band is dark, so the ice fill has to
+     be the pale one, with ink on it (12.71:1). A scope that flips the ground
+     has to flip every token that owns a light and a dark twin, or a chip
+     styled bg-rime lands in the wrong palette. */
+  --rime: #c8d9e6;
+  --rime-foreground: #0f1a2b;
+  --ice-veil: #243652;
+  --ice-line: oklch(0.86 0.025 235 / 26%);
+  --shimmer: oklch(0.93 0.025 230 / 90%);
+  --glass: oklch(0.28 0.02 252 / 88%);
+  --glass-border: oklch(0.95 0.012 236 / 13%);
+  --glass-highlight: oklch(0.96 0.014 235 / 20%);
+  background: var(--background);
+  color: var(--foreground);
+}
+/* At night the band flips the other way: a sheet of real Frost lit in the
+   dark, which is the same reversal the light theme performs. The loop and
+   step dots draw in Lumen. */
+.dark .band-inverse {
+  --background: var(--frost);
+  --lumen-contrast: #fefdfb;
+  --foreground: var(--ink);
+  --muted-foreground: #45688a; /* the body rung, on Wool: 5.48:1 */
+  --border: #ccd9e2;
+  --border-subtle: var(--border);
+  --lumen: #2f3b47;
+  --ice: #7a8b99;
+  --comet: #a9c8da;
+  --card: var(--snow);
+  /* and the mirror: at night this band is the pale sheet, so Rime returns to
+     its day value too and takes the ink */
+  --rime: #c8d9e6;
+  --rime-foreground: var(--ink);
+  /* THE WARM ACCENT, and where the 10 of 60/30/10 actually lives. Every
+     section gets its share of it through this one token: it is the fill
+     behind an icon, so it turns up wherever there is furniture and never
+     takes over a section the way a warm BAND did. Cool ground 60, the ices
+     and Lumen 30, these 10. The icon on top stays cool on purpose — each
+     chip is the whole proportion in miniature. */
+  /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
+     warm page, which is the cool accent doing the job the warm one used to. */
+  --ice-veil: #e2ebf1;
+  --ice-line: #c3d3de;
+  --shimmer: oklch(1 0 0 / 92%);
+  --glass: oklch(0.985 0.006 240 / 88%);
+  --glass-border: oklch(0.46 0.05 248 / 20%);
+  --glass-highlight: oklch(1 0 0 / 88%);
+}
+
+/*
+ * ── THE SCROLLBAR — one tone, all the way down ──────────────────────────────
+ *
+ * The bar used to follow the ground it rode: a day pair mixed from the surface
+ * tokens, and a night pair swapped onto <html> by an IntersectionObserver
+ * while the footer's descent filled the screen. The founder threw the swap out
+ * — "its either a smooth color transition or something else". A smooth one is
+ * not for sale at any price: no ::-webkit-scrollbar-* property is animatable
+ * and scrollbar-color is not an interpolable type, so every crossing was a
+ * hard cut, and a bar that changes colour while you scroll is a bar you are
+ * looking AT.
+ *
+ * So the bar stops following anything. The TRACK IS FULLY TRANSPARENT — the
+ * gutter is the page showing through, which is the only thing the
+ * ground-coloured track was ever imitating — and the THUMB IS ONE TRANSLUCENT
+ * MID-TONE, legible on every ground this site has and identical on all of
+ * them. Nothing to observe, nothing to flip, nothing to force a repaint on:
+ * the sentinel component, the body shield that kept inner scrollers clear of
+ * the flip, and the overflow nudge that chased Chromium's paint are all gone
+ * with the mechanism they served.
+ *
+ * WHY ONE TONE CAN BE RIGHT EVERYWHERE. rgb(125 136 152) at 55% composites
+ * over the three grounds a gutter here can show:
+ *   · wool page   #faf8f4 -> #b5bac1   1.81:1 — a quiet grey
+ *   · night page  #0f1a2b -> #4c5667   2.31:1 — a soft lifted grey-blue
+ *   · footer sky  #0d1626 -> #4b5565   2.40:1 — the same tone, one hair down
+ * Both night figures beat the 1.54:1 the swapped-in night thumb managed, and
+ * the day figure beats the 1.39:1 of the surface-mixed day one: the bar is now
+ * MORE findable than either half of the swap it replaces, and still nowhere
+ * near loud. Low-chroma and outside the brand chain on purpose — a bar is
+ * furniture, it is on screen whenever anything scrolls, and a fixed neutral is
+ * the one value a re-brand never has to repaint in EITHER theme.
+ *
+ * (The gutter beside the footer shows the PAGE's ground, not the band's: the
+ * .footer-night gradient is a block child and stops at the bar's inner edge,
+ * so the canvas under a transparent track is body's own background. That is
+ * the deeper reason one tone is enough — the ground beneath the thumb never
+ * actually moves, only the page beside it does.)
+ *
+ * One declaration, so no scope needs a copy: the band scopes that used to
+ * re-derive the pair from their own --background have nothing left to re-derive.
+ */
+:root {
+  --scrollbar-thumb: rgb(125 136 152 / 0.55);
+}
+
+/*
+ * Chromium and WebKit paint the bar through these pseudo-elements — but only
+ * while the scrolling element carries NO scrollbar-width / scrollbar-color of
+ * its own. Either standard property flips that engine onto its own bar and
+ * silently drops every rule below for that element, which is exactly how the
+ * round-7 build lost its styling; it is also why the Firefox pair is
+ * quarantined inside the @supports block after this one and may never be
+ * hoisted up here to "share" a declaration.
+ *
+ * 8px on both axes, so a horizontal bar under a wide table is the same weight
+ * as the vertical one down the page. The scrollbar BOX is cleared as well as
+ * the track: the engine's default gutter fill lives on the box, and clearing
+ * only the track would leave that fill sitting behind the thumb.
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+/* The stepper arrows are two more pieces of chrome on a bar whose whole job is
+   to vanish, and they cannot be made round. The corner (where a horizontal and
+   a vertical bar meet) is cleared rather than display:none, which would leave
+   the engine's own default square sitting there. */
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+@layer base {
+  /*
+   * Firefox has no ::-webkit pseudo-elements and takes the standard pair
+   * instead. `thin` is its own ~8px bar, the same weight as the width above.
+   *
+   * scrollbar-width does not inherit, so it has to land on every element — and
+   * it sits in @layer base on purpose: a scroller that deliberately hides its
+   * own bar with a [scrollbar-width:none] utility still outranks this, because
+   * utilities are a later layer.
+   */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
   }
 }

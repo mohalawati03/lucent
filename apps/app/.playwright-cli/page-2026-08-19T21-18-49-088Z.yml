@@ -1,0 +1,251 @@
+- generic [active] [ref=f115e1]:
+  - generic [ref=f115e2]:
+    - link "Skip to content" [ref=f115e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f115e4]:
+      - complementary "Workspace navigation" [ref=f115e6]:
+        - link "Al Manara Property Management" [ref=f115e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f115e9]:
+            - generic [ref=f115e10]: A
+            - generic [ref=f115e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f115e12]:
+          - generic [ref=f115e13]:
+            - list [ref=f115e14]:
+              - listitem [ref=f115e15]:
+                - link "Overview" [ref=f115e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f115e24]:
+              - listitem [ref=f115e25]:
+                - link "Buildings" [ref=f115e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f115e33]:
+                - link "Units" [ref=f115e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f115e40]:
+                - link "Utilities" [ref=f115e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f115e46]:
+                - link "Maintenance" [ref=f115e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f115e52]:
+              - listitem [ref=f115e53]:
+                - link "Owners" [ref=f115e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f115e59]:
+                - link "Tenants" [ref=f115e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f115e68]:
+                - link "Contracts" [ref=f115e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f115e75]:
+              - listitem [ref=f115e76]:
+                - link "Payments" [ref=f115e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f115e83]:
+                - link "Cheques" [ref=f115e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f115e89]:
+                - link "Expenses" [ref=f115e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f115e96]:
+              - listitem [ref=f115e97]:
+                - link "Reports" [ref=f115e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f115e103]:
+                - link "Import and export" [ref=f115e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f115e110]:
+                - link "Settings" [ref=f115e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f115e117]:
+          - button "Show section names" [ref=f115e118] [cursor=pointer]
+          - button "Sign out" [ref=f115e123] [cursor=pointer]
+          - button "Account" [ref=f115e128] [cursor=pointer]:
+            - generic [ref=f115e129]: NA
+      - generic [ref=f115e132]:
+        - banner [ref=f115e133]:
+          - generic [ref=f115e135]:
+            - paragraph [ref=f115e136]: Tenants
+            - paragraph [ref=f115e137]: Al Manara Property Management
+          - generic [ref=f115e138]:
+            - 'button "Scope: All properties" [ref=f115e140] [cursor=pointer]':
+              - generic [ref=f115e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f115e148] [cursor=pointer]:
+              - generic [ref=f115e149]: Search by name, phone, or number
+            - button "Create new" [ref=f115e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f115e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f115e162] [cursor=pointer]
+        - main [ref=f115e170]:
+          - generic [ref=f115e172]:
+            - generic [ref=f115e174]:
+              - generic [ref=f115e175]:
+                - heading "Tenants" [level=1] [ref=f115e176]
+                - paragraph [ref=f115e177]: Everyone renting a unit your office manages.
+              - generic [ref=f115e178]:
+                - button "Export to Excel" [ref=f115e179] [cursor=pointer]
+                - link "Add tenant" [ref=f115e180] [cursor=pointer]:
+                  - /url: /tenants/new
+            - region "Filters" [ref=f115e181]:
+              - generic [ref=f115e182]:
+                - combobox "Building" [ref=f115e183] [cursor=pointer]
+                - combobox [ref=f115e186] [cursor=pointer]
+                - combobox "Contract" [ref=f115e187] [cursor=pointer]
+                - combobox [ref=f115e190] [cursor=pointer]
+                - group "View" [ref=f115e192]:
+                  - button "Table" [pressed] [ref=f115e193] [cursor=pointer]
+                  - button "Cards" [ref=f115e195] [cursor=pointer]
+              - generic [ref=f115e197]:
+                - generic [ref=f115e198]:
+                  - generic [ref=f115e199]:
+                    - generic [ref=f115e200]: Contract
+                    - generic [ref=f115e201]: Expiring
+                  - button "Clear Contract" [ref=f115e202] [cursor=pointer]
+                - button "Clear all" [ref=f115e206] [cursor=pointer]
+                - paragraph [ref=f115e210]: Showing 10 of 10
+            - region "Tenants" [ref=f115e214]:
+              - table [ref=f115e215]:
+                - rowgroup [ref=f115e224]:
+                  - row [ref=f115e225]:
+                    - columnheader [ref=f115e226]:
+                      - button "Name Sort descending" [ref=f115e227] [cursor=pointer]:
+                        - text: Name
+                        - generic [ref=f115e230]: Sort descending
+                    - columnheader "Tenancy" [ref=f115e231]
+                    - columnheader "Unit" [ref=f115e232]
+                    - columnheader "Building" [ref=f115e233]
+                    - columnheader "Phone" [ref=f115e234]
+                    - columnheader "Nationality" [ref=f115e235]
+                    - columnheader "Row actions" [ref=f115e236]
+                - rowgroup [ref=f115e238]:
+                  - row [ref=f115e239]:
+                    - cell [ref=f115e240]:
+                      - link "Abdul Rahman Rahman" [ref=f115e241] [cursor=pointer]:
+                        - /url: /tenants/c3270ad4-5691-5a6a-b8e1-5ef04de7d1a5
+                    - cell [ref=f115e242]
+                    - cell "504" [ref=f115e244]
+                    - cell "Mawaleh Residences" [ref=f115e245]
+                    - cell "+968 7603 7357" [ref=f115e246]
+                    - cell "Bangladeshi" [ref=f115e247]
+                    - cell [ref=f115e248]:
+                      - button "Actions for Abdul Rahman Rahman" [ref=f115e250] [cursor=pointer]
+                  - row [ref=f115e251]:
+                    - cell [ref=f115e252]:
+                      - link "Angelo Cruz" [ref=f115e253] [cursor=pointer]:
+                        - /url: /tenants/c0ad558f-da77-551c-a252-038be9794a2f
+                    - cell [ref=f115e254]
+                    - cell "301" [ref=f115e256]
+                    - cell "Mawaleh Residences" [ref=f115e257]
+                    - cell "+968 7808 1504" [ref=f115e258]
+                    - cell "Filipino" [ref=f115e259]
+                    - cell [ref=f115e260]:
+                      - button "Actions for Angelo Cruz" [ref=f115e262] [cursor=pointer]
+                  - row [ref=f115e263]:
+                    - cell [ref=f115e264]:
+                      - link "Anil Varghese" [ref=f115e265] [cursor=pointer]:
+                        - /url: /tenants/a81a644c-85f7-5fa7-8ee1-591fae811ee5
+                    - cell [ref=f115e266]
+                    - cell "501" [ref=f115e268]
+                    - cell "Bait Al Zahra" [ref=f115e269]
+                    - cell "+968 7832 5564" [ref=f115e270]
+                    - cell "Indian" [ref=f115e271]
+                    - cell [ref=f115e272]:
+                      - button "Actions for Anil Varghese" [ref=f115e274] [cursor=pointer]
+                  - row [ref=f115e275]:
+                    - cell [ref=f115e276]:
+                      - link "Arun Kumar" [ref=f115e277] [cursor=pointer]:
+                        - /url: /tenants/19ac1742-be1f-5ee1-9771-63a2f1180384
+                    - cell [ref=f115e278]
+                    - cell "102" [ref=f115e280]
+                    - cell "Al Ghubra Heights" [ref=f115e281]
+                    - cell "+968 7661 3775" [ref=f115e282]
+                    - cell "Indian" [ref=f115e283]
+                    - cell [ref=f115e284]:
+                      - button "Actions for Arun Kumar" [ref=f115e286] [cursor=pointer]
+                  - row [ref=f115e287]:
+                    - cell [ref=f115e288]:
+                      - link "Fatma Al Nabhani" [ref=f115e289] [cursor=pointer]:
+                        - /url: /tenants/1898c0d4-b03c-5239-aeee-89d497544118
+                    - cell [ref=f115e290]
+                    - cell "301" [ref=f115e292]
+                    - cell "Qurum Gardens" [ref=f115e293]
+                    - cell "+968 7471 5537" [ref=f115e294]
+                    - cell "Omani" [ref=f115e295]
+                    - cell [ref=f115e296]:
+                      - button "Actions for Fatma Al Nabhani" [ref=f115e298] [cursor=pointer]
+                  - row [ref=f115e299]:
+                    - cell [ref=f115e300]:
+                      - link "Maria Reyes" [ref=f115e301] [cursor=pointer]:
+                        - /url: /tenants/e9b4c24d-36c5-5252-8a97-b0c9ef8957f0
+                    - cell [ref=f115e302]
+                    - cell "401" [ref=f115e304]
+                    - cell "Al Noor Tower" [ref=f115e305]
+                    - cell "+968 7310 8885" [ref=f115e306]
+                    - cell "Filipino" [ref=f115e307]
+                    - cell [ref=f115e308]:
+                      - button "Actions for Maria Reyes" [ref=f115e310] [cursor=pointer]
+                  - row [ref=f115e311]:
+                    - cell [ref=f115e312]:
+                      - link "Samer Al Khatib" [ref=f115e313] [cursor=pointer]:
+                        - /url: /tenants/7ba60b2c-7ff6-568c-9f05-e8aa631e03c0
+                    - cell [ref=f115e314]
+                    - cell "102" [ref=f115e316]
+                    - cell "Qurum Gardens" [ref=f115e317]
+                    - cell "+968 9730 1876" [ref=f115e318]
+                    - cell "Jordanian" [ref=f115e319]
+                    - cell [ref=f115e320]:
+                      - button "Actions for Samer Al Khatib" [ref=f115e322] [cursor=pointer]
+                  - row [ref=f115e323]:
+                    - cell [ref=f115e324]:
+                      - link "Sharifa Al Jabri" [ref=f115e325] [cursor=pointer]:
+                        - /url: /tenants/62242927-0704-50e6-a25e-ac60a68901fd
+                    - cell [ref=f115e326]
+                    - cell "101" [ref=f115e328]
+                    - cell "Qurum Gardens" [ref=f115e329]
+                    - cell "+968 9166 1728" [ref=f115e330]
+                    - cell "Omani" [ref=f115e331]
+                    - cell [ref=f115e332]:
+                      - button "Actions for Sharifa Al Jabri" [ref=f115e334] [cursor=pointer]
+                  - row [ref=f115e335]:
+                    - cell [ref=f115e336]:
+                      - link "Suresh Joseph" [ref=f115e337] [cursor=pointer]:
+                        - /url: /tenants/c2852aa7-9ee9-5397-bc97-f47e2d1f3576
+                    - cell [ref=f115e338]
+                    - cell "402" [ref=f115e340]
+                    - cell "Mawaleh Residences" [ref=f115e341]
+                    - cell "+968 9121 6803" [ref=f115e342]
+                    - cell "Indian" [ref=f115e343]
+                    - cell [ref=f115e344]:
+                      - button "Actions for Suresh Joseph" [ref=f115e346] [cursor=pointer]
+                  - row [ref=f115e347]:
+                    - cell [ref=f115e348]:
+                      - link "Yousuf Al Farsi" [ref=f115e349] [cursor=pointer]:
+                        - /url: /tenants/b7819ca3-daca-52b9-98a0-cb09b2d358f1
+                    - cell [ref=f115e350]
+                    - cell "502" [ref=f115e352]
+                    - cell "Al Noor Tower" [ref=f115e353]
+                    - cell "+968 7333 7842" [ref=f115e354]
+                    - cell "Omani" [ref=f115e355]
+                    - cell [ref=f115e356]:
+                      - button "Actions for Yousuf Al Farsi" [ref=f115e358] [cursor=pointer]
+            - navigation "Pagination" [ref=f115e360]:
+              - paragraph [ref=f115e361]: Showing 10 of 10
+              - generic [ref=f115e362]:
+                - group "Rows per page" [ref=f115e363]:
+                  - generic [ref=f115e365]:
+                    - link "50" [ref=f115e366] [cursor=pointer]:
+                      - /url: /tenants?status=expiring
+                    - link "100" [ref=f115e367] [cursor=pointer]:
+                      - /url: /tenants?status=expiring&limit=100
+                    - link "200" [ref=f115e368] [cursor=pointer]:
+                      - /url: /tenants?status=expiring&limit=200
+                - generic [ref=f115e369]:
+                  - button "Previous" [disabled] [ref=f115e370]
+                  - button "Next" [disabled] [ref=f115e373]
+        - contentinfo [ref=f115e376]:
+          - link "Powered by Lucent" [ref=f115e377] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f115e383] [cursor=pointer]
+  - alert [ref=f115e387]

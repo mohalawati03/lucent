@@ -1,0 +1,915 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e2]:
+    - link "تخطي إلى المحتوى" [ref=f8e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f8e4]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f8e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e6]:
+          - generic [ref=f8e7]: ش
+          - generic [ref=f8e8]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f8e9]:
+        - generic [ref=f8e10]:
+          - heading "الأنظمة" [level=2] [ref=f8e11]
+          - list [ref=f8e12]:
+            - listitem [ref=f8e13]:
+              - link "العقارات" [ref=f8e14] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f8e15]:
+              - link "أنظمة أخرى" [ref=f8e16] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f8e20]:
+          - heading "العقارات" [level=2] [ref=f8e21]
+          - list [ref=f8e22]:
+            - listitem [ref=f8e23]:
+              - link "نظرة عامة" [ref=f8e24] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f8e25]:
+              - link "المباني" [ref=f8e26] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f8e27]:
+              - link "الوحدات" [ref=f8e28] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f8e29]:
+              - link "الملاك" [ref=f8e30] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f8e31]:
+              - link "المستأجرون" [ref=f8e32] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f8e33]:
+              - link "العقود" [ref=f8e34] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f8e35]:
+              - link "المدفوعات" [ref=f8e36] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f8e37]:
+              - link "الاستيراد والتصدير" [ref=f8e38] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f8e39]:
+              - link "الاعدادات" [ref=f8e40] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f8e41]:
+        - generic [ref=f8e42]:
+          - paragraph [ref=f8e43]: ناصر العامري
+          - paragraph [ref=f8e44]: مالك
+        - generic [ref=f8e45]:
+          - group "المظهر" [ref=f8e47]:
+            - button "فاتح" [ref=f8e48]
+            - button "داكن" [ref=f8e49]
+            - button "تلقائي" [pressed] [ref=f8e50]
+          - group "اللغة" [ref=f8e52]:
+            - button "English" [ref=f8e53]
+            - button "العربية" [pressed] [ref=f8e54]
+        - button "تسجيل الخروج" [ref=f8e56]
+    - generic [ref=f8e57]:
+      - banner [ref=f8e58]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f8e59]
+      - main [ref=f8e64]:
+        - generic [ref=f8e65]:
+          - generic [ref=f8e66]:
+            - generic [ref=f8e67]:
+              - heading "الشيكات" [level=1] [ref=f8e68]
+              - paragraph [ref=f8e69]: "كل شيك في مبانيك: من قيد الانتظار الى التحصيل، أو عبر الارتجاع واستبداله."
+            - group "طرق عرض الشيكات" [ref=f8e71]:
+              - link "قائمة" [ref=f8e72] [cursor=pointer]:
+                - /url: /property/cheques
+              - link "تقويم" [ref=f8e74] [cursor=pointer]:
+                - /url: /property/cheques/calendar
+          - generic [ref=f8e77]:
+            - generic [ref=f8e78]:
+              - generic [ref=f8e79]: يحتاج انتباهًا
+              - link "13 متأخرًا" [ref=f8e80] [cursor=pointer]:
+                - /url: /property/cheques?due=overdue
+              - link "3 تستحق غدًا" [ref=f8e85] [cursor=pointer]:
+                - /url: /property/cheques?due=tomorrow
+              - link "9 خلال 7 أيام" [ref=f8e89] [cursor=pointer]:
+                - /url: /property/cheques?due=week
+            - paragraph [ref=f8e95]: هذه التنبيهات عرض حي لما هو مستحق. تُرسل رسائل البريد والتنبيهات المجدولة في خطوة لاحقة.
+          - generic [ref=f8e96]:
+            - generic [ref=f8e97]:
+              - generic [ref=f8e98]:
+                - generic [ref=f8e99]: الحالة
+                - combobox "الحالة" [ref=f8e100]:
+                  - option "كل الحالات" [selected]
+                  - option "قيد الانتظار"
+                  - option "مودع"
+                  - option "مُحصَّل"
+                  - option "مرتجع"
+                  - option "مستبدل"
+                  - option "معاد"
+                  - option "ملغى"
+              - generic [ref=f8e101]:
+                - generic [ref=f8e102]: البنك
+                - combobox "البنك" [ref=f8e103]:
+                  - option "كل البنوك" [selected]
+                  - option "Ahli Bank"
+                  - option "Bank Dhofar"
+                  - option "Bank Muscat"
+                  - option "Bank Nizwa"
+                  - option "National Bank of Oman"
+                  - option "Oman Arab Bank"
+                  - option "Sohar International"
+              - generic [ref=f8e104]:
+                - generic [ref=f8e105]: المبنى
+                - combobox "المبنى" [ref=f8e106]:
+                  - option "كل المباني" [selected]
+                  - option "Wizard Verify Tower"
+                  - option "Wizard Verify Tower"
+                  - option "برج النور"
+                  - option "بلازا بوشر"
+                  - option "بيت الزهراء"
+                  - option "حدائق القرم"
+                  - option "مرتفعات الغبرة"
+                  - option "مساكن المعبيلة"
+              - generic [ref=f8e107]:
+                - generic [ref=f8e108]: المالك
+                - combobox "المالك" [ref=f8e109]:
+                  - option "كل الملاك" [selected]
+                  - option "حمد بن سعيد الكندي"
+                  - option "خالد بن سلطان الرواحي"
+                  - option "سالم بن خلفان الحبسي"
+                  - option "شركة الوافي للتجارة ش.م.م"
+                  - option "طلال بن ناصر السيابي"
+                  - option "عائشة بنت ناصر البلوشي"
+                  - option "فاطمة بنت سعيد الكندي"
+                  - option "منى بنت سعيد الكندي"
+                  - option "يوسف بن عبدالله الزدجالي"
+              - generic [ref=f8e110]:
+                - generic [ref=f8e111]: الاستحقاق من
+                - textbox "الاستحقاق من" [ref=f8e112]
+              - generic [ref=f8e113]:
+                - generic [ref=f8e114]: الاستحقاق الى
+                - textbox "الاستحقاق الى" [ref=f8e115]
+            - link "ترتيب حسب تاريخ الاستحقاق" [ref=f8e117] [cursor=pointer]:
+              - /url: /property/cheques?dir=desc
+          - table [ref=f8e119]:
+            - rowgroup [ref=f8e120]:
+              - row [ref=f8e121]:
+                - columnheader [ref=f8e122]:
+                  - checkbox "تحديد كل الشيكات في هذه الصفحة" [ref=f8e123] [cursor=pointer]
+                - columnheader "الرقم" [ref=f8e124]
+                - columnheader "الصورة" [ref=f8e125]
+                - columnheader "البنك" [ref=f8e127]
+                - columnheader "الوحدة" [ref=f8e128]
+                - columnheader "المستأجر" [ref=f8e129]
+                - columnheader "الاستحقاق" [ref=f8e130]
+                - columnheader "المبلغ" [ref=f8e131]
+                - columnheader "الحالة" [ref=f8e132]
+            - rowgroup [ref=f8e133]:
+              - row [ref=f8e134]:
+                - cell [ref=f8e135]:
+                  - checkbox "تحديد الشيك 175322" [ref=f8e136] [cursor=pointer]
+                - cell [ref=f8e137]:
+                  - link "175322" [ref=f8e138] [cursor=pointer]:
+                    - /url: /property/cheques/d272b18f-05ee-5eb1-8409-a2d96340a07e
+                - cell [ref=f8e139]
+                - cell "Bank Nizwa" [ref=f8e145]
+                - cell "301 · حدائق القرم" [ref=f8e146]:
+                  - text: "301"
+                  - generic [ref=f8e147]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e148]
+                - cell "29 أغسطس 2024" [ref=f8e149]
+                - cell "‏530.000 OMR" [ref=f8e150]
+                - cell [ref=f8e151]
+              - row [ref=f8e153]:
+                - cell [ref=f8e154]:
+                  - checkbox "تحديد الشيك 704095" [ref=f8e155] [cursor=pointer]
+                - cell [ref=f8e156]:
+                  - link "704095" [ref=f8e157] [cursor=pointer]:
+                    - /url: /property/cheques/dbe3c3b6-4205-529e-b418-2b895dde731a
+                - cell [ref=f8e158]
+                - cell "Oman Arab Bank" [ref=f8e164]
+                - cell "502 · برج النور" [ref=f8e165]:
+                  - text: "502"
+                  - generic [ref=f8e166]: · برج النور
+                - cell "يوسف الفارسي" [ref=f8e167]
+                - cell "16 سبتمبر 2024" [ref=f8e168]
+                - cell "‏1,650.000 OMR" [ref=f8e169]
+                - cell [ref=f8e170]
+              - row [ref=f8e172]:
+                - cell [ref=f8e173]:
+                  - checkbox "تحديد الشيك 377913" [ref=f8e174] [cursor=pointer]
+                - cell [ref=f8e175]:
+                  - link "377913" [ref=f8e176] [cursor=pointer]:
+                    - /url: /property/cheques/fb76345c-d1b6-5a43-bbe2-b096275cc69f
+                - cell [ref=f8e177]
+                - cell "National Bank of Oman" [ref=f8e183]
+                - cell "504 · مساكن المعبيلة" [ref=f8e184]:
+                  - text: "504"
+                  - generic [ref=f8e185]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e186]
+                - cell "17 سبتمبر 2024" [ref=f8e187]
+                - cell "‏165.000 OMR" [ref=f8e188]
+                - cell [ref=f8e189]
+              - row [ref=f8e191]:
+                - cell [ref=f8e192]:
+                  - checkbox "تحديد الشيك 175323" [ref=f8e193] [cursor=pointer]
+                - cell [ref=f8e194]:
+                  - link "175323" [ref=f8e195] [cursor=pointer]:
+                    - /url: /property/cheques/94558c88-8cf5-5758-a711-e934d9ee3e39
+                - cell [ref=f8e196]
+                - cell "Bank Nizwa" [ref=f8e202]
+                - cell "301 · حدائق القرم" [ref=f8e203]:
+                  - text: "301"
+                  - generic [ref=f8e204]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e205]
+                - cell "29 سبتمبر 2024" [ref=f8e206]
+                - cell "‏530.000 OMR" [ref=f8e207]
+                - cell [ref=f8e208]
+              - row [ref=f8e210]:
+                - cell [ref=f8e211]:
+                  - checkbox "تحديد الشيك 461671" [ref=f8e212] [cursor=pointer]
+                - cell [ref=f8e213]:
+                  - link "461671" [ref=f8e214] [cursor=pointer]:
+                    - /url: /property/cheques/b6bc5214-e476-5e23-b50d-7f05bbaab42b
+                - cell [ref=f8e215]
+                - cell "Oman Arab Bank" [ref=f8e221]
+                - cell "402 · مساكن المعبيلة" [ref=f8e222]:
+                  - text: "402"
+                  - generic [ref=f8e223]: · مساكن المعبيلة
+                - cell "سوريش جوزيف" [ref=f8e224]
+                - cell "30 سبتمبر 2024" [ref=f8e225]
+                - cell "‏2,820.000 OMR" [ref=f8e226]
+                - cell [ref=f8e227]
+              - row [ref=f8e229]:
+                - cell [ref=f8e230]:
+                  - checkbox "تحديد الشيك 377914" [ref=f8e231] [cursor=pointer]
+                - cell [ref=f8e232]:
+                  - link "377914" [ref=f8e233] [cursor=pointer]:
+                    - /url: /property/cheques/eb1860d5-4f6f-581f-9dd8-550063a32b3d
+                - cell [ref=f8e234]
+                - cell "National Bank of Oman" [ref=f8e240]
+                - cell "504 · مساكن المعبيلة" [ref=f8e241]:
+                  - text: "504"
+                  - generic [ref=f8e242]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e243]
+                - cell "17 أكتوبر 2024" [ref=f8e244]
+                - cell "‏165.000 OMR" [ref=f8e245]
+                - cell [ref=f8e246]
+              - row [ref=f8e248]:
+                - cell [ref=f8e249]:
+                  - checkbox "تحديد الشيك 175324" [ref=f8e250] [cursor=pointer]
+                - cell [ref=f8e251]:
+                  - link "175324" [ref=f8e252] [cursor=pointer]:
+                    - /url: /property/cheques/fe2b91a8-8d3d-5f9b-91b3-98eb2e769722
+                - cell [ref=f8e253]
+                - cell "Bank Nizwa" [ref=f8e259]
+                - cell "301 · حدائق القرم" [ref=f8e260]:
+                  - text: "301"
+                  - generic [ref=f8e261]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e262]
+                - cell "29 أكتوبر 2024" [ref=f8e263]
+                - cell "‏530.000 OMR" [ref=f8e264]
+                - cell [ref=f8e265]
+              - row [ref=f8e267]:
+                - cell [ref=f8e268]:
+                  - checkbox "تحديد الشيك 693093" [ref=f8e269] [cursor=pointer]
+                - cell [ref=f8e270]:
+                  - link "693093" [ref=f8e271] [cursor=pointer]:
+                    - /url: /property/cheques/7157ed68-69ae-5ab4-a121-aba1964db6db
+                - cell [ref=f8e272]
+                - cell "Bank Muscat" [ref=f8e278]
+                - cell "403 · حدائق القرم" [ref=f8e279]:
+                  - text: "403"
+                  - generic [ref=f8e280]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e281]
+                - cell "9 نوفمبر 2024" [ref=f8e282]
+                - cell "‏345.000 OMR" [ref=f8e283]
+                - cell [ref=f8e284]
+              - row [ref=f8e286]:
+                - cell [ref=f8e287]:
+                  - checkbox "تحديد الشيك 632780" [ref=f8e288] [cursor=pointer]
+                - cell [ref=f8e289]:
+                  - link "632780" [ref=f8e290] [cursor=pointer]:
+                    - /url: /property/cheques/f526219c-70df-5cb8-9164-ec706101423b
+                - cell [ref=f8e291]
+                - cell "Bank Muscat" [ref=f8e297]
+                - cell "403 · بلازا بوشر" [ref=f8e298]:
+                  - text: "403"
+                  - generic [ref=f8e299]: · بلازا بوشر
+                - cell "رنا النابلسي" [ref=f8e300]
+                - cell "11 نوفمبر 2024" [ref=f8e301]
+                - cell "‏825.000 OMR" [ref=f8e302]
+                - cell [ref=f8e303]
+              - row [ref=f8e305]:
+                - cell [ref=f8e306]:
+                  - checkbox "تحديد الشيك 377915" [ref=f8e307] [cursor=pointer]
+                - cell [ref=f8e308]:
+                  - link "377915" [ref=f8e309] [cursor=pointer]:
+                    - /url: /property/cheques/12f43def-e18e-5b2e-8dd9-1b65d590a114
+                - cell [ref=f8e310]
+                - cell "National Bank of Oman" [ref=f8e316]
+                - cell "504 · مساكن المعبيلة" [ref=f8e317]:
+                  - text: "504"
+                  - generic [ref=f8e318]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e319]
+                - cell "17 نوفمبر 2024" [ref=f8e320]
+                - cell "‏165.000 OMR" [ref=f8e321]
+                - cell [ref=f8e322]
+              - row [ref=f8e324]:
+                - cell [ref=f8e325]:
+                  - checkbox "تحديد الشيك 175325" [ref=f8e326] [cursor=pointer]
+                - cell [ref=f8e327]:
+                  - link "175325" [ref=f8e328] [cursor=pointer]:
+                    - /url: /property/cheques/b82ef527-c054-5779-8fe6-afadf8acd5e1
+                - cell [ref=f8e329]
+                - cell "Bank Nizwa" [ref=f8e335]
+                - cell "301 · حدائق القرم" [ref=f8e336]:
+                  - text: "301"
+                  - generic [ref=f8e337]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e338]
+                - cell "29 نوفمبر 2024" [ref=f8e339]
+                - cell "‏530.000 OMR" [ref=f8e340]
+                - cell [ref=f8e341]
+              - row [ref=f8e343]:
+                - cell [ref=f8e344]:
+                  - checkbox "تحديد الشيك 725641" [ref=f8e345] [cursor=pointer]
+                - cell [ref=f8e346]:
+                  - link "725641" [ref=f8e347] [cursor=pointer]:
+                    - /url: /property/cheques/68ee44c4-79d0-5414-b212-dc205580a77b
+                - cell [ref=f8e348]
+                - cell "Bank Nizwa" [ref=f8e354]
+                - cell "603 · بيت الزهراء" [ref=f8e355]:
+                  - text: "603"
+                  - generic [ref=f8e356]: · بيت الزهراء
+                - cell "أحمد كامل" [ref=f8e357]
+                - cell "1 ديسمبر 2024" [ref=f8e358]
+                - cell "‏900.000 OMR" [ref=f8e359]
+                - cell [ref=f8e360]
+              - row [ref=f8e362]:
+                - cell [ref=f8e363]:
+                  - checkbox "تحديد الشيك 740335" [ref=f8e364] [cursor=pointer]
+                - cell [ref=f8e365]:
+                  - link "740335" [ref=f8e366] [cursor=pointer]:
+                    - /url: /property/cheques/dd453dc8-6af5-570b-af16-87fbf5417c92
+                - cell [ref=f8e367]
+                - cell "National Bank of Oman" [ref=f8e373]
+                - cell "403 · بيت الزهراء" [ref=f8e374]:
+                  - text: "403"
+                  - generic [ref=f8e375]: · بيت الزهراء
+                - cell "عبدالله الوهيبي" [ref=f8e376]
+                - cell "1 ديسمبر 2024" [ref=f8e377]
+                - cell "‏990.000 OMR" [ref=f8e378]
+                - cell [ref=f8e379]
+              - row [ref=f8e381]:
+                - cell [ref=f8e382]:
+                  - checkbox "تحديد الشيك 693094" [ref=f8e383] [cursor=pointer]
+                - cell [ref=f8e384]:
+                  - link "693094" [ref=f8e385] [cursor=pointer]:
+                    - /url: /property/cheques/07594b75-c40c-524d-a565-a82569c9c98a
+                - cell [ref=f8e386]
+                - cell "Bank Muscat" [ref=f8e392]
+                - cell "403 · حدائق القرم" [ref=f8e393]:
+                  - text: "403"
+                  - generic [ref=f8e394]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e395]
+                - cell "9 ديسمبر 2024" [ref=f8e396]
+                - cell "‏345.000 OMR" [ref=f8e397]
+                - cell [ref=f8e398]
+              - row [ref=f8e400]:
+                - cell [ref=f8e401]:
+                  - checkbox "تحديد الشيك 377916" [ref=f8e402] [cursor=pointer]
+                - cell [ref=f8e403]:
+                  - link "377916" [ref=f8e404] [cursor=pointer]:
+                    - /url: /property/cheques/6f95e54e-eb2d-54ae-8243-9b3a4b6d666b
+                - cell [ref=f8e405]
+                - cell "National Bank of Oman" [ref=f8e411]
+                - cell "504 · مساكن المعبيلة" [ref=f8e412]:
+                  - text: "504"
+                  - generic [ref=f8e413]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e414]
+                - cell "17 ديسمبر 2024" [ref=f8e415]
+                - cell "‏165.000 OMR" [ref=f8e416]
+                - cell [ref=f8e417]
+              - row [ref=f8e419]:
+                - cell [ref=f8e420]:
+                  - checkbox "تحديد الشيك 238734" [ref=f8e421] [cursor=pointer]
+                - cell [ref=f8e422]:
+                  - link "238734" [ref=f8e423] [cursor=pointer]:
+                    - /url: /property/cheques/3137caa2-c60d-5d6d-b29a-778cf3dede0e
+                - cell [ref=f8e424]
+                - cell "National Bank of Oman" [ref=f8e430]
+                - cell "103 · برج النور" [ref=f8e431]:
+                  - text: "103"
+                  - generic [ref=f8e432]: · برج النور
+                - cell "محمد المعمري" [ref=f8e433]
+                - cell "18 ديسمبر 2024" [ref=f8e434]
+                - cell "‏205.000 OMR" [ref=f8e435]
+                - cell [ref=f8e436]
+              - row [ref=f8e438]:
+                - cell [ref=f8e439]:
+                  - checkbox "تحديد الشيك 175326" [ref=f8e440] [cursor=pointer]
+                - cell [ref=f8e441]:
+                  - link "175326" [ref=f8e442] [cursor=pointer]:
+                    - /url: /property/cheques/4c0f8a43-cd67-5cb2-86cb-ea549012ae89
+                - cell [ref=f8e443]
+                - cell "Bank Nizwa" [ref=f8e449]
+                - cell "301 · حدائق القرم" [ref=f8e450]:
+                  - text: "301"
+                  - generic [ref=f8e451]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e452]
+                - cell "29 ديسمبر 2024" [ref=f8e453]
+                - cell "‏530.000 OMR" [ref=f8e454]
+                - cell [ref=f8e455]
+              - row [ref=f8e457]:
+                - cell [ref=f8e458]:
+                  - checkbox "تحديد الشيك 147168" [ref=f8e459] [cursor=pointer]
+                - cell [ref=f8e460]:
+                  - link "147168" [ref=f8e461] [cursor=pointer]:
+                    - /url: /property/cheques/fd03bc43-ea25-51f4-933a-67773be28864
+                - cell [ref=f8e462]
+                - cell "Ahli Bank" [ref=f8e468]
+                - cell "504 · برج النور" [ref=f8e469]:
+                  - text: "504"
+                  - generic [ref=f8e470]: · برج النور
+                - cell "روينا أكينو" [ref=f8e471]
+                - cell "30 ديسمبر 2024" [ref=f8e472]
+                - cell "‏1,260.000 OMR" [ref=f8e473]
+                - cell [ref=f8e474]
+              - row [ref=f8e476]:
+                - cell [ref=f8e477]:
+                  - checkbox "تحديد الشيك 239461" [ref=f8e478] [cursor=pointer]
+                - cell [ref=f8e479]:
+                  - link "239461" [ref=f8e480] [cursor=pointer]:
+                    - /url: /property/cheques/2345a7b3-6233-5dc0-b54b-0d8bf9661f40
+                - cell [ref=f8e481]
+                - cell "Bank Muscat" [ref=f8e487]
+                - cell "202 · بيت الزهراء" [ref=f8e488]:
+                  - text: "202"
+                  - generic [ref=f8e489]: · بيت الزهراء
+                - cell "أنيل نائير" [ref=f8e490]
+                - cell "5 يناير 2025" [ref=f8e491]
+                - cell "‏930.000 OMR" [ref=f8e492]
+                - cell [ref=f8e493]
+              - row [ref=f8e495]:
+                - cell [ref=f8e496]:
+                  - checkbox "تحديد الشيك 693095" [ref=f8e497] [cursor=pointer]
+                - cell [ref=f8e498]:
+                  - link "693095" [ref=f8e499] [cursor=pointer]:
+                    - /url: /property/cheques/137e9693-2c63-5b77-af20-72a9500e4cb0
+                - cell [ref=f8e500]
+                - cell "Bank Muscat" [ref=f8e506]
+                - cell "403 · حدائق القرم" [ref=f8e507]:
+                  - text: "403"
+                  - generic [ref=f8e508]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e509]
+                - cell "9 يناير 2025" [ref=f8e510]
+                - cell "‏345.000 OMR" [ref=f8e511]
+                - cell [ref=f8e512]
+              - row [ref=f8e514]:
+                - cell [ref=f8e515]:
+                  - checkbox "تحديد الشيك 210901" [ref=f8e516] [cursor=pointer]
+                - cell [ref=f8e517]:
+                  - link "210901" [ref=f8e518] [cursor=pointer]:
+                    - /url: /property/cheques/ce2cecee-44ce-5e94-a51c-9702fdc90823
+                - cell [ref=f8e519]
+                - cell "National Bank of Oman" [ref=f8e525]
+                - cell "503 · مرتفعات الغبرة" [ref=f8e526]:
+                  - text: "503"
+                  - generic [ref=f8e527]: · مرتفعات الغبرة
+                - cell "منى الجابري" [ref=f8e528]
+                - cell "9 يناير 2025" [ref=f8e529]
+                - cell "‏1,305.000 OMR" [ref=f8e530]
+                - cell [ref=f8e531]
+              - row [ref=f8e533]:
+                - cell [ref=f8e534]:
+                  - checkbox "تحديد الشيك 241012" [ref=f8e535] [cursor=pointer]
+                - cell [ref=f8e536]:
+                  - link "241012" [ref=f8e537] [cursor=pointer]:
+                    - /url: /property/cheques/baacec72-cd00-57a4-9c7e-afcb660692c7
+                - cell [ref=f8e538]
+                - cell "Bank Muscat" [ref=f8e544]
+                - cell "301 · برج النور" [ref=f8e545]:
+                  - text: "301"
+                  - generic [ref=f8e546]: · برج النور
+                - cell "سونيل كومار" [ref=f8e547]
+                - cell "14 يناير 2025" [ref=f8e548]
+                - cell "‏900.000 OMR" [ref=f8e549]
+                - cell [ref=f8e550]
+              - row [ref=f8e552]:
+                - cell [ref=f8e553]:
+                  - checkbox "تحديد الشيك 377917" [ref=f8e554] [cursor=pointer]
+                - cell [ref=f8e555]:
+                  - link "377917" [ref=f8e556] [cursor=pointer]:
+                    - /url: /property/cheques/74608878-bbc4-5c7e-aa72-4afa47ed738e
+                - cell [ref=f8e557]
+                - cell "National Bank of Oman" [ref=f8e563]
+                - cell "504 · مساكن المعبيلة" [ref=f8e564]:
+                  - text: "504"
+                  - generic [ref=f8e565]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e566]
+                - cell "17 يناير 2025" [ref=f8e567]
+                - cell "‏165.000 OMR" [ref=f8e568]
+                - cell [ref=f8e569]
+              - row [ref=f8e571]:
+                - cell [ref=f8e572]:
+                  - checkbox "تحديد الشيك 238735" [ref=f8e573] [cursor=pointer]
+                - cell [ref=f8e574]:
+                  - link "238735" [ref=f8e575] [cursor=pointer]:
+                    - /url: /property/cheques/50fc8145-6404-5f4e-986e-80500aad7d09
+                - cell [ref=f8e576]
+                - cell "National Bank of Oman" [ref=f8e582]
+                - cell "103 · برج النور" [ref=f8e583]:
+                  - text: "103"
+                  - generic [ref=f8e584]: · برج النور
+                - cell "محمد المعمري" [ref=f8e585]
+                - cell "18 يناير 2025" [ref=f8e586]
+                - cell "‏205.000 OMR" [ref=f8e587]
+                - cell [ref=f8e588]
+              - row [ref=f8e590]:
+                - cell [ref=f8e591]:
+                  - checkbox "تحديد الشيك 175327" [ref=f8e592] [cursor=pointer]
+                - cell [ref=f8e593]:
+                  - link "175327" [ref=f8e594] [cursor=pointer]:
+                    - /url: /property/cheques/f8556b45-c37a-57a8-a3c2-1f871132fdb9
+                - cell [ref=f8e595]
+                - cell "Bank Nizwa" [ref=f8e601]
+                - cell "301 · حدائق القرم" [ref=f8e602]:
+                  - text: "301"
+                  - generic [ref=f8e603]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e604]
+                - cell "29 يناير 2025" [ref=f8e605]
+                - cell "‏530.000 OMR" [ref=f8e606]
+                - cell [ref=f8e607]
+              - row [ref=f8e609]:
+                - cell [ref=f8e610]:
+                  - checkbox "تحديد الشيك 693096" [ref=f8e611] [cursor=pointer]
+                - cell [ref=f8e612]:
+                  - link "693096" [ref=f8e613] [cursor=pointer]:
+                    - /url: /property/cheques/c04a957a-e752-5edb-b65b-fb155530aa15
+                - cell [ref=f8e614]
+                - cell "Bank Muscat" [ref=f8e620]
+                - cell "403 · حدائق القرم" [ref=f8e621]:
+                  - text: "403"
+                  - generic [ref=f8e622]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e623]
+                - cell "9 فبراير 2025" [ref=f8e624]
+                - cell "‏345.000 OMR" [ref=f8e625]
+                - cell [ref=f8e626]
+              - row [ref=f8e628]:
+                - cell [ref=f8e629]:
+                  - checkbox "تحديد الشيك 632781" [ref=f8e630] [cursor=pointer]
+                - cell [ref=f8e631]:
+                  - link "632781" [ref=f8e632] [cursor=pointer]:
+                    - /url: /property/cheques/8a61bc98-466f-5734-b836-a219cf676f35
+                - cell [ref=f8e633]
+                - cell "Bank Muscat" [ref=f8e639]
+                - cell "403 · بلازا بوشر" [ref=f8e640]:
+                  - text: "403"
+                  - generic [ref=f8e641]: · بلازا بوشر
+                - cell "رنا النابلسي" [ref=f8e642]
+                - cell "11 فبراير 2025" [ref=f8e643]
+                - cell "‏825.000 OMR" [ref=f8e644]
+                - cell [ref=f8e645]
+              - row [ref=f8e647]:
+                - cell [ref=f8e648]:
+                  - checkbox "تحديد الشيك 377918" [ref=f8e649] [cursor=pointer]
+                - cell [ref=f8e650]:
+                  - link "377918" [ref=f8e651] [cursor=pointer]:
+                    - /url: /property/cheques/b8ddf412-d36c-503f-8237-7686800891bd
+                - cell [ref=f8e652]
+                - cell "National Bank of Oman" [ref=f8e658]
+                - cell "504 · مساكن المعبيلة" [ref=f8e659]:
+                  - text: "504"
+                  - generic [ref=f8e660]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e661]
+                - cell "17 فبراير 2025" [ref=f8e662]
+                - cell "‏165.000 OMR" [ref=f8e663]
+                - cell [ref=f8e664]
+              - row [ref=f8e666]:
+                - cell [ref=f8e667]:
+                  - checkbox "تحديد الشيك 238736" [ref=f8e668] [cursor=pointer]
+                - cell [ref=f8e669]:
+                  - link "238736" [ref=f8e670] [cursor=pointer]:
+                    - /url: /property/cheques/e84ffbed-dc33-5742-9b40-ed9d6c8cf8fe
+                - cell [ref=f8e671]
+                - cell "National Bank of Oman" [ref=f8e677]
+                - cell "103 · برج النور" [ref=f8e678]:
+                  - text: "103"
+                  - generic [ref=f8e679]: · برج النور
+                - cell "محمد المعمري" [ref=f8e680]
+                - cell "18 فبراير 2025" [ref=f8e681]
+                - cell "‏205.000 OMR" [ref=f8e682]
+                - cell [ref=f8e683]
+              - row [ref=f8e685]:
+                - cell [ref=f8e686]:
+                  - checkbox "تحديد الشيك 720683" [ref=f8e687] [cursor=pointer]
+                - cell [ref=f8e688]:
+                  - link "720683" [ref=f8e689] [cursor=pointer]:
+                    - /url: /property/cheques/8d743236-292c-59cd-a2ca-a4594397e4b3
+                - cell [ref=f8e690]
+                - cell "Bank Nizwa" [ref=f8e696]
+                - cell "404 · حدائق القرم" [ref=f8e697]:
+                  - text: "404"
+                  - generic [ref=f8e698]: · حدائق القرم
+                - cell "أنجيلو أكينو" [ref=f8e699]
+                - cell "24 فبراير 2025" [ref=f8e700]
+                - cell "‏1,500.000 OMR" [ref=f8e701]
+                - cell [ref=f8e702]
+              - row [ref=f8e704]:
+                - cell [ref=f8e705]:
+                  - checkbox "تحديد الشيك 573666" [ref=f8e706] [cursor=pointer]
+                - cell [ref=f8e707]:
+                  - link "573666" [ref=f8e708] [cursor=pointer]:
+                    - /url: /property/cheques/25f64229-0605-5823-b38c-1fa92d0396a4
+                - cell [ref=f8e709]
+                - cell "Oman Arab Bank" [ref=f8e715]
+                - cell "102 · مساكن المعبيلة" [ref=f8e716]:
+                  - text: "102"
+                  - generic [ref=f8e717]: · مساكن المعبيلة
+                - cell "فيصل شيخ" [ref=f8e718]
+                - cell "25 فبراير 2025" [ref=f8e719]
+                - cell "‏240.000 OMR" [ref=f8e720]
+                - cell [ref=f8e721]
+              - row [ref=f8e723]:
+                - cell [ref=f8e724]:
+                  - checkbox "تحديد الشيك 230700" [ref=f8e725] [cursor=pointer]
+                - cell [ref=f8e726]:
+                  - link "230700" [ref=f8e727] [cursor=pointer]:
+                    - /url: /property/cheques/aa0698c1-527b-5cd8-ba77-c02a4380e285
+                - cell [ref=f8e728]
+                - cell "National Bank of Oman" [ref=f8e734]
+                - cell "101 · بيت الزهراء" [ref=f8e735]:
+                  - text: "101"
+                  - generic [ref=f8e736]: · بيت الزهراء
+                - cell "رنا حداد" [ref=f8e737]
+                - cell "25 فبراير 2025" [ref=f8e738]
+                - cell "‏1,410.000 OMR" [ref=f8e739]
+                - cell [ref=f8e740]
+              - row [ref=f8e742]:
+                - cell [ref=f8e743]:
+                  - checkbox "تحديد الشيك 650286" [ref=f8e744] [cursor=pointer]
+                - cell [ref=f8e745]:
+                  - link "650286" [ref=f8e746] [cursor=pointer]:
+                    - /url: /property/cheques/dcb9ce8f-dee8-51e6-b2cb-81cdd7e97ec4
+                - cell [ref=f8e747]
+                - cell "Bank Nizwa" [ref=f8e753]
+                - cell "402 · مرتفعات الغبرة" [ref=f8e754]:
+                  - text: "402"
+                  - generic [ref=f8e755]: · مرتفعات الغبرة
+                - cell "أنيل توماس" [ref=f8e756]
+                - cell "26 فبراير 2025" [ref=f8e757]
+                - cell "‏840.000 OMR" [ref=f8e758]
+                - cell [ref=f8e759]
+              - row [ref=f8e761]:
+                - cell [ref=f8e762]:
+                  - checkbox "تحديد الشيك 175328" [ref=f8e763] [cursor=pointer]
+                - cell [ref=f8e764]:
+                  - link "175328" [ref=f8e765] [cursor=pointer]:
+                    - /url: /property/cheques/77cca4cd-b2ba-5788-addc-f55d908ff54b
+                - cell [ref=f8e766]
+                - cell "Bank Nizwa" [ref=f8e772]
+                - cell "301 · حدائق القرم" [ref=f8e773]:
+                  - text: "301"
+                  - generic [ref=f8e774]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e775]
+                - cell "28 فبراير 2025" [ref=f8e776]
+                - cell "‏530.000 OMR" [ref=f8e777]
+                - cell [ref=f8e778]
+              - row [ref=f8e780]:
+                - cell [ref=f8e781]:
+                  - checkbox "تحديد الشيك 669126" [ref=f8e782] [cursor=pointer]
+                - cell [ref=f8e783]:
+                  - link "669126" [ref=f8e784] [cursor=pointer]:
+                    - /url: /property/cheques/0df0243d-d57d-57db-b4b7-b2fd0f2d9a56
+                - cell [ref=f8e785]
+                - cell "Bank Nizwa" [ref=f8e791]
+                - cell "403 · برج النور" [ref=f8e792]:
+                  - text: "403"
+                  - generic [ref=f8e793]: · برج النور
+                - cell "أرون فارغيز" [ref=f8e794]
+                - cell "8 مارس 2025" [ref=f8e795]
+                - cell "‏600.000 OMR" [ref=f8e796]
+                - cell [ref=f8e797]
+              - row [ref=f8e799]:
+                - cell [ref=f8e800]:
+                  - checkbox "تحديد الشيك 693097" [ref=f8e801] [cursor=pointer]
+                - cell [ref=f8e802]:
+                  - link "693097" [ref=f8e803] [cursor=pointer]:
+                    - /url: /property/cheques/3579a89a-7542-5ba6-8482-a4f051847940
+                - cell [ref=f8e804]
+                - cell "Bank Muscat" [ref=f8e810]
+                - cell "403 · حدائق القرم" [ref=f8e811]:
+                  - text: "403"
+                  - generic [ref=f8e812]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e813]
+                - cell "9 مارس 2025" [ref=f8e814]
+                - cell "‏345.000 OMR" [ref=f8e815]
+                - cell [ref=f8e816]
+              - row [ref=f8e818]:
+                - cell [ref=f8e819]:
+                  - checkbox "تحديد الشيك 704096" [ref=f8e820] [cursor=pointer]
+                - cell [ref=f8e821]:
+                  - link "704096" [ref=f8e822] [cursor=pointer]:
+                    - /url: /property/cheques/aa704666-979b-5612-9b91-12d1aa385780
+                - cell [ref=f8e823]
+                - cell "Oman Arab Bank" [ref=f8e829]
+                - cell "502 · برج النور" [ref=f8e830]:
+                  - text: "502"
+                  - generic [ref=f8e831]: · برج النور
+                - cell "يوسف الفارسي" [ref=f8e832]
+                - cell "16 مارس 2025" [ref=f8e833]
+                - cell "‏1,650.000 OMR" [ref=f8e834]
+                - cell [ref=f8e835]
+              - row [ref=f8e837]:
+                - cell [ref=f8e838]:
+                  - checkbox "تحديد الشيك 377919" [ref=f8e839] [cursor=pointer]
+                - cell [ref=f8e840]:
+                  - link "377919" [ref=f8e841] [cursor=pointer]:
+                    - /url: /property/cheques/e9bee4ba-684e-56fe-ab49-ef602d27fd76
+                - cell [ref=f8e842]
+                - cell "National Bank of Oman" [ref=f8e848]
+                - cell "504 · مساكن المعبيلة" [ref=f8e849]:
+                  - text: "504"
+                  - generic [ref=f8e850]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f8e851]
+                - cell "17 مارس 2025" [ref=f8e852]
+                - cell "‏165.000 OMR" [ref=f8e853]
+                - cell [ref=f8e854]
+              - row [ref=f8e856]:
+                - cell [ref=f8e857]:
+                  - checkbox "تحديد الشيك 238737" [ref=f8e858] [cursor=pointer]
+                - cell [ref=f8e859]:
+                  - link "238737" [ref=f8e860] [cursor=pointer]:
+                    - /url: /property/cheques/84212e82-125b-5b58-91df-144a08ba0121
+                - cell [ref=f8e861]
+                - cell "National Bank of Oman" [ref=f8e867]
+                - cell "103 · برج النور" [ref=f8e868]:
+                  - text: "103"
+                  - generic [ref=f8e869]: · برج النور
+                - cell "محمد المعمري" [ref=f8e870]
+                - cell "18 مارس 2025" [ref=f8e871]
+                - cell "‏205.000 OMR" [ref=f8e872]
+                - cell [ref=f8e873]
+              - row [ref=f8e875]:
+                - cell [ref=f8e876]:
+                  - checkbox "تحديد الشيك 587878" [ref=f8e877] [cursor=pointer]
+                - cell [ref=f8e878]:
+                  - link "587878" [ref=f8e879] [cursor=pointer]:
+                    - /url: /property/cheques/0655e31d-481d-5da3-847a-e773889255c9
+                - cell [ref=f8e880]
+                - cell "Bank Muscat" [ref=f8e886]
+                - cell "G1 · بلازا بوشر" [ref=f8e887]:
+                  - text: G1
+                  - generic [ref=f8e888]: · بلازا بوشر
+                - cell "زاهر العبري" [ref=f8e889]
+                - cell "22 مارس 2025" [ref=f8e890]
+                - cell "‏315.000 OMR" [ref=f8e891]
+                - cell [ref=f8e892]
+              - row [ref=f8e894]:
+                - cell [ref=f8e895]:
+                  - checkbox "تحديد الشيك 256626" [ref=f8e896] [cursor=pointer]
+                - cell [ref=f8e897]:
+                  - link "256626" [ref=f8e898] [cursor=pointer]:
+                    - /url: /property/cheques/f2116051-8d51-5cbd-ac68-afcea0cef7cd
+                - cell [ref=f8e899]
+                - cell "Bank Dhofar" [ref=f8e905]
+                - cell "403 · مساكن المعبيلة" [ref=f8e906]:
+                  - text: "403"
+                  - generic [ref=f8e907]: · مساكن المعبيلة
+                - cell "هلال المعمري" [ref=f8e908]
+                - cell "25 مارس 2025" [ref=f8e909]
+                - cell "‏2,880.000 OMR" [ref=f8e910]
+                - cell [ref=f8e911]
+              - row [ref=f8e913]:
+                - cell [ref=f8e914]:
+                  - checkbox "تحديد الشيك 573667" [ref=f8e915] [cursor=pointer]
+                - cell [ref=f8e916]:
+                  - link "573667" [ref=f8e917] [cursor=pointer]:
+                    - /url: /property/cheques/ff9c47d0-2416-538a-a650-508304f8047b
+                - cell [ref=f8e918]
+                - cell "Oman Arab Bank" [ref=f8e924]
+                - cell "102 · مساكن المعبيلة" [ref=f8e925]:
+                  - text: "102"
+                  - generic [ref=f8e926]: · مساكن المعبيلة
+                - cell "فيصل شيخ" [ref=f8e927]
+                - cell "25 مارس 2025" [ref=f8e928]
+                - cell "‏240.000 OMR" [ref=f8e929]
+                - cell [ref=f8e930]
+              - row [ref=f8e932]:
+                - cell [ref=f8e933]:
+                  - checkbox "تحديد الشيك 175329" [ref=f8e934] [cursor=pointer]
+                - cell [ref=f8e935]:
+                  - link "175329" [ref=f8e936] [cursor=pointer]:
+                    - /url: /property/cheques/0401f9ce-fce8-54e6-8955-de517170a493
+                - cell [ref=f8e937]
+                - cell "Bank Nizwa" [ref=f8e943]
+                - cell "301 · حدائق القرم" [ref=f8e944]:
+                  - text: "301"
+                  - generic [ref=f8e945]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f8e946]
+                - cell "29 مارس 2025" [ref=f8e947]
+                - cell "‏530.000 OMR" [ref=f8e948]
+                - cell [ref=f8e949]
+              - row [ref=f8e951]:
+                - cell [ref=f8e952]:
+                  - checkbox "تحديد الشيك 147169" [ref=f8e953] [cursor=pointer]
+                - cell [ref=f8e954]:
+                  - link "147169" [ref=f8e955] [cursor=pointer]:
+                    - /url: /property/cheques/26f2c5a5-a18b-5600-8c78-1a7cdb4d53d7
+                - cell [ref=f8e956]
+                - cell "Ahli Bank" [ref=f8e962]
+                - cell "504 · برج النور" [ref=f8e963]:
+                  - text: "504"
+                  - generic [ref=f8e964]: · برج النور
+                - cell "روينا أكينو" [ref=f8e965]
+                - cell "30 مارس 2025" [ref=f8e966]
+                - cell "‏1,260.000 OMR" [ref=f8e967]
+                - cell [ref=f8e968]
+              - row [ref=f8e970]:
+                - cell [ref=f8e971]:
+                  - checkbox "تحديد الشيك 349001" [ref=f8e972] [cursor=pointer]
+                - cell [ref=f8e973]:
+                  - link "349001" [ref=f8e974] [cursor=pointer]:
+                    - /url: /property/cheques/4aec2841-87fa-5a35-979f-3dab32402379
+                - cell [ref=f8e975]
+                - cell "Oman Arab Bank" [ref=f8e981]
+                - cell "104 · حدائق القرم" [ref=f8e982]:
+                  - text: "104"
+                  - generic [ref=f8e983]: · حدائق القرم
+                - cell "ميزان الرحمن حسين" [ref=f8e984]
+                - cell "1 أبريل 2025" [ref=f8e985]
+                - cell "‏6,120.000 OMR" [ref=f8e986]
+                - cell [ref=f8e987]
+              - row [ref=f8e989]:
+                - cell [ref=f8e990]:
+                  - checkbox "تحديد الشيك 210902" [ref=f8e991] [cursor=pointer]
+                - cell [ref=f8e992]:
+                  - link "210902" [ref=f8e993] [cursor=pointer]:
+                    - /url: /property/cheques/306f13fb-7610-5d10-90b3-987414663dce
+                - cell [ref=f8e994]
+                - cell "National Bank of Oman" [ref=f8e1000]
+                - cell "503 · مرتفعات الغبرة" [ref=f8e1001]:
+                  - text: "503"
+                  - generic [ref=f8e1002]: · مرتفعات الغبرة
+                - cell "منى الجابري" [ref=f8e1003]
+                - cell "9 أبريل 2025" [ref=f8e1004]
+                - cell "‏1,305.000 OMR" [ref=f8e1005]
+                - cell [ref=f8e1006]
+              - row [ref=f8e1008]:
+                - cell [ref=f8e1009]:
+                  - checkbox "تحديد الشيك 693098" [ref=f8e1010] [cursor=pointer]
+                - cell [ref=f8e1011]:
+                  - link "693098" [ref=f8e1012] [cursor=pointer]:
+                    - /url: /property/cheques/fbd9a7c3-156c-539b-9324-aa280994a5f8
+                - cell [ref=f8e1013]
+                - cell "Bank Muscat" [ref=f8e1019]
+                - cell "403 · حدائق القرم" [ref=f8e1020]:
+                  - text: "403"
+                  - generic [ref=f8e1021]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f8e1022]
+                - cell "9 أبريل 2025" [ref=f8e1023]
+                - cell "‏345.000 OMR" [ref=f8e1024]
+                - cell [ref=f8e1025]
+              - row [ref=f8e1027]:
+                - cell [ref=f8e1028]:
+                  - checkbox "تحديد الشيك 433994" [ref=f8e1029] [cursor=pointer]
+                - cell [ref=f8e1030]:
+                  - link "433994" [ref=f8e1031] [cursor=pointer]:
+                    - /url: /property/cheques/b3c3b265-f232-5837-9956-8f5d77a3a89c
+                - cell [ref=f8e1032]
+                - cell "National Bank of Oman" [ref=f8e1038]
+                - cell "404 · بلازا بوشر" [ref=f8e1039]:
+                  - text: "404"
+                  - generic [ref=f8e1040]: · بلازا بوشر
+                - cell "حمد الريامي" [ref=f8e1041]
+                - cell "10 أبريل 2025" [ref=f8e1042]
+                - cell "‏1,650.000 OMR" [ref=f8e1043]
+                - cell [ref=f8e1044]
+              - row [ref=f8e1046]:
+                - cell [ref=f8e1047]:
+                  - checkbox "تحديد الشيك 405494" [ref=f8e1048] [cursor=pointer]
+                - cell [ref=f8e1049]:
+                  - link "405494" [ref=f8e1050] [cursor=pointer]:
+                    - /url: /property/cheques/1d3c1c4b-0d1d-55a0-bea0-809bc9596544
+                - cell [ref=f8e1051]
+                - cell "National Bank of Oman" [ref=f8e1057]
+                - cell "103 · حدائق القرم" [ref=f8e1058]:
+                  - text: "103"
+                  - generic [ref=f8e1059]: · حدائق القرم
+                - cell "لاكشمي فارغيز" [ref=f8e1060]
+                - cell "11 أبريل 2025" [ref=f8e1061]
+                - cell "‏350.000 OMR" [ref=f8e1062]
+                - cell [ref=f8e1063]
+              - row [ref=f8e1065]:
+                - cell [ref=f8e1066]:
+                  - checkbox "تحديد الشيك 864258" [ref=f8e1067] [cursor=pointer]
+                - cell [ref=f8e1068]:
+                  - link "864258" [ref=f8e1069] [cursor=pointer]:
+                    - /url: /property/cheques/85ccd9e9-630a-50de-9295-622854cf3278
+                - cell [ref=f8e1070]
+                - cell "Bank Nizwa" [ref=f8e1076]
+                - cell "102 · بلازا بوشر" [ref=f8e1077]:
+                  - text: "102"
+                  - generic [ref=f8e1078]: · بلازا بوشر
+                - cell "عائشة السيابي" [ref=f8e1079]
+                - cell "11 أبريل 2025" [ref=f8e1080]
+                - cell "‏1,590.000 OMR" [ref=f8e1081]
+                - cell [ref=f8e1082]
+          - link "تحميل المزيد" [ref=f8e1085] [cursor=pointer]:
+            - /url: /property/cheques?after=eyJkIjoiMjAyNS0wNC0xMSIsImlkIjoiODVjY2Q5ZTktNjMwYS01MGRlLTkyOTUtNjIyODU0Y2YzMjc4In0
+      - contentinfo [ref=f8e1086]:
+        - link "مدعوم من لوسنت" [ref=f8e1087] [cursor=pointer]:
+          - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f8e1093] [cursor=pointer]

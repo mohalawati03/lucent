@@ -1,0 +1,144 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - link "Skip to content" [ref=f13e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f13e4]:
+      - complementary "Workspace navigation" [ref=f13e6]:
+        - link "Al Manara Property Management" [ref=f13e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f13e9]:
+            - generic [ref=f13e10]: A
+            - generic [ref=f13e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f13e12]:
+          - generic [ref=f13e13]:
+            - list [ref=f13e14]:
+              - listitem [ref=f13e15]:
+                - link "Overview" [ref=f13e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f13e24]:
+              - listitem [ref=f13e25]:
+                - link "Buildings" [ref=f13e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f13e33]:
+                - link "Units" [ref=f13e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f13e40]:
+                - link "Utilities" [ref=f13e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f13e46]:
+                - link "Maintenance" [ref=f13e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f13e52]:
+              - listitem [ref=f13e53]:
+                - link "Owners" [ref=f13e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f13e59]:
+                - link "Tenants" [ref=f13e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f13e68]:
+                - link "Contracts" [ref=f13e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f13e75]:
+              - listitem [ref=f13e76]:
+                - link "Payments" [ref=f13e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f13e83]:
+                - link "Cheques" [ref=f13e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f13e89]:
+                - link "Expenses" [ref=f13e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f13e96]:
+              - listitem [ref=f13e97]:
+                - link "Reports" [ref=f13e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f13e103]:
+                - link "Import and export" [ref=f13e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f13e110]:
+                - link "Settings" [ref=f13e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f13e117]:
+          - button "Show section names" [ref=f13e118] [cursor=pointer]
+          - button "Sign out" [ref=f13e123] [cursor=pointer]
+          - button "Account" [ref=f13e128] [cursor=pointer]:
+            - generic [ref=f13e129]: NA
+      - generic [ref=f13e132]:
+        - banner [ref=f13e133]:
+          - generic [ref=f13e135]:
+            - paragraph [ref=f13e136]: Buildings
+            - paragraph [ref=f13e137]: Al Manara Property Management
+          - generic [ref=f13e138]:
+            - 'button "Scope: All properties" [ref=f13e140] [cursor=pointer]':
+              - generic [ref=f13e145]: All properties
+            - button "Search the workspace" [ref=f13e148] [cursor=pointer]:
+              - generic [ref=f13e149]: Search by name, phone, or number
+            - button "Create new" [ref=f13e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f13e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f13e162] [cursor=pointer]
+        - main [ref=f13e170]:
+          - generic [ref=f13e172]:
+            - generic [ref=f13e173]:
+              - generic [ref=f13e174]:
+                - generic [ref=f13e175]:
+                  - heading "Buildings" [level=1] [ref=f13e176]
+                  - paragraph [ref=f13e177]: Every building your office manages, with occupancy and owners.
+                - generic [ref=f13e178]:
+                  - button "Export to Excel" [ref=f13e179] [cursor=pointer]
+                  - link "Add building" [ref=f13e180] [cursor=pointer]:
+                    - /url: /buildings/new
+              - separator [ref=f13e181]
+            - region "Filters" [ref=f13e182]:
+              - generic [ref=f13e183]:
+                - combobox "Area" [ref=f13e184] [cursor=pointer]
+                - combobox [ref=f13e187] [cursor=pointer]
+                - combobox "Occupancy" [ref=f13e188] [cursor=pointer]
+                - combobox [ref=f13e191] [cursor=pointer]
+                - group "View" [ref=f13e193]:
+                  - button "Table" [pressed] [ref=f13e194] [cursor=pointer]
+                  - button "Cards" [ref=f13e196] [cursor=pointer]
+              - generic [ref=f13e198]:
+                - generic [ref=f13e199]:
+                  - generic [ref=f13e200]:
+                    - generic [ref=f13e201]: Occupancy
+                    - generic [ref=f13e202]: Fully occupied
+                  - button "Clear Occupancy" [ref=f13e203] [cursor=pointer]
+                - button "Clear all" [ref=f13e207] [cursor=pointer]
+                - paragraph [ref=f13e211]: Showing 1 of 6
+            - region "Buildings" [ref=f13e215]:
+              - table [ref=f13e216]:
+                - rowgroup [ref=f13e224]:
+                  - row [ref=f13e225]:
+                    - columnheader [ref=f13e226]:
+                      - button "Building Sort descending" [ref=f13e227] [cursor=pointer]:
+                        - text: Building
+                        - generic [ref=f13e230]: Sort descending
+                    - columnheader "Location" [ref=f13e231]
+                    - columnheader [ref=f13e232]:
+                      - button "Units Sort ascending" [ref=f13e233] [cursor=pointer]:
+                        - text: Units
+                        - generic [ref=f13e237]: Sort ascending
+                    - columnheader [ref=f13e238]:
+                      - button "Occupancy Sort ascending" [ref=f13e239] [cursor=pointer]:
+                        - text: Occupancy
+                        - generic [ref=f13e243]: Sort ascending
+                    - columnheader "Owners" [ref=f13e244]
+                    - columnheader "Row actions" [ref=f13e245]
+                - rowgroup [ref=f13e247]:
+                  - row [ref=f13e248]:
+                    - cell [ref=f13e249]:
+                      - link "Mawaleh Residences" [ref=f13e250] [cursor=pointer]:
+                        - /url: /buildings/f030205f-c6f2-58c3-bcc5-d4802f3a6782
+                    - cell "Al Mawaleh South · Muscat" [ref=f13e251]
+                    - cell "24" [ref=f13e252]
+                    - cell "100%" [ref=f13e253]
+                    - cell "Talal bin Nasser Al Siyabi +1 more" [ref=f13e255]:
+                      - text: Talal bin Nasser Al Siyabi
+                      - generic [ref=f13e256]: +1 more
+                    - cell [ref=f13e257]:
+                      - button "Actions for Mawaleh Residences" [ref=f13e259] [cursor=pointer]
+        - contentinfo [ref=f13e260]:
+          - link "Powered by Lucent" [ref=f13e261] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"

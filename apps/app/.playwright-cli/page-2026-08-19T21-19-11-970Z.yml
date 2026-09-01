@@ -1,0 +1,1001 @@
+- generic [active] [ref=f120e1]:
+  - generic [ref=f120e2]:
+    - link "تخطي إلى المحتوى" [ref=f120e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f120e4]:
+      - complementary "قائمة مساحة العمل" [ref=f120e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f120e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f120e9]:
+            - generic [ref=f120e10]: ش
+            - generic [ref=f120e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f120e12]:
+          - generic [ref=f120e13]:
+            - list [ref=f120e14]:
+              - listitem [ref=f120e15]:
+                - link "نظرة عامة" [ref=f120e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f120e24]:
+              - listitem [ref=f120e25]:
+                - link "المباني" [ref=f120e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f120e33]:
+                - link "الوحدات" [ref=f120e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f120e40]:
+                - link "المرافق" [ref=f120e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f120e46]:
+                - link "الصيانة" [ref=f120e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f120e52]:
+              - listitem [ref=f120e53]:
+                - link "الملاك" [ref=f120e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f120e59]:
+                - link "المستأجرون" [ref=f120e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f120e68]:
+                - link "العقود" [ref=f120e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f120e75]:
+              - listitem [ref=f120e76]:
+                - link "المدفوعات" [ref=f120e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f120e83]:
+                - link "الشيكات" [ref=f120e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f120e89]:
+                - link "المصروفات" [ref=f120e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f120e96]:
+              - listitem [ref=f120e97]:
+                - link "التقارير" [ref=f120e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f120e103]:
+                - link "الاستيراد والتصدير" [ref=f120e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f120e110]:
+                - link "الإعدادات" [ref=f120e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f120e117]:
+          - button "إظهار أسماء الأقسام" [ref=f120e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f120e123] [cursor=pointer]
+          - button "الحساب" [ref=f120e128] [cursor=pointer]:
+            - generic [ref=f120e129]: نا
+      - generic [ref=f120e132]:
+        - banner [ref=f120e133]:
+          - generic [ref=f120e135]:
+            - paragraph [ref=f120e136]: الوحدات
+            - paragraph [ref=f120e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f120e138]:
+            - 'button "النطاق: كل العقارات" [ref=f120e140] [cursor=pointer]':
+              - generic [ref=f120e145]: كل العقارات
+            - button "البحث في مساحة العمل (Ctrl+K)" [ref=f120e148] [cursor=pointer]:
+              - generic [ref=f120e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f120e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f120e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f120e162] [cursor=pointer]
+        - main [ref=f120e170]:
+          - generic [ref=f120e172]:
+            - generic [ref=f120e174]:
+              - generic [ref=f120e175]:
+                - heading "الوحدات" [level=1] [ref=f120e176]
+                - paragraph [ref=f120e177]: كل وحدة في مبانيك، مع الحالة والإيجار والمستأجر.
+              - generic [ref=f120e178]:
+                - button "تصدير إلى إكسل" [ref=f120e179] [cursor=pointer]
+                - link "إضافة وحدة" [ref=f120e180] [cursor=pointer]:
+                  - /url: /units/new
+            - region "عوامل التصفية" [ref=f120e181]:
+              - generic [ref=f120e182]:
+                - searchbox "البحث في الوحدات" [ref=f120e184]
+                - combobox "المبنى" [ref=f120e185] [cursor=pointer]
+                - combobox [ref=f120e188] [cursor=pointer]
+                - combobox "الحالة" [ref=f120e189] [cursor=pointer]
+                - combobox [ref=f120e192] [cursor=pointer]
+                - combobox "النوع" [ref=f120e193] [cursor=pointer]
+                - combobox [ref=f120e196] [cursor=pointer]
+                - generic [ref=f120e197]:
+                  - button "العروض المحفوظة" [ref=f120e198] [cursor=pointer]
+                  - group "العرض" [ref=f120e200]:
+                    - button "جدول" [pressed] [ref=f120e201] [cursor=pointer]
+                    - button "بطاقات" [ref=f120e203] [cursor=pointer]
+              - paragraph [ref=f120e206]: عرض 50 من 142
+            - region "الوحدات" [ref=f120e210]:
+              - table [ref=f120e211]:
+                - rowgroup [ref=f120e223]:
+                  - row [ref=f120e224]:
+                    - columnheader [ref=f120e225]:
+                      - checkbox "تحديد كل الوحدات في هذه الصفحة" [ref=f120e226] [cursor=pointer]
+                      - checkbox
+                    - columnheader [ref=f120e227]:
+                      - button "الوحدة ترتيب تنازلي" [ref=f120e228] [cursor=pointer]:
+                        - text: الوحدة
+                        - generic [ref=f120e231]: ترتيب تنازلي
+                    - columnheader "المبنى" [ref=f120e232]
+                    - columnheader "الحالة" [ref=f120e233]
+                    - columnheader "المستأجر" [ref=f120e234]
+                    - columnheader [ref=f120e235]:
+                      - button "الإيجار السوقي ترتيب تصاعدي" [ref=f120e236] [cursor=pointer]:
+                        - text: الإيجار السوقي
+                        - generic [ref=f120e240]: ترتيب تصاعدي
+                    - columnheader "الطابق" [ref=f120e241]
+                    - columnheader "النوع" [ref=f120e242]
+                    - columnheader [ref=f120e243]:
+                      - button "المساحة ترتيب تصاعدي" [ref=f120e244] [cursor=pointer]:
+                        - text: المساحة
+                        - generic [ref=f120e248]: ترتيب تصاعدي
+                    - columnheader "إجراءات الصف" [ref=f120e249]
+                - rowgroup [ref=f120e251]:
+                  - row [ref=f120e252]:
+                    - cell [ref=f120e253]:
+                      - checkbox "تحديد الوحدة G1" [ref=f120e254] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e255]:
+                      - link "G1" [ref=f120e256] [cursor=pointer]:
+                        - /url: /units/079acb45-fd68-5838-be8d-e11cfe230f05
+                    - cell "برج النور" [ref=f120e257]
+                    - cell [ref=f120e258]
+                    - cell "يارا النابلسي" [ref=f120e260]
+                    - cell [ref=f120e261]:
+                      - button "‏405.000 OMR" [ref=f120e262] [cursor=pointer]
+                    - cell "الأرضي" [ref=f120e263]
+                    - cell "محل" [ref=f120e264]
+                    - cell "64 م²" [ref=f120e265]
+                    - cell [ref=f120e266]:
+                      - button "إجراءات الوحدة G1" [ref=f120e268] [cursor=pointer]
+                  - row [ref=f120e269]:
+                    - cell [ref=f120e270]:
+                      - checkbox "تحديد الوحدة G2" [ref=f120e271] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e272]:
+                      - link "G2" [ref=f120e273] [cursor=pointer]:
+                        - /url: /units/be28fa50-899f-590b-b920-4d578f8ff5e9
+                    - cell "برج النور" [ref=f120e274]
+                    - cell [ref=f120e275]
+                    - cell "لاكشمي شارما" [ref=f120e277]
+                    - cell [ref=f120e278]:
+                      - button "‏385.000 OMR" [ref=f120e279] [cursor=pointer]
+                    - cell "الأرضي" [ref=f120e280]
+                    - cell "محل" [ref=f120e281]
+                    - cell "58 م²" [ref=f120e282]
+                    - cell [ref=f120e283]:
+                      - button "إجراءات الوحدة G2" [ref=f120e285] [cursor=pointer]
+                  - row [ref=f120e286]:
+                    - cell [ref=f120e287]:
+                      - checkbox "تحديد الوحدة 101" [ref=f120e288] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e289]:
+                      - link "101" [ref=f120e290] [cursor=pointer]:
+                        - /url: /units/cbab111f-03cf-5042-95a1-cbf1b03f5640
+                    - cell "برج النور" [ref=f120e291]
+                    - cell [ref=f120e292]
+                    - cell "طارق كامل" [ref=f120e294]
+                    - cell [ref=f120e295]:
+                      - button "‏335.000 OMR" [ref=f120e296] [cursor=pointer]
+                    - cell "1" [ref=f120e297]
+                    - cell "شقة" [ref=f120e298]
+                    - cell "106 م²" [ref=f120e299]
+                    - cell [ref=f120e300]:
+                      - button "إجراءات الوحدة 101" [ref=f120e302] [cursor=pointer]
+                  - row [ref=f120e303]:
+                    - cell [ref=f120e304]:
+                      - checkbox "تحديد الوحدة 102" [ref=f120e305] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e306]:
+                      - link "102" [ref=f120e307] [cursor=pointer]:
+                        - /url: /units/2c621ef5-1426-5ec3-b096-ba370bf2ff84
+                    - cell "برج النور" [ref=f120e308]
+                    - cell [ref=f120e309]
+                    - cell "ناصر الوهيبي" [ref=f120e311]
+                    - cell [ref=f120e312]:
+                      - button "‏315.000 OMR" [ref=f120e313] [cursor=pointer]
+                    - cell "1" [ref=f120e314]
+                    - cell "شقة" [ref=f120e315]
+                    - cell "133 م²" [ref=f120e316]
+                    - cell [ref=f120e317]:
+                      - button "إجراءات الوحدة 102" [ref=f120e319] [cursor=pointer]
+                  - row [ref=f120e320]:
+                    - cell [ref=f120e321]:
+                      - checkbox "تحديد الوحدة 103" [ref=f120e322] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e323]:
+                      - link "103" [ref=f120e324] [cursor=pointer]:
+                        - /url: /units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                    - cell "برج النور" [ref=f120e325]
+                    - cell [ref=f120e326]
+                    - cell "ناصر المحروقي" [ref=f120e328]
+                    - cell [ref=f120e329]:
+                      - button "‏220.000 OMR" [ref=f120e330] [cursor=pointer]
+                    - cell "1" [ref=f120e331]
+                    - cell "شقة" [ref=f120e332]
+                    - cell "72 م²" [ref=f120e333]
+                    - cell [ref=f120e334]:
+                      - button "إجراءات الوحدة 103" [ref=f120e336] [cursor=pointer]
+                  - row [ref=f120e337]:
+                    - cell [ref=f120e338]:
+                      - checkbox "تحديد الوحدة 104" [ref=f120e339] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e340]:
+                      - link "104" [ref=f120e341] [cursor=pointer]:
+                        - /url: /units/22acc0f9-17e0-52c6-97cb-eeb75b3a431d
+                    - cell "برج النور" [ref=f120e342]
+                    - cell [ref=f120e343]
+                    - cell "آصف شيخ" [ref=f120e345]
+                    - cell [ref=f120e346]:
+                      - button "‏490.000 OMR" [ref=f120e347] [cursor=pointer]
+                    - cell "1" [ref=f120e348]
+                    - cell "شقة" [ref=f120e349]
+                    - cell "173 م²" [ref=f120e350]
+                    - cell [ref=f120e351]:
+                      - button "إجراءات الوحدة 104" [ref=f120e353] [cursor=pointer]
+                  - row [ref=f120e354]:
+                    - cell [ref=f120e355]:
+                      - checkbox "تحديد الوحدة 201" [ref=f120e356] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e357]:
+                      - link "201" [ref=f120e358] [cursor=pointer]:
+                        - /url: /units/5048a342-dbbd-5896-9127-f9e03c4b572c
+                    - cell "برج النور" [ref=f120e359]
+                    - cell [ref=f120e360]
+                    - cell "–" [ref=f120e362]
+                    - cell [ref=f120e363]:
+                      - button "‏335.000 OMR" [ref=f120e364] [cursor=pointer]
+                    - cell "2" [ref=f120e365]
+                    - cell "شقة" [ref=f120e366]
+                    - cell "133 م²" [ref=f120e367]
+                    - cell [ref=f120e368]:
+                      - button "إجراءات الوحدة 201" [ref=f120e370] [cursor=pointer]
+                  - row [ref=f120e371]:
+                    - cell [ref=f120e372]:
+                      - checkbox "تحديد الوحدة 202" [ref=f120e373] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e374]:
+                      - link "202" [ref=f120e375] [cursor=pointer]:
+                        - /url: /units/65b05037-0bc6-5ccb-98e9-b45a7aef099f
+                    - cell "برج النور" [ref=f120e376]
+                    - cell [ref=f120e377]
+                    - cell "هالة زكي" [ref=f120e379]
+                    - cell [ref=f120e380]:
+                      - button "‏335.000 OMR" [ref=f120e381] [cursor=pointer]
+                    - cell "2" [ref=f120e382]
+                    - cell "شقة" [ref=f120e383]
+                    - cell "110 م²" [ref=f120e384]
+                    - cell [ref=f120e385]:
+                      - button "إجراءات الوحدة 202" [ref=f120e387] [cursor=pointer]
+                  - row [ref=f120e388]:
+                    - cell [ref=f120e389]:
+                      - checkbox "تحديد الوحدة 203" [ref=f120e390] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e391]:
+                      - link "203" [ref=f120e392] [cursor=pointer]:
+                        - /url: /units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                    - cell "برج النور" [ref=f120e393]
+                    - cell [ref=f120e394]
+                    - cell "آصف تشودري" [ref=f120e396]
+                    - cell [ref=f120e397]:
+                      - button "‏220.000 OMR" [ref=f120e398] [cursor=pointer]
+                    - cell "2" [ref=f120e399]
+                    - cell "شقة" [ref=f120e400]
+                    - cell "82 م²" [ref=f120e401]
+                    - cell [ref=f120e402]:
+                      - button "إجراءات الوحدة 203" [ref=f120e404] [cursor=pointer]
+                  - row [ref=f120e405]:
+                    - cell [ref=f120e406]:
+                      - checkbox "تحديد الوحدة 204" [ref=f120e407] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e408]:
+                      - link "204" [ref=f120e409] [cursor=pointer]:
+                        - /url: /units/303eff9d-b508-5fd5-a446-5df9572930d6
+                    - cell "برج النور" [ref=f120e410]
+                    - cell [ref=f120e411]
+                    - cell "نادية مالك" [ref=f120e413]
+                    - cell [ref=f120e414]:
+                      - button "‏470.000 OMR" [ref=f120e415] [cursor=pointer]
+                    - cell "2" [ref=f120e416]
+                    - cell "شقة" [ref=f120e417]
+                    - cell "200 م²" [ref=f120e418]
+                    - cell [ref=f120e419]:
+                      - button "إجراءات الوحدة 204" [ref=f120e421] [cursor=pointer]
+                  - row [ref=f120e422]:
+                    - cell [ref=f120e423]:
+                      - checkbox "تحديد الوحدة 301" [ref=f120e424] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e425]:
+                      - link "301" [ref=f120e426] [cursor=pointer]:
+                        - /url: /units/b9aad2d0-fc47-5860-b2a9-9f2eaa1eea0b
+                    - cell "برج النور" [ref=f120e427]
+                    - cell [ref=f120e428]
+                    - cell "سونيل كومار" [ref=f120e430]
+                    - cell [ref=f120e431]:
+                      - button "‏325.000 OMR" [ref=f120e432] [cursor=pointer]
+                    - cell "3" [ref=f120e433]
+                    - cell "شقة" [ref=f120e434]
+                    - cell "116 م²" [ref=f120e435]
+                    - cell [ref=f120e436]:
+                      - button "إجراءات الوحدة 301" [ref=f120e438] [cursor=pointer]
+                  - row [ref=f120e439]:
+                    - cell [ref=f120e440]:
+                      - checkbox "تحديد الوحدة 302" [ref=f120e441] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e442]:
+                      - link "302" [ref=f120e443] [cursor=pointer]:
+                        - /url: /units/af8958aa-0826-50c7-8df5-48b00aef6d70
+                    - cell "برج النور" [ref=f120e444]
+                    - cell [ref=f120e445]
+                    - cell "فاطمة العبري" [ref=f120e447]
+                    - cell [ref=f120e448]:
+                      - button "‏305.000 OMR" [ref=f120e449] [cursor=pointer]
+                    - cell "3" [ref=f120e450]
+                    - cell "شقة" [ref=f120e451]
+                    - cell "139 م²" [ref=f120e452]
+                    - cell [ref=f120e453]:
+                      - button "إجراءات الوحدة 302" [ref=f120e455] [cursor=pointer]
+                  - row [ref=f120e456]:
+                    - cell [ref=f120e457]:
+                      - checkbox "تحديد الوحدة 303" [ref=f120e458] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e459]:
+                      - link "303" [ref=f120e460] [cursor=pointer]:
+                        - /url: /units/2959c9ca-1abf-5bcb-b72c-d28b60c21a59
+                    - cell "برج النور" [ref=f120e461]
+                    - cell [ref=f120e462]
+                    - cell "سامي البلوشي" [ref=f120e464]
+                    - cell [ref=f120e465]:
+                      - button "‏210.000 OMR" [ref=f120e466] [cursor=pointer]
+                    - cell "3" [ref=f120e467]
+                    - cell "شقة" [ref=f120e468]
+                    - cell "78 م²" [ref=f120e469]
+                    - cell [ref=f120e470]:
+                      - button "إجراءات الوحدة 303" [ref=f120e472] [cursor=pointer]
+                  - row [ref=f120e473]:
+                    - cell [ref=f120e474]:
+                      - checkbox "تحديد الوحدة 304" [ref=f120e475] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e476]:
+                      - link "304" [ref=f120e477] [cursor=pointer]:
+                        - /url: /units/41f71984-81ea-5e65-b030-497ad64d22b3
+                    - cell "برج النور" [ref=f120e478]
+                    - cell [ref=f120e479]
+                    - cell "شاهين إسلام" [ref=f120e481]
+                    - cell [ref=f120e482]:
+                      - button "‏465.000 OMR" [ref=f120e483] [cursor=pointer]
+                    - cell "3" [ref=f120e484]
+                    - cell "شقة" [ref=f120e485]
+                    - cell "183 م²" [ref=f120e486]
+                    - cell [ref=f120e487]:
+                      - button "إجراءات الوحدة 304" [ref=f120e489] [cursor=pointer]
+                  - row [ref=f120e490]:
+                    - cell [ref=f120e491]:
+                      - checkbox "تحديد الوحدة 401" [ref=f120e492] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e493]:
+                      - link "401" [ref=f120e494] [cursor=pointer]:
+                        - /url: /units/2a372454-4d7f-5c01-a9b9-d3e992a3425a
+                    - cell "برج النور" [ref=f120e495]
+                    - cell [ref=f120e496]
+                    - cell "–" [ref=f120e498]
+                    - cell [ref=f120e499]:
+                      - button "‏300.000 OMR" [ref=f120e500] [cursor=pointer]
+                    - cell "4" [ref=f120e501]
+                    - cell "شقة" [ref=f120e502]
+                    - cell "126 م²" [ref=f120e503]
+                    - cell [ref=f120e504]:
+                      - button "إجراءات الوحدة 401" [ref=f120e506] [cursor=pointer]
+                  - row [ref=f120e507]:
+                    - cell [ref=f120e508]:
+                      - checkbox "تحديد الوحدة 402" [ref=f120e509] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e510]:
+                      - link "402" [ref=f120e511] [cursor=pointer]:
+                        - /url: /units/7048c594-e576-528c-907c-1b0e87389e06
+                    - cell "برج النور" [ref=f120e512]
+                    - cell [ref=f120e513]
+                    - cell "سامر حداد" [ref=f120e515]
+                    - cell [ref=f120e516]:
+                      - button "‏330.000 OMR" [ref=f120e517] [cursor=pointer]
+                    - cell "4" [ref=f120e518]
+                    - cell "شقة" [ref=f120e519]
+                    - cell "126 م²" [ref=f120e520]
+                    - cell [ref=f120e521]:
+                      - button "إجراءات الوحدة 402" [ref=f120e523] [cursor=pointer]
+                  - row [ref=f120e524]:
+                    - cell [ref=f120e525]:
+                      - checkbox "تحديد الوحدة 403" [ref=f120e526] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e527]:
+                      - link "403" [ref=f120e528] [cursor=pointer]:
+                        - /url: /units/a9cedcbe-9ee2-583c-8c15-82ddca04f71b
+                    - cell "برج النور" [ref=f120e529]
+                    - cell [ref=f120e530]
+                    - cell "أرون فارغيز" [ref=f120e532]
+                    - cell [ref=f120e533]:
+                      - button "‏215.000 OMR" [ref=f120e534] [cursor=pointer]
+                    - cell "4" [ref=f120e535]
+                    - cell "شقة" [ref=f120e536]
+                    - cell "82 م²" [ref=f120e537]
+                    - cell [ref=f120e538]:
+                      - button "إجراءات الوحدة 403" [ref=f120e540] [cursor=pointer]
+                  - row [ref=f120e541]:
+                    - cell [ref=f120e542]:
+                      - checkbox "تحديد الوحدة 404" [ref=f120e543] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e544]:
+                      - link "404" [ref=f120e545] [cursor=pointer]:
+                        - /url: /units/a985ee95-0992-5758-8c0d-c71c759d90a8
+                    - cell "برج النور" [ref=f120e546]
+                    - cell [ref=f120e547]
+                    - cell "زاهر الزدجالي" [ref=f120e549]
+                    - cell [ref=f120e550]:
+                      - button "‏465.000 OMR" [ref=f120e551] [cursor=pointer]
+                    - cell "4" [ref=f120e552]
+                    - cell "شقة" [ref=f120e553]
+                    - cell "189 م²" [ref=f120e554]
+                    - cell [ref=f120e555]:
+                      - button "إجراءات الوحدة 404" [ref=f120e557] [cursor=pointer]
+                  - row [ref=f120e558]:
+                    - cell [ref=f120e559]:
+                      - checkbox "تحديد الوحدة 501" [ref=f120e560] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e561]:
+                      - link "501" [ref=f120e562] [cursor=pointer]:
+                        - /url: /units/4a74d576-b145-5fbc-a86b-068725e697e2
+                    - cell "برج النور" [ref=f120e563]
+                    - cell [ref=f120e564]
+                    - cell "–" [ref=f120e566]
+                    - cell [ref=f120e567]:
+                      - button "‏325.000 OMR" [ref=f120e568] [cursor=pointer]
+                    - cell "5" [ref=f120e569]
+                    - cell "شقة" [ref=f120e570]
+                    - cell "124 م²" [ref=f120e571]
+                    - cell [ref=f120e572]:
+                      - button "إجراءات الوحدة 501" [ref=f120e574] [cursor=pointer]
+                  - row [ref=f120e575]:
+                    - cell [ref=f120e576]:
+                      - checkbox "تحديد الوحدة 502" [ref=f120e577] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e578]:
+                      - link "502" [ref=f120e579] [cursor=pointer]:
+                        - /url: /units/f7d068fd-745e-5f63-8bec-d92ea472c064
+                    - cell "برج النور" [ref=f120e580]
+                    - cell [ref=f120e581]
+                    - cell "–" [ref=f120e583]
+                    - cell [ref=f120e584]:
+                      - button "‏295.000 OMR" [ref=f120e585] [cursor=pointer]
+                    - cell "5" [ref=f120e586]
+                    - cell "شقة" [ref=f120e587]
+                    - cell "133 م²" [ref=f120e588]
+                    - cell [ref=f120e589]:
+                      - button "إجراءات الوحدة 502" [ref=f120e591] [cursor=pointer]
+                  - row [ref=f120e592]:
+                    - cell [ref=f120e593]:
+                      - checkbox "تحديد الوحدة 503" [ref=f120e594] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e595]:
+                      - link "503" [ref=f120e596] [cursor=pointer]:
+                        - /url: /units/0c08c05c-6b26-5e3b-b2a8-e149d48e7e70
+                    - cell "برج النور" [ref=f120e597]
+                    - cell [ref=f120e598]
+                    - cell "–" [ref=f120e600]
+                    - cell [ref=f120e601]:
+                      - button "‏215.000 OMR" [ref=f120e602] [cursor=pointer]
+                    - cell "5" [ref=f120e603]
+                    - cell "شقة" [ref=f120e604]
+                    - cell "86 م²" [ref=f120e605]
+                    - cell [ref=f120e606]:
+                      - button "إجراءات الوحدة 503" [ref=f120e608] [cursor=pointer]
+                  - row [ref=f120e609]:
+                    - cell [ref=f120e610]:
+                      - checkbox "تحديد الوحدة 504" [ref=f120e611] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e612]:
+                      - link "504" [ref=f120e613] [cursor=pointer]:
+                        - /url: /units/fd94b8c8-a6ec-5cce-bfd5-ee81ef819eb9
+                    - cell "برج النور" [ref=f120e614]
+                    - cell [ref=f120e615]
+                    - cell "روينا أكينو" [ref=f120e617]
+                    - cell [ref=f120e618]:
+                      - button "‏450.000 OMR" [ref=f120e619] [cursor=pointer]
+                    - cell "5" [ref=f120e620]
+                    - cell "شقة" [ref=f120e621]
+                    - cell "174 م²" [ref=f120e622]
+                    - cell [ref=f120e623]:
+                      - button "إجراءات الوحدة 504" [ref=f120e625] [cursor=pointer]
+                  - row [ref=f120e626]:
+                    - cell [ref=f120e627]:
+                      - checkbox "تحديد الوحدة 601" [ref=f120e628] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e629]:
+                      - link "601" [ref=f120e630] [cursor=pointer]:
+                        - /url: /units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                    - cell "برج النور" [ref=f120e631]
+                    - cell [ref=f120e632]
+                    - cell "أرون نائير" [ref=f120e634]
+                    - cell [ref=f120e635]:
+                      - button "‏305.000 OMR" [ref=f120e636] [cursor=pointer]
+                    - cell "6" [ref=f120e637]
+                    - cell "شقة" [ref=f120e638]
+                    - cell "113 م²" [ref=f120e639]
+                    - cell [ref=f120e640]:
+                      - button "إجراءات الوحدة 601" [ref=f120e642] [cursor=pointer]
+                  - row [ref=f120e643]:
+                    - cell [ref=f120e644]:
+                      - checkbox "تحديد الوحدة 602" [ref=f120e645] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e646]:
+                      - link "602" [ref=f120e647] [cursor=pointer]:
+                        - /url: /units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                    - cell "برج النور" [ref=f120e648]
+                    - cell [ref=f120e649]
+                    - cell "يوسف العامري" [ref=f120e651]
+                    - cell [ref=f120e652]:
+                      - button "‏315.000 OMR" [ref=f120e653] [cursor=pointer]
+                    - cell "6" [ref=f120e654]
+                    - cell "شقة" [ref=f120e655]
+                    - cell "128 م²" [ref=f120e656]
+                    - cell [ref=f120e657]:
+                      - button "إجراءات الوحدة 602" [ref=f120e659] [cursor=pointer]
+                  - row [ref=f120e660]:
+                    - cell [ref=f120e661]:
+                      - checkbox "تحديد الوحدة 603" [ref=f120e662] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e663]:
+                      - link "603" [ref=f120e664] [cursor=pointer]:
+                        - /url: /units/518eedd8-8683-568a-b01a-1e883b023ae3
+                    - cell "برج النور" [ref=f120e665]
+                    - cell [ref=f120e666]
+                    - cell "زينب الزدجالي" [ref=f120e668]
+                    - cell [ref=f120e669]:
+                      - button "‏220.000 OMR" [ref=f120e670] [cursor=pointer]
+                    - cell "6" [ref=f120e671]
+                    - cell "شقة" [ref=f120e672]
+                    - cell "73 م²" [ref=f120e673]
+                    - cell [ref=f120e674]:
+                      - button "إجراءات الوحدة 603" [ref=f120e676] [cursor=pointer]
+                  - row [ref=f120e677]:
+                    - cell [ref=f120e678]:
+                      - checkbox "تحديد الوحدة 604" [ref=f120e679] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e680]:
+                      - link "604" [ref=f120e681] [cursor=pointer]:
+                        - /url: /units/d86bcd85-a2a3-5526-966f-ceefdc175841
+                    - cell "برج النور" [ref=f120e682]
+                    - cell [ref=f120e683]
+                    - cell "يارا حداد" [ref=f120e685]
+                    - cell [ref=f120e686]:
+                      - button "‏440.000 OMR" [ref=f120e687] [cursor=pointer]
+                    - cell "6" [ref=f120e688]
+                    - cell "شقة" [ref=f120e689]
+                    - cell "161 م²" [ref=f120e690]
+                    - cell [ref=f120e691]:
+                      - button "إجراءات الوحدة 604" [ref=f120e693] [cursor=pointer]
+                  - row [ref=f120e694]:
+                    - cell [ref=f120e695]:
+                      - checkbox "تحديد الوحدة 101" [ref=f120e696] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e697]:
+                      - link "101" [ref=f120e698] [cursor=pointer]:
+                        - /url: /units/a6559458-4146-5083-82e6-f4deed101061
+                    - cell "مرتفعات الغبرة" [ref=f120e699]
+                    - cell [ref=f120e700]
+                    - cell "عائشة الهاجري" [ref=f120e702]
+                    - cell [ref=f120e703]:
+                      - button "‏315.000 OMR" [ref=f120e704] [cursor=pointer]
+                    - cell "1" [ref=f120e705]
+                    - cell "شقة" [ref=f120e706]
+                    - cell "131 م²" [ref=f120e707]
+                    - cell [ref=f120e708]:
+                      - button "إجراءات الوحدة 101" [ref=f120e710] [cursor=pointer]
+                  - row [ref=f120e711]:
+                    - cell [ref=f120e712]:
+                      - checkbox "تحديد الوحدة 102" [ref=f120e713] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e714]:
+                      - link "102" [ref=f120e715] [cursor=pointer]:
+                        - /url: /units/434c8284-1bfd-584d-b938-1e83a01dcd98
+                    - cell "مرتفعات الغبرة" [ref=f120e716]
+                    - cell [ref=f120e717]
+                    - cell "–" [ref=f120e719]
+                    - cell [ref=f120e720]:
+                      - button "‏320.000 OMR" [ref=f120e721] [cursor=pointer]
+                    - cell "1" [ref=f120e722]
+                    - cell "شقة" [ref=f120e723]
+                    - cell "119 م²" [ref=f120e724]
+                    - cell [ref=f120e725]:
+                      - button "إجراءات الوحدة 102" [ref=f120e727] [cursor=pointer]
+                  - row [ref=f120e728]:
+                    - cell [ref=f120e729]:
+                      - checkbox "تحديد الوحدة 103" [ref=f120e730] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e731]:
+                      - link "103" [ref=f120e732] [cursor=pointer]:
+                        - /url: /units/43d275a0-b7e1-5f9f-9e34-d9c710fce6f8
+                    - cell "مرتفعات الغبرة" [ref=f120e733]
+                    - cell [ref=f120e734]
+                    - cell "عبدالرحمن حسين" [ref=f120e736]
+                    - cell [ref=f120e737]:
+                      - button "‏415.000 OMR" [ref=f120e738] [cursor=pointer]
+                    - cell "1" [ref=f120e739]
+                    - cell "شقة" [ref=f120e740]
+                    - cell "194 م²" [ref=f120e741]
+                    - cell [ref=f120e742]:
+                      - button "إجراءات الوحدة 103" [ref=f120e744] [cursor=pointer]
+                  - row [ref=f120e745]:
+                    - cell [ref=f120e746]:
+                      - checkbox "تحديد الوحدة 104" [ref=f120e747] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e748]:
+                      - link "104" [ref=f120e749] [cursor=pointer]:
+                        - /url: /units/7214e39a-f701-536c-80b5-2cf98631e5e4
+                    - cell "مرتفعات الغبرة" [ref=f120e750]
+                    - cell [ref=f120e751]
+                    - cell "شاهين رحمن" [ref=f120e753]
+                    - cell [ref=f120e754]:
+                      - button "‏190.000 OMR" [ref=f120e755] [cursor=pointer]
+                    - cell "1" [ref=f120e756]
+                    - cell "شقة" [ref=f120e757]
+                    - cell "75 م²" [ref=f120e758]
+                    - cell [ref=f120e759]:
+                      - button "إجراءات الوحدة 104" [ref=f120e761] [cursor=pointer]
+                  - row [ref=f120e762]:
+                    - cell [ref=f120e763]:
+                      - checkbox "تحديد الوحدة 201" [ref=f120e764] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e765]:
+                      - link "201" [ref=f120e766] [cursor=pointer]:
+                        - /url: /units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                    - cell "مرتفعات الغبرة" [ref=f120e767]
+                    - cell [ref=f120e768]
+                    - cell "بلال شيخ" [ref=f120e770]
+                    - cell [ref=f120e771]:
+                      - button "‏300.000 OMR" [ref=f120e772] [cursor=pointer]
+                    - cell "2" [ref=f120e773]
+                    - cell "شقة" [ref=f120e774]
+                    - cell "131 م²" [ref=f120e775]
+                    - cell [ref=f120e776]:
+                      - button "إجراءات الوحدة 201" [ref=f120e778] [cursor=pointer]
+                  - row [ref=f120e779]:
+                    - cell [ref=f120e780]:
+                      - checkbox "تحديد الوحدة 202" [ref=f120e781] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e782]:
+                      - link "202" [ref=f120e783] [cursor=pointer]:
+                        - /url: /units/07211b93-9000-5abe-b24c-a23fc5337763
+                    - cell "مرتفعات الغبرة" [ref=f120e784]
+                    - cell [ref=f120e785]
+                    - cell "سلطان الهاجري" [ref=f120e787]
+                    - cell [ref=f120e788]:
+                      - button "‏310.000 OMR" [ref=f120e789] [cursor=pointer]
+                    - cell "2" [ref=f120e790]
+                    - cell "شقة" [ref=f120e791]
+                    - cell "115 م²" [ref=f120e792]
+                    - cell [ref=f120e793]:
+                      - button "إجراءات الوحدة 202" [ref=f120e795] [cursor=pointer]
+                  - row [ref=f120e796]:
+                    - cell [ref=f120e797]:
+                      - checkbox "تحديد الوحدة 203" [ref=f120e798] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e799]:
+                      - link "203" [ref=f120e800] [cursor=pointer]:
+                        - /url: /units/16d60571-172e-5992-bc6e-00751a22db07
+                    - cell "مرتفعات الغبرة" [ref=f120e801]
+                    - cell [ref=f120e802]
+                    - cell "ماجد الغافري" [ref=f120e804]
+                    - cell [ref=f120e805]:
+                      - button "‏470.000 OMR" [ref=f120e806] [cursor=pointer]
+                    - cell "2" [ref=f120e807]
+                    - cell "شقة" [ref=f120e808]
+                    - cell "171 م²" [ref=f120e809]
+                    - cell [ref=f120e810]:
+                      - button "إجراءات الوحدة 203" [ref=f120e812] [cursor=pointer]
+                  - row [ref=f120e813]:
+                    - cell [ref=f120e814]:
+                      - checkbox "تحديد الوحدة 204" [ref=f120e815] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e816]:
+                      - link "204" [ref=f120e817] [cursor=pointer]:
+                        - /url: /units/700f05bb-c52f-52e1-ae57-6a6d3936c235
+                    - cell "مرتفعات الغبرة" [ref=f120e818]
+                    - cell [ref=f120e819]
+                    - cell "أسماء الهنائي" [ref=f120e821]
+                    - cell [ref=f120e822]:
+                      - button "‏210.000 OMR" [ref=f120e823] [cursor=pointer]
+                    - cell "2" [ref=f120e824]
+                    - cell "شقة" [ref=f120e825]
+                    - cell "76 م²" [ref=f120e826]
+                    - cell [ref=f120e827]:
+                      - button "إجراءات الوحدة 204" [ref=f120e829] [cursor=pointer]
+                  - row [ref=f120e830]:
+                    - cell [ref=f120e831]:
+                      - checkbox "تحديد الوحدة 301" [ref=f120e832] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e833]:
+                      - link "301" [ref=f120e834] [cursor=pointer]:
+                        - /url: /units/1dab5ac9-6a95-5b0e-b6c2-33d245f27e42
+                    - cell "مرتفعات الغبرة" [ref=f120e835]
+                    - cell [ref=f120e836]
+                    - cell "نادية إقبال" [ref=f120e838]
+                    - cell [ref=f120e839]:
+                      - button "‏285.000 OMR" [ref=f120e840] [cursor=pointer]
+                    - cell "3" [ref=f120e841]
+                    - cell "شقة" [ref=f120e842]
+                    - cell "125 م²" [ref=f120e843]
+                    - cell [ref=f120e844]:
+                      - button "إجراءات الوحدة 301" [ref=f120e846] [cursor=pointer]
+                  - row [ref=f120e847]:
+                    - cell [ref=f120e848]:
+                      - checkbox "تحديد الوحدة 302" [ref=f120e849] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e850]:
+                      - link "302" [ref=f120e851] [cursor=pointer]:
+                        - /url: /units/6f8cccb0-3ff7-5626-9c01-c9088b14cfab
+                    - cell "مرتفعات الغبرة" [ref=f120e852]
+                    - cell [ref=f120e853]
+                    - cell "–" [ref=f120e855]
+                    - cell [ref=f120e856]:
+                      - button "‏290.000 OMR" [ref=f120e857] [cursor=pointer]
+                    - cell "3" [ref=f120e858]
+                    - cell "شقة" [ref=f120e859]
+                    - cell "118 م²" [ref=f120e860]
+                    - cell [ref=f120e861]:
+                      - button "إجراءات الوحدة 302" [ref=f120e863] [cursor=pointer]
+                  - row [ref=f120e864]:
+                    - cell [ref=f120e865]:
+                      - checkbox "تحديد الوحدة 303" [ref=f120e866] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e867]:
+                      - link "303" [ref=f120e868] [cursor=pointer]:
+                        - /url: /units/e078ce41-3c20-50ee-ad7c-d5617ffddcee
+                    - cell "مرتفعات الغبرة" [ref=f120e869]
+                    - cell [ref=f120e870]
+                    - cell "بريا كومار" [ref=f120e872]
+                    - cell [ref=f120e873]:
+                      - button "‏440.000 OMR" [ref=f120e874] [cursor=pointer]
+                    - cell "3" [ref=f120e875]
+                    - cell "شقة" [ref=f120e876]
+                    - cell "174 م²" [ref=f120e877]
+                    - cell [ref=f120e878]:
+                      - button "إجراءات الوحدة 303" [ref=f120e880] [cursor=pointer]
+                  - row [ref=f120e881]:
+                    - cell [ref=f120e882]:
+                      - checkbox "تحديد الوحدة 304" [ref=f120e883] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e884]:
+                      - link "304" [ref=f120e885] [cursor=pointer]:
+                        - /url: /units/59373c82-4e36-5e0d-9320-0493189aeff2
+                    - cell "مرتفعات الغبرة" [ref=f120e886]
+                    - cell [ref=f120e887]
+                    - cell "–" [ref=f120e889]
+                    - cell [ref=f120e890]:
+                      - button "‏185.000 OMR" [ref=f120e891] [cursor=pointer]
+                    - cell "3" [ref=f120e892]
+                    - cell "شقة" [ref=f120e893]
+                    - cell "74 م²" [ref=f120e894]
+                    - cell [ref=f120e895]:
+                      - button "إجراءات الوحدة 304" [ref=f120e897] [cursor=pointer]
+                  - row [ref=f120e898]:
+                    - cell [ref=f120e899]:
+                      - checkbox "تحديد الوحدة 401" [ref=f120e900] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e901]:
+                      - link "401" [ref=f120e902] [cursor=pointer]:
+                        - /url: /units/28aba820-13ef-54e9-bd9f-ee9337ab9053
+                    - cell "مرتفعات الغبرة" [ref=f120e903]
+                    - cell [ref=f120e904]
+                    - cell "–" [ref=f120e906]
+                    - cell [ref=f120e907]:
+                      - button "‏325.000 OMR" [ref=f120e908] [cursor=pointer]
+                    - cell "4" [ref=f120e909]
+                    - cell "شقة" [ref=f120e910]
+                    - cell "117 م²" [ref=f120e911]
+                    - cell [ref=f120e912]:
+                      - button "إجراءات الوحدة 401" [ref=f120e914] [cursor=pointer]
+                  - row [ref=f120e915]:
+                    - cell [ref=f120e916]:
+                      - checkbox "تحديد الوحدة 402" [ref=f120e917] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e918]:
+                      - link "402" [ref=f120e919] [cursor=pointer]:
+                        - /url: /units/b6bedcb0-84ae-573b-84c8-15f61f9c81cd
+                    - cell "مرتفعات الغبرة" [ref=f120e920]
+                    - cell [ref=f120e921]
+                    - cell "أنيل توماس" [ref=f120e923]
+                    - cell [ref=f120e924]:
+                      - button "‏300.000 OMR" [ref=f120e925] [cursor=pointer]
+                    - cell "4" [ref=f120e926]
+                    - cell "شقة" [ref=f120e927]
+                    - cell "130 م²" [ref=f120e928]
+                    - cell [ref=f120e929]:
+                      - button "إجراءات الوحدة 402" [ref=f120e931] [cursor=pointer]
+                  - row [ref=f120e932]:
+                    - cell [ref=f120e933]:
+                      - checkbox "تحديد الوحدة 403" [ref=f120e934] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e935]:
+                      - link "403" [ref=f120e936] [cursor=pointer]:
+                        - /url: /units/0b24679b-ea3c-5cb6-9ddf-a2de6e48f38b
+                    - cell "مرتفعات الغبرة" [ref=f120e937]
+                    - cell [ref=f120e938]
+                    - cell "مانوج آير" [ref=f120e940]
+                    - cell [ref=f120e941]:
+                      - button "‏470.000 OMR" [ref=f120e942] [cursor=pointer]
+                    - cell "4" [ref=f120e943]
+                    - cell "شقة" [ref=f120e944]
+                    - cell "196 م²" [ref=f120e945]
+                    - cell [ref=f120e946]:
+                      - button "إجراءات الوحدة 403" [ref=f120e948] [cursor=pointer]
+                  - row [ref=f120e949]:
+                    - cell [ref=f120e950]:
+                      - checkbox "تحديد الوحدة 404" [ref=f120e951] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e952]:
+                      - link "404" [ref=f120e953] [cursor=pointer]:
+                        - /url: /units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                    - cell "مرتفعات الغبرة" [ref=f120e954]
+                    - cell [ref=f120e955]
+                    - cell "عائشة السعدي" [ref=f120e957]
+                    - cell [ref=f120e958]:
+                      - button "‏200.000 OMR" [ref=f120e959] [cursor=pointer]
+                    - cell "4" [ref=f120e960]
+                    - cell "شقة" [ref=f120e961]
+                    - cell "82 م²" [ref=f120e962]
+                    - cell [ref=f120e963]:
+                      - button "إجراءات الوحدة 404" [ref=f120e965] [cursor=pointer]
+                  - row [ref=f120e966]:
+                    - cell [ref=f120e967]:
+                      - checkbox "تحديد الوحدة 501" [ref=f120e968] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e969]:
+                      - link "501" [ref=f120e970] [cursor=pointer]:
+                        - /url: /units/ea5cb3fe-70a9-5fd2-8d21-d705cb758371
+                    - cell "مرتفعات الغبرة" [ref=f120e971]
+                    - cell [ref=f120e972]
+                    - cell "فينود شارما" [ref=f120e974]
+                    - cell [ref=f120e975]:
+                      - button "‏310.000 OMR" [ref=f120e976] [cursor=pointer]
+                    - cell "5" [ref=f120e977]
+                    - cell "شقة" [ref=f120e978]
+                    - cell "106 م²" [ref=f120e979]
+                    - cell [ref=f120e980]:
+                      - button "إجراءات الوحدة 501" [ref=f120e982] [cursor=pointer]
+                  - row [ref=f120e983]:
+                    - cell [ref=f120e984]:
+                      - checkbox "تحديد الوحدة 502" [ref=f120e985] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e986]:
+                      - link "502" [ref=f120e987] [cursor=pointer]:
+                        - /url: /units/a867e818-807f-5c11-8094-8411a76cab24
+                    - cell "مرتفعات الغبرة" [ref=f120e988]
+                    - cell [ref=f120e989]
+                    - cell "محمود بشير" [ref=f120e991]
+                    - cell [ref=f120e992]:
+                      - button "‏305.000 OMR" [ref=f120e993] [cursor=pointer]
+                    - cell "5" [ref=f120e994]
+                    - cell "شقة" [ref=f120e995]
+                    - cell "128 م²" [ref=f120e996]
+                    - cell [ref=f120e997]:
+                      - button "إجراءات الوحدة 502" [ref=f120e999] [cursor=pointer]
+                  - row [ref=f120e1000]:
+                    - cell [ref=f120e1001]:
+                      - checkbox "تحديد الوحدة 503" [ref=f120e1002] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1003]:
+                      - link "503" [ref=f120e1004] [cursor=pointer]:
+                        - /url: /units/4145170e-b56f-55c3-b87a-0bd8ccf95ddb
+                    - cell "مرتفعات الغبرة" [ref=f120e1005]
+                    - cell [ref=f120e1006]
+                    - cell "منى الجابري" [ref=f120e1008]
+                    - cell [ref=f120e1009]:
+                      - button "‏470.000 OMR" [ref=f120e1010] [cursor=pointer]
+                    - cell "5" [ref=f120e1011]
+                    - cell "شقة" [ref=f120e1012]
+                    - cell "199 م²" [ref=f120e1013]
+                    - cell [ref=f120e1014]:
+                      - button "إجراءات الوحدة 503" [ref=f120e1016] [cursor=pointer]
+                  - row [ref=f120e1017]:
+                    - cell [ref=f120e1018]:
+                      - checkbox "تحديد الوحدة 504" [ref=f120e1019] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1020]:
+                      - link "504" [ref=f120e1021] [cursor=pointer]:
+                        - /url: /units/cfb73396-0fc9-56cf-b78f-a74c76165c46
+                    - cell "مرتفعات الغبرة" [ref=f120e1022]
+                    - cell [ref=f120e1023]
+                    - cell "لاكشمي نائير" [ref=f120e1025]
+                    - cell [ref=f120e1026]:
+                      - button "‏195.000 OMR" [ref=f120e1027] [cursor=pointer]
+                    - cell "5" [ref=f120e1028]
+                    - cell "شقة" [ref=f120e1029]
+                    - cell "88 م²" [ref=f120e1030]
+                    - cell [ref=f120e1031]:
+                      - button "إجراءات الوحدة 504" [ref=f120e1033] [cursor=pointer]
+                  - row [ref=f120e1034]:
+                    - cell [ref=f120e1035]:
+                      - checkbox "تحديد الوحدة 601" [ref=f120e1036] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1037]:
+                      - link "601" [ref=f120e1038] [cursor=pointer]:
+                        - /url: /units/5880b7d1-5d4d-51d9-98da-56b7e70bd677
+                    - cell "مرتفعات الغبرة" [ref=f120e1039]
+                    - cell [ref=f120e1040]
+                    - cell "عامر المعمري" [ref=f120e1042]
+                    - cell [ref=f120e1043]:
+                      - button "‏285.000 OMR" [ref=f120e1044] [cursor=pointer]
+                    - cell "6" [ref=f120e1045]
+                    - cell "شقة" [ref=f120e1046]
+                    - cell "105 م²" [ref=f120e1047]
+                    - cell [ref=f120e1048]:
+                      - button "إجراءات الوحدة 601" [ref=f120e1050] [cursor=pointer]
+                  - row [ref=f120e1051]:
+                    - cell [ref=f120e1052]:
+                      - checkbox "تحديد الوحدة 602" [ref=f120e1053] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1054]:
+                      - link "602" [ref=f120e1055] [cursor=pointer]:
+                        - /url: /units/33e60db6-f49e-57e4-9c9b-c51de1d3510b
+                    - cell "مرتفعات الغبرة" [ref=f120e1056]
+                    - cell [ref=f120e1057]
+                    - cell "–" [ref=f120e1059]
+                    - cell [ref=f120e1060]:
+                      - button "‏325.000 OMR" [ref=f120e1061] [cursor=pointer]
+                    - cell "6" [ref=f120e1062]
+                    - cell "شقة" [ref=f120e1063]
+                    - cell "118 م²" [ref=f120e1064]
+                    - cell [ref=f120e1065]:
+                      - button "إجراءات الوحدة 602" [ref=f120e1067] [cursor=pointer]
+                  - row [ref=f120e1068]:
+                    - cell [ref=f120e1069]:
+                      - checkbox "تحديد الوحدة 603" [ref=f120e1070] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1071]:
+                      - link "603" [ref=f120e1072] [cursor=pointer]:
+                        - /url: /units/08f42b81-52d9-5367-8f6b-75681002adc8
+                    - cell "مرتفعات الغبرة" [ref=f120e1073]
+                    - cell [ref=f120e1074]
+                    - cell "إبراهيم الغافري" [ref=f120e1076]
+                    - cell [ref=f120e1077]:
+                      - button "‏410.000 OMR" [ref=f120e1078] [cursor=pointer]
+                    - cell "6" [ref=f120e1079]
+                    - cell "شقة" [ref=f120e1080]
+                    - cell "195 م²" [ref=f120e1081]
+                    - cell [ref=f120e1082]:
+                      - button "إجراءات الوحدة 603" [ref=f120e1084] [cursor=pointer]
+                  - row [ref=f120e1085]:
+                    - cell [ref=f120e1086]:
+                      - checkbox "تحديد الوحدة 604" [ref=f120e1087] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f120e1088]:
+                      - link "604" [ref=f120e1089] [cursor=pointer]:
+                        - /url: /units/8ba6c608-f417-5f85-9dba-5d9b3df98207
+                    - cell "مرتفعات الغبرة" [ref=f120e1090]
+                    - cell [ref=f120e1091]
+                    - cell "عامر الكندي" [ref=f120e1093]
+                    - cell [ref=f120e1094]:
+                      - button "‏210.000 OMR" [ref=f120e1095] [cursor=pointer]
+                    - cell "6" [ref=f120e1096]
+                    - cell "شقة" [ref=f120e1097]
+                    - cell "75 م²" [ref=f120e1098]
+                    - cell [ref=f120e1099]:
+                      - button "إجراءات الوحدة 604" [ref=f120e1101] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f120e1103]:
+              - paragraph [ref=f120e1104]: عرض 50 من 142
+              - generic [ref=f120e1105]:
+                - group "صفوف في الصفحة" [ref=f120e1106]:
+                  - generic [ref=f120e1108]:
+                    - link "25" [ref=f120e1109] [cursor=pointer]:
+                      - /url: /units?size=25
+                    - link "50" [ref=f120e1110] [cursor=pointer]:
+                      - /url: /units
+                    - link "100" [ref=f120e1111] [cursor=pointer]:
+                      - /url: /units?size=100
+                - generic [ref=f120e1112]:
+                  - button "السابق" [disabled] [ref=f120e1113]
+                  - link "التالي" [ref=f120e1116] [cursor=pointer]:
+                    - /url: /units?after=eyJiIjoiNDAzNmE0YjAtMTAyYi01Y2QzLWE1MGEtOTA3YTFiNjJiZWY3IiwiZiI6NiwidSI6IjYwNCIsImlkIjoiOGJhNmM2MDgtZjQxNy01Zjg1LTlkYmEtNWQ5YjNkZjk4MjA3In0
+        - contentinfo [ref=f120e1119]:
+          - link "مدعوم من لوسنت" [ref=f120e1120] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f120e1126] [cursor=pointer]
+  - alert [ref=f120e1130]

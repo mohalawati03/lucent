@@ -1,0 +1,268 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e2]:
+    - link "تخطي إلى المحتوى" [ref=f8e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f8e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f8e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e8]:
+          - generic [ref=f8e9]: ش
+          - generic [ref=f8e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f8e11]:
+        - generic [ref=f8e12]:
+          - heading "الأنظمة" [level=2] [ref=f8e13]
+          - list [ref=f8e14]:
+            - listitem [ref=f8e15]:
+              - link "العقارات" [ref=f8e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f8e17]:
+              - link "أنظمة أخرى" [ref=f8e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f8e22]:
+          - heading "العقارات" [level=2] [ref=f8e23]
+          - list [ref=f8e24]:
+            - listitem [ref=f8e25]:
+              - link "نظرة عامة" [ref=f8e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f8e27]:
+              - link "المباني" [ref=f8e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f8e29]:
+              - link "الوحدات" [ref=f8e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f8e31]:
+              - link "المرافق" [ref=f8e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f8e33]:
+              - link "الملاك" [ref=f8e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f8e35]:
+              - link "المستأجرون" [ref=f8e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f8e37]:
+              - link "العقود" [ref=f8e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f8e39]:
+              - link "الشيكات" [ref=f8e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f8e41]:
+              - link "المدفوعات" [ref=f8e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f8e43]:
+              - link "الصيانة" [ref=f8e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f8e45]:
+              - link "المصروفات" [ref=f8e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f8e47]:
+              - link "التقارير" [ref=f8e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f8e49]:
+              - link "الاستيراد والتصدير" [ref=f8e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f8e51]:
+              - link "الإعدادات" [ref=f8e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f8e53]:
+        - generic [ref=f8e54]:
+          - paragraph [ref=f8e55]: سلطان الفارسي
+          - paragraph [ref=f8e56]: مدير
+        - generic [ref=f8e57]:
+          - group "المظهر" [ref=f8e59]:
+            - button "فاتح" [ref=f8e60] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f8e61] [cursor=pointer]
+            - button "تلقائي" [ref=f8e62] [cursor=pointer]
+          - group "اللغة" [ref=f8e64]:
+            - button "English" [ref=f8e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f8e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f8e68] [cursor=pointer]
+    - generic [ref=f8e69]:
+      - banner [ref=f8e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f8e71] [cursor=pointer]
+        - generic [ref=f8e76]:
+          - button "اللغة" [ref=f8e77] [cursor=pointer]:
+            - generic [ref=f8e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f8e79] [cursor=pointer]
+          - button "لا إشعارات غير مقروءة" [ref=f8e81] [cursor=pointer]
+      - main [ref=f8e85]:
+        - generic [ref=f8e86]:
+          - generic [ref=f8e88]:
+            - heading "طلب صيانة جديد" [level=1] [ref=f8e89]
+            - paragraph [ref=f8e90]: أبلغ عن عطل في وحدة. يُدرج المستأجر تلقائيًا إن كانت الوحدة مؤجرة.
+          - generic [ref=f8e91]:
+            - generic [ref=f8e92]:
+              - generic [ref=f8e93] [cursor=pointer]:
+                - text: الوحدة
+                - generic [ref=f8e94]: "*"
+              - combobox "الوحدة" [ref=f8e95] [cursor=pointer]:
+                - option "اختر وحدة" [disabled] [selected]
+                - option "مرتفعات الغبرة · 101"
+                - option "بلازا بوشر · 101"
+                - option "حدائق القرم · 101"
+                - option "بيت الزهراء · 101"
+                - option "مساكن المعبيلة · 101"
+                - option "برج النور · 101"
+                - option "حدائق القرم · 102"
+                - option "مساكن المعبيلة · 102"
+                - option "بلازا بوشر · 102"
+                - option "برج النور · 102"
+                - option "بيت الزهراء · 102"
+                - option "مرتفعات الغبرة · 102"
+                - option "بيت الزهراء · 103"
+                - option "حدائق القرم · 103"
+                - option "برج النور · 103"
+                - option "بلازا بوشر · 103"
+                - option "مرتفعات الغبرة · 103"
+                - option "مساكن المعبيلة · 103"
+                - option "مساكن المعبيلة · 104"
+                - option "برج النور · 104"
+                - option "حدائق القرم · 104"
+                - option "بيت الزهراء · 104"
+                - option "بلازا بوشر · 104"
+                - option "مرتفعات الغبرة · 104"
+                - option "بيت الزهراء · 201"
+                - option "بلازا بوشر · 201"
+                - option "برج النور · 201"
+                - option "مرتفعات الغبرة · 201"
+                - option "مساكن المعبيلة · 201"
+                - option "حدائق القرم · 201"
+                - option "برج النور · 202"
+                - option "بيت الزهراء · 202"
+                - option "مساكن المعبيلة · 202"
+                - option "حدائق القرم · 202"
+                - option "بلازا بوشر · 202"
+                - option "مرتفعات الغبرة · 202"
+                - option "مرتفعات الغبرة · 203"
+                - option "مساكن المعبيلة · 203"
+                - option "حدائق القرم · 203"
+                - option "برج النور · 203"
+                - option "بيت الزهراء · 203"
+                - option "بلازا بوشر · 203"
+                - option "بيت الزهراء · 204"
+                - option "مرتفعات الغبرة · 204"
+                - option "مساكن المعبيلة · 204"
+                - option "بلازا بوشر · 204"
+                - option "برج النور · 204"
+                - option "حدائق القرم · 204"
+                - option "بلازا بوشر · 301"
+                - option "بيت الزهراء · 301"
+                - option "مساكن المعبيلة · 301"
+                - option "حدائق القرم · 301"
+                - option "برج النور · 301"
+                - option "مرتفعات الغبرة · 301"
+                - option "بلازا بوشر · 302"
+                - option "برج النور · 302"
+                - option "بيت الزهراء · 302"
+                - option "مرتفعات الغبرة · 302"
+                - option "مساكن المعبيلة · 302"
+                - option "حدائق القرم · 302"
+                - option "مرتفعات الغبرة · 303"
+                - option "مساكن المعبيلة · 303"
+                - option "حدائق القرم · 303"
+                - option "بيت الزهراء · 303"
+                - option "بلازا بوشر · 303"
+                - option "برج النور · 303"
+                - option "بيت الزهراء · 304"
+                - option "مساكن المعبيلة · 304"
+                - option "برج النور · 304"
+                - option "مرتفعات الغبرة · 304"
+                - option "بلازا بوشر · 304"
+                - option "حدائق القرم · 304"
+                - option "بلازا بوشر · 401"
+                - option "مرتفعات الغبرة · 401"
+                - option "برج النور · 401"
+                - option "بيت الزهراء · 401"
+                - option "حدائق القرم · 401"
+                - option "مساكن المعبيلة · 401"
+                - option "بلازا بوشر · 402"
+                - option "حدائق القرم · 402"
+                - option "بيت الزهراء · 402"
+                - option "مساكن المعبيلة · 402"
+                - option "برج النور · 402"
+                - option "مرتفعات الغبرة · 402"
+                - option "بلازا بوشر · 403"
+                - option "مساكن المعبيلة · 403"
+                - option "حدائق القرم · 403"
+                - option "بيت الزهراء · 403"
+                - option "مرتفعات الغبرة · 403"
+                - option "برج النور · 403"
+                - option "بلازا بوشر · 404"
+                - option "برج النور · 404"
+                - option "بيت الزهراء · 404"
+                - option "مرتفعات الغبرة · 404"
+                - option "حدائق القرم · 404"
+                - option "مساكن المعبيلة · 404"
+                - option "مرتفعات الغبرة · 501"
+                - option "برج النور · 501"
+                - option "مساكن المعبيلة · 501"
+                - option "بيت الزهراء · 501"
+                - option "حدائق القرم · 501"
+                - option "بيت الزهراء · 502"
+                - option "حدائق القرم · 502"
+                - option "مرتفعات الغبرة · 502"
+                - option "برج النور · 502"
+                - option "مساكن المعبيلة · 502"
+                - option "حدائق القرم · 503"
+                - option "برج النور · 503"
+                - option "مساكن المعبيلة · 503"
+                - option "مرتفعات الغبرة · 503"
+                - option "بيت الزهراء · 503"
+                - option "حدائق القرم · 504"
+                - option "بيت الزهراء · 504"
+                - option "مساكن المعبيلة · 504"
+                - option "برج النور · 504"
+                - option "مرتفعات الغبرة · 504"
+                - option "مرتفعات الغبرة · 601"
+                - option "مساكن المعبيلة · 601"
+                - option "بيت الزهراء · 601"
+                - option "برج النور · 601"
+                - option "بيت الزهراء · 602"
+                - option "مساكن المعبيلة · 602"
+                - option "برج النور · 602"
+                - option "مرتفعات الغبرة · 602"
+                - option "مرتفعات الغبرة · 603"
+                - option "بيت الزهراء · 603"
+                - option "مساكن المعبيلة · 603"
+                - option "برج النور · 603"
+                - option "مرتفعات الغبرة · 604"
+                - option "برج النور · 604"
+                - option "مساكن المعبيلة · 604"
+                - option "بيت الزهراء · 604"
+                - option "مرتفعات الغبرة · 701"
+                - option "مرتفعات الغبرة · 702"
+                - option "مرتفعات الغبرة · 703"
+                - option "مرتفعات الغبرة · 704"
+                - option "برج النور · G1"
+                - option "بلازا بوشر · G1"
+                - option "بلازا بوشر · G2"
+                - option "برج النور · G2"
+                - option "بلازا بوشر · G3"
+                - option "بلازا بوشر · G4"
+            - generic [ref=f8e96]:
+              - generic [ref=f8e97] [cursor=pointer]:
+                - text: ما المشكلة؟
+                - generic [ref=f8e98]: "*"
+              - textbox "ما المشكلة؟" [ref=f8e99]
+            - generic [ref=f8e100]:
+              - generic [ref=f8e101]:
+                - generic [ref=f8e102] [cursor=pointer]: الفئة
+                - textbox "الفئة" [ref=f8e103]
+                - paragraph [ref=f8e104]: "اختياري، مثل: سباكة، كهرباء، تكييف."
+              - generic [ref=f8e105]:
+                - generic [ref=f8e106] [cursor=pointer]: الأولوية
+                - combobox "الأولوية" [ref=f8e107] [cursor=pointer]:
+                  - option "منخفضة"
+                  - option "عادية" [selected]
+                  - option "عاجلة"
+            - generic [ref=f8e108]:
+              - generic [ref=f8e109] [cursor=pointer]: الوصف
+              - textbox "الوصف" [ref=f8e110]
+            - generic [ref=f8e111]:
+              - button "إنشاء الطلب" [ref=f8e112] [cursor=pointer]
+              - button "إلغاء" [ref=f8e113] [cursor=pointer]
+      - contentinfo [ref=f8e114]:
+        - link "مدعوم من لوسنت" [ref=f8e115] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f8e116] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f8e123] [cursor=pointer]

@@ -1,0 +1,1840 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - link "Skip to content" [ref=f5e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f5e5]:
+      - link "Al Manara Property Management" [ref=f5e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e8]:
+          - generic [ref=f5e9]: A
+          - generic [ref=f5e10]: Al Manara Property Management
+      - navigation [ref=f5e11]:
+        - generic [ref=f5e12]:
+          - heading "Systems" [level=2] [ref=f5e13]
+          - list [ref=f5e14]:
+            - listitem [ref=f5e15]:
+              - link "Property" [ref=f5e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f5e17]:
+              - link "Explore more" [ref=f5e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f5e22]:
+          - heading "Property" [level=2] [ref=f5e23]
+          - list [ref=f5e24]:
+            - listitem [ref=f5e25]:
+              - link "Overview" [ref=f5e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f5e27]:
+              - link "Buildings" [ref=f5e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f5e29]:
+              - link "Units" [ref=f5e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f5e31]:
+              - link "Utilities" [ref=f5e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f5e33]:
+              - link "Owners" [ref=f5e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f5e35]:
+              - link "Tenants" [ref=f5e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f5e37]:
+              - link "Contracts" [ref=f5e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f5e39]:
+              - link "Payments" [ref=f5e40] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f5e41]:
+              - link "Maintenance" [ref=f5e42] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f5e43]:
+              - link "Import and export" [ref=f5e44] [cursor=pointer]:
+                - /url: /property/import
+      - generic [ref=f5e45]:
+        - generic [ref=f5e46]:
+          - paragraph [ref=f5e47]: ليلى الريامي
+          - paragraph [ref=f5e48]: Staff
+        - generic [ref=f5e49]:
+          - group "Appearance" [ref=f5e51]:
+            - button "Light" [ref=f5e52] [cursor=pointer]
+            - button "Dark" [ref=f5e53] [cursor=pointer]
+            - button "System" [pressed] [ref=f5e54] [cursor=pointer]
+          - group "Language" [ref=f5e56]:
+            - button "English" [pressed] [ref=f5e57] [cursor=pointer]
+            - button "العربية" [ref=f5e58] [cursor=pointer]
+        - button "Sign out" [ref=f5e60] [cursor=pointer]
+    - generic [ref=f5e61]:
+      - banner [ref=f5e62]:
+        - button "Search by name, phone, or number Ctrl K" [ref=f5e63] [cursor=pointer]:
+          - generic [ref=f5e67]: Search by name, phone, or number
+          - generic [ref=f5e68]:
+            - text: Ctrl
+            - generic [ref=f5e69]: K
+        - generic [ref=f5e70]:
+          - button "Language" [ref=f5e71] [cursor=pointer]:
+            - generic [ref=f5e72]: English
+          - button "Toggle light or dark theme" [ref=f5e73] [cursor=pointer]
+          - button "No unread notifications" [ref=f5e75] [cursor=pointer]
+      - main [ref=f5e79]:
+        - generic [ref=f5e80]:
+          - generic [ref=f5e81]:
+            - generic [ref=f5e82]:
+              - heading "Utility bills" [level=1] [ref=f5e83]
+              - paragraph [ref=f5e84]: Electricity, water and other bills entered for your units.
+            - link "Add bill" [ref=f5e86] [cursor=pointer]:
+              - /url: /property/utilities/new
+          - generic [ref=f5e87]:
+            - generic [ref=f5e88]:
+              - generic [ref=f5e89] [cursor=pointer]: Building
+              - combobox "Building" [ref=f5e90] [cursor=pointer]:
+                - option "All buildings" [selected]
+                - option "Al Ghubra Heights"
+                - option "Al Noor Tower"
+                - option "Bait Al Zahra"
+                - option "Bausher Plaza"
+                - option "Mawaleh Residences"
+                - option "Qurum Gardens"
+            - generic [ref=f5e91]:
+              - generic [ref=f5e92] [cursor=pointer]: Type
+              - combobox "Type" [ref=f5e93] [cursor=pointer]:
+                - option "All types" [selected]
+                - option "Electricity"
+                - option "Water"
+                - option "Gas"
+                - option "Internet"
+                - option "Other"
+            - generic [ref=f5e94]:
+              - generic [ref=f5e95] [cursor=pointer]: Status
+              - combobox "Status" [ref=f5e96] [cursor=pointer]:
+                - option "All statuses" [selected]
+                - option "Unpaid"
+                - option "Paid"
+                - option "Disputed"
+            - generic [ref=f5e97]:
+              - generic [ref=f5e98] [cursor=pointer]: Paid by
+              - combobox "Paid by" [ref=f5e99] [cursor=pointer]:
+                - option "Anyone" [selected]
+                - option "Tenant"
+                - option "Owner"
+          - table [ref=f5e102]:
+            - rowgroup [ref=f5e103]:
+              - row [ref=f5e104]:
+                - columnheader "Type" [ref=f5e105]
+                - columnheader "Unit" [ref=f5e106]
+                - columnheader "Period" [ref=f5e107]
+                - columnheader "Amount" [ref=f5e108]
+                - columnheader "Status" [ref=f5e109]
+                - columnheader "Due" [ref=f5e110]
+                - columnheader "Paid by" [ref=f5e111]
+                - columnheader "Actions" [ref=f5e112]
+            - rowgroup [ref=f5e114]:
+              - row [ref=f5e115]:
+                - cell "Electricity" [ref=f5e116]
+                - cell [ref=f5e117]:
+                  - link "Mawaleh Residences · 603" [ref=f5e118] [cursor=pointer]:
+                    - /url: /property/units/782a7d66-8bb6-5e6c-a354-adbd2d44b87a
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 839" [ref=f5e119]':
+                  - generic [ref=f5e120]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e121]: "Consumption: 839"
+                - cell "OMR 31.000" [ref=f5e122]
+                - cell "Paid" [ref=f5e123]
+                - cell "21 Aug 2026" [ref=f5e125]
+                - cell "Tenant" [ref=f5e126]
+                - cell [ref=f5e127]:
+                  - generic [ref=f5e128]:
+                    - button "Mark unpaid" [ref=f5e129] [cursor=pointer]
+                    - link "Edit" [ref=f5e131] [cursor=pointer]:
+                      - /url: /property/utilities/f9f38d84-4bfe-59a7-bad6-e5586b8fa37f/edit
+              - row [ref=f5e133]:
+                - cell "Electricity" [ref=f5e134]
+                - cell [ref=f5e135]:
+                  - link "Qurum Gardens · 102" [ref=f5e136] [cursor=pointer]:
+                    - /url: /property/units/708d3a2c-5775-55f4-9140-c3fc1a5d4a38
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 420" [ref=f5e137]':
+                  - generic [ref=f5e138]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e139]: "Consumption: 420"
+                - cell "OMR 11.000" [ref=f5e140]
+                - cell "Paid" [ref=f5e141]
+                - cell "21 Aug 2026" [ref=f5e143]
+                - cell "Tenant" [ref=f5e144]
+                - cell [ref=f5e145]:
+                  - generic [ref=f5e146]:
+                    - button "Mark unpaid" [ref=f5e147] [cursor=pointer]
+                    - link "Edit" [ref=f5e149] [cursor=pointer]:
+                      - /url: /property/utilities/f7c8e341-1123-56d0-9dee-8a41acccf4a9/edit
+              - row [ref=f5e151]:
+                - cell "Water" [ref=f5e152]
+                - cell [ref=f5e153]:
+                  - link "Mawaleh Residences · 504" [ref=f5e154] [cursor=pointer]:
+                    - /url: /property/units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 13" [ref=f5e155]':
+                  - generic [ref=f5e156]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e157]: "Consumption: 13"
+                - cell "OMR 6.000" [ref=f5e158]
+                - cell "Unpaid" [ref=f5e159]
+                - cell "21 Aug 2026" [ref=f5e161]
+                - cell "Tenant" [ref=f5e162]
+                - cell [ref=f5e163]:
+                  - generic [ref=f5e164]:
+                    - button "Mark paid" [ref=f5e165] [cursor=pointer]
+                    - link "Edit" [ref=f5e167] [cursor=pointer]:
+                      - /url: /property/utilities/f6e0033f-35d5-52b4-b0b1-d49046152695/edit
+              - row [ref=f5e169]:
+                - cell "Electricity" [ref=f5e170]
+                - cell [ref=f5e171]:
+                  - link "Bausher Plaza · G1" [ref=f5e172] [cursor=pointer]:
+                    - /url: /property/units/4842c30b-f7e4-5ca5-bcee-04f2c4268fd5
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 578" [ref=f5e173]':
+                  - generic [ref=f5e174]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e175]: "Consumption: 578"
+                - cell "OMR 28.000" [ref=f5e176]
+                - cell "Paid" [ref=f5e177]
+                - cell "21 Aug 2026" [ref=f5e179]
+                - cell "Tenant" [ref=f5e180]
+                - cell [ref=f5e181]:
+                  - generic [ref=f5e182]:
+                    - button "Mark unpaid" [ref=f5e183] [cursor=pointer]
+                    - link "Edit" [ref=f5e185] [cursor=pointer]:
+                      - /url: /property/utilities/f0240e93-5cf1-5d43-8f52-e88e3028edf0/edit
+              - row [ref=f5e187]:
+                - cell "Water" [ref=f5e188]
+                - cell [ref=f5e189]:
+                  - link "Qurum Gardens · 302" [ref=f5e190] [cursor=pointer]:
+                    - /url: /property/units/201e1061-ae9c-545b-b2ca-03ef0c070d76
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 17" [ref=f5e191]':
+                  - generic [ref=f5e192]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e193]: "Consumption: 17"
+                - cell "OMR 11.000" [ref=f5e194]
+                - cell "Paid" [ref=f5e195]
+                - cell "21 Aug 2026" [ref=f5e197]
+                - cell "Tenant" [ref=f5e198]
+                - cell [ref=f5e199]:
+                  - generic [ref=f5e200]:
+                    - button "Mark unpaid" [ref=f5e201] [cursor=pointer]
+                    - link "Edit" [ref=f5e203] [cursor=pointer]:
+                      - /url: /property/utilities/eb7fcc45-e7fb-5484-813f-ee4a72cd04b0/edit
+              - row [ref=f5e205]:
+                - cell "Electricity" [ref=f5e206]
+                - cell [ref=f5e207]:
+                  - link "Qurum Gardens · 201" [ref=f5e208] [cursor=pointer]:
+                    - /url: /property/units/c6334e2e-589c-5638-bcda-57dbeac42c52
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 677" [ref=f5e209]':
+                  - generic [ref=f5e210]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e211]: "Consumption: 677"
+                - cell "OMR 27.000" [ref=f5e212]
+                - cell "Paid" [ref=f5e213]
+                - cell "21 Aug 2026" [ref=f5e215]
+                - cell "Tenant" [ref=f5e216]
+                - cell [ref=f5e217]:
+                  - generic [ref=f5e218]:
+                    - button "Mark unpaid" [ref=f5e219] [cursor=pointer]
+                    - link "Edit" [ref=f5e221] [cursor=pointer]:
+                      - /url: /property/utilities/ea0e4626-b749-5885-abc3-c9d439b73173/edit
+              - row [ref=f5e223]:
+                - cell "Electricity" [ref=f5e224]
+                - cell [ref=f5e225]:
+                  - link "Mawaleh Residences · 102" [ref=f5e226] [cursor=pointer]:
+                    - /url: /property/units/e1af68f3-a3b5-508a-b7bb-560402b01128
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 228" [ref=f5e227]':
+                  - generic [ref=f5e228]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e229]: "Consumption: 228"
+                - cell "OMR 23.000" [ref=f5e230]
+                - cell "Unpaid" [ref=f5e231]
+                - cell "21 Aug 2026" [ref=f5e233]
+                - cell "Tenant" [ref=f5e234]
+                - cell [ref=f5e235]:
+                  - generic [ref=f5e236]:
+                    - button "Mark paid" [ref=f5e237] [cursor=pointer]
+                    - link "Edit" [ref=f5e239] [cursor=pointer]:
+                      - /url: /property/utilities/e98793c6-73fd-5d10-a512-5824e18b5de7/edit
+              - row [ref=f5e241]:
+                - cell "Water" [ref=f5e242]
+                - cell [ref=f5e243]:
+                  - link "Al Ghubra Heights · 404" [ref=f5e244] [cursor=pointer]:
+                    - /url: /property/units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 32" [ref=f5e245]':
+                  - generic [ref=f5e246]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e247]: "Consumption: 32"
+                - cell "OMR 4.000" [ref=f5e248]
+                - cell "Unpaid" [ref=f5e249]
+                - cell "21 Aug 2026" [ref=f5e251]
+                - cell "Tenant" [ref=f5e252]
+                - cell [ref=f5e253]:
+                  - generic [ref=f5e254]:
+                    - button "Mark paid" [ref=f5e255] [cursor=pointer]
+                    - link "Edit" [ref=f5e257] [cursor=pointer]:
+                      - /url: /property/utilities/e8c6b61a-55cb-54d4-bb37-1ed9d203c66c/edit
+              - row [ref=f5e259]:
+                - cell "Water" [ref=f5e260]
+                - cell [ref=f5e261]:
+                  - link "Mawaleh Residences · 403" [ref=f5e262] [cursor=pointer]:
+                    - /url: /property/units/30fb971c-0ef3-5b21-a4c8-13a047c6347b
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 29" [ref=f5e263]':
+                  - generic [ref=f5e264]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e265]: "Consumption: 29"
+                - cell "OMR 4.000" [ref=f5e266]
+                - cell "Paid" [ref=f5e267]
+                - cell "21 Aug 2026" [ref=f5e269]
+                - cell "Tenant" [ref=f5e270]
+                - cell [ref=f5e271]:
+                  - generic [ref=f5e272]:
+                    - button "Mark unpaid" [ref=f5e273] [cursor=pointer]
+                    - link "Edit" [ref=f5e275] [cursor=pointer]:
+                      - /url: /property/utilities/e21a5cb4-1aa6-5616-ba5c-20fd816a2a21/edit
+              - row [ref=f5e277]:
+                - cell "Electricity" [ref=f5e278]
+                - cell [ref=f5e279]:
+                  - link "Qurum Gardens · 103" [ref=f5e280] [cursor=pointer]:
+                    - /url: /property/units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 651" [ref=f5e281]':
+                  - generic [ref=f5e282]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e283]: "Consumption: 651"
+                - cell "OMR 30.000" [ref=f5e284]
+                - cell "Unpaid" [ref=f5e285]
+                - cell "21 Aug 2026" [ref=f5e287]
+                - cell "Tenant" [ref=f5e288]
+                - cell [ref=f5e289]:
+                  - generic [ref=f5e290]:
+                    - button "Mark paid" [ref=f5e291] [cursor=pointer]
+                    - link "Edit" [ref=f5e293] [cursor=pointer]:
+                      - /url: /property/utilities/de260ce5-597d-58b5-95e7-18dcad0cc45c/edit
+              - row [ref=f5e295]:
+                - cell "Water" [ref=f5e296]
+                - cell [ref=f5e297]:
+                  - link "Al Noor Tower · 204" [ref=f5e298] [cursor=pointer]:
+                    - /url: /property/units/303eff9d-b508-5fd5-a446-5df9572930d6
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 19" [ref=f5e299]':
+                  - generic [ref=f5e300]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e301]: "Consumption: 19"
+                - cell "OMR 9.000" [ref=f5e302]
+                - cell "Paid" [ref=f5e303]
+                - cell "21 Aug 2026" [ref=f5e305]
+                - cell "Tenant" [ref=f5e306]
+                - cell [ref=f5e307]:
+                  - generic [ref=f5e308]:
+                    - button "Mark unpaid" [ref=f5e309] [cursor=pointer]
+                    - link "Edit" [ref=f5e311] [cursor=pointer]:
+                      - /url: /property/utilities/dd31127f-24d1-5a13-9dd1-511bdb61ab0a/edit
+              - row [ref=f5e313]:
+                - cell "Water" [ref=f5e314]
+                - cell [ref=f5e315]:
+                  - link "Al Noor Tower · 402" [ref=f5e316] [cursor=pointer]:
+                    - /url: /property/units/7048c594-e576-528c-907c-1b0e87389e06
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 25" [ref=f5e317]':
+                  - generic [ref=f5e318]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e319]: "Consumption: 25"
+                - cell "OMR 12.000" [ref=f5e320]
+                - cell "Paid" [ref=f5e321]
+                - cell "21 Aug 2026" [ref=f5e323]
+                - cell "Tenant" [ref=f5e324]
+                - cell [ref=f5e325]:
+                  - generic [ref=f5e326]:
+                    - button "Mark unpaid" [ref=f5e327] [cursor=pointer]
+                    - link "Edit" [ref=f5e329] [cursor=pointer]:
+                      - /url: /property/utilities/cce40a79-9b2b-5a65-8bc7-c5ab904c470d/edit
+              - row [ref=f5e331]:
+                - cell "Water" [ref=f5e332]
+                - cell [ref=f5e333]:
+                  - link "Al Ghubra Heights · 704" [ref=f5e334] [cursor=pointer]:
+                    - /url: /property/units/196cdf01-4f96-595e-a5f2-b26f36a6fdcb
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 18" [ref=f5e335]':
+                  - generic [ref=f5e336]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e337]: "Consumption: 18"
+                - cell "OMR 14.000" [ref=f5e338]
+                - cell "Paid" [ref=f5e339]
+                - cell "21 Aug 2026" [ref=f5e341]
+                - cell "Tenant" [ref=f5e342]
+                - cell [ref=f5e343]:
+                  - generic [ref=f5e344]:
+                    - button "Mark unpaid" [ref=f5e345] [cursor=pointer]
+                    - link "Edit" [ref=f5e347] [cursor=pointer]:
+                      - /url: /property/utilities/c9cf7ea1-150a-5c5b-a041-689cb6676255/edit
+              - row [ref=f5e349]:
+                - cell "Electricity" [ref=f5e350]
+                - cell [ref=f5e351]:
+                  - link "Al Ghubra Heights · 202" [ref=f5e352] [cursor=pointer]:
+                    - /url: /property/units/07211b93-9000-5abe-b24c-a23fc5337763
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 798" [ref=f5e353]':
+                  - generic [ref=f5e354]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e355]: "Consumption: 798"
+                - cell "OMR 31.000" [ref=f5e356]
+                - cell "Paid" [ref=f5e357]
+                - cell "21 Aug 2026" [ref=f5e359]
+                - cell "Tenant" [ref=f5e360]
+                - cell [ref=f5e361]:
+                  - generic [ref=f5e362]:
+                    - button "Mark unpaid" [ref=f5e363] [cursor=pointer]
+                    - link "Edit" [ref=f5e365] [cursor=pointer]:
+                      - /url: /property/utilities/c59fd927-29fb-5206-9005-81b86b0a3c8b/edit
+              - row [ref=f5e367]:
+                - cell "Electricity" [ref=f5e368]
+                - cell [ref=f5e369]:
+                  - link "Mawaleh Residences · 101" [ref=f5e370] [cursor=pointer]:
+                    - /url: /property/units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 701" [ref=f5e371]':
+                  - generic [ref=f5e372]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e373]: "Consumption: 701"
+                - cell "OMR 27.000" [ref=f5e374]
+                - cell "Unpaid" [ref=f5e375]
+                - cell "21 Aug 2026" [ref=f5e377]
+                - cell "Tenant" [ref=f5e378]
+                - cell [ref=f5e379]:
+                  - generic [ref=f5e380]:
+                    - button "Mark paid" [ref=f5e381] [cursor=pointer]
+                    - link "Edit" [ref=f5e383] [cursor=pointer]:
+                      - /url: /property/utilities/bbbd2225-4ba7-5a41-adbf-6a7e6322d0db/edit
+              - row [ref=f5e385]:
+                - cell "Electricity" [ref=f5e386]
+                - cell [ref=f5e387]:
+                  - link "Al Noor Tower · 602" [ref=f5e388] [cursor=pointer]:
+                    - /url: /property/units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 401" [ref=f5e389]':
+                  - generic [ref=f5e390]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e391]: "Consumption: 401"
+                - cell "OMR 21.000" [ref=f5e392]
+                - cell "Paid" [ref=f5e393]
+                - cell "21 Aug 2026" [ref=f5e395]
+                - cell "Tenant" [ref=f5e396]
+                - cell [ref=f5e397]:
+                  - generic [ref=f5e398]:
+                    - button "Mark unpaid" [ref=f5e399] [cursor=pointer]
+                    - link "Edit" [ref=f5e401] [cursor=pointer]:
+                      - /url: /property/utilities/bb532803-b545-5e4f-ad92-1d12243923af/edit
+              - row [ref=f5e403]:
+                - cell "Electricity" [ref=f5e404]
+                - cell [ref=f5e405]:
+                  - link "Qurum Gardens · 401" [ref=f5e406] [cursor=pointer]:
+                    - /url: /property/units/7d81427b-da1c-5438-aef9-239f21e616b2
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 192" [ref=f5e407]':
+                  - generic [ref=f5e408]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e409]: "Consumption: 192"
+                - cell "OMR 11.000" [ref=f5e410]
+                - cell "Paid" [ref=f5e411]
+                - cell "21 Aug 2026" [ref=f5e413]
+                - cell "Tenant" [ref=f5e414]
+                - cell [ref=f5e415]:
+                  - generic [ref=f5e416]:
+                    - button "Mark unpaid" [ref=f5e417] [cursor=pointer]
+                    - link "Edit" [ref=f5e419] [cursor=pointer]:
+                      - /url: /property/utilities/b156a397-af85-5c3e-be27-045ce7a5cd24/edit
+              - row [ref=f5e421]:
+                - cell "Electricity" [ref=f5e422]
+                - cell [ref=f5e423]:
+                  - link "Al Ghubra Heights · 201" [ref=f5e424] [cursor=pointer]:
+                    - /url: /property/units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 356" [ref=f5e425]':
+                  - generic [ref=f5e426]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e427]: "Consumption: 356"
+                - cell "OMR 32.000" [ref=f5e428]
+                - cell "Unpaid" [ref=f5e429]
+                - cell "21 Aug 2026" [ref=f5e431]
+                - cell "Tenant" [ref=f5e432]
+                - cell [ref=f5e433]:
+                  - generic [ref=f5e434]:
+                    - button "Mark paid" [ref=f5e435] [cursor=pointer]
+                    - link "Edit" [ref=f5e437] [cursor=pointer]:
+                      - /url: /property/utilities/adf68a8f-b586-5a17-8e8d-af475e88d9eb/edit
+              - row [ref=f5e439]:
+                - cell "Electricity" [ref=f5e440]
+                - cell [ref=f5e441]:
+                  - link "Bait Al Zahra · 501" [ref=f5e442] [cursor=pointer]:
+                    - /url: /property/units/daf195c7-d4f7-5fa2-94f2-232f34c1eb42
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 685" [ref=f5e443]':
+                  - generic [ref=f5e444]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e445]: "Consumption: 685"
+                - cell "OMR 28.000" [ref=f5e446]
+                - cell "Paid" [ref=f5e447]
+                - cell "21 Aug 2026" [ref=f5e449]
+                - cell "Tenant" [ref=f5e450]
+                - cell [ref=f5e451]:
+                  - generic [ref=f5e452]:
+                    - button "Mark unpaid" [ref=f5e453] [cursor=pointer]
+                    - link "Edit" [ref=f5e455] [cursor=pointer]:
+                      - /url: /property/utilities/9b5c7133-2ff6-5f1d-bba8-d25590473ddc/edit
+              - row [ref=f5e457]:
+                - cell "Water" [ref=f5e458]
+                - cell [ref=f5e459]:
+                  - link "Bait Al Zahra · 401" [ref=f5e460] [cursor=pointer]:
+                    - /url: /property/units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 8" [ref=f5e461]':
+                  - generic [ref=f5e462]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e463]: "Consumption: 8"
+                - cell "OMR 9.000" [ref=f5e464]
+                - cell "Paid" [ref=f5e465]
+                - cell "21 Aug 2026" [ref=f5e467]
+                - cell "Tenant" [ref=f5e468]
+                - cell [ref=f5e469]:
+                  - generic [ref=f5e470]:
+                    - button "Mark unpaid" [ref=f5e471] [cursor=pointer]
+                    - link "Edit" [ref=f5e473] [cursor=pointer]:
+                      - /url: /property/utilities/99a8378f-24ff-5846-8cf0-a4bcf14755a1/edit
+              - row [ref=f5e475]:
+                - cell "Electricity" [ref=f5e476]
+                - cell [ref=f5e477]:
+                  - link "Bausher Plaza · 401" [ref=f5e478] [cursor=pointer]:
+                    - /url: /property/units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 610" [ref=f5e479]':
+                  - generic [ref=f5e480]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e481]: "Consumption: 610"
+                - cell "OMR 29.000" [ref=f5e482]
+                - cell "Unpaid" [ref=f5e483]
+                - cell "21 Aug 2026" [ref=f5e485]
+                - cell "Tenant" [ref=f5e486]
+                - cell [ref=f5e487]:
+                  - generic [ref=f5e488]:
+                    - button "Mark paid" [ref=f5e489] [cursor=pointer]
+                    - link "Edit" [ref=f5e491] [cursor=pointer]:
+                      - /url: /property/utilities/9374c12a-1072-5dfd-9732-008ccb0d0ee2/edit
+              - row [ref=f5e493]:
+                - cell "Electricity" [ref=f5e494]
+                - cell [ref=f5e495]:
+                  - link "Mawaleh Residences · 301" [ref=f5e496] [cursor=pointer]:
+                    - /url: /property/units/9fbf46b1-201b-5d16-ba77-3188e95ce755
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 852" [ref=f5e497]':
+                  - generic [ref=f5e498]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e499]: "Consumption: 852"
+                - cell "OMR 10.000" [ref=f5e500]
+                - cell "Paid" [ref=f5e501]
+                - cell "21 Aug 2026" [ref=f5e503]
+                - cell "Tenant" [ref=f5e504]
+                - cell [ref=f5e505]:
+                  - generic [ref=f5e506]:
+                    - button "Mark unpaid" [ref=f5e507] [cursor=pointer]
+                    - link "Edit" [ref=f5e509] [cursor=pointer]:
+                      - /url: /property/utilities/92732f33-a969-53ae-bc59-ba541a400295/edit
+              - row [ref=f5e511]:
+                - cell "Electricity" [ref=f5e512]
+                - cell [ref=f5e513]:
+                  - link "Qurum Gardens · 101" [ref=f5e514] [cursor=pointer]:
+                    - /url: /property/units/cf651545-0978-5733-a68f-7fcc65e4d870
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 236" [ref=f5e515]':
+                  - generic [ref=f5e516]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e517]: "Consumption: 236"
+                - cell "OMR 23.000" [ref=f5e518]
+                - cell "Unpaid" [ref=f5e519]
+                - cell "21 Aug 2026" [ref=f5e521]
+                - cell "Tenant" [ref=f5e522]
+                - cell [ref=f5e523]:
+                  - generic [ref=f5e524]:
+                    - button "Mark paid" [ref=f5e525] [cursor=pointer]
+                    - link "Edit" [ref=f5e527] [cursor=pointer]:
+                      - /url: /property/utilities/9190ccfc-be94-5db8-bf1a-4be15b814142/edit
+              - row [ref=f5e529]:
+                - cell "Water" [ref=f5e530]
+                - cell [ref=f5e531]:
+                  - link "Mawaleh Residences · 201" [ref=f5e532] [cursor=pointer]:
+                    - /url: /property/units/ef367f5e-277b-5f58-ac19-bae35717b173
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 36" [ref=f5e533]':
+                  - generic [ref=f5e534]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e535]: "Consumption: 36"
+                - cell "OMR 5.000" [ref=f5e536]
+                - cell "Unpaid" [ref=f5e537]
+                - cell "21 Aug 2026" [ref=f5e539]
+                - cell "Tenant" [ref=f5e540]
+                - cell [ref=f5e541]:
+                  - generic [ref=f5e542]:
+                    - button "Mark paid" [ref=f5e543] [cursor=pointer]
+                    - link "Edit" [ref=f5e545] [cursor=pointer]:
+                      - /url: /property/utilities/8c5dd6f3-f113-55ce-b05b-04630f8104ca/edit
+              - row [ref=f5e547]:
+                - cell "Electricity" [ref=f5e548]
+                - cell [ref=f5e549]:
+                  - link "Mawaleh Residences · 503" [ref=f5e550] [cursor=pointer]:
+                    - /url: /property/units/c31905af-94c8-5c87-a982-a2265d709537
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 746" [ref=f5e551]':
+                  - generic [ref=f5e552]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e553]: "Consumption: 746"
+                - cell "OMR 16.000" [ref=f5e554]
+                - cell "Paid" [ref=f5e555]
+                - cell "21 Aug 2026" [ref=f5e557]
+                - cell "Tenant" [ref=f5e558]
+                - cell [ref=f5e559]:
+                  - generic [ref=f5e560]:
+                    - button "Mark unpaid" [ref=f5e561] [cursor=pointer]
+                    - link "Edit" [ref=f5e563] [cursor=pointer]:
+                      - /url: /property/utilities/8377c2f3-991a-5f2d-a1e9-7bceceee16ef/edit
+              - row [ref=f5e565]:
+                - cell "Electricity" [ref=f5e566]
+                - cell [ref=f5e567]:
+                  - link "Bait Al Zahra · 302" [ref=f5e568] [cursor=pointer]:
+                    - /url: /property/units/f9b6926d-5338-51d1-a436-28bd2e190b74
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 308" [ref=f5e569]':
+                  - generic [ref=f5e570]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e571]: "Consumption: 308"
+                - cell "OMR 39.000" [ref=f5e572]
+                - cell "Paid" [ref=f5e573]
+                - cell "21 Aug 2026" [ref=f5e575]
+                - cell "Tenant" [ref=f5e576]
+                - cell [ref=f5e577]:
+                  - generic [ref=f5e578]:
+                    - button "Mark unpaid" [ref=f5e579] [cursor=pointer]
+                    - link "Edit" [ref=f5e581] [cursor=pointer]:
+                      - /url: /property/utilities/81c0fc66-161e-5c75-9b69-4d89408cd6a3/edit
+              - row [ref=f5e583]:
+                - cell "Electricity" [ref=f5e584]
+                - cell [ref=f5e585]:
+                  - link "Bait Al Zahra · 504" [ref=f5e586] [cursor=pointer]:
+                    - /url: /property/units/ed41b3df-3ccc-5fb4-a458-b2ad349333cd
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 687" [ref=f5e587]':
+                  - generic [ref=f5e588]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e589]: "Consumption: 687"
+                - cell "OMR 36.000" [ref=f5e590]
+                - cell "Paid" [ref=f5e591]
+                - cell "21 Aug 2026" [ref=f5e593]
+                - cell "Tenant" [ref=f5e594]
+                - cell [ref=f5e595]:
+                  - generic [ref=f5e596]:
+                    - button "Mark unpaid" [ref=f5e597] [cursor=pointer]
+                    - link "Edit" [ref=f5e599] [cursor=pointer]:
+                      - /url: /property/utilities/7cda26f5-333f-5010-8ade-49046d6bc92e/edit
+              - row [ref=f5e601]:
+                - cell "Electricity" [ref=f5e602]
+                - cell [ref=f5e603]:
+                  - link "Al Noor Tower · 203" [ref=f5e604] [cursor=pointer]:
+                    - /url: /property/units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 523" [ref=f5e605]':
+                  - generic [ref=f5e606]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e607]: "Consumption: 523"
+                - cell "OMR 38.000" [ref=f5e608]
+                - cell "Unpaid" [ref=f5e609]
+                - cell "21 Aug 2026" [ref=f5e611]
+                - cell "Tenant" [ref=f5e612]
+                - cell [ref=f5e613]:
+                  - generic [ref=f5e614]:
+                    - button "Mark paid" [ref=f5e615] [cursor=pointer]
+                    - link "Edit" [ref=f5e617] [cursor=pointer]:
+                      - /url: /property/utilities/7c275052-cfba-5cd5-90f7-58aba8348249/edit
+              - row [ref=f5e619]:
+                - cell "Electricity" [ref=f5e620]
+                - cell [ref=f5e621]:
+                  - link "Bausher Plaza · G4" [ref=f5e622] [cursor=pointer]:
+                    - /url: /property/units/a8a6f59a-ad7c-5b13-a5a7-76695d09fdc6
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 576" [ref=f5e623]':
+                  - generic [ref=f5e624]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e625]: "Consumption: 576"
+                - cell "OMR 30.000" [ref=f5e626]
+                - cell "Unpaid" [ref=f5e627]
+                - cell "21 Aug 2026" [ref=f5e629]
+                - cell "Tenant" [ref=f5e630]
+                - cell [ref=f5e631]:
+                  - generic [ref=f5e632]:
+                    - button "Mark paid" [ref=f5e633] [cursor=pointer]
+                    - link "Edit" [ref=f5e635] [cursor=pointer]:
+                      - /url: /property/utilities/7bf086ad-41d2-5bac-8220-f36850cfdb7c/edit
+              - row [ref=f5e637]:
+                - cell "Electricity" [ref=f5e638]
+                - cell [ref=f5e639]:
+                  - link "Bausher Plaza · 302" [ref=f5e640] [cursor=pointer]:
+                    - /url: /property/units/9f5f4a50-6e5f-5e27-8d14-f4f5d3a7c895
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 701" [ref=f5e641]':
+                  - generic [ref=f5e642]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e643]: "Consumption: 701"
+                - cell "OMR 19.000" [ref=f5e644]
+                - cell "Paid" [ref=f5e645]
+                - cell "21 Aug 2026" [ref=f5e647]
+                - cell "Tenant" [ref=f5e648]
+                - cell [ref=f5e649]:
+                  - generic [ref=f5e650]:
+                    - button "Mark unpaid" [ref=f5e651] [cursor=pointer]
+                    - link "Edit" [ref=f5e653] [cursor=pointer]:
+                      - /url: /property/utilities/736fb202-6ff9-530d-b34b-285e2a21faa4/edit
+              - row [ref=f5e655]:
+                - cell "Water" [ref=f5e656]
+                - cell [ref=f5e657]:
+                  - link "Bausher Plaza · 304" [ref=f5e658] [cursor=pointer]:
+                    - /url: /property/units/3d3ea216-ab70-5e9b-aece-1ffb9cabe03b
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 15" [ref=f5e659]':
+                  - generic [ref=f5e660]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e661]: "Consumption: 15"
+                - cell "OMR 6.000" [ref=f5e662]
+                - cell "Paid" [ref=f5e663]
+                - cell "21 Aug 2026" [ref=f5e665]
+                - cell "Tenant" [ref=f5e666]
+                - cell [ref=f5e667]:
+                  - generic [ref=f5e668]:
+                    - button "Mark unpaid" [ref=f5e669] [cursor=pointer]
+                    - link "Edit" [ref=f5e671] [cursor=pointer]:
+                      - /url: /property/utilities/716625a3-62a1-5df0-b0dd-1de55b2c63a5/edit
+              - row [ref=f5e673]:
+                - cell "Electricity" [ref=f5e674]
+                - cell [ref=f5e675]:
+                  - link "Bausher Plaza · 301" [ref=f5e676] [cursor=pointer]:
+                    - /url: /property/units/a6573926-b3c9-54b2-9010-92b5f980853e
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 421" [ref=f5e677]':
+                  - generic [ref=f5e678]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e679]: "Consumption: 421"
+                - cell "OMR 23.000" [ref=f5e680]
+                - cell "Paid" [ref=f5e681]
+                - cell "21 Aug 2026" [ref=f5e683]
+                - cell "Tenant" [ref=f5e684]
+                - cell [ref=f5e685]:
+                  - generic [ref=f5e686]:
+                    - button "Mark unpaid" [ref=f5e687] [cursor=pointer]
+                    - link "Edit" [ref=f5e689] [cursor=pointer]:
+                      - /url: /property/utilities/5e6a0361-abe7-53e3-b35f-862b3e2537c4/edit
+              - row [ref=f5e691]:
+                - cell "Electricity" [ref=f5e692]
+                - cell [ref=f5e693]:
+                  - link "Mawaleh Residences · 402" [ref=f5e694] [cursor=pointer]:
+                    - /url: /property/units/ec77d6ce-cf13-5eb1-bb73-42c117029c23
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 499" [ref=f5e695]':
+                  - generic [ref=f5e696]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e697]: "Consumption: 499"
+                - cell "OMR 37.000" [ref=f5e698]
+                - cell "Unpaid" [ref=f5e699]
+                - cell "21 Aug 2026" [ref=f5e701]
+                - cell "Tenant" [ref=f5e702]
+                - cell [ref=f5e703]:
+                  - generic [ref=f5e704]:
+                    - button "Mark paid" [ref=f5e705] [cursor=pointer]
+                    - link "Edit" [ref=f5e707] [cursor=pointer]:
+                      - /url: /property/utilities/55bc7db3-ebd1-5534-96ef-f3c983850d55/edit
+              - row [ref=f5e709]:
+                - cell "Electricity" [ref=f5e710]
+                - cell [ref=f5e711]:
+                  - link "Mawaleh Residences · 602" [ref=f5e712] [cursor=pointer]:
+                    - /url: /property/units/7dd7de96-7bf8-52ca-8a9e-2d066160388c
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 424" [ref=f5e713]':
+                  - generic [ref=f5e714]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e715]: "Consumption: 424"
+                - cell "OMR 42.000" [ref=f5e716]
+                - cell "Unpaid" [ref=f5e717]
+                - cell "21 Aug 2026" [ref=f5e719]
+                - cell "Tenant" [ref=f5e720]
+                - cell [ref=f5e721]:
+                  - generic [ref=f5e722]:
+                    - button "Mark paid" [ref=f5e723] [cursor=pointer]
+                    - link "Edit" [ref=f5e725] [cursor=pointer]:
+                      - /url: /property/utilities/55a988fe-37ba-5552-9913-f768018ede68/edit
+              - row [ref=f5e727]:
+                - cell "Water" [ref=f5e728]
+                - cell [ref=f5e729]:
+                  - link "Al Noor Tower · 601" [ref=f5e730] [cursor=pointer]:
+                    - /url: /property/units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 16" [ref=f5e731]':
+                  - generic [ref=f5e732]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e733]: "Consumption: 16"
+                - cell "OMR 9.000" [ref=f5e734]
+                - cell "Paid" [ref=f5e735]
+                - cell "21 Aug 2026" [ref=f5e737]
+                - cell "Tenant" [ref=f5e738]
+                - cell [ref=f5e739]:
+                  - generic [ref=f5e740]:
+                    - button "Mark unpaid" [ref=f5e741] [cursor=pointer]
+                    - link "Edit" [ref=f5e743] [cursor=pointer]:
+                      - /url: /property/utilities/486932a9-0427-5fe6-be01-b6d5f1dba37f/edit
+              - row [ref=f5e745]:
+                - cell "Electricity" [ref=f5e746]
+                - cell [ref=f5e747]:
+                  - link "Bait Al Zahra · 201" [ref=f5e748] [cursor=pointer]:
+                    - /url: /property/units/749e53e7-5fbc-5496-893e-23eeefc79916
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 768" [ref=f5e749]':
+                  - generic [ref=f5e750]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e751]: "Consumption: 768"
+                - cell "OMR 15.000" [ref=f5e752]
+                - cell "Paid" [ref=f5e753]
+                - cell "21 Aug 2026" [ref=f5e755]
+                - cell "Tenant" [ref=f5e756]
+                - cell [ref=f5e757]:
+                  - generic [ref=f5e758]:
+                    - button "Mark unpaid" [ref=f5e759] [cursor=pointer]
+                    - link "Edit" [ref=f5e761] [cursor=pointer]:
+                      - /url: /property/utilities/44e4067d-8d37-5963-9538-9b26ad61eee8/edit
+              - row [ref=f5e763]:
+                - cell "Water" [ref=f5e764]
+                - cell [ref=f5e765]:
+                  - link "Mawaleh Residences · 203" [ref=f5e766] [cursor=pointer]:
+                    - /url: /property/units/88fd50a8-66fd-5ec8-899a-af13b34b9da6
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 31" [ref=f5e767]':
+                  - generic [ref=f5e768]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e769]: "Consumption: 31"
+                - cell "OMR 12.000" [ref=f5e770]
+                - cell "Paid" [ref=f5e771]
+                - cell "21 Aug 2026" [ref=f5e773]
+                - cell "Tenant" [ref=f5e774]
+                - cell [ref=f5e775]:
+                  - generic [ref=f5e776]:
+                    - button "Mark unpaid" [ref=f5e777] [cursor=pointer]
+                    - link "Edit" [ref=f5e779] [cursor=pointer]:
+                      - /url: /property/utilities/4227e321-ef98-593a-999b-f23e9586d63b/edit
+              - row [ref=f5e781]:
+                - cell "Water" [ref=f5e782]
+                - cell [ref=f5e783]:
+                  - link "Al Noor Tower · 103" [ref=f5e784] [cursor=pointer]:
+                    - /url: /property/units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 35" [ref=f5e785]':
+                  - generic [ref=f5e786]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e787]: "Consumption: 35"
+                - cell "OMR 3.000" [ref=f5e788]
+                - cell "Unpaid" [ref=f5e789]
+                - cell "21 Aug 2026" [ref=f5e791]
+                - cell "Tenant" [ref=f5e792]
+                - cell [ref=f5e793]:
+                  - generic [ref=f5e794]:
+                    - button "Mark paid" [ref=f5e795] [cursor=pointer]
+                    - link "Edit" [ref=f5e797] [cursor=pointer]:
+                      - /url: /property/utilities/3c21e95e-f67a-5ee4-acb9-c9123ad2b56f/edit
+              - row [ref=f5e799]:
+                - cell "Electricity" [ref=f5e800]
+                - cell [ref=f5e801]:
+                  - link "Mawaleh Residences · 103" [ref=f5e802] [cursor=pointer]:
+                    - /url: /property/units/9fc282fa-f8dc-5544-95c1-1f6ae4562655
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 532" [ref=f5e803]':
+                  - generic [ref=f5e804]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e805]: "Consumption: 532"
+                - cell "OMR 26.000" [ref=f5e806]
+                - cell "Paid" [ref=f5e807]
+                - cell "21 Aug 2026" [ref=f5e809]
+                - cell "Tenant" [ref=f5e810]
+                - cell [ref=f5e811]:
+                  - generic [ref=f5e812]:
+                    - button "Mark unpaid" [ref=f5e813] [cursor=pointer]
+                    - link "Edit" [ref=f5e815] [cursor=pointer]:
+                      - /url: /property/utilities/3b0ec9c7-1a73-5808-a97c-088a67c82f42/edit
+              - row [ref=f5e817]:
+                - cell "Water" [ref=f5e818]
+                - cell [ref=f5e819]:
+                  - link "Qurum Gardens · 204" [ref=f5e820] [cursor=pointer]:
+                    - /url: /property/units/8ed2f0fc-82ac-5654-b805-440c293b4633
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 25" [ref=f5e821]':
+                  - generic [ref=f5e822]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e823]: "Consumption: 25"
+                - cell "OMR 12.000" [ref=f5e824]
+                - cell "Paid" [ref=f5e825]
+                - cell "21 Aug 2026" [ref=f5e827]
+                - cell "Tenant" [ref=f5e828]
+                - cell [ref=f5e829]:
+                  - generic [ref=f5e830]:
+                    - button "Mark unpaid" [ref=f5e831] [cursor=pointer]
+                    - link "Edit" [ref=f5e833] [cursor=pointer]:
+                      - /url: /property/utilities/37364530-a144-58fe-841c-b16a1bb047f1/edit
+              - row [ref=f5e835]:
+                - cell "Electricity" [ref=f5e836]
+                - cell [ref=f5e837]:
+                  - link "Mawaleh Residences · 304" [ref=f5e838] [cursor=pointer]:
+                    - /url: /property/units/0423a8c6-a3c7-558f-a912-8b950d02990f
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 402" [ref=f5e839]':
+                  - generic [ref=f5e840]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e841]: "Consumption: 402"
+                - cell "OMR 21.000" [ref=f5e842]
+                - cell "Paid" [ref=f5e843]
+                - cell "21 Aug 2026" [ref=f5e845]
+                - cell "Tenant" [ref=f5e846]
+                - cell [ref=f5e847]:
+                  - generic [ref=f5e848]:
+                    - button "Mark unpaid" [ref=f5e849] [cursor=pointer]
+                    - link "Edit" [ref=f5e851] [cursor=pointer]:
+                      - /url: /property/utilities/33cce6f0-8c12-59b4-a11b-40f29b3a610d/edit
+              - row [ref=f5e853]:
+                - cell "Electricity" [ref=f5e854]
+                - cell [ref=f5e855]:
+                  - link "Mawaleh Residences · 303" [ref=f5e856] [cursor=pointer]:
+                    - /url: /property/units/928fbb44-2fc1-548d-89ff-79ddd6723cf1
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 721" [ref=f5e857]':
+                  - generic [ref=f5e858]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e859]: "Consumption: 721"
+                - cell "OMR 9.000" [ref=f5e860]
+                - cell "Paid" [ref=f5e861]
+                - cell "21 Aug 2026" [ref=f5e863]
+                - cell "Tenant" [ref=f5e864]
+                - cell [ref=f5e865]:
+                  - generic [ref=f5e866]:
+                    - button "Mark unpaid" [ref=f5e867] [cursor=pointer]
+                    - link "Edit" [ref=f5e869] [cursor=pointer]:
+                      - /url: /property/utilities/2db7c30c-a8cf-5e2d-9dde-08fa0b080cc5/edit
+              - row [ref=f5e871]:
+                - cell "Water" [ref=f5e872]
+                - cell [ref=f5e873]:
+                  - link "Bait Al Zahra · 602" [ref=f5e874] [cursor=pointer]:
+                    - /url: /property/units/fa4f7583-c5d1-5f51-83e1-9dcf69a9d75b
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 40" [ref=f5e875]':
+                  - generic [ref=f5e876]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e877]: "Consumption: 40"
+                - cell "OMR 14.000" [ref=f5e878]
+                - cell "Paid" [ref=f5e879]
+                - cell "21 Aug 2026" [ref=f5e881]
+                - cell "Tenant" [ref=f5e882]
+                - cell [ref=f5e883]:
+                  - generic [ref=f5e884]:
+                    - button "Mark unpaid" [ref=f5e885] [cursor=pointer]
+                    - link "Edit" [ref=f5e887] [cursor=pointer]:
+                      - /url: /property/utilities/1ad37183-6491-52da-95f7-b883dad30650/edit
+              - row [ref=f5e889]:
+                - cell "Electricity" [ref=f5e890]
+                - cell [ref=f5e891]:
+                  - link "Qurum Gardens · 304" [ref=f5e892] [cursor=pointer]:
+                    - /url: /property/units/acafb867-79ea-5f8d-b98a-5c875b0bfb6a
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 800" [ref=f5e893]':
+                  - generic [ref=f5e894]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e895]: "Consumption: 800"
+                - cell "OMR 35.000" [ref=f5e896]
+                - cell "Paid" [ref=f5e897]
+                - cell "21 Aug 2026" [ref=f5e899]
+                - cell "Tenant" [ref=f5e900]
+                - cell [ref=f5e901]:
+                  - generic [ref=f5e902]:
+                    - button "Mark unpaid" [ref=f5e903] [cursor=pointer]
+                    - link "Edit" [ref=f5e905] [cursor=pointer]:
+                      - /url: /property/utilities/098cd05c-1c6f-5a97-9483-68cfa22accbe/edit
+              - row [ref=f5e907]:
+                - cell "Electricity" [ref=f5e908]
+                - cell [ref=f5e909]:
+                  - link "Bait Al Zahra · 102" [ref=f5e910] [cursor=pointer]:
+                    - /url: /property/units/87c3c86d-7e7f-5c40-8e86-df999cdb3fd9
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 786" [ref=f5e911]':
+                  - generic [ref=f5e912]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e913]: "Consumption: 786"
+                - cell "OMR 20.000" [ref=f5e914]
+                - cell "Paid" [ref=f5e915]
+                - cell "21 Aug 2026" [ref=f5e917]
+                - cell "Tenant" [ref=f5e918]
+                - cell [ref=f5e919]:
+                  - generic [ref=f5e920]:
+                    - button "Mark unpaid" [ref=f5e921] [cursor=pointer]
+                    - link "Edit" [ref=f5e923] [cursor=pointer]:
+                      - /url: /property/utilities/08192f65-2823-5f7c-b4c8-6c86c4479baa/edit
+              - row [ref=f5e925]:
+                - cell "Water" [ref=f5e926]
+                - cell [ref=f5e927]:
+                  - link "Al Ghubra Heights · 703" [ref=f5e928] [cursor=pointer]:
+                    - /url: /property/units/7bec794c-c689-516e-a76b-b3b87769ed8f
+                - 'cell "1 Jul 2026 – 31 Jul 2026 Consumption: 28" [ref=f5e929]':
+                  - generic [ref=f5e930]: 1 Jul 2026 – 31 Jul 2026
+                  - generic [ref=f5e931]: "Consumption: 28"
+                - cell "OMR 14.000" [ref=f5e932]
+                - cell "Unpaid" [ref=f5e933]
+                - cell "21 Aug 2026" [ref=f5e935]
+                - cell "Tenant" [ref=f5e936]
+                - cell [ref=f5e937]:
+                  - generic [ref=f5e938]:
+                    - button "Mark paid" [ref=f5e939] [cursor=pointer]
+                    - link "Edit" [ref=f5e941] [cursor=pointer]:
+                      - /url: /property/utilities/05fd101a-379e-5098-b4fc-fbbf329aa9cf/edit
+              - row [ref=f5e943]:
+                - cell "Electricity" [ref=f5e944]
+                - cell [ref=f5e945]:
+                  - link "Bait Al Zahra · 102" [ref=f5e946] [cursor=pointer]:
+                    - /url: /property/units/87c3c86d-7e7f-5c40-8e86-df999cdb3fd9
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 687" [ref=f5e947]':
+                  - generic [ref=f5e948]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e949]: "Consumption: 687"
+                - cell "OMR 44.000" [ref=f5e950]
+                - cell "Paid" [ref=f5e951]
+                - cell "21 Jul 2026" [ref=f5e953]
+                - cell "Tenant" [ref=f5e954]
+                - cell [ref=f5e955]:
+                  - generic [ref=f5e956]:
+                    - button "Mark unpaid" [ref=f5e957] [cursor=pointer]
+                    - link "Edit" [ref=f5e959] [cursor=pointer]:
+                      - /url: /property/utilities/fa9a1fe8-c5b5-5013-9eb8-a8fa3d157337/edit
+              - row [ref=f5e961]:
+                - cell "Electricity" [ref=f5e962]
+                - cell [ref=f5e963]:
+                  - link "Bait Al Zahra · 504" [ref=f5e964] [cursor=pointer]:
+                    - /url: /property/units/ed41b3df-3ccc-5fb4-a458-b2ad349333cd
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 682" [ref=f5e965]':
+                  - generic [ref=f5e966]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e967]: "Consumption: 682"
+                - cell "OMR 34.000" [ref=f5e968]
+                - cell "Paid" [ref=f5e969]
+                - cell "21 Jul 2026" [ref=f5e971]
+                - cell "Tenant" [ref=f5e972]
+                - cell [ref=f5e973]:
+                  - generic [ref=f5e974]:
+                    - button "Mark unpaid" [ref=f5e975] [cursor=pointer]
+                    - link "Edit" [ref=f5e977] [cursor=pointer]:
+                      - /url: /property/utilities/efa20b3b-1f95-5c62-a0ca-37c847a02ee5/edit
+              - row [ref=f5e979]:
+                - cell "Electricity" [ref=f5e980]
+                - cell [ref=f5e981]:
+                  - link "Qurum Gardens · 401" [ref=f5e982] [cursor=pointer]:
+                    - /url: /property/units/7d81427b-da1c-5438-aef9-239f21e616b2
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 449" [ref=f5e983]':
+                  - generic [ref=f5e984]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e985]: "Consumption: 449"
+                - cell "OMR 14.000" [ref=f5e986]
+                - cell "Paid" [ref=f5e987]
+                - cell "21 Jul 2026" [ref=f5e989]
+                - cell "Tenant" [ref=f5e990]
+                - cell [ref=f5e991]:
+                  - generic [ref=f5e992]:
+                    - button "Mark unpaid" [ref=f5e993] [cursor=pointer]
+                    - link "Edit" [ref=f5e995] [cursor=pointer]:
+                      - /url: /property/utilities/ef9ad068-4457-5372-853a-492de2529964/edit
+              - row [ref=f5e997]:
+                - cell "Electricity" [ref=f5e998]
+                - cell [ref=f5e999]:
+                  - link "Mawaleh Residences · 603" [ref=f5e1000] [cursor=pointer]:
+                    - /url: /property/units/782a7d66-8bb6-5e6c-a354-adbd2d44b87a
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 536" [ref=f5e1001]':
+                  - generic [ref=f5e1002]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1003]: "Consumption: 536"
+                - cell "OMR 34.000" [ref=f5e1004]
+                - cell "Paid" [ref=f5e1005]
+                - cell "21 Jul 2026" [ref=f5e1007]
+                - cell "Tenant" [ref=f5e1008]
+                - cell [ref=f5e1009]:
+                  - generic [ref=f5e1010]:
+                    - button "Mark unpaid" [ref=f5e1011] [cursor=pointer]
+                    - link "Edit" [ref=f5e1013] [cursor=pointer]:
+                      - /url: /property/utilities/e926b145-5c33-5e5e-bca8-58688d9b4e3c/edit
+              - row [ref=f5e1015]:
+                - cell "Electricity" [ref=f5e1016]
+                - cell [ref=f5e1017]:
+                  - link "Al Noor Tower · 601" [ref=f5e1018] [cursor=pointer]:
+                    - /url: /property/units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 708" [ref=f5e1019]':
+                  - generic [ref=f5e1020]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1021]: "Consumption: 708"
+                - cell "OMR 42.000" [ref=f5e1022]
+                - cell "Paid" [ref=f5e1023]
+                - cell "21 Jul 2026" [ref=f5e1025]
+                - cell "Tenant" [ref=f5e1026]
+                - cell [ref=f5e1027]:
+                  - generic [ref=f5e1028]:
+                    - button "Mark unpaid" [ref=f5e1029] [cursor=pointer]
+                    - link "Edit" [ref=f5e1031] [cursor=pointer]:
+                      - /url: /property/utilities/e38136e5-8201-5963-bf1d-d6996d7dac04/edit
+              - row [ref=f5e1033]:
+                - cell "Electricity" [ref=f5e1034]
+                - cell [ref=f5e1035]:
+                  - link "Bait Al Zahra · 501" [ref=f5e1036] [cursor=pointer]:
+                    - /url: /property/units/daf195c7-d4f7-5fa2-94f2-232f34c1eb42
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 320" [ref=f5e1037]':
+                  - generic [ref=f5e1038]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1039]: "Consumption: 320"
+                - cell "OMR 19.000" [ref=f5e1040]
+                - cell "Paid" [ref=f5e1041]
+                - cell "21 Jul 2026" [ref=f5e1043]
+                - cell "Tenant" [ref=f5e1044]
+                - cell [ref=f5e1045]:
+                  - generic [ref=f5e1046]:
+                    - button "Mark unpaid" [ref=f5e1047] [cursor=pointer]
+                    - link "Edit" [ref=f5e1049] [cursor=pointer]:
+                      - /url: /property/utilities/dc64c5c5-96e3-5850-820a-0c4cb6ce46ca/edit
+              - row [ref=f5e1051]:
+                - cell "Electricity" [ref=f5e1052]
+                - cell [ref=f5e1053]:
+                  - link "Mawaleh Residences · 101" [ref=f5e1054] [cursor=pointer]:
+                    - /url: /property/units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 525" [ref=f5e1055]':
+                  - generic [ref=f5e1056]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1057]: "Consumption: 525"
+                - cell "OMR 44.000" [ref=f5e1058]
+                - cell "Paid" [ref=f5e1059]
+                - cell "21 Jul 2026" [ref=f5e1061]
+                - cell "Tenant" [ref=f5e1062]
+                - cell [ref=f5e1063]:
+                  - generic [ref=f5e1064]:
+                    - button "Mark unpaid" [ref=f5e1065] [cursor=pointer]
+                    - link "Edit" [ref=f5e1067] [cursor=pointer]:
+                      - /url: /property/utilities/dbf319d6-6ba0-5576-86ca-cb3542ce54ac/edit
+              - row [ref=f5e1069]:
+                - cell "Electricity" [ref=f5e1070]
+                - cell [ref=f5e1071]:
+                  - link "Qurum Gardens · 103" [ref=f5e1072] [cursor=pointer]:
+                    - /url: /property/units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 827" [ref=f5e1073]':
+                  - generic [ref=f5e1074]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1075]: "Consumption: 827"
+                - cell "OMR 14.000" [ref=f5e1076]
+                - cell "Paid" [ref=f5e1077]
+                - cell "21 Jul 2026" [ref=f5e1079]
+                - cell "Tenant" [ref=f5e1080]
+                - cell [ref=f5e1081]:
+                  - generic [ref=f5e1082]:
+                    - button "Mark unpaid" [ref=f5e1083] [cursor=pointer]
+                    - link "Edit" [ref=f5e1085] [cursor=pointer]:
+                      - /url: /property/utilities/d2d7ef10-759c-5207-8666-0e2dc5881cc2/edit
+              - row [ref=f5e1087]:
+                - cell "Electricity" [ref=f5e1088]
+                - cell [ref=f5e1089]:
+                  - link "Al Ghubra Heights · 202" [ref=f5e1090] [cursor=pointer]:
+                    - /url: /property/units/07211b93-9000-5abe-b24c-a23fc5337763
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 755" [ref=f5e1091]':
+                  - generic [ref=f5e1092]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1093]: "Consumption: 755"
+                - cell "OMR 27.000" [ref=f5e1094]
+                - cell "Paid" [ref=f5e1095]
+                - cell "21 Jul 2026" [ref=f5e1097]
+                - cell "Tenant" [ref=f5e1098]
+                - cell [ref=f5e1099]:
+                  - generic [ref=f5e1100]:
+                    - button "Mark unpaid" [ref=f5e1101] [cursor=pointer]
+                    - link "Edit" [ref=f5e1103] [cursor=pointer]:
+                      - /url: /property/utilities/c88b60df-3a48-5dd3-8234-be2913716965/edit
+              - row [ref=f5e1105]:
+                - cell "Electricity" [ref=f5e1106]
+                - cell [ref=f5e1107]:
+                  - link "Bait Al Zahra · 602" [ref=f5e1108] [cursor=pointer]:
+                    - /url: /property/units/fa4f7583-c5d1-5f51-83e1-9dcf69a9d75b
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 315" [ref=f5e1109]':
+                  - generic [ref=f5e1110]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1111]: "Consumption: 315"
+                - cell "OMR 43.000" [ref=f5e1112]
+                - cell "Paid" [ref=f5e1113]
+                - cell "21 Jul 2026" [ref=f5e1115]
+                - cell "Tenant" [ref=f5e1116]
+                - cell [ref=f5e1117]:
+                  - generic [ref=f5e1118]:
+                    - button "Mark unpaid" [ref=f5e1119] [cursor=pointer]
+                    - link "Edit" [ref=f5e1121] [cursor=pointer]:
+                      - /url: /property/utilities/c848fac5-6550-58ad-adaa-23189621fd0b/edit
+              - row [ref=f5e1123]:
+                - cell "Electricity" [ref=f5e1124]
+                - cell [ref=f5e1125]:
+                  - link "Bausher Plaza · G1" [ref=f5e1126] [cursor=pointer]:
+                    - /url: /property/units/4842c30b-f7e4-5ca5-bcee-04f2c4268fd5
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 413" [ref=f5e1127]':
+                  - generic [ref=f5e1128]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1129]: "Consumption: 413"
+                - cell "OMR 18.000" [ref=f5e1130]
+                - cell "Paid" [ref=f5e1131]
+                - cell "21 Jul 2026" [ref=f5e1133]
+                - cell "Tenant" [ref=f5e1134]
+                - cell [ref=f5e1135]:
+                  - generic [ref=f5e1136]:
+                    - button "Mark unpaid" [ref=f5e1137] [cursor=pointer]
+                    - link "Edit" [ref=f5e1139] [cursor=pointer]:
+                      - /url: /property/utilities/c6164784-e2a7-5d07-8ae3-a335441fcc75/edit
+              - row [ref=f5e1141]:
+                - cell "Electricity" [ref=f5e1142]
+                - cell [ref=f5e1143]:
+                  - link "Mawaleh Residences · 203" [ref=f5e1144] [cursor=pointer]:
+                    - /url: /property/units/88fd50a8-66fd-5ec8-899a-af13b34b9da6
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 186" [ref=f5e1145]':
+                  - generic [ref=f5e1146]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1147]: "Consumption: 186"
+                - cell "OMR 25.000" [ref=f5e1148]
+                - cell "Paid" [ref=f5e1149]
+                - cell "21 Jul 2026" [ref=f5e1151]
+                - cell "Tenant" [ref=f5e1152]
+                - cell [ref=f5e1153]:
+                  - generic [ref=f5e1154]:
+                    - button "Mark unpaid" [ref=f5e1155] [cursor=pointer]
+                    - link "Edit" [ref=f5e1157] [cursor=pointer]:
+                      - /url: /property/utilities/a1930c20-5496-574d-9b77-90d7b5852c42/edit
+              - row [ref=f5e1159]:
+                - cell "Electricity" [ref=f5e1160]
+                - cell [ref=f5e1161]:
+                  - link "Al Noor Tower · 204" [ref=f5e1162] [cursor=pointer]:
+                    - /url: /property/units/303eff9d-b508-5fd5-a446-5df9572930d6
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 625" [ref=f5e1163]':
+                  - generic [ref=f5e1164]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1165]: "Consumption: 625"
+                - cell "OMR 13.000" [ref=f5e1166]
+                - cell "Paid" [ref=f5e1167]
+                - cell "21 Jul 2026" [ref=f5e1169]
+                - cell "Tenant" [ref=f5e1170]
+                - cell [ref=f5e1171]:
+                  - generic [ref=f5e1172]:
+                    - button "Mark unpaid" [ref=f5e1173] [cursor=pointer]
+                    - link "Edit" [ref=f5e1175] [cursor=pointer]:
+                      - /url: /property/utilities/9e54d548-cc29-5619-87a5-4a7ba2d0d750/edit
+              - row [ref=f5e1177]:
+                - cell "Electricity" [ref=f5e1178]
+                - cell [ref=f5e1179]:
+                  - link "Al Ghubra Heights · 404" [ref=f5e1180] [cursor=pointer]:
+                    - /url: /property/units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 259" [ref=f5e1181]':
+                  - generic [ref=f5e1182]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1183]: "Consumption: 259"
+                - cell "OMR 38.000" [ref=f5e1184]
+                - cell "Paid" [ref=f5e1185]
+                - cell "21 Jul 2026" [ref=f5e1187]
+                - cell "Tenant" [ref=f5e1188]
+                - cell [ref=f5e1189]:
+                  - generic [ref=f5e1190]:
+                    - button "Mark unpaid" [ref=f5e1191] [cursor=pointer]
+                    - link "Edit" [ref=f5e1193] [cursor=pointer]:
+                      - /url: /property/utilities/9918cd6c-b6d6-5e67-b162-8624fa8557bb/edit
+              - row [ref=f5e1195]:
+                - cell "Electricity" [ref=f5e1196]
+                - cell [ref=f5e1197]:
+                  - link "Mawaleh Residences · 403" [ref=f5e1198] [cursor=pointer]:
+                    - /url: /property/units/30fb971c-0ef3-5b21-a4c8-13a047c6347b
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 509" [ref=f5e1199]':
+                  - generic [ref=f5e1200]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1201]: "Consumption: 509"
+                - cell "OMR 17.000" [ref=f5e1202]
+                - cell "Paid" [ref=f5e1203]
+                - cell "21 Jul 2026" [ref=f5e1205]
+                - cell "Tenant" [ref=f5e1206]
+                - cell [ref=f5e1207]:
+                  - generic [ref=f5e1208]:
+                    - button "Mark unpaid" [ref=f5e1209] [cursor=pointer]
+                    - link "Edit" [ref=f5e1211] [cursor=pointer]:
+                      - /url: /property/utilities/98b1efb8-24e6-5560-8d1c-44f4f7e48315/edit
+              - row [ref=f5e1213]:
+                - cell "Electricity" [ref=f5e1214]
+                - cell [ref=f5e1215]:
+                  - link "Mawaleh Residences · 402" [ref=f5e1216] [cursor=pointer]:
+                    - /url: /property/units/ec77d6ce-cf13-5eb1-bb73-42c117029c23
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 556" [ref=f5e1217]':
+                  - generic [ref=f5e1218]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1219]: "Consumption: 556"
+                - cell "OMR 45.000" [ref=f5e1220]
+                - cell "Paid" [ref=f5e1221]
+                - cell "21 Jul 2026" [ref=f5e1223]
+                - cell "Tenant" [ref=f5e1224]
+                - cell [ref=f5e1225]:
+                  - generic [ref=f5e1226]:
+                    - button "Mark unpaid" [ref=f5e1227] [cursor=pointer]
+                    - link "Edit" [ref=f5e1229] [cursor=pointer]:
+                      - /url: /property/utilities/8b14f6c5-bd19-5a97-b7af-284a9ade634b/edit
+              - row [ref=f5e1231]:
+                - cell "Electricity" [ref=f5e1232]
+                - cell [ref=f5e1233]:
+                  - link "Mawaleh Residences · 602" [ref=f5e1234] [cursor=pointer]:
+                    - /url: /property/units/7dd7de96-7bf8-52ca-8a9e-2d066160388c
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 503" [ref=f5e1235]':
+                  - generic [ref=f5e1236]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1237]: "Consumption: 503"
+                - cell "OMR 18.000" [ref=f5e1238]
+                - cell "Paid" [ref=f5e1239]
+                - cell "21 Jul 2026" [ref=f5e1241]
+                - cell "Tenant" [ref=f5e1242]
+                - cell [ref=f5e1243]:
+                  - generic [ref=f5e1244]:
+                    - button "Mark unpaid" [ref=f5e1245] [cursor=pointer]
+                    - link "Edit" [ref=f5e1247] [cursor=pointer]:
+                      - /url: /property/utilities/89ff5ee4-131e-5f5a-b046-55229938a344/edit
+              - row [ref=f5e1249]:
+                - cell "Electricity" [ref=f5e1250]
+                - cell [ref=f5e1251]:
+                  - link "Al Ghubra Heights · 704" [ref=f5e1252] [cursor=pointer]:
+                    - /url: /property/units/196cdf01-4f96-595e-a5f2-b26f36a6fdcb
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 496" [ref=f5e1253]':
+                  - generic [ref=f5e1254]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1255]: "Consumption: 496"
+                - cell "OMR 39.000" [ref=f5e1256]
+                - cell "Paid" [ref=f5e1257]
+                - cell "21 Jul 2026" [ref=f5e1259]
+                - cell "Tenant" [ref=f5e1260]
+                - cell [ref=f5e1261]:
+                  - generic [ref=f5e1262]:
+                    - button "Mark unpaid" [ref=f5e1263] [cursor=pointer]
+                    - link "Edit" [ref=f5e1265] [cursor=pointer]:
+                      - /url: /property/utilities/8482538b-0f46-579c-b46e-2e4767fee769/edit
+              - row [ref=f5e1267]:
+                - cell "Electricity" [ref=f5e1268]
+                - cell [ref=f5e1269]:
+                  - link "Bausher Plaza · 302" [ref=f5e1270] [cursor=pointer]:
+                    - /url: /property/units/9f5f4a50-6e5f-5e27-8d14-f4f5d3a7c895
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 451" [ref=f5e1271]':
+                  - generic [ref=f5e1272]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1273]: "Consumption: 451"
+                - cell "OMR 42.000" [ref=f5e1274]
+                - cell "Paid" [ref=f5e1275]
+                - cell "21 Jul 2026" [ref=f5e1277]
+                - cell "Tenant" [ref=f5e1278]
+                - cell [ref=f5e1279]:
+                  - generic [ref=f5e1280]:
+                    - button "Mark unpaid" [ref=f5e1281] [cursor=pointer]
+                    - link "Edit" [ref=f5e1283] [cursor=pointer]:
+                      - /url: /property/utilities/7e97672a-63fe-5c8e-8fef-287381a1e533/edit
+              - row [ref=f5e1285]:
+                - cell "Electricity" [ref=f5e1286]
+                - cell [ref=f5e1287]:
+                  - link "Al Noor Tower · 103" [ref=f5e1288] [cursor=pointer]:
+                    - /url: /property/units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 274" [ref=f5e1289]':
+                  - generic [ref=f5e1290]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1291]: "Consumption: 274"
+                - cell "OMR 30.000" [ref=f5e1292]
+                - cell "Paid" [ref=f5e1293]
+                - cell "21 Jul 2026" [ref=f5e1295]
+                - cell "Tenant" [ref=f5e1296]
+                - cell [ref=f5e1297]:
+                  - generic [ref=f5e1298]:
+                    - button "Mark unpaid" [ref=f5e1299] [cursor=pointer]
+                    - link "Edit" [ref=f5e1301] [cursor=pointer]:
+                      - /url: /property/utilities/7e2f15a8-355a-51d1-8d5d-1070e9bfc72d/edit
+              - row [ref=f5e1303]:
+                - cell "Electricity" [ref=f5e1304]
+                - cell [ref=f5e1305]:
+                  - link "Al Ghubra Heights · 201" [ref=f5e1306] [cursor=pointer]:
+                    - /url: /property/units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 329" [ref=f5e1307]':
+                  - generic [ref=f5e1308]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1309]: "Consumption: 329"
+                - cell "OMR 10.000" [ref=f5e1310]
+                - cell "Paid" [ref=f5e1311]
+                - cell "21 Jul 2026" [ref=f5e1313]
+                - cell "Tenant" [ref=f5e1314]
+                - cell [ref=f5e1315]:
+                  - generic [ref=f5e1316]:
+                    - button "Mark unpaid" [ref=f5e1317] [cursor=pointer]
+                    - link "Edit" [ref=f5e1319] [cursor=pointer]:
+                      - /url: /property/utilities/788e2860-6676-5df3-99f1-408f99655d19/edit
+              - row [ref=f5e1321]:
+                - cell "Electricity" [ref=f5e1322]
+                - cell [ref=f5e1323]:
+                  - link "Al Noor Tower · 402" [ref=f5e1324] [cursor=pointer]:
+                    - /url: /property/units/7048c594-e576-528c-907c-1b0e87389e06
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 637" [ref=f5e1325]':
+                  - generic [ref=f5e1326]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1327]: "Consumption: 637"
+                - cell "OMR 14.000" [ref=f5e1328]
+                - cell "Paid" [ref=f5e1329]
+                - cell "21 Jul 2026" [ref=f5e1331]
+                - cell "Tenant" [ref=f5e1332]
+                - cell [ref=f5e1333]:
+                  - generic [ref=f5e1334]:
+                    - button "Mark unpaid" [ref=f5e1335] [cursor=pointer]
+                    - link "Edit" [ref=f5e1337] [cursor=pointer]:
+                      - /url: /property/utilities/77332ad5-c176-53df-b11a-a6556263fb86/edit
+              - row [ref=f5e1339]:
+                - cell "Electricity" [ref=f5e1340]
+                - cell [ref=f5e1341]:
+                  - link "Al Noor Tower · 602" [ref=f5e1342] [cursor=pointer]:
+                    - /url: /property/units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 673" [ref=f5e1343]':
+                  - generic [ref=f5e1344]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1345]: "Consumption: 673"
+                - cell "OMR 28.000" [ref=f5e1346]
+                - cell "Paid" [ref=f5e1347]
+                - cell "21 Jul 2026" [ref=f5e1349]
+                - cell "Tenant" [ref=f5e1350]
+                - cell [ref=f5e1351]:
+                  - generic [ref=f5e1352]:
+                    - button "Mark unpaid" [ref=f5e1353] [cursor=pointer]
+                    - link "Edit" [ref=f5e1355] [cursor=pointer]:
+                      - /url: /property/utilities/7234cc82-108e-53d9-923e-7b39a27f56bc/edit
+              - row [ref=f5e1357]:
+                - cell "Electricity" [ref=f5e1358]
+                - cell [ref=f5e1359]:
+                  - link "Mawaleh Residences · 301" [ref=f5e1360] [cursor=pointer]:
+                    - /url: /property/units/9fbf46b1-201b-5d16-ba77-3188e95ce755
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 690" [ref=f5e1361]':
+                  - generic [ref=f5e1362]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1363]: "Consumption: 690"
+                - cell "OMR 38.000" [ref=f5e1364]
+                - cell "Paid" [ref=f5e1365]
+                - cell "21 Jul 2026" [ref=f5e1367]
+                - cell "Tenant" [ref=f5e1368]
+                - cell [ref=f5e1369]:
+                  - generic [ref=f5e1370]:
+                    - button "Mark unpaid" [ref=f5e1371] [cursor=pointer]
+                    - link "Edit" [ref=f5e1373] [cursor=pointer]:
+                      - /url: /property/utilities/71f112f8-ae21-5c19-9e63-16ca58d39653/edit
+              - row [ref=f5e1375]:
+                - cell "Electricity" [ref=f5e1376]
+                - cell [ref=f5e1377]:
+                  - link "Bausher Plaza · G4" [ref=f5e1378] [cursor=pointer]:
+                    - /url: /property/units/a8a6f59a-ad7c-5b13-a5a7-76695d09fdc6
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 799" [ref=f5e1379]':
+                  - generic [ref=f5e1380]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1381]: "Consumption: 799"
+                - cell "OMR 38.000" [ref=f5e1382]
+                - cell "Paid" [ref=f5e1383]
+                - cell "21 Jul 2026" [ref=f5e1385]
+                - cell "Tenant" [ref=f5e1386]
+                - cell [ref=f5e1387]:
+                  - generic [ref=f5e1388]:
+                    - button "Mark unpaid" [ref=f5e1389] [cursor=pointer]
+                    - link "Edit" [ref=f5e1391] [cursor=pointer]:
+                      - /url: /property/utilities/6f7185dd-8009-58d6-b5ce-8750895b9f43/edit
+              - row [ref=f5e1393]:
+                - cell "Electricity" [ref=f5e1394]
+                - cell [ref=f5e1395]:
+                  - link "Bausher Plaza · 304" [ref=f5e1396] [cursor=pointer]:
+                    - /url: /property/units/3d3ea216-ab70-5e9b-aece-1ffb9cabe03b
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 334" [ref=f5e1397]':
+                  - generic [ref=f5e1398]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1399]: "Consumption: 334"
+                - cell "OMR 15.000" [ref=f5e1400]
+                - cell "Paid" [ref=f5e1401]
+                - cell "21 Jul 2026" [ref=f5e1403]
+                - cell "Tenant" [ref=f5e1404]
+                - cell [ref=f5e1405]:
+                  - generic [ref=f5e1406]:
+                    - button "Mark unpaid" [ref=f5e1407] [cursor=pointer]
+                    - link "Edit" [ref=f5e1409] [cursor=pointer]:
+                      - /url: /property/utilities/6c65a830-ac47-5304-8e09-3e553a798b12/edit
+              - row [ref=f5e1411]:
+                - cell "Electricity" [ref=f5e1412]
+                - cell [ref=f5e1413]:
+                  - link "Bait Al Zahra · 201" [ref=f5e1414] [cursor=pointer]:
+                    - /url: /property/units/749e53e7-5fbc-5496-893e-23eeefc79916
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 624" [ref=f5e1415]':
+                  - generic [ref=f5e1416]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1417]: "Consumption: 624"
+                - cell "OMR 39.000" [ref=f5e1418]
+                - cell "Paid" [ref=f5e1419]
+                - cell "21 Jul 2026" [ref=f5e1421]
+                - cell "Tenant" [ref=f5e1422]
+                - cell [ref=f5e1423]:
+                  - generic [ref=f5e1424]:
+                    - button "Mark unpaid" [ref=f5e1425] [cursor=pointer]
+                    - link "Edit" [ref=f5e1427] [cursor=pointer]:
+                      - /url: /property/utilities/68467043-fadd-5e22-8200-83b2deae5d9a/edit
+              - row [ref=f5e1429]:
+                - cell "Electricity" [ref=f5e1430]
+                - cell [ref=f5e1431]:
+                  - link "Mawaleh Residences · 102" [ref=f5e1432] [cursor=pointer]:
+                    - /url: /property/units/e1af68f3-a3b5-508a-b7bb-560402b01128
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 189" [ref=f5e1433]':
+                  - generic [ref=f5e1434]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1435]: "Consumption: 189"
+                - cell "OMR 45.000" [ref=f5e1436]
+                - cell "Paid" [ref=f5e1437]
+                - cell "21 Jul 2026" [ref=f5e1439]
+                - cell "Tenant" [ref=f5e1440]
+                - cell [ref=f5e1441]:
+                  - generic [ref=f5e1442]:
+                    - button "Mark unpaid" [ref=f5e1443] [cursor=pointer]
+                    - link "Edit" [ref=f5e1445] [cursor=pointer]:
+                      - /url: /property/utilities/666ef8cb-e774-50af-862d-f53438433c0c/edit
+              - row [ref=f5e1447]:
+                - cell "Electricity" [ref=f5e1448]
+                - cell [ref=f5e1449]:
+                  - link "Mawaleh Residences · 103" [ref=f5e1450] [cursor=pointer]:
+                    - /url: /property/units/9fc282fa-f8dc-5544-95c1-1f6ae4562655
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 402" [ref=f5e1451]':
+                  - generic [ref=f5e1452]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1453]: "Consumption: 402"
+                - cell "OMR 44.000" [ref=f5e1454]
+                - cell "Paid" [ref=f5e1455]
+                - cell "21 Jul 2026" [ref=f5e1457]
+                - cell "Tenant" [ref=f5e1458]
+                - cell [ref=f5e1459]:
+                  - generic [ref=f5e1460]:
+                    - button "Mark unpaid" [ref=f5e1461] [cursor=pointer]
+                    - link "Edit" [ref=f5e1463] [cursor=pointer]:
+                      - /url: /property/utilities/651ca129-050e-5092-b64c-09ae72aaa46c/edit
+              - row [ref=f5e1465]:
+                - cell "Electricity" [ref=f5e1466]
+                - cell [ref=f5e1467]:
+                  - link "Al Ghubra Heights · 703" [ref=f5e1468] [cursor=pointer]:
+                    - /url: /property/units/7bec794c-c689-516e-a76b-b3b87769ed8f
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 864" [ref=f5e1469]':
+                  - generic [ref=f5e1470]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1471]: "Consumption: 864"
+                - cell "OMR 27.000" [ref=f5e1472]
+                - cell "Paid" [ref=f5e1473]
+                - cell "21 Jul 2026" [ref=f5e1475]
+                - cell "Tenant" [ref=f5e1476]
+                - cell [ref=f5e1477]:
+                  - generic [ref=f5e1478]:
+                    - button "Mark unpaid" [ref=f5e1479] [cursor=pointer]
+                    - link "Edit" [ref=f5e1481] [cursor=pointer]:
+                      - /url: /property/utilities/641c7f3f-c5d1-5777-a91b-5b9515cd323c/edit
+              - row [ref=f5e1483]:
+                - cell "Electricity" [ref=f5e1484]
+                - cell [ref=f5e1485]:
+                  - link "Mawaleh Residences · 201" [ref=f5e1486] [cursor=pointer]:
+                    - /url: /property/units/ef367f5e-277b-5f58-ac19-bae35717b173
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 610" [ref=f5e1487]':
+                  - generic [ref=f5e1488]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1489]: "Consumption: 610"
+                - cell "OMR 45.000" [ref=f5e1490]
+                - cell "Paid" [ref=f5e1491]
+                - cell "21 Jul 2026" [ref=f5e1493]
+                - cell "Tenant" [ref=f5e1494]
+                - cell [ref=f5e1495]:
+                  - generic [ref=f5e1496]:
+                    - button "Mark unpaid" [ref=f5e1497] [cursor=pointer]
+                    - link "Edit" [ref=f5e1499] [cursor=pointer]:
+                      - /url: /property/utilities/62054cb7-df2b-53b0-992b-a73d7b80bf2f/edit
+              - row [ref=f5e1501]:
+                - cell "Electricity" [ref=f5e1502]
+                - cell [ref=f5e1503]:
+                  - link "Bait Al Zahra · 401" [ref=f5e1504] [cursor=pointer]:
+                    - /url: /property/units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 406" [ref=f5e1505]':
+                  - generic [ref=f5e1506]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1507]: "Consumption: 406"
+                - cell "OMR 24.000" [ref=f5e1508]
+                - cell "Paid" [ref=f5e1509]
+                - cell "21 Jul 2026" [ref=f5e1511]
+                - cell "Tenant" [ref=f5e1512]
+                - cell [ref=f5e1513]:
+                  - generic [ref=f5e1514]:
+                    - button "Mark unpaid" [ref=f5e1515] [cursor=pointer]
+                    - link "Edit" [ref=f5e1517] [cursor=pointer]:
+                      - /url: /property/utilities/5e509891-a406-5e09-9a8c-9363ef66906e/edit
+              - row [ref=f5e1519]:
+                - cell "Electricity" [ref=f5e1520]
+                - cell [ref=f5e1521]:
+                  - link "Bait Al Zahra · 302" [ref=f5e1522] [cursor=pointer]:
+                    - /url: /property/units/f9b6926d-5338-51d1-a436-28bd2e190b74
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 223" [ref=f5e1523]':
+                  - generic [ref=f5e1524]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1525]: "Consumption: 223"
+                - cell "OMR 15.000" [ref=f5e1526]
+                - cell "Paid" [ref=f5e1527]
+                - cell "21 Jul 2026" [ref=f5e1529]
+                - cell "Tenant" [ref=f5e1530]
+                - cell [ref=f5e1531]:
+                  - generic [ref=f5e1532]:
+                    - button "Mark unpaid" [ref=f5e1533] [cursor=pointer]
+                    - link "Edit" [ref=f5e1535] [cursor=pointer]:
+                      - /url: /property/utilities/56580adb-03d5-59ff-9b22-7db36fd53dbe/edit
+              - row [ref=f5e1537]:
+                - cell "Electricity" [ref=f5e1538]
+                - cell [ref=f5e1539]:
+                  - link "Mawaleh Residences · 304" [ref=f5e1540] [cursor=pointer]:
+                    - /url: /property/units/0423a8c6-a3c7-558f-a912-8b950d02990f
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 728" [ref=f5e1541]':
+                  - generic [ref=f5e1542]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1543]: "Consumption: 728"
+                - cell "OMR 35.000" [ref=f5e1544]
+                - cell "Paid" [ref=f5e1545]
+                - cell "21 Jul 2026" [ref=f5e1547]
+                - cell "Tenant" [ref=f5e1548]
+                - cell [ref=f5e1549]:
+                  - generic [ref=f5e1550]:
+                    - button "Mark unpaid" [ref=f5e1551] [cursor=pointer]
+                    - link "Edit" [ref=f5e1553] [cursor=pointer]:
+                      - /url: /property/utilities/554e728b-841b-5ffe-8ff8-5379254d8f8e/edit
+              - row [ref=f5e1555]:
+                - cell "Electricity" [ref=f5e1556]
+                - cell [ref=f5e1557]:
+                  - link "Mawaleh Residences · 303" [ref=f5e1558] [cursor=pointer]:
+                    - /url: /property/units/928fbb44-2fc1-548d-89ff-79ddd6723cf1
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 199" [ref=f5e1559]':
+                  - generic [ref=f5e1560]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1561]: "Consumption: 199"
+                - cell "OMR 14.000" [ref=f5e1562]
+                - cell "Paid" [ref=f5e1563]
+                - cell "21 Jul 2026" [ref=f5e1565]
+                - cell "Tenant" [ref=f5e1566]
+                - cell [ref=f5e1567]:
+                  - generic [ref=f5e1568]:
+                    - button "Mark unpaid" [ref=f5e1569] [cursor=pointer]
+                    - link "Edit" [ref=f5e1571] [cursor=pointer]:
+                      - /url: /property/utilities/523fb674-dded-5656-9331-770fed478405/edit
+              - row [ref=f5e1573]:
+                - cell "Electricity" [ref=f5e1574]
+                - cell [ref=f5e1575]:
+                  - link "Al Noor Tower · 203" [ref=f5e1576] [cursor=pointer]:
+                    - /url: /property/units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 669" [ref=f5e1577]':
+                  - generic [ref=f5e1578]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1579]: "Consumption: 669"
+                - cell "OMR 13.000" [ref=f5e1580]
+                - cell "Paid" [ref=f5e1581]
+                - cell "21 Jul 2026" [ref=f5e1583]
+                - cell "Tenant" [ref=f5e1584]
+                - cell [ref=f5e1585]:
+                  - generic [ref=f5e1586]:
+                    - button "Mark unpaid" [ref=f5e1587] [cursor=pointer]
+                    - link "Edit" [ref=f5e1589] [cursor=pointer]:
+                      - /url: /property/utilities/4b80555d-6209-52f1-82ff-9ac5a671a507/edit
+              - row [ref=f5e1591]:
+                - cell "Electricity" [ref=f5e1592]
+                - cell [ref=f5e1593]:
+                  - link "Qurum Gardens · 304" [ref=f5e1594] [cursor=pointer]:
+                    - /url: /property/units/acafb867-79ea-5f8d-b98a-5c875b0bfb6a
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 850" [ref=f5e1595]':
+                  - generic [ref=f5e1596]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1597]: "Consumption: 850"
+                - cell "OMR 34.000" [ref=f5e1598]
+                - cell "Paid" [ref=f5e1599]
+                - cell "21 Jul 2026" [ref=f5e1601]
+                - cell "Tenant" [ref=f5e1602]
+                - cell [ref=f5e1603]:
+                  - generic [ref=f5e1604]:
+                    - button "Mark unpaid" [ref=f5e1605] [cursor=pointer]
+                    - link "Edit" [ref=f5e1607] [cursor=pointer]:
+                      - /url: /property/utilities/49fa178f-dedf-5d3a-936c-85d1c7acd940/edit
+              - row [ref=f5e1609]:
+                - cell "Electricity" [ref=f5e1610]
+                - cell [ref=f5e1611]:
+                  - link "Mawaleh Residences · 504" [ref=f5e1612] [cursor=pointer]:
+                    - /url: /property/units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 773" [ref=f5e1613]':
+                  - generic [ref=f5e1614]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1615]: "Consumption: 773"
+                - cell "OMR 37.000" [ref=f5e1616]
+                - cell "Paid" [ref=f5e1617]
+                - cell "21 Jul 2026" [ref=f5e1619]
+                - cell "Tenant" [ref=f5e1620]
+                - cell [ref=f5e1621]:
+                  - generic [ref=f5e1622]:
+                    - button "Mark unpaid" [ref=f5e1623] [cursor=pointer]
+                    - link "Edit" [ref=f5e1625] [cursor=pointer]:
+                      - /url: /property/utilities/449425f8-50c4-5a7f-ba6d-9a30c1fbf294/edit
+              - row [ref=f5e1627]:
+                - cell "Electricity" [ref=f5e1628]
+                - cell [ref=f5e1629]:
+                  - link "Qurum Gardens · 204" [ref=f5e1630] [cursor=pointer]:
+                    - /url: /property/units/8ed2f0fc-82ac-5654-b805-440c293b4633
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 474" [ref=f5e1631]':
+                  - generic [ref=f5e1632]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1633]: "Consumption: 474"
+                - cell "OMR 11.000" [ref=f5e1634]
+                - cell "Paid" [ref=f5e1635]
+                - cell "21 Jul 2026" [ref=f5e1637]
+                - cell "Tenant" [ref=f5e1638]
+                - cell [ref=f5e1639]:
+                  - generic [ref=f5e1640]:
+                    - button "Mark unpaid" [ref=f5e1641] [cursor=pointer]
+                    - link "Edit" [ref=f5e1643] [cursor=pointer]:
+                      - /url: /property/utilities/4280db5c-e23a-55fd-99a6-7136de07ee54/edit
+              - row [ref=f5e1645]:
+                - cell "Electricity" [ref=f5e1646]
+                - cell [ref=f5e1647]:
+                  - link "Bausher Plaza · 301" [ref=f5e1648] [cursor=pointer]:
+                    - /url: /property/units/a6573926-b3c9-54b2-9010-92b5f980853e
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 699" [ref=f5e1649]':
+                  - generic [ref=f5e1650]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1651]: "Consumption: 699"
+                - cell "OMR 30.000" [ref=f5e1652]
+                - cell "Paid" [ref=f5e1653]
+                - cell "21 Jul 2026" [ref=f5e1655]
+                - cell "Tenant" [ref=f5e1656]
+                - cell [ref=f5e1657]:
+                  - generic [ref=f5e1658]:
+                    - button "Mark unpaid" [ref=f5e1659] [cursor=pointer]
+                    - link "Edit" [ref=f5e1661] [cursor=pointer]:
+                      - /url: /property/utilities/35d082f8-baae-5410-adef-1badd0857172/edit
+              - row [ref=f5e1663]:
+                - cell "Electricity" [ref=f5e1664]
+                - cell [ref=f5e1665]:
+                  - link "Qurum Gardens · 302" [ref=f5e1666] [cursor=pointer]:
+                    - /url: /property/units/201e1061-ae9c-545b-b2ca-03ef0c070d76
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 602" [ref=f5e1667]':
+                  - generic [ref=f5e1668]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1669]: "Consumption: 602"
+                - cell "OMR 34.000" [ref=f5e1670]
+                - cell "Paid" [ref=f5e1671]
+                - cell "21 Jul 2026" [ref=f5e1673]
+                - cell "Tenant" [ref=f5e1674]
+                - cell [ref=f5e1675]:
+                  - generic [ref=f5e1676]:
+                    - button "Mark unpaid" [ref=f5e1677] [cursor=pointer]
+                    - link "Edit" [ref=f5e1679] [cursor=pointer]:
+                      - /url: /property/utilities/343220cd-4269-52de-9a87-b213eee8348b/edit
+              - row [ref=f5e1681]:
+                - cell "Electricity" [ref=f5e1682]
+                - cell [ref=f5e1683]:
+                  - link "Qurum Gardens · 201" [ref=f5e1684] [cursor=pointer]:
+                    - /url: /property/units/c6334e2e-589c-5638-bcda-57dbeac42c52
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 524" [ref=f5e1685]':
+                  - generic [ref=f5e1686]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1687]: "Consumption: 524"
+                - cell "OMR 45.000" [ref=f5e1688]
+                - cell "Paid" [ref=f5e1689]
+                - cell "21 Jul 2026" [ref=f5e1691]
+                - cell "Tenant" [ref=f5e1692]
+                - cell [ref=f5e1693]:
+                  - generic [ref=f5e1694]:
+                    - button "Mark unpaid" [ref=f5e1695] [cursor=pointer]
+                    - link "Edit" [ref=f5e1697] [cursor=pointer]:
+                      - /url: /property/utilities/336ff4f3-a9ef-5c25-9172-683088ef4c4a/edit
+              - row [ref=f5e1699]:
+                - cell "Electricity" [ref=f5e1700]
+                - cell [ref=f5e1701]:
+                  - link "Bausher Plaza · 401" [ref=f5e1702] [cursor=pointer]:
+                    - /url: /property/units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 269" [ref=f5e1703]':
+                  - generic [ref=f5e1704]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1705]: "Consumption: 269"
+                - cell "OMR 9.000" [ref=f5e1706]
+                - cell "Paid" [ref=f5e1707]
+                - cell "21 Jul 2026" [ref=f5e1709]
+                - cell "Tenant" [ref=f5e1710]
+                - cell [ref=f5e1711]:
+                  - generic [ref=f5e1712]:
+                    - button "Mark unpaid" [ref=f5e1713] [cursor=pointer]
+                    - link "Edit" [ref=f5e1715] [cursor=pointer]:
+                      - /url: /property/utilities/321e119d-7fd7-5084-afde-f1a2d54d4b25/edit
+              - row [ref=f5e1717]:
+                - cell "Electricity" [ref=f5e1718]
+                - cell [ref=f5e1719]:
+                  - link "Qurum Gardens · 101" [ref=f5e1720] [cursor=pointer]:
+                    - /url: /property/units/cf651545-0978-5733-a68f-7fcc65e4d870
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 775" [ref=f5e1721]':
+                  - generic [ref=f5e1722]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1723]: "Consumption: 775"
+                - cell "OMR 28.000" [ref=f5e1724]
+                - cell "Paid" [ref=f5e1725]
+                - cell "21 Jul 2026" [ref=f5e1727]
+                - cell "Tenant" [ref=f5e1728]
+                - cell [ref=f5e1729]:
+                  - generic [ref=f5e1730]:
+                    - button "Mark unpaid" [ref=f5e1731] [cursor=pointer]
+                    - link "Edit" [ref=f5e1733] [cursor=pointer]:
+                      - /url: /property/utilities/278d177a-d4d0-5602-9eb5-4a713c5ebd51/edit
+              - row [ref=f5e1735]:
+                - cell "Electricity" [ref=f5e1736]
+                - cell [ref=f5e1737]:
+                  - link "Mawaleh Residences · 503" [ref=f5e1738] [cursor=pointer]:
+                    - /url: /property/units/c31905af-94c8-5c87-a982-a2265d709537
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 618" [ref=f5e1739]':
+                  - generic [ref=f5e1740]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1741]: "Consumption: 618"
+                - cell "OMR 25.000" [ref=f5e1742]
+                - cell "Paid" [ref=f5e1743]
+                - cell "21 Jul 2026" [ref=f5e1745]
+                - cell "Tenant" [ref=f5e1746]
+                - cell [ref=f5e1747]:
+                  - generic [ref=f5e1748]:
+                    - button "Mark unpaid" [ref=f5e1749] [cursor=pointer]
+                    - link "Edit" [ref=f5e1751] [cursor=pointer]:
+                      - /url: /property/utilities/26ed11c7-e5ea-5a24-91c8-53ce1093d86d/edit
+              - row [ref=f5e1753]:
+                - cell "Electricity" [ref=f5e1754]
+                - cell [ref=f5e1755]:
+                  - link "Qurum Gardens · 102" [ref=f5e1756] [cursor=pointer]:
+                    - /url: /property/units/708d3a2c-5775-55f4-9140-c3fc1a5d4a38
+                - 'cell "1 Jun 2026 – 30 Jun 2026 Consumption: 387" [ref=f5e1757]':
+                  - generic [ref=f5e1758]: 1 Jun 2026 – 30 Jun 2026
+                  - generic [ref=f5e1759]: "Consumption: 387"
+                - cell "OMR 31.000" [ref=f5e1760]
+                - cell "Paid" [ref=f5e1761]
+                - cell "21 Jul 2026" [ref=f5e1763]
+                - cell "Tenant" [ref=f5e1764]
+                - cell [ref=f5e1765]:
+                  - generic [ref=f5e1766]:
+                    - button "Mark unpaid" [ref=f5e1767] [cursor=pointer]
+                    - link "Edit" [ref=f5e1769] [cursor=pointer]:
+                      - /url: /property/utilities/1160004d-4186-5386-9f14-89c521f99e88/edit
+              - row [ref=f5e1771]:
+                - cell "Electricity" [ref=f5e1772]
+                - cell [ref=f5e1773]:
+                  - link "Qurum Gardens · 103" [ref=f5e1774] [cursor=pointer]:
+                    - /url: /property/units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 882" [ref=f5e1775]':
+                  - generic [ref=f5e1776]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1777]: "Consumption: 882"
+                - cell "OMR 16.000" [ref=f5e1778]
+                - cell "Paid" [ref=f5e1779]
+                - cell "21 Jun 2026" [ref=f5e1781]
+                - cell "Tenant" [ref=f5e1782]
+                - cell [ref=f5e1783]:
+                  - generic [ref=f5e1784]:
+                    - button "Mark unpaid" [ref=f5e1785] [cursor=pointer]
+                    - link "Edit" [ref=f5e1787] [cursor=pointer]:
+                      - /url: /property/utilities/f4ea74b3-d54d-57b5-b8ce-5b806bdaaf29/edit
+              - row [ref=f5e1789]:
+                - cell "Electricity" [ref=f5e1790]
+                - cell [ref=f5e1791]:
+                  - link "Mawaleh Residences · 101" [ref=f5e1792] [cursor=pointer]:
+                    - /url: /property/units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 778" [ref=f5e1793]':
+                  - generic [ref=f5e1794]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1795]: "Consumption: 778"
+                - cell "OMR 17.000" [ref=f5e1796]
+                - cell "Paid" [ref=f5e1797]
+                - cell "21 Jun 2026" [ref=f5e1799]
+                - cell "Tenant" [ref=f5e1800]
+                - cell [ref=f5e1801]:
+                  - generic [ref=f5e1802]:
+                    - button "Mark unpaid" [ref=f5e1803] [cursor=pointer]
+                    - link "Edit" [ref=f5e1805] [cursor=pointer]:
+                      - /url: /property/utilities/f19cb02a-78ca-5712-8fd9-e1b0403367c0/edit
+              - row [ref=f5e1807]:
+                - cell "Electricity" [ref=f5e1808]
+                - cell [ref=f5e1809]:
+                  - link "Mawaleh Residences · 201" [ref=f5e1810] [cursor=pointer]:
+                    - /url: /property/units/ef367f5e-277b-5f58-ac19-bae35717b173
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 736" [ref=f5e1811]':
+                  - generic [ref=f5e1812]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1813]: "Consumption: 736"
+                - cell "OMR 27.000" [ref=f5e1814]
+                - cell "Paid" [ref=f5e1815]
+                - cell "21 Jun 2026" [ref=f5e1817]
+                - cell "Tenant" [ref=f5e1818]
+                - cell [ref=f5e1819]:
+                  - generic [ref=f5e1820]:
+                    - button "Mark unpaid" [ref=f5e1821] [cursor=pointer]
+                    - link "Edit" [ref=f5e1823] [cursor=pointer]:
+                      - /url: /property/utilities/f1713b76-c80c-5db3-83e9-e6182685b9da/edit
+              - row [ref=f5e1825]:
+                - cell "Electricity" [ref=f5e1826]
+                - cell [ref=f5e1827]:
+                  - link "Qurum Gardens · 101" [ref=f5e1828] [cursor=pointer]:
+                    - /url: /property/units/cf651545-0978-5733-a68f-7fcc65e4d870
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 688" [ref=f5e1829]':
+                  - generic [ref=f5e1830]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1831]: "Consumption: 688"
+                - cell "OMR 27.000" [ref=f5e1832]
+                - cell "Paid" [ref=f5e1833]
+                - cell "21 Jun 2026" [ref=f5e1835]
+                - cell "Tenant" [ref=f5e1836]
+                - cell [ref=f5e1837]:
+                  - generic [ref=f5e1838]:
+                    - button "Mark unpaid" [ref=f5e1839] [cursor=pointer]
+                    - link "Edit" [ref=f5e1841] [cursor=pointer]:
+                      - /url: /property/utilities/ec214dd7-d734-5fca-9295-76b240e491c3/edit
+              - row [ref=f5e1843]:
+                - cell "Electricity" [ref=f5e1844]
+                - cell [ref=f5e1845]:
+                  - link "Al Ghubra Heights · 202" [ref=f5e1846] [cursor=pointer]:
+                    - /url: /property/units/07211b93-9000-5abe-b24c-a23fc5337763
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 581" [ref=f5e1847]':
+                  - generic [ref=f5e1848]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1849]: "Consumption: 581"
+                - cell "OMR 33.000" [ref=f5e1850]
+                - cell "Paid" [ref=f5e1851]
+                - cell "21 Jun 2026" [ref=f5e1853]
+                - cell "Tenant" [ref=f5e1854]
+                - cell [ref=f5e1855]:
+                  - generic [ref=f5e1856]:
+                    - button "Mark unpaid" [ref=f5e1857] [cursor=pointer]
+                    - link "Edit" [ref=f5e1859] [cursor=pointer]:
+                      - /url: /property/utilities/ebcfa653-450d-5f2c-b026-67f499f2d99b/edit
+              - row [ref=f5e1861]:
+                - cell "Electricity" [ref=f5e1862]
+                - cell [ref=f5e1863]:
+                  - link "Bait Al Zahra · 401" [ref=f5e1864] [cursor=pointer]:
+                    - /url: /property/units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 548" [ref=f5e1865]':
+                  - generic [ref=f5e1866]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1867]: "Consumption: 548"
+                - cell "OMR 38.000" [ref=f5e1868]
+                - cell "Paid" [ref=f5e1869]
+                - cell "21 Jun 2026" [ref=f5e1871]
+                - cell "Tenant" [ref=f5e1872]
+                - cell [ref=f5e1873]:
+                  - generic [ref=f5e1874]:
+                    - button "Mark unpaid" [ref=f5e1875] [cursor=pointer]
+                    - link "Edit" [ref=f5e1877] [cursor=pointer]:
+                      - /url: /property/utilities/e5b85d57-6d6c-5cbf-9f79-836be178565d/edit
+              - row [ref=f5e1879]:
+                - cell "Electricity" [ref=f5e1880]
+                - cell [ref=f5e1881]:
+                  - link "Bausher Plaza · 401" [ref=f5e1882] [cursor=pointer]:
+                    - /url: /property/units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 803" [ref=f5e1883]':
+                  - generic [ref=f5e1884]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1885]: "Consumption: 803"
+                - cell "OMR 29.000" [ref=f5e1886]
+                - cell "Paid" [ref=f5e1887]
+                - cell "21 Jun 2026" [ref=f5e1889]
+                - cell "Tenant" [ref=f5e1890]
+                - cell [ref=f5e1891]:
+                  - generic [ref=f5e1892]:
+                    - button "Mark unpaid" [ref=f5e1893] [cursor=pointer]
+                    - link "Edit" [ref=f5e1895] [cursor=pointer]:
+                      - /url: /property/utilities/dc76995c-8c0f-52fd-8a12-aabc6b319ea9/edit
+              - row [ref=f5e1897]:
+                - cell "Electricity" [ref=f5e1898]
+                - cell [ref=f5e1899]:
+                  - link "Mawaleh Residences · 504" [ref=f5e1900] [cursor=pointer]:
+                    - /url: /property/units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                - 'cell "1 May 2026 – 31 May 2026 Consumption: 381" [ref=f5e1901]':
+                  - generic [ref=f5e1902]: 1 May 2026 – 31 May 2026
+                  - generic [ref=f5e1903]: "Consumption: 381"
+                - cell "OMR 22.000" [ref=f5e1904]
+                - cell "Paid" [ref=f5e1905]
+                - cell "21 Jun 2026" [ref=f5e1907]
+                - cell "Tenant" [ref=f5e1908]
+                - cell [ref=f5e1909]:
+                  - generic [ref=f5e1910]:
+                    - button "Mark unpaid" [ref=f5e1911] [cursor=pointer]
+                    - link "Edit" [ref=f5e1913] [cursor=pointer]:
+                      - /url: /property/utilities/db375e98-47da-5966-9f97-cc56d7c7875e/edit
+          - link "Load more" [ref=f5e1916] [cursor=pointer]:
+            - /url: /property/utilities?after=eyJwIjoiMjAyNi0wNS0zMSIsImlkIjoiZGIzNzVlOTgtNDdkYS01OTY2LTlmOTctY2M1NmQ3Yzc4NzVlIn0
+      - contentinfo [ref=f5e1917]:
+        - link "Powered by Lucent" [ref=f5e1918] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f5e1919] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f5e1926] [cursor=pointer]
+  - alert [ref=f5e1930]

@@ -1,62 +1,1272 @@
 {
+  "_rules": "Prices are literal strings with Western digits (0.200 OMR) in BOTH locales. Never format prices with Intl.NumberFormat under ar, because it produces Arabic-Indic digits. Arabic copy is composed natively, never translated literally.",
   "site": {
     "name": "Lucent",
     "tagline": "True value lies in what we strive to perfect.",
-    "description": "One platform. Eight business management systems. Built for Oman, the GCC, and the world — in Arabic and English."
+    "description": "Property and rental management for the Gulf. Units, leases, rent, and portals in Arabic and English, under your company's own brand."
   },
-  "nav": {
-    "solutions": "Solutions",
-    "about": "About",
-    "contact": "Contact",
-    "requestDemo": "Request a demo"
-  },
-  "hero": {
-    "announcement": "School Management System — launching first",
-    "subtitle": "Lucent builds elegant, secure, bilingual management systems for schools, clinics, hotels, gyms, retail, and properties — under your brand, on your own domain.",
-    "primaryCta": "Request early access",
-    "secondaryCta": "Explore the platform"
-  },
-  "products": {
-    "heading": "One platform. Eight systems.",
-    "sub": "Every product shares one secure foundation — accounts, billing, permissions, and bilingual design — so your organization gets depth, not fragments.",
+  "common": {
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Toggle theme",
+    "language": "Language",
+    "currency": "Currency",
+    "cta": {
+      "requestAccess": "Join us now",
+      "explorePlatform": "Explore the Platform",
+      "seePricing": "See Pricing",
+      "becomeFounding": "Become a Founding Partner",
+      "contactUs": "Contact Us",
+      "returnHome": "Return Home",
+      "seeProperty": "See the Platform"
+    },
     "status": {
-      "inDevelopment": "In development",
-      "planned": "Planned"
-    },
-    "school": {
-      "name": "School Management",
-      "blurb": "Admissions, attendance, grading, fees, and parent portals."
-    },
-    "daycare": {
-      "name": "Daycare & Nursery",
-      "blurb": "Enrollment, check-in, daily child updates, and billing."
-    },
-    "gym": {
-      "name": "Gym & Fitness",
-      "blurb": "Memberships, classes, check-ins, and renewals."
-    },
-    "hotel": {
-      "name": "Hotel Management",
-      "blurb": "Reservations, rooms, rates, and front-desk operations."
-    },
-    "dental": {
-      "name": "Dental Clinic",
-      "blurb": "Appointments, treatment plans, records, and invoicing."
-    },
-    "therapy": {
-      "name": "Therapy & Rehabilitation",
-      "blurb": "Sessions, care plans, and progress tracking."
-    },
-    "retail": {
-      "name": "Retail POS & Inventory",
-      "blurb": "Sales, stock, e-invoicing, and branches."
-    },
-    "property": {
-      "name": "Property & Rentals",
-      "blurb": "Units, leases, rent, maintenance, and tenant portals."
+      "inDevelopment": "In development"
     }
   },
+  "nav": {
+    "product": "Platform",
+    "pricing": "Pricing",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "openMenu": "Open menu"
+  },
   "footer": {
+    "journey": {
+      "l1": "Enter once.",
+      "l2": "Belong for decades.",
+      "body": "One conversation starts it. Your feedback shapes it. Your name launches it. And the platform stays yours for the decades that follow.",
+      "steps": {
+        "s1": "Conversation",
+        "s2": "Shaping",
+        "s3": "Launch",
+        "s4": "Decades"
+      }
+    },
+    "columns": {
+      "product": "Product",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "links": {
+      "platform": "The Platform",
+      "pricing": "Pricing",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "refunds": "Refund & Cancellation Policy",
+      "faq": "FAQ"
+    },
+    "crLine": "CR No. {number}",
     "rights": "© {year} Lucent. All rights reserved."
+  },
+  "products": {
+    "property": {
+      "name": "Property & Rentals",
+      "blurb": "Units, leases, rent, maintenance, and tenant portals.",
+      "aspiration": "Units, leases, and rent: collected, tracked, at peace."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Lucent: Property and rental management for the Gulf",
+      "description": "Lucent is a bilingual Arabic and English platform for real estate offices in the Gulf: units, leases, rent and cheques, owner statements, and portals, all under your brand."
+    },
+    "heroSection": {
+      "title": "Property and rental management <accent>for the Gulf</accent>.",
+      "ledePrefix": "One bilingual platform for your",
+      "ledeWords": "properties|leases|cheques|landlords|tenants"
+    },
+    "trustedBy": {
+      "label": "Trusted by"
+    },
+    "credo": {
+      "title": "Written in your language from the first line.",
+      "points": {
+        "p1": "Arabic and English as equals",
+        "p2": "Your data, owned by you",
+        "p3": "Designed to last decades, not quarters"
+      }
+    },
+    "flagship": {
+      "eyebrow": "The Lucent platform",
+      "title": "Property and rentals, composed.",
+      "body": "Units and leases, rent and post-dated cheques, maintenance and owner statements. One system that arrives complete: bilingual, secure, and under your name.",
+      "imageAlt": "The Lucent Property & Rentals dashboard open on a laptop in a bright white workspace"
+    },
+    "portfolio": {
+      "title": "Everything the office <accent>runs on</accent>.",
+      "lede": "One platform carries the whole tenancy: units and leases, rent and cheques, portals and reports. Every module below ships with it from day one, nothing sold separately.",
+      "modules": {
+        "dashboard": {
+          "title": "The dashboard",
+          "body": "The whole portfolio read at a glance, in Arabic or English, on any screen.",
+          "points": {
+            "p1": "Occupancy at a glance",
+            "p2": "Rent collected and due",
+            "p3": "Leases nearing renewal",
+            "p4": "Cheques due this month"
+          }
+        },
+        "landlords": {
+          "title": "Landlord portal",
+          "body": "Owners sign in and follow their own properties, without calling the office.",
+          "points": {
+            "p1": "Income by property",
+            "p2": "Statements to download",
+            "p3": "Cheques and payouts",
+            "p4": "Leases and documents"
+          }
+        },
+        "cheques": {
+          "title": "Cheque management",
+          "body": "Post-dated cheques tracked from receipt to clearance, with reminders ahead of every due date.",
+          "points": {
+            "p1": "Reminders before every due date"
+          }
+        },
+        "tenants": {
+          "title": "Tenant portal",
+          "body": "Your tenants sign in under your brand, in their own language.",
+          "points": {
+            "p1": "Lease and documents",
+            "p2": "Payments and receipts",
+            "p3": "Maintenance requests"
+          }
+        },
+        "reports": {
+          "title": "Bilingual reports",
+          "body": "Owner statements and receipts as clean PDFs, in Arabic and English, ready to send on WhatsApp.",
+          "points": {
+            "p1": "Arabic and English"
+          }
+        }
+      },
+      "closing": "Built alongside real estate offices in the Gulf. See the full platform."
+    },
+    "whiteLabel": {
+      "title": "It never says Lucent. It says you.",
+      "body": "Your logo. Your colors. Your domain. Tenants and landlords see one company, and it is yours. We stay behind the curtain, keeping it lit.",
+      "studio": {
+        "hint": "Pick a palette, and the platform redresses itself in your brand.",
+        "palette": "The palette",
+        "domain": "yourbrand.com",
+        "palettes": {
+          "sapphire": "Sapphire",
+          "violet": "Violet",
+          "emerald": "Emerald",
+          "amber": "Amber",
+          "rose": "Rose",
+          "graphite": "Graphite"
+        }
+      }
+    },
+    "testimonials": {
+      "title": "Spoken for, quietly.",
+      "lede": "Voices from the offices that run on Lucent.",
+      "items": {
+        "t1": {
+          "quote": "What convinced us was the Arabic. It isn't a translation bolted on. The system was clearly written by people who think in both languages.",
+          "name": "Maryam Al Busaidi",
+          "role": "Property manager"
+        },
+        "t2": {
+          "quote": "Our tenants see our name, our colors, our domain. They genuinely believe we built it, and in a way, we did.",
+          "name": "Ahmed Al Harthy",
+          "role": "Owner, residential buildings"
+        },
+        "t3": {
+          "quote": "Rent, maintenance, and owner statements. All the things that used to live in five spreadsheets now live in one calm screen.",
+          "name": "Fatma Al Riyami",
+          "role": "Accountant"
+        },
+        "t4": {
+          "quote": "They ask what our mornings actually look like before they build anything. I've never had software made this way for us.",
+          "name": "Salim Al Abri",
+          "role": "Operations manager"
+        },
+        "t5": {
+          "quote": "The founding-partner rate made it an easy decision, but the care in the details is why we're staying.",
+          "name": "Aisha Al Lawati",
+          "role": "Administrator"
+        },
+        "t6": {
+          "quote": "The team picked it up in a day. No training sessions, no manuals. It simply reads the way they expect.",
+          "name": "Nasser Al Kindi",
+          "role": "Leasing lead"
+        },
+        "t7": {
+          "quote": "Every question we sent came back answered by someone who understood property, not tickets.",
+          "name": "Huda Al Zadjali",
+          "role": "Operations lead"
+        },
+        "t8": {
+          "quote": "It feels less like buying software and more like gaining a quiet engineering department of our own.",
+          "name": "Khalid Al Balushi",
+          "role": "Managing director"
+        }
+      }
+    },
+    "closing": {
+      "title": "Begin with a conversation.",
+      "body": "Tell us about your office and your portfolio, and we will reply within two business days."
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Most offices run on memory.",
+      "lede": "A spreadsheet, a filing cabinet, four WhatsApp groups, and a phone that rings at ten at night. It works until the day it does not.",
+      "items": {
+        "p1": {
+          "title": "Rent is chased, not tracked",
+          "body": "Who paid and which cheque is still in the drawer — in somebody's head."
+        },
+        "p2": {
+          "title": "Renewals arrive as surprises",
+          "body": "A lease ends, and nobody knew until the tenant called."
+        },
+        "p3": {
+          "title": "Owners ask, the office scrambles",
+          "body": "Every statement assembled by hand, twice."
+        },
+        "p4": {
+          "title": "The knowledge leaves with the person",
+          "body": "When the one who knows is away, the office stops."
+        }
+      },
+      "chat": {
+        "title": "Office group",
+        "m1": "Did 304 pay this month?",
+        "m2": "I think so? Check the drawer",
+        "m3": "Who has the Qurum contract??",
+        "m4": "3 cheques bounced and nobody knew"
+      }
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About",
+      "description": "Lucent means giving off light. From Oman, we build bilingual property and rental management for real estate offices across the Gulf."
+    },
+    "heroSection": {
+      "title": "Lucent. Giving off light.",
+      "lede": "We chose the name as an obligation. Software should illuminate, not complicate."
+    },
+    "letter": {
+      "title": "A letter from the founder.",
+      "p1": "Lucent began with a simple observation: the real estate offices that keep our cities running deserve software as serious as their work, not translated interfaces and scattered spreadsheets.",
+      "p2": "So we build one thing and build it properly: property and rental management, in two languages from the first line, with your name on the door instead of ours. We would rather perfect this one platform than ship ten we cannot stand behind.",
+      "signature": "Moha A. Allawati, Founder, Lucent",
+      "portraitAlt": "Portrait of the founder of Lucent at a bright desk"
+    },
+    "principles": {
+      "title": "What we hold to.",
+      "p1": {
+        "title": "Perfection as direction",
+        "body": "Every release moves closer to the standard in our name."
+      },
+      "p2": {
+        "title": "Two languages, one dignity",
+        "body": "Both languages receive the same design and the same care."
+      },
+      "p3": {
+        "title": "Built to be handed down",
+        "body": "Your data is yours, and systems should outlast their makers."
+      }
+    },
+    "road": {
+      "title": "The road ahead.",
+      "body": "Property and rental management, and only that. Units, leases, cheques, maintenance, owners, and tenants: every release goes deeper into the daily work of a real estate office rather than wider into other industries. We are a small team, which is why nothing we ship is careless."
+    },
+    "gallery": {
+      "title": "In the making",
+      "c1": "Every screen starts on paper.",
+      "c2": "Muscat, where the light comes from.",
+      "c3": "Two languages on one desk, always."
+    },
+    "compass": {
+      "title": "What guides us.",
+      "vision": {
+        "label": "Vision",
+        "body": "A Gulf where every real estate office runs on software that carries its own name."
+      },
+      "mission": {
+        "label": "Mission",
+        "body": "To craft the bilingual property platform that feels like your own engineering team."
+      },
+      "values": {
+        "label": "Values",
+        "body": "Care over speed. Clarity over noise. Decades over quarters."
+      }
+    },
+    "timeline": {
+      "title": "How we build.",
+      "steps": {
+        "s1": {
+          "label": "Listen",
+          "body": "We learn how your office truly works, before anything is drawn."
+        },
+        "s2": {
+          "label": "Shape",
+          "body": "We design around your workflows, your language, and your people."
+        },
+        "s3": {
+          "label": "Build",
+          "body": "We craft one focused platform, with care in every screen."
+        },
+        "s4": {
+          "label": "Refine",
+          "body": "We keep improving it long after launch."
+        }
+      }
+    },
+    "closing": {
+      "title": "If your office deserves better software, we should talk."
+    },
+    "gulf": {
+      "eyebrow": "Where we are",
+      "title": "Built in Oman, for the Gulf.",
+      "body": "We are in Muscat, and the offices we build for are down the road. Cheques, municipality attestation, bilingual statements and the way a Gulf tenancy actually runs are not things we added later. They are what the system was drawn around.",
+      "points": {
+        "p1": {
+          "title": "Built where you work",
+          "body": "We know how renting runs here — cheques, municipality, Arabic-first records."
+        },
+        "p2": {
+          "title": "Drawn around the Gulf tenancy",
+          "body": "Post dated cheques and attestation are the spine of the system, not an add on."
+        },
+        "p3": {
+          "title": "Arabic first, English equal",
+          "body": "Neither language is a translation layer over the other. Both were designed."
+        }
+      },
+      "radar": {
+        "city": "Oman",
+        "zone": "GMT+4"
+      },
+      "orbit": {
+        "sa": "Saudi Arabia",
+        "ae": "UAE",
+        "qa": "Qatar",
+        "kw": "Kuwait",
+        "bh": "Bahrain",
+        "world": "Worldwide"
+      }
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Join us",
+      "description": "Tell us about your properties. We reply within two business days to schedule a conversation."
+    },
+    "heroSection": {
+      "title": "Tell us about your properties.",
+      "lede": "A short note is enough. We reply within two business days to schedule a conversation. No obligation, no pressure."
+    },
+    "form": {
+      "labels": {
+        "name": "Full name",
+        "organization": "Company",
+        "system": "Interested in",
+        "email": "Email",
+        "phone": "Phone",
+        "message": "Message"
+      },
+      "optional": "Optional",
+      "phoneHint": "Include your country code, e.g. +968.",
+      "systemOther": "Something else",
+      "errors": {
+        "name": "Please tell us your name.",
+        "organization": "Please enter your company's name.",
+        "email": "Please enter your email so we can reply.",
+        "emailInvalid": "This email doesn't look complete. Please check it.",
+        "phone": "Please enter a phone number so we can reach you.",
+        "phoneInvalid": "This phone number doesn't look complete. Please check it.",
+        "system": "Please choose an option.",
+        "messageMax": "Please keep your message under 1000 characters."
+      },
+      "submit": "Send Message",
+      "submitting": "Sending…",
+      "serverError": "Something went wrong on our side. Please try again, or email us at {email}."
+    },
+    "direct": {
+      "prompt": "Write to us at <mail>{email}</mail> or message us on <wa>WhatsApp</wa>.",
+      "address": "Muscat, Sultanate of Oman"
+    },
+    "success": {
+      "title": "Received, with thanks.",
+      "body": "Your note is with us. Expect a reply within two business days. It will come from a person, not a machine.",
+      "exploreProperty": "Explore the platform"
+    },
+    "next": {
+      "eyebrow": "What happens next",
+      "title": "What happens next.",
+      "lede": "No sales sequence, no automated follow ups. Three steps, and you can stop after any of them.",
+      "steps": {
+        "s1": {
+          "title": "We read it, and we reply",
+          "body": "Within two business days, from Muscat, in your own language.",
+          "meta": "within two business days"
+        },
+        "s2": {
+          "title": "A short conversation",
+          "body": "Half an hour on how your office runs today and what is getting in the way. No slides.",
+          "meta": "thirty minutes"
+        },
+        "s3": {
+          "title": "A workspace with your name on it",
+          "body": "If it fits, we set one up carrying your brand, with your first building already in it.",
+          "meta": "carrying your name"
+        }
+      }
+    }
+  },
+  "legal": {
+    "lastUpdated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Lucent collects, uses, and protects personal data on this website."
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "description": "The terms governing Lucent's subscription services."
+    },
+    "refunds": {
+      "title": "Refund & Cancellation Policy",
+      "description": "How cancellations and refunds work for Lucent subscriptions."
+    }
+  },
+  "notFound": {
+    "title": "This page isn't here.",
+    "body": "It may have moved, or never existed. The light is better back home.",
+    "cta": "Return home"
+  },
+  "faq": {
+    "meta": {
+      "title": "Frequently asked questions",
+      "description": "Answers about Lucent: what the platform does, what it costs, how your data is handled, and how to begin."
+    },
+    "heroSection": {
+      "title": "Questions, answered.",
+      "lede": "The questions real estate offices ask us most, in plain language. If your question is not here, write to us and it will be."
+    },
+    "groups": {
+      "product": {
+        "label": "The product",
+        "items": {
+          "q1": {
+            "q": "What exactly is Lucent?",
+            "a": "Property and rental management for real estate offices in the Gulf: units, leases, rent collection, maintenance, owner statements, and portals for tenants and owners, in Arabic and English, under your company's own brand."
+          },
+          "q2": {
+            "q": "Is it available today?",
+            "a": "Yes. Lucent is live, and we bring new offices on in scheduled stages so each one is set up with care. Write to us and we will schedule a conversation about yours."
+          },
+          "q3": {
+            "q": "Is it really bilingual, or is Arabic a translation layer?",
+            "a": "Every screen is designed twice, in Arabic and in English, and released once. The Arabic is composed natively rather than translated, and the whole interface mirrors properly in right-to-left, including numbers, dates, and forms."
+          },
+          "q4": {
+            "q": "Can we use it on phones?",
+            "a": "Yes. Lucent runs in the browser on any modern device, and the layouts are built for phones and tablets as carefully as for desktops."
+          },
+          "q5": {
+            "q": "What if we need something the platform does not do?",
+            "a": "Tell us. Founding customers shape the roadmap, and requests that come from the daily work of real offices are built first. If something you need is missing, we would rather hear it from you than guess."
+          }
+        }
+      },
+      "portals": {
+        "label": "Tenants and owners",
+        "items": {
+          "q1": {
+            "q": "What do tenants see?",
+            "a": "What belongs to them alone: their lease, the rent due and the receipts for what they have paid, and the maintenance requests they have raised, in Arabic or English under your brand. No tenant sees anything of another's."
+          },
+          "q2": {
+            "q": "And what do owners see?",
+            "a": "The properties that are theirs: what was collected, what was spent, and the monthly statement as a PDF in either language. Owners can follow their income without calling the office to ask for it."
+          },
+          "q3": {
+            "q": "How do tenants and owners get in?",
+            "a": "You create their accounts and invite them, and they sign in through the browser on any device. There is nothing to install and no app store to visit."
+          },
+          "q4": {
+            "q": "Can tenants pay from the portal?",
+            "a": "The portal always shows a tenant their lease, the rent due, and receipts for what they have paid. Your office records collection as it actually happens, whether by cheque, bank transfer, or cash, so every tenant sees one settled balance. Online payments in the portal can be enabled for offices that want them."
+          },
+          "q5": {
+            "q": "Do we have to open the portals to everyone at once?",
+            "a": "No. Nobody reaches them before you invite them, so you can begin with your own staff and open the portals to owners and tenants once your records have settled."
+          }
+        }
+      },
+      "pricing": {
+        "label": "Pricing",
+        "items": {
+          "q1": {
+            "q": "How much does Lucent cost?",
+            "a": "0.650 OMR per active unit per month, billed monthly or yearly. The yearly plan covers 12 months at the price of 10, so two months are free. An active unit is one under your management in the current month. There are no setup fees and no charges per staff or per tenant account."
+          },
+          "q2": {
+            "q": "What does the price include?",
+            "a": "Everything: all features, unlimited staff, owner, and tenant accounts, both languages, your branding and domain, and support. There is no higher tier holding features back."
+          },
+          "q3": {
+            "q": "Which currency are we billed in?",
+            "a": "Invoicing is in Omani Rial. Prices shown elsewhere on the site are live conversions offered for convenience, and value-added tax is added where it applies."
+          },
+          "q4": {
+            "q": "Do prices rise later?",
+            "a": "Founding customers keep their founding rate as the platform grows. Any future change is notified before it takes effect, never applied silently."
+          },
+          "q5": {
+            "q": "Can we cancel?",
+            "a": "Yes. Subscriptions run for the agreed term and can be cancelled for the next one. The refund and cancellation policy sets out the details."
+          }
+        }
+      },
+      "data": {
+        "label": "Data and security",
+        "items": {
+          "q1": {
+            "q": "Who owns our data?",
+            "a": "You do. Your records are yours, we act only as a processor of them, and we never sell data or share it for advertising."
+          },
+          "q2": {
+            "q": "Can we take our data out?",
+            "a": "Yes, at any time, in standard formats. Leaving is always possible, and we will help rather than obstruct."
+          },
+          "q3": {
+            "q": "Where is our data stored?",
+            "a": "On managed infrastructure with encryption in transit and at rest, served from a global network of regions so the platform is fast wherever you are. The privacy policy names our processors."
+          },
+          "q4": {
+            "q": "Who can see our records?",
+            "a": "Only the people you authorize, through per-role permissions you control. Our own access is limited to what support and operating the service require, and it is logged."
+          }
+        }
+      },
+      "start": {
+        "label": "Getting started",
+        "items": {
+          "q1": {
+            "q": "How do we begin?",
+            "a": "Write to us with a short note about your office and the properties you manage. We reply within two business days to arrange a conversation, and there is no obligation in it."
+          },
+          "q2": {
+            "q": "What does onboarding involve?",
+            "a": "We move your existing records across for you, free of charge, whether they live in Excel sheets or in paper ledgers. Then we configure your branding and domain, set up roles, and walk your team through the platform. Founding customers get guided onboarding and a direct line to the team building Lucent."
+          },
+          "q3": {
+            "q": "How long does it take?",
+            "a": "For a portfolio of ordinary size, days rather than months. The exact schedule depends on the state of the records being imported, and we will tell you honestly once we have seen them."
+          },
+          "q4": {
+            "q": "Will it carry our name?",
+            "a": "Yes. Your logo, your colors, your domain. Owners, tenants, and staff see your company, not ours."
+          },
+          "q5": {
+            "q": "What support do we get?",
+            "a": "Support is included in the price, in Arabic and English, from people who understand property work rather than a ticket queue."
+          }
+        }
+      }
+    },
+    "closing": {
+      "eyebrow": "Ask us directly",
+      "title": "Your question isn't here?",
+      "body": "A small team in Muscat answers it, in Arabic or English, within two business days.",
+      "cta": "Write to us"
+    },
+    "list": {
+      "eyebrow": "Questions and answers",
+      "title": "Browse by topic."
+    }
+  },
+  "subscribe": {
+    "meta": {
+      "title": "Subscribe",
+      "description": "Choose monthly or yearly billing, set your unit count, and start Lucent for your office: 0.650 OMR per active unit per month, everything included."
+    },
+    "steps": {
+      "plan": "Plan",
+      "details": "Details",
+      "payment": "Payment"
+    },
+    "plan": {
+      "eyebrow": "Subscribe",
+      "title": "Choose how you'd like to pay.",
+      "lede": "One price with everything included: 0.650 OMR per active unit per month. Pick a billing cycle, set your portfolio size, and see the whole figure before you commit.",
+      "cycleLabel": "Billing cycle",
+      "monthly": {
+        "title": "Monthly",
+        "perUnit": "0.650 OMR per unit, per month",
+        "total": "<f>{amount} OMR</f> per month",
+        "note": "Charged each month until you cancel. No setup fees, and cancelling keeps your access to the end of the paid month with no further charges."
+      },
+      "annual": {
+        "title": "Yearly",
+        "free": "Two months free",
+        "perUnit": "6.500 OMR per unit, per year",
+        "total": "<f>{amount} OMR</f> per year",
+        "note": "Pay for 10 months, use it for 12. Renews each year until you cancel, with one renewal date for the whole year."
+      },
+      "units": {
+        "label": "Units under management",
+        "hint": "From 10 to 2000 units. An active unit is one under your management in the current month."
+      },
+      "recheck": "Unit counts are re-checked on the 1st of each month, so your invoice follows what you actually manage.",
+      "srTotals": "{count} units: {monthly} OMR per month, or {annual} OMR per year.",
+      "continue": "Continue"
+    },
+    "details": {
+      "meta": {
+        "title": "Your office",
+        "description": "Tell us who the workspace belongs to."
+      },
+      "eyebrow": "Subscribe",
+      "title": "Tell us about your office.",
+      "lede": "Four fields are all we need: they name your workspace and tell us where to send the invoice.",
+      "changePlan": "Change plan",
+      "labels": {
+        "officeName": "Office name",
+        "contactName": "Contact person",
+        "email": "Email",
+        "phone": "Phone"
+      },
+      "hints": {
+        "phone": "An Omani number, with or without +968."
+      },
+      "errors": {
+        "officeName": "Please enter your office's name.",
+        "contactName": "Please tell us who we should speak to.",
+        "email": "Please enter your email so we can reach you.",
+        "emailInvalid": "That email looks incomplete. Please check it.",
+        "phone": "Please enter a phone number so we can reach you.",
+        "phoneInvalid": "That doesn't look like an Omani number. Please check it.",
+        "plan": "Your plan selection didn't arrive with the form.",
+        "units": "Your plan selection didn't arrive with the form."
+      },
+      "startOver": "Start over",
+      "submit": "Continue to payment",
+      "submitting": "Sending…"
+    },
+    "summary": {
+      "title": "Your order",
+      "plan": "Plan",
+      "cycle": {
+        "monthly": "Monthly",
+        "annual": "Yearly"
+      },
+      "rate": "Rate",
+      "rateValue": {
+        "monthly": "0.650 OMR per unit, per month",
+        "annual": "6.500 OMR per unit, per year"
+      },
+      "units": "Units",
+      "unitsValue": "{count} units",
+      "total": "Total",
+      "totalValue": {
+        "monthly": "<f>{amount} OMR</f> per month",
+        "annual": "<f>{amount} OMR</f> per year"
+      },
+      "note": {
+        "monthly": "Unit counts are re-checked on the 1st of each month; there is no mid-month proration.",
+        "annual": "Pay for 10 months, use it for 12: two months free, and one renewal date."
+      },
+      "office": "Office",
+      "contact": "Contact",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "checkout": {
+      "meta": {
+        "title": "Payment",
+        "description": "Review your order and complete your Lucent subscription."
+      },
+      "eyebrow": "Subscribe",
+      "title": "One last look.",
+      "stub": {
+        "eyebrow": "Almost there",
+        "title": "Payments open soon.",
+        "body": "Online payment is not open yet. Your request is recorded, and we will contact you within one business day to complete your subscription.",
+        "cta": "See what happens next"
+      },
+      "pay": {
+        "cta": "Pay securely with Tap",
+        "processing": "Opening secure payment…",
+        "note": "You will be taken to Tap Payments to complete the charge. Invoicing is in Omani Rial (OMR)."
+      },
+      "payError": "The payment could not be started and nothing was charged. Please try again in a moment, or write to us from the contact page."
+    },
+    "success": {
+      "meta": {
+        "title": "Request received",
+        "description": "What happens next: a workspace with your name, a call, and your invoice."
+      },
+      "title": "Welcome to Lucent.",
+      "body": "Your subscription request is with us. Here is what happens next, in the order it happens.",
+      "next": {
+        "s1": {
+          "title": "A workspace with your name",
+          "body": "We prepare your workspace under your office's own name and brand."
+        },
+        "s2": {
+          "title": "A short call",
+          "body": "We contact you within one business day to confirm the details and arrange onboarding."
+        },
+        "s3": {
+          "title": "The invoice",
+          "body": "Your invoice arrives in Omani Rial, and onboarding begins."
+        }
+      }
+    },
+    "pricingCta": "Start your subscription"
+  },
+  "property": {
+    "meta": {
+      "title": "Property and Rental Management for the Gulf",
+      "description": "The Lucent platform: units, leases, rent collection, maintenance, and tenant portals in Arabic and English, at 0.650 OMR per active unit per month, under your company's own brand."
+    },
+    "heroSection": {
+      "eyebrow": "The Lucent platform",
+      "title": "A thousand small things, <accent>kept</accent>.",
+      "lede": "Units, leases, rent, maintenance, and tenant portals. One bilingual platform, under your company's own name and domain."
+    },
+    "audiences": {
+      "managers": {
+        "title": "For managers",
+        "body": "The whole portfolio in one view: occupancy, rent collected, and what needs attention today."
+      },
+      "owners": {
+        "title": "For owners",
+        "body": "A statement for every property, every month: collected, spent, and net, without asking."
+      },
+      "tenants": {
+        "title": "For tenants",
+        "body": "A portal tenants open willingly, with rent, receipts, and maintenance requests in their own language."
+      }
+    },
+    "explorer": {
+      "eyebrow": "Inside the system",
+      "title": "Watch it work.",
+      "deck": "Platform screens",
+      "previous": "Previous",
+      "next": "Next",
+      "descriptions": {
+        "tenants": "Every tenant with their unit, contract, and balance, in one register.",
+        "request": "A maintenance request logged in seconds: unit, priority, description."
+      }
+    },
+    "showcase": {
+      "caption": "Every screen above is a real capture of the working system, not a mockup.",
+      "scrollHint": "Swipe to explore",
+      "dragHint": "Drag to explore",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "alt": {
+        "units": "The Lucent workspace on a lease: unit 301 at Qurum Gardens, its tenant, the term, the deposit held, the municipality attestation, and every rent period marked paid.",
+        "rent": "The Lucent workspace on the cheque calendar: August day by day, each date carrying its cheques and their total, with bounced, overdue, and due soon marked.",
+        "maintenance": "The Lucent workspace on the maintenance board: every request across the buildings with its unit, priority, status, tenant, vendor, and cost.",
+        "statements": "The Lucent workspace on the reports hub: collected this month, outstanding, occupancy, the collections trend against expected, the expense mix, and the cheque pipeline.",
+        "portals": "The Lucent workspace dashboard as the owner signs in and sees it: collected, outstanding, occupancy, due this week, and everything waiting for attention."
+      },
+      "tabs": {
+        "brand": {
+          "title": "Your brand",
+          "alt": "The Lucent brand settings: the office logo, colours and domain, applied to the whole workspace."
+        },
+        "tenants": {
+          "title": "Tenants",
+          "alt": "The tenant register: every tenant with their unit, contract and balance, in one list."
+        },
+        "request": {
+          "title": "New request",
+          "alt": "Logging a maintenance request: unit, priority and description, mid-entry."
+        }
+      }
+    },
+    "features": {
+      "title": "Everything a property business runs on.",
+      "units": {
+        "title": "Units & leases",
+        "body": "Every unit in one file: its lease, its tenant, its history, from listing to handover.",
+        "points": {
+          "p1": "Every unit on one file",
+          "p2": "Lease terms and renewal dates",
+          "p3": "The tenant on each lease",
+          "p4": "History from listing to handover"
+        }
+      },
+      "rent": {
+        "title": "Rent & collection",
+        "body": "Invoices and installments, with every payment tracked — cheque, transfer, or cash. Online payments can be enabled for offices that want them."
+      },
+      "maintenance": {
+        "title": "Maintenance & requests",
+        "body": "From a tenant's report to the finished repair, tracked and never lost."
+      },
+      "statements": {
+        "title": "Owner statements",
+        "body": "Each property's month on one page: collected, spent, and net."
+      },
+      "portals": {
+        "title": "Tenant & owner portals",
+        "body": "Each role sees exactly what it needs, in Arabic or English."
+      },
+      "brand": {
+        "title": "Your brand throughout",
+        "body": "Logo, colors, and domain. Statements that carry your company's name, not ours."
+      }
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "One price. Everything included.",
+      "unit": "per active unit, per month",
+      "example": "A portfolio of {count} units: {monthly} per month, or {yearly} per year with <free>two months free</free>.",
+      "slider": {
+        "label": "Portfolio size",
+        "units": "{count} units"
+      },
+      "billedIn": "Prices shown are approximate conversions. Invoicing is in Omani Rial (OMR).",
+      "includes": {
+        "i1": "All features",
+        "i2": "All staff, owner, and tenant accounts",
+        "i3": "Arabic & English",
+        "i4": "Your branding and domain",
+        "i5": "Support included"
+      },
+      "finePrint": "Billed monthly, or yearly with <free>two months free</free>: 12 months at the price of 10. An \"active unit\" is a unit under your management in the current month. No setup fees. No per-staff or per-tenant charges. Prices exclude VAT where applicable."
+    },
+    "creed": {
+      "eyebrow": "Fast everywhere",
+      "statement": "Wherever your properties are, Lucent is already near.",
+      "body": "Your platform is served from a global network of twenty regions across six continents, from Dubai to London to Singapore, so every screen opens from the server nearest to you. Fast in Muscat, and just as fast everywhere else.",
+      "note": "Live network. Every point is a serving region."
+    },
+    "founding": {
+      "eyebrow": "Founding Partners",
+      "title": "We work closely with every office we serve.",
+      "body": "Seats are limited on purpose. Every office has a direct line to the people who build Lucent.",
+      "benefits": {
+        "shape": {
+          "title": "Shape the roadmap",
+          "body": "What your office needs next is what we build next."
+        },
+        "onboarding": {
+          "title": "Priority onboarding",
+          "body": "Guided setup, with a direct line to the team."
+        },
+        "pricing": {
+          "title": "Founding pricing, held",
+          "body": "0.650 OMR per unit, held as the platform grows."
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions, answered plainly.",
+      "q1": {
+        "q": "When can we start?",
+        "a": "We are onboarding founding partners now, in stages. Join us and we will schedule a conversation."
+      },
+      "q2": {
+        "q": "Is Arabic fully supported?",
+        "a": "The system is designed in Arabic and English from the first screen. Both are first-class, on every page and every report."
+      },
+      "q3": {
+        "q": "Who owns our data?",
+        "a": "Your company does. Your data is exportable at any time, and leaves with you if you ever go."
+      },
+      "q4": {
+        "q": "Can we use our own domain?",
+        "a": "Yes. A Lucent subdomain from day one, or your company's own domain."
+      },
+      "q5": {
+        "q": "How is rent collected?",
+        "a": "However your office collects it. Cheques, bank transfers, and cash are all recorded in the platform, and every tenant sees one settled balance. Online tenant payments can be enabled for offices that want them."
+      },
+      "q6": {
+        "q": "Do we have to enter everything again?",
+        "a": "No. Send us your spreadsheets, your ledgers, or the paper files exactly as they are, and we move them into Lucent for you: buildings, units, tenants, contracts, and balances, checked against your originals before you go live. The migration is our work, and it is free of charge."
+      }
+    },
+    "closing": {
+      "title": "Bring your properties into the light."
+    },
+    "deep": {
+      "management": {
+        "eyebrow": "Property and tenants",
+        "title": "Every unit, every tenant, one file.",
+        "body": "Buildings, units, the people in them and the whole history of both, in one place and in the language of whoever is reading.",
+        "points": {
+          "p1": "Buildings and units on one register",
+          "p2": "The tenant on every unit, with their documents",
+          "p3": "Papers attached where they belong",
+          "p4": "History from listing through to handover"
+        },
+        "short": "Building, unit, tenant — one file."
+      },
+      "cheques": {
+        "eyebrow": "Cheques and payments",
+        "title": "The cheque drawer, made visible.",
+        "body": "Post dated cheques followed from the day they are handed over to the day they clear, with a reminder before every date rather than after it.",
+        "points": {
+          "p1": "Every cheque with its due date and its status",
+          "p2": "Reminders ahead of presentation",
+          "p3": "Bounced and replaced, both on the record",
+          "p4": "Online payment can be enabled for offices that want it"
+        },
+        "short": "Every cheque on its date, reminded before it."
+      },
+      "contracts": {
+        "eyebrow": "Contracts and renewals",
+        "title": "No lease ends without warning.",
+        "body": "Each contract carries its term, its rent schedule, its deposit and its attestation, and the office hears about the end of it in time to do something.",
+        "points": {
+          "p1": "A rent schedule on every contract",
+          "p2": "Renewal notice well ahead of the date",
+          "p3": "Municipality attestation kept on file",
+          "p4": "Deposits held and returned, both recorded"
+        },
+        "short": "The office hears before a lease ends."
+      },
+      "owners": {
+        "eyebrow": "Owners, reports and portals",
+        "title": "The owner stops calling to ask.",
+        "body": "Owners and tenants sign in under your brand and find what they came for, and the statements they used to ask the office for build themselves.",
+        "points": {
+          "p1": "An owner portal, with income by property",
+          "p2": "A tenant portal for payments and requests",
+          "p3": "Statements and receipts as clean PDFs",
+          "p4": "Ready to send on WhatsApp"
+        },
+        "short": "Owners and tenants serve themselves."
+      },
+      "whiteLabel": {
+        "eyebrow": "White label and bilingual",
+        "title": "Your name on every screen.",
+        "body": "Your logo, your colours and your own domain, with Arabic and English of equal standing and right to left handled properly rather than bolted on afterwards.",
+        "points": {
+          "p1": "Your logo and your colours throughout",
+          "p2": "Your own domain, not a page on ours",
+          "p3": "Arabic or English, chosen per person",
+          "p4": "Right to left drawn in from the start"
+        },
+        "short": "Your name, colours and domain throughout."
+      },
+      "vignettes": {
+        "chain": {
+          "building": "Al Noor Tower",
+          "unit": "Unit 304",
+          "tenant": "Fatma Al Nabhani",
+          "linked": "on file"
+        },
+        "cheques": {
+          "m1": "Jan",
+          "m2": "Feb",
+          "m3": "Mar",
+          "m4": "Apr",
+          "m5": "May",
+          "m6": "Jun",
+          "cleared": "Cleared",
+          "due": "Due soon",
+          "bounced": "Bounced",
+          "ahead": "Ahead",
+          "caption": "Every cheque on its date, reminded before it, flagged if it comes back."
+        },
+        "lease": {
+          "name": "Lease MNR-C-0003",
+          "term": "Twelve months, paid monthly",
+          "active": "Active",
+          "start": "Aug 2025",
+          "notice": "Renewal notice",
+          "end": "Aug 2026"
+        },
+        "portals": {
+          "owner": "Owner portal",
+          "ownerLine": "Income this month",
+          "ownerFigure": "OMR 4,210",
+          "statement": "Statement, as PDF",
+          "tenant": "Tenant portal",
+          "tenantLine": "Rent due",
+          "tenantFigure": "OMR 530",
+          "pay": "View receipts"
+        },
+        "brand": {
+          "initial": "Y",
+          "office": "Your Office",
+          "action": "New contract",
+          "caption": "Same system, your colours, your domain — the coat changes, nothing else does.",
+          "hint": "Pick a palette, and the workspace dresses in it."
+        }
+      }
+    }
+  },
+  "chat": {
+    "launcher": {
+      "open": "Open the chat",
+      "close": "Close the chat"
+    },
+    "panelLabel": "Lucent guided chat",
+    "header": {
+      "title": "Lucent",
+      "subtitle": "Ask us anything"
+    },
+    "greeting": "Welcome. I am Lucent's guide: choose one of the topics below and I will answer it, or open WhatsApp and speak to a person instead.",
+    "typing": "Lucent is typing",
+    "controls": {
+      "back": "Back",
+      "startOver": "Start over",
+      "email": "Or write to us at <mail>{email}</mail>."
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "action": "Message us on WhatsApp",
+      "contactPrompt": "Prefer WhatsApp? Message us on <wa>{number}</wa>."
+    },
+    "tree": {
+      "about": {
+        "q": "About Lucent",
+        "a": "Happy to explain. In short: one workspace for everything a Gulf property office does in a day, in Arabic and English, wearing your name rather than ours. Choose the part you want the detail on."
+      },
+      "whatIs": {
+        "q": "What exactly is it?",
+        "a": "Lucent is property and rental management software for real estate offices in the Gulf. It holds your buildings, units, tenants, contracts, rent, cheques, maintenance and reports in one place, in Arabic and English, under your own brand."
+      },
+      "whatIsDifferent": {
+        "q": "How is it different?",
+        "a": "One price covers every feature, so there is no tier that hides reports or portals behind a bigger plan. Arabic is a first language here rather than a translation, and everything your owners and tenants touch carries your company's name instead of ours."
+      },
+      "whatIsLive": {
+        "q": "Is it available today?",
+        "a": "Yes, Lucent is live and offices are working on it now. We bring new offices on in scheduled stages so each one is set up properly rather than left to find its own way."
+      },
+      "whoFor": {
+        "q": "Who is it for?",
+        "a": "Real estate offices and property managers in Oman and the wider Gulf, from a handful of buildings to portfolios in the thousands of units. If your office signs leases, collects rent and answers to owners, this was built for that work."
+      },
+      "whoForSize": {
+        "q": "We manage only a few buildings",
+        "a": "That is welcome, and it costs proportionally: you pay for the units you actually manage, with no minimum plan to grow into. Smaller offices usually finish setup fastest, because there is less history to bring across."
+      },
+      "whoForRoles": {
+        "q": "Who on our team uses it?",
+        "a": "Whoever you decide: the manager, the accountant, the leasing staff, the maintenance coordinator, each with their own account and their own permissions. Staff accounts are unlimited and never add to the bill."
+      },
+      "whySwitch": {
+        "q": "Why do offices switch?",
+        "a": "Because most offices here run on spreadsheets, notebooks and memory, and systems built elsewhere never quite fit Gulf practice. Lucent was written for the way a Gulf property office actually works, starting from post dated cheques and Arabic contracts rather than adding them later. If something is holding you back, name it and I will answer it plainly."
+      },
+      "switchExcel": {
+        "q": "We already use Excel",
+        "a": "Excel is honest until two people open it, a cheque date is missed, or an owner asks about last year. Lucent keeps the same numbers and adds the reminders, the portals and the history a sheet cannot hold, and we move the sheet you have across for you, free of charge, rather than asking you to start again."
+      },
+      "switchOther": {
+        "q": "We already have another system",
+        "a": "Then the question is what it costs you in workarounds rather than in fees. Show us what it does well and where it fails you, and we will say honestly whether moving is worth it. We would rather lose the sale than sell you the wrong thing."
+      },
+      "switchTechnical": {
+        "q": "Our staff are not technical",
+        "a": "They do not need to be. The screens are named after the work rather than after software ideas, and most staff are working confidently within an hour of training. Anyone who can use WhatsApp can use this."
+      },
+      "pricing": {
+        "q": "Pricing and plans",
+        "a": "One plan with everything included: 0.650 OMR per active unit per month. There are no setup fees, no charges for staff, owner or tenant accounts, and no feature locked behind a higher tier."
+      },
+      "pricingUnit": {
+        "q": "What counts as a unit?",
+        "a": "An active unit is one under your management in the current month: an apartment, shop, office, warehouse or villa. A building itself is not billed, only the units inside it that you look after."
+      },
+      "pricingCycle": {
+        "q": "Monthly or yearly?",
+        "a": "Monthly billing takes a snapshot of your units on the first of each month and invoices that count. The yearly plan charges twelve months at the price of ten, so 100 units cost 65.000 OMR a month, or 650.000 OMR for a full year."
+      },
+      "pricingMore": {
+        "q": "What if we add units later?",
+        "a": "On monthly billing they simply appear in the next first of month snapshot, and nothing is charged mid month. On the yearly plan an addition is invoiced only for the months left until your renewal date, and small changes under 10 units or 20 OMR are free."
+      },
+      "pricingRefund": {
+        "q": "Refunds and cancellation",
+        "a": "A new yearly subscription can be refunded in full within its first 30 days. Monthly payments are not refunded because each one is a 30 day commitment, and you can cancel in one click at any time, keeping access until the paid period ends."
+      },
+      "pricingPay": {
+        "q": "How do we pay?",
+        "a": "By card, processed by Tap Payments, our licensed payment provider; card details are entered with Tap and are never stored by us. Invoices are issued in Omani Rial, and any applicable tax is shown separately."
+      },
+      "pricingExtras": {
+        "q": "Are there hidden costs?",
+        "a": "None. Onboarding, moving your existing records across, training, updates, support, both portals and your own branding all sit inside the same per unit price, and we tell you before anything changes it."
+      },
+      "platform": {
+        "q": "Using the platform",
+        "a": "The whole day of a property office sits in one workspace: properties, people, money, maintenance and the paperwork that follows them. Ask about setting it up, what it holds, the two portals, the two languages, or how your data is kept."
+      },
+      "start": {
+        "q": "Setting up and onboarding",
+        "a": "Send us a short note about your office and the properties you manage, and we reply within two business days to arrange a conversation. Nothing is committed at that point: we would rather see your records first and tell you honestly what setup will involve. And moving those records into Lucent is our work, not yours. We take your Excel sheets or your paper ledgers and do the migration for you, free of charge."
+      },
+      "startSignUp": {
+        "q": "How do we sign up?",
+        "a": "After that first conversation we open your workspace and send an invitation to the address you choose. You set a password, add your colleagues, and the office is yours from that moment."
+      },
+      "startOnboarding": {
+        "q": "What does onboarding involve?",
+        "a": "We move your records across for you at no cost, set your branding and domain, create the roles your team needs, and stay with you until the first month runs on its own. Founding offices also get a direct line to the people building Lucent."
+      },
+      "startImport": {
+        "q": "Can you move our existing records?",
+        "a": "Yes, and it costs you nothing. Send your Excel sheets, your paper ledgers or an export from another system exactly as they are, however untidy, and we do the move ourselves: buildings, units, tenants, contracts, balances and cheque dates, checked against your originals before you go live. Migration is part of onboarding, never a line on the invoice."
+      },
+      "startSetupTime": {
+        "q": "How long does setup take?",
+        "a": "For a portfolio of ordinary size, days rather than months, and most of that time is spent reading your records rather than configuring software. We give you a real date once we have seen what is being imported."
+      },
+      "startTraining": {
+        "q": "Do you train our team?",
+        "a": "Yes, in Arabic or English, in whatever form suits: a session at your office, a call, or short walkthroughs your staff can return to. Most people are comfortable within an hour, because the screens follow the work they already do."
+      },
+      "platformAreas": {
+        "q": "What the platform holds",
+        "a": "Every screen is named after a piece of the work rather than a piece of software, so nothing has to be translated in your head first. Pick a part of the office and I will tell you exactly what the platform does with it."
+      },
+      "platformUnits": {
+        "q": "Buildings and units",
+        "a": "Every building holds its units, and every unit carries its own rent, status, floor, area, photographs and full history. One screen tells you what is occupied, what is vacant, and what falls empty next month."
+      },
+      "platformTenants": {
+        "q": "Tenants and contracts",
+        "a": "A tenant file keeps the person, their identity documents, their unit and every contract they have held with you. Contracts carry their term, rent, payment schedule and renewal date, and the platform warns you before one expires."
+      },
+      "platformRent": {
+        "q": "Rent and payments",
+        "a": "Each contract generates its payment schedule, and every payment is recorded as it truly arrives, by cheque, transfer or cash. What is due, what is late and what has cleared becomes one honest number instead of a guess."
+      },
+      "platformCheques": {
+        "q": "How are post dated cheques handled?",
+        "a": "Cheques are entered once with their dates and follow a clear path from held, to deposited, to cleared or returned. A calendar shows what must go to the bank this week, so nothing is deposited late or found in a drawer months afterwards."
+      },
+      "platformReceipts": {
+        "q": "Do tenants get receipts?",
+        "a": "Yes, a numbered receipt is produced the moment a payment is recorded, in Arabic or English, carrying your logo. The tenant can see it and download it from their portal without asking anyone."
+      },
+      "platformMore": {
+        "q": "What else does it cover?",
+        "a": "Beyond property and rent, the daily edges of the work: repairs, bills, reporting and the documents that prove all of it. Choose one and I will explain it."
+      },
+      "platformMaintenance": {
+        "q": "Maintenance",
+        "a": "A tenant raises a request from their portal, your office assigns it, adds the cost and closes it, and the tenant watches its progress without telephoning. Every request stays attached to the unit, so a troublesome flat is visible in its own record."
+      },
+      "platformExpenses": {
+        "q": "Expenses and utilities",
+        "a": "Water, electricity, municipality fees, cleaning and repair costs are recorded against the building or the unit that incurred them. Because expenses sit beside collections, an owner statement shows the true net rather than the gross."
+      },
+      "platformReports": {
+        "q": "Reports and statements",
+        "a": "Occupancy, collection, arrears, expiring contracts and income by building are ready without building a spreadsheet. Owner statements are produced per period and exported as clean PDF or Excel in either language."
+      },
+      "platformDocuments": {
+        "q": "Documents and files",
+        "a": "Contracts, identity papers, title deeds, cheque images and invoices are stored on the record they belong to instead of on a shared drive. Anyone with permission finds a document in seconds, from the office or from a phone."
+      },
+      "brand": {
+        "q": "Our own branding",
+        "a": "Lucent is white label: your name, logo, colours and domain sit on everything owners, tenants and staff touch. Our name appears on the invoice we send you, and nowhere else."
+      },
+      "brandLogo": {
+        "q": "Can we use our logo?",
+        "a": "Yes. Upload it once and it appears in the workspace, in both portals, on the sign in screen, and on every contract, receipt and statement you print."
+      },
+      "brandColours": {
+        "q": "Can we set our colours?",
+        "a": "Choose your primary colour in the branding settings and the whole workspace rethemes at once: buttons, active states, charts and printed headers all follow it. You see the result in a live preview before saving."
+      },
+      "brandDomain": {
+        "q": "Can it run on our domain?",
+        "a": "Yes, your workspace and both portals can live at an address of your own rather than ours. We handle the certificate and arrange the setup with whoever manages your domain."
+      },
+      "portals": {
+        "q": "Tenant and owner portals",
+        "a": "Two separate doors open onto the same records, one for tenants and one for owners, both read only and both wearing your brand. Neither can change your data, and neither sees anything belonging to somebody else."
+      },
+      "portalsTenant": {
+        "q": "What does a tenant see?",
+        "a": "Their contract, the rent due and when, their receipts, and the maintenance requests they have raised. It answers the questions that would otherwise arrive by telephone at eight in the evening."
+      },
+      "portalsOwner": {
+        "q": "What does an owner see?",
+        "a": "Their properties, which units are occupied, what was collected, what was spent, and the statement for each period. Owners stop asking for a report because the report is always in front of them."
+      },
+      "portalsAccess": {
+        "q": "How do they sign in?",
+        "a": "Your office invites them, and they sign in with their own account on your domain, in the language they prefer. Access can be withdrawn at any time, and a departing tenant loses it when their contract closes."
+      },
+      "language": {
+        "q": "Arabic and English",
+        "a": "Every screen is designed in both languages at once and released together, so Arabic is never a late translation of an English idea. Numbers, dates and money read correctly in each of them."
+      },
+      "languageSwitch": {
+        "q": "Can each person choose a language?",
+        "a": "Yes, language is a personal setting rather than an office one. Your accountant may work in Arabic while a colleague works in English, and a tenant sees the portal in whichever they picked."
+      },
+      "languageRtl": {
+        "q": "Does it truly work right to left?",
+        "a": "Yes, and properly: the whole layout mirrors, menus open from the correct side, tables read from the right, and forms follow the eye. It was built right to left first, so nothing is left facing the wrong way."
+      },
+      "languageDocs": {
+        "q": "Are contracts and reports bilingual?",
+        "a": "Contracts, receipts, statements and reports print in Arabic or English, chosen at the moment you produce them. An Arabic contract for the tenant and an English report for a foreign owner come from the same record."
+      },
+      "security": {
+        "q": "Security and data",
+        "a": "Your records are yours: we hold them as a processor, never sell them, and encrypt them in transit and at rest. Every office's data is isolated from every other office's at the database level, not merely in the interface."
+      },
+      "security2fa": {
+        "q": "Two factor authentication",
+        "a": "Any account can add a one time code from an authenticator application alongside its password, and your office can require it of every member of staff. Recovery codes are issued at enrolment, so nobody is locked out by a lost phone."
+      },
+      "securityRoles": {
+        "q": "Who can see what?",
+        "a": "Permissions follow roles: an accountant may reach money and reports, a leasing agent contracts and tenants, an assistant only what you allow. You can change or revoke a role in a moment, and the change takes effect immediately."
+      },
+      "securityBackups": {
+        "q": "Are backups taken?",
+        "a": "Yes, the database is backed up automatically by our infrastructure provider and held apart from the live copy. If something goes badly wrong we restore it, rather than asking you to retype a year of work."
+      },
+      "securityData": {
+        "q": "Who owns the data?",
+        "a": "You do, completely. We process it in order to run the service and for nothing else, and there is no clause anywhere that turns your tenants' records into an asset of ours."
+      },
+      "securityExport": {
+        "q": "Can we export everything?",
+        "a": "At any time, in Excel and PDF, without asking permission and without a fee. Leaving should be as easy as arriving, and we will help you do it properly."
+      },
+      "securityRetention": {
+        "q": "What happens if we leave?",
+        "a": "Your records are kept for 90 days after the subscription ends so you can export them or come back, and are deleted afterwards. Nothing is held hostage in the meantime."
+      },
+      "talk": {
+        "q": "Talk to us",
+        "a": "A small team in Muscat answers you, in Arabic or English, and the person replying knows the platform because they helped build it. There is no ticket queue in another time zone."
+      },
+      "talkWhatsapp": {
+        "q": "Can we reach you on WhatsApp?",
+        "a": "Yes, and it is usually the fastest way: message +968 9232 9300 and you reach a person, not a robot. The WhatsApp button below opens that conversation directly."
+      },
+      "talkResponse": {
+        "q": "How fast do you reply?",
+        "a": "Enquiries from the website are answered within two business days, and existing customers hear back the same working day. On WhatsApp it is usually a matter of minutes during working hours."
+      },
+      "talkWalkthrough": {
+        "q": "Book a walkthrough",
+        "a": "We will show you the platform on a call or at your office, using your own kind of records rather than a tidy demonstration set. Send us a time that suits, and if you do subscribe, a new yearly plan can still be refunded in full within its first 30 days."
+      },
+      "talkHours": {
+        "q": "When are you available?",
+        "a": "During Omani working hours, Sunday to Thursday, with urgent matters watched outside them. Anything that stops rent being collected is treated as urgent whenever it arrives."
+      }
+    }
   }
 }

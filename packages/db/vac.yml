@@ -1,0 +1,224 @@
+- generic [active] [ref=f25e1]:
+  - generic [ref=f25e2]:
+    - link "تخطي إلى المحتوى" [ref=f25e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f25e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f25e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f25e8]:
+          - generic [ref=f25e9]: ش
+          - generic [ref=f25e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f25e11]:
+        - generic [ref=f25e12]:
+          - heading "الأنظمة" [level=2] [ref=f25e13]
+          - list [ref=f25e14]:
+            - listitem [ref=f25e15]:
+              - link "العقارات" [ref=f25e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f25e17]:
+              - link "أنظمة أخرى" [ref=f25e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f25e22]:
+          - heading "العقارات" [level=2] [ref=f25e23]
+          - list [ref=f25e24]:
+            - listitem [ref=f25e25]:
+              - link "نظرة عامة" [ref=f25e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f25e27]:
+              - link "المباني" [ref=f25e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f25e29]:
+              - link "الوحدات" [ref=f25e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f25e31]:
+              - link "المرافق" [ref=f25e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f25e33]:
+              - link "الملاك" [ref=f25e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f25e35]:
+              - link "المستأجرون" [ref=f25e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f25e37]:
+              - link "العقود" [ref=f25e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f25e39]:
+              - link "الشيكات" [ref=f25e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f25e41]:
+              - link "المدفوعات" [ref=f25e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f25e43]:
+              - link "الصيانة" [ref=f25e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f25e45]:
+              - link "المصروفات" [ref=f25e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f25e47]:
+              - link "التقارير" [ref=f25e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f25e49]:
+              - link "الاستيراد والتصدير" [ref=f25e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f25e51]:
+              - link "الإعدادات" [ref=f25e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f25e53]:
+        - generic [ref=f25e54]:
+          - paragraph [ref=f25e55]: سلطان الفارسي
+          - paragraph [ref=f25e56]: مدير
+        - generic [ref=f25e57]:
+          - group "المظهر" [ref=f25e59]:
+            - button "فاتح" [ref=f25e60] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f25e61] [cursor=pointer]
+            - button "تلقائي" [ref=f25e62] [cursor=pointer]
+          - group "اللغة" [ref=f25e64]:
+            - button "English" [ref=f25e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f25e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f25e68] [cursor=pointer]
+    - generic [ref=f25e69]:
+      - banner [ref=f25e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=f25e220] [cursor=pointer]:
+          - generic [ref=f25e75]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=f25e221]:
+            - text: Ctrl
+            - generic [ref=f25e222]: K
+        - generic [ref=f25e76]:
+          - button "اللغة" [ref=f25e77] [cursor=pointer]:
+            - generic [ref=f25e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f25e79] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f25e81] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f25e85]:
+        - generic [ref=f25e86]:
+          - generic [ref=f25e87]:
+            - generic [ref=f25e88]:
+              - heading "الشغور" [level=1] [ref=f25e89]
+              - paragraph [ref=f25e90]: الوحدات الشاغرة وأيام شغورها والإيجار المفقود خلال شغورها.
+            - generic [ref=f25e92]:
+              - button "Excel" [ref=f25e93] [cursor=pointer]
+              - link "PDF" [ref=f25e94] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=vacancy&lang=ar
+              - link "PDF بـالإنجليزية" [ref=f25e95] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=vacancy&lang=en
+          - generic [ref=f25e96]:
+            - generic [ref=f25e98]:
+              - generic [ref=f25e99] [cursor=pointer]: المبنى
+              - combobox "المبنى" [ref=f25e100] [cursor=pointer]:
+                - option "كل المباني" [selected]
+                - option "برج النور"
+                - option "بلازا بوشر"
+                - option "بيت الزهراء"
+                - option "حدائق القرم"
+                - option "مرتفعات الغبرة"
+                - option "مساكن المعبيلة"
+            - generic [ref=f25e101]:
+              - generic [ref=f25e102]:
+                - term [ref=f25e103]: "النطاق:"
+                - definition [ref=f25e104]: كل المباني
+              - generic [ref=f25e105]:
+                - term [ref=f25e106]: "أُعد في:"
+                - definition [ref=f25e107]: 12 أغسطس 2026
+            - generic [ref=f25e108]:
+              - generic [ref=f25e109]:
+                - generic [ref=f25e110]:
+                  - term [ref=f25e111]: الوحدات الشاغرة
+                  - definition [ref=f25e112]: "8"
+                - generic [ref=f25e113]:
+                  - term [ref=f25e114]: الإيجار الشهري الفائت
+                  - definition [ref=f25e115]: ‏2,315.000 OMR
+                - generic [ref=f25e116]:
+                  - term [ref=f25e117]: الإيراد المفقود
+                  - definition [ref=f25e118]: ‏6,007.890 OMR
+              - table [ref=f25e122]:
+                - rowgroup [ref=f25e123]:
+                  - row [ref=f25e124]:
+                    - columnheader "المبنى" [ref=f25e125]
+                    - columnheader "الوحدة" [ref=f25e126]
+                    - columnheader "النوع" [ref=f25e127]
+                    - columnheader "شاغرة منذ" [ref=f25e128]
+                    - columnheader "أيام الشغور" [ref=f25e129]
+                    - columnheader "إيجار السوق (ر.ع)" [ref=f25e130]
+                    - columnheader "الإيراد المفقود (ر.ع)" [ref=f25e131]
+                - rowgroup [ref=f25e132]:
+                  - row [ref=f25e133]:
+                    - cell "برج النور" [ref=f25e134]
+                    - cell "201" [ref=f25e135]
+                    - cell "شقة" [ref=f25e136]
+                    - cell "1 يوليو 2026" [ref=f25e137]
+                    - cell "42" [ref=f25e138]
+                    - cell "335.000" [ref=f25e139]
+                    - cell "462.575" [ref=f25e140]
+                  - row [ref=f25e141]:
+                    - cell "برج النور" [ref=f25e142]
+                    - cell "503" [ref=f25e143]
+                    - cell "شقة" [ref=f25e144]
+                    - cell "18 يوليو 2026" [ref=f25e145]
+                    - cell "25" [ref=f25e146]
+                    - cell "215.000" [ref=f25e147]
+                    - cell "176.712" [ref=f25e148]
+                  - row [ref=f25e149]:
+                    - cell "مرتفعات الغبرة" [ref=f25e150]
+                    - cell "602" [ref=f25e151]
+                    - cell "شقة" [ref=f25e152]
+                    - cell "15 أبريل 2026" [ref=f25e153]
+                    - cell "119" [ref=f25e154]
+                    - cell "325.000" [ref=f25e155]
+                    - cell "1,271.507" [ref=f25e156]
+                  - row [ref=f25e157]:
+                    - cell "بلازا بوشر" [ref=f25e158]
+                    - cell "101" [ref=f25e159]
+                    - cell "مكتب" [ref=f25e160]
+                    - cell "31 يوليو 2026" [ref=f25e161]
+                    - cell "12" [ref=f25e162]
+                    - cell "310.000" [ref=f25e163]
+                    - cell "122.301" [ref=f25e164]
+                  - row [ref=f25e165]:
+                    - cell "بلازا بوشر" [ref=f25e166]
+                    - cell "G3" [ref=f25e167]
+                    - cell "محل" [ref=f25e168]
+                    - cell "8 أغسطس 2026" [ref=f25e169]
+                    - cell "4" [ref=f25e170]
+                    - cell "325.000" [ref=f25e171]
+                    - cell "42.740" [ref=f25e172]
+                  - row [ref=f25e173]:
+                    - cell "حدائق القرم" [ref=f25e174]
+                    - cell "502" [ref=f25e175]
+                    - cell "شقة" [ref=f25e176]
+                    - cell "29 أكتوبر 2025" [ref=f25e177]
+                    - cell "287" [ref=f25e178]
+                    - cell "380.000" [ref=f25e179]
+                    - cell "3,585.534" [ref=f25e180]
+                  - row [ref=f25e181]:
+                    - cell "بيت الزهراء" [ref=f25e182]
+                    - cell "204" [ref=f25e183]
+                    - cell "شقة" [ref=f25e184]
+                    - cell "15 يوليو 2026" [ref=f25e185]
+                    - cell "28" [ref=f25e186]
+                    - cell "255.000" [ref=f25e187]
+                    - cell "234.740" [ref=f25e188]
+                  - row [ref=f25e189]:
+                    - cell "بيت الزهراء" [ref=f25e190]
+                    - cell "103" [ref=f25e191]
+                    - cell "شقة" [ref=f25e192]
+                    - cell "23 يوليو 2026" [ref=f25e193]
+                    - cell "20" [ref=f25e194]
+                    - cell "170.000" [ref=f25e195]
+                    - cell "111.781" [ref=f25e196]
+                - rowgroup [ref=f25e197]:
+                  - row [ref=f25e198]:
+                    - cell "الإجمالي" [ref=f25e199]
+                    - cell [ref=f25e200]
+                    - cell [ref=f25e201]
+                    - cell [ref=f25e202]
+                    - cell [ref=f25e203]
+                    - cell "2,315.000" [ref=f25e204]
+                    - cell "6,007.890" [ref=f25e205]
+              - paragraph [ref=f25e206]: الإيراد المفقود = أيام الشغور × (إيجار السوق الشهري × 12 ÷ 365). الوحدة التي لا تاريخ شغور مسجل لها لا تُحتسب.
+      - contentinfo [ref=f25e207]:
+        - link "مدعوم من لوسنت" [ref=f25e208] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f25e209] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f25e216] [cursor=pointer]
+  - alert [ref=f25e223]

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Lucent — Founder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0f1a2b;
+      --night-card: #182740;
+      --snow: #fefdfb;
+      --night-text: #faf8f4;
+      --muted: rgba(250, 248, 244, 0.66);
+      --hairline: rgba(250, 248, 244, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    html,
+    body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--night);
+    }
+
+    body {
+      position: relative;
+      color: var(--night-text);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      text-rendering: geometricPrecision;
+    }
+
+    .photo-placeholder {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 1080px;
+      height: 740px;
+      display: grid;
+      place-items: center;
+      background: var(--night-card);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .photo-label {
+      direction: ltr;
+      color: var(--muted);
+      font-family: "Inter", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .quote-block {
+      position: absolute;
+      top: 814px;
+      right: 108px;
+      left: 108px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .quote {
+      max-width: 840px;
+      margin: 0;
+      color: var(--snow);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 44px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .attribution {
+      margin: 29px 0 0;
+      color: var(--muted);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0;
+    }
+
+    .wordmark {
+      position: absolute;
+      right: 108px;
+      bottom: 76px;
+      direction: ltr;
+      color: var(--muted);
+      font-family: "Jost", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <section class="photo-placeholder" aria-label="Founder portrait placeholder">
+    <span class="photo-label">[ PHOTO — founder portrait, 1080 × 740 ]</span>
+  </section>
+
+  <main class="quote-block">
+    <p class="quote">«بنينا لوسنت لنجعل إدارة الأملاك أبسط، أوضح، وأكثر هدوءًا.»</p>
+    <p class="attribution">محمد اللواتي · مؤسس لوسنت</p>
+  </main>
+
+  <div class="wordmark" aria-label="Lucent">LUCENT</div>
+</body>
+</html>

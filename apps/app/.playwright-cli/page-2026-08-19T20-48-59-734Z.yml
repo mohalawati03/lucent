@@ -1,0 +1,172 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - link "Skip to content" [ref=f21e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f21e4]:
+      - complementary "Workspace navigation" [ref=f21e6]:
+        - link "Al Manara Property Management" [ref=f21e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f21e9]:
+            - generic [ref=f21e10]: A
+            - generic [ref=f21e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f21e12]:
+          - generic [ref=f21e13]:
+            - list [ref=f21e14]:
+              - listitem [ref=f21e15]:
+                - link "Overview" [ref=f21e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f21e24]:
+              - listitem [ref=f21e25]:
+                - link "Buildings" [ref=f21e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f21e33]:
+                - link "Units" [ref=f21e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f21e40]:
+                - link "Utilities" [ref=f21e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f21e46]:
+                - link "Maintenance" [ref=f21e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f21e52]:
+              - listitem [ref=f21e53]:
+                - link "Owners" [ref=f21e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f21e59]:
+                - link "Tenants" [ref=f21e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f21e68]:
+                - link "Contracts" [ref=f21e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f21e75]:
+              - listitem [ref=f21e76]:
+                - link "Payments" [ref=f21e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f21e83]:
+                - link "Cheques" [ref=f21e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f21e89]:
+                - link "Expenses" [ref=f21e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f21e96]:
+              - listitem [ref=f21e97]:
+                - link "Reports" [ref=f21e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f21e103]:
+                - link "Import and export" [ref=f21e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f21e110]:
+                - link "Settings" [ref=f21e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f21e117]:
+          - button "Show section names" [ref=f21e118] [cursor=pointer]
+          - button "Sign out" [ref=f21e123] [cursor=pointer]
+          - button "Account" [ref=f21e128] [cursor=pointer]:
+            - generic [ref=f21e129]: NA
+      - generic [ref=f21e132]:
+        - banner [ref=f21e133]:
+          - generic [ref=f21e135]:
+            - paragraph [ref=f21e136]: Owners
+            - paragraph [ref=f21e137]: Al Manara Property Management
+          - generic [ref=f21e138]:
+            - 'button "Scope: All properties" [ref=f21e140] [cursor=pointer]':
+              - generic [ref=f21e145]: All properties
+            - button "Search the workspace" [ref=f21e148] [cursor=pointer]:
+              - generic [ref=f21e149]: Search by name, phone, or number
+            - button "Create new" [ref=f21e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f21e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f21e162] [cursor=pointer]
+        - main [ref=f21e170]:
+          - generic [ref=f21e172]:
+            - generic [ref=f21e173]:
+              - generic [ref=f21e174]:
+                - generic [ref=f21e175]:
+                  - heading "Owners" [level=1] [ref=f21e176]
+                  - paragraph [ref=f21e177]: The landlords whose buildings your office manages.
+                - generic [ref=f21e178]:
+                  - button "Export to Excel" [ref=f21e179] [cursor=pointer]
+                  - link "Add owner" [ref=f21e180] [cursor=pointer]:
+                    - /url: /owners/new
+              - separator [ref=f21e181]
+            - region "Filters" [ref=f21e182]:
+              - generic [ref=f21e183]:
+                - combobox "Building" [ref=f21e184] [cursor=pointer]
+                - combobox [ref=f21e187] [cursor=pointer]
+                - combobox "Holdings" [ref=f21e188] [cursor=pointer]
+                - combobox [ref=f21e191] [cursor=pointer]
+                - group "View" [ref=f21e193]:
+                  - button "Table" [pressed] [ref=f21e194] [cursor=pointer]
+                  - button "Cards" [ref=f21e196] [cursor=pointer]
+              - generic [ref=f21e198]:
+                - generic [ref=f21e199]:
+                  - generic [ref=f21e200]:
+                    - generic [ref=f21e201]: Holdings
+                    - generic [ref=f21e202]: Several buildings
+                  - button "Clear Holdings" [ref=f21e203] [cursor=pointer]
+                - button "Clear all" [ref=f21e207] [cursor=pointer]
+                - paragraph [ref=f21e211]: Showing 2 of 2
+            - region "Owners" [ref=f21e215]:
+              - table [ref=f21e216]:
+                - rowgroup [ref=f21e224]:
+                  - row [ref=f21e225]:
+                    - columnheader [ref=f21e226]:
+                      - button "Name Sort descending" [ref=f21e227] [cursor=pointer]:
+                        - text: Name
+                        - generic [ref=f21e230]: Sort descending
+                    - columnheader "Portal" [ref=f21e231]
+                    - columnheader [ref=f21e232]:
+                      - button "Buildings held Sort ascending" [ref=f21e233] [cursor=pointer]:
+                        - text: Buildings held
+                        - generic [ref=f21e237]: Sort ascending
+                    - columnheader "Phone" [ref=f21e238]
+                    - columnheader [ref=f21e239]:
+                      - button "Management fee Sort ascending" [ref=f21e240] [cursor=pointer]:
+                        - text: Management fee
+                        - generic [ref=f21e244]: Sort ascending
+                    - columnheader "Row actions" [ref=f21e245]
+                - rowgroup [ref=f21e247]:
+                  - row [ref=f21e248]:
+                    - cell [ref=f21e249]:
+                      - link "Khalid bin Sultan Al Rawahi" [ref=f21e250] [cursor=pointer]:
+                        - /url: /owners/91fb4123-76e0-5a7f-866f-0d86f7bbcf15
+                    - cell [ref=f21e251]
+                    - cell "2 Bausher Plaza 100% · Bait Al Zahra 40%" [ref=f21e253]:
+                      - generic [ref=f21e254]:
+                        - generic [ref=f21e255]: "2"
+                        - generic "Bausher Plaza 100% · Bait Al Zahra 40%" [ref=f21e256]
+                    - cell "+968 9905 5995" [ref=f21e257]
+                    - cell "6%" [ref=f21e258]
+                    - cell [ref=f21e259]:
+                      - button "Actions for Khalid bin Sultan Al Rawahi" [ref=f21e261] [cursor=pointer]
+                  - row [ref=f21e262]:
+                    - cell [ref=f21e263]:
+                      - link "Salim bin Khalfan Al Habsi" [ref=f21e264] [cursor=pointer]:
+                        - /url: /owners/a7db439e-9f2d-5a62-8bd7-4dbca3c1ee15
+                    - cell [ref=f21e265]
+                    - cell "2 Al Noor Tower 100% · Qurum Gardens 100%" [ref=f21e267]:
+                      - generic [ref=f21e268]:
+                        - generic [ref=f21e269]: "2"
+                        - generic "Al Noor Tower 100% · Qurum Gardens 100%" [ref=f21e270]
+                    - cell "+968 7408 9870" [ref=f21e271]
+                    - cell "5%" [ref=f21e272]
+                    - cell [ref=f21e273]:
+                      - button "Actions for Salim bin Khalfan Al Habsi" [ref=f21e275] [cursor=pointer]
+            - navigation "Pagination" [ref=f21e277]:
+              - paragraph [ref=f21e278]: Showing 2 of 2
+              - generic [ref=f21e279]:
+                - group "Rows per page" [ref=f21e280]:
+                  - generic [ref=f21e282]:
+                    - link "25" [ref=f21e283] [cursor=pointer]:
+                      - /url: /owners?holdings=many
+                    - link "50" [ref=f21e284] [cursor=pointer]:
+                      - /url: /owners?holdings=many&size=50
+                    - link "100" [ref=f21e285] [cursor=pointer]:
+                      - /url: /owners?holdings=many&size=100
+                - generic [ref=f21e286]:
+                  - button "Previous" [disabled] [ref=f21e287]
+                  - button "Next" [disabled] [ref=f21e290]
+        - contentinfo [ref=f21e293]:
+          - link "Powered by Lucent" [ref=f21e294] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"

@@ -1,0 +1,675 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e2]:
+    - link "Skip to content" [ref=f18e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f18e5]:
+      - link "Al Manara Property Management" [ref=f18e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f18e8]:
+          - generic [ref=f18e9]: A
+          - generic [ref=f18e10]: Al Manara Property Management
+      - navigation [ref=f18e11]:
+        - generic [ref=f18e12]:
+          - heading "Systems" [level=2] [ref=f18e13]
+          - list [ref=f18e14]:
+            - listitem [ref=f18e15]:
+              - link "Property" [ref=f18e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f18e17]:
+              - link "Explore more" [ref=f18e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f18e22]:
+          - heading "Property" [level=2] [ref=f18e23]
+          - list [ref=f18e24]:
+            - listitem [ref=f18e25]:
+              - link "Overview" [ref=f18e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f18e27]:
+              - link "Buildings" [ref=f18e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f18e29]:
+              - link "Units" [ref=f18e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f18e31]:
+              - link "Utilities" [ref=f18e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f18e33]:
+              - link "Owners" [ref=f18e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f18e35]:
+              - link "Tenants" [ref=f18e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f18e37]:
+              - link "Contracts" [ref=f18e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f18e39]:
+              - link "Cheques" [ref=f18e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f18e41]:
+              - link "Payments" [ref=f18e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f18e43]:
+              - link "Maintenance" [ref=f18e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f18e45]:
+              - link "Expenses" [ref=f18e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f18e47]:
+              - link "Reports" [ref=f18e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f18e49]:
+              - link "Import and export" [ref=f18e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f18e51]:
+              - link "Settings" [ref=f18e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f18e53]:
+        - generic [ref=f18e54]:
+          - paragraph [ref=f18e55]: سلطان الفارسي
+          - paragraph [ref=f18e56]: Manager
+        - generic [ref=f18e57]:
+          - group "Appearance" [ref=f18e59]:
+            - button "Light" [pressed] [ref=f18e60] [cursor=pointer]
+            - button "Dark" [ref=f18e61] [cursor=pointer]
+            - button "System" [ref=f18e62] [cursor=pointer]
+          - group "Language" [ref=f18e64]:
+            - button "English" [pressed] [ref=f18e65] [cursor=pointer]
+            - button "العربية" [ref=f18e66] [cursor=pointer]
+        - button "Sign out" [ref=f18e68] [cursor=pointer]
+    - generic [ref=f18e69]:
+      - banner [ref=f18e70]:
+        - button "Search by name, phone, or number Ctrl K" [ref=f18e71] [cursor=pointer]:
+          - generic [ref=f18e75]: Search by name, phone, or number
+          - generic [ref=f18e76]:
+            - text: Ctrl
+            - generic [ref=f18e77]: K
+        - generic [ref=f18e78]:
+          - button "Language" [ref=f18e79] [cursor=pointer]:
+            - generic [ref=f18e80]: English
+          - button "Toggle light or dark theme" [ref=f18e81] [cursor=pointer]
+          - button "3 unread notifications" [ref=f18e83] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f18e87]:
+        - generic [ref=f18e88]:
+          - generic [ref=f18e89]:
+            - generic [ref=f18e90]:
+              - heading "Expenses" [level=1] [ref=f18e91]
+              - paragraph [ref=f18e92]: Costs charged against buildings and units. What is billable to the owner flows to their statement.
+            - link "Record expense" [ref=f18e94] [cursor=pointer]:
+              - /url: /property/expenses/new
+          - generic [ref=f18e95]:
+            - generic [ref=f18e96]:
+              - generic [ref=f18e97]: "Expenses:"
+              - text: "49"
+            - generic [ref=f18e98]:
+              - generic [ref=f18e99]: "Total:"
+              - text: OMR 9,176.500
+            - generic [ref=f18e100]:
+              - generic [ref=f18e101]: "Billable to owner:"
+              - text: OMR 9,033.500
+          - generic [ref=f18e102]:
+            - button "Filters" [ref=f18e104] [cursor=pointer]
+            - button "Sort by date Descending" [ref=f18e105] [cursor=pointer]:
+              - text: Sort by date
+              - generic [ref=f18e106]: Descending
+            - group "View" [ref=f18e107]:
+              - button "Table" [pressed] [ref=f18e108] [cursor=pointer]
+              - button "Cards" [ref=f18e110] [cursor=pointer]
+          - table [ref=f18e115]:
+            - rowgroup [ref=f18e116]:
+              - row [ref=f18e117]:
+                - columnheader "Date" [ref=f18e118]
+                - columnheader "Category" [ref=f18e119]
+                - columnheader "Amount" [ref=f18e120]
+                - columnheader "Building" [ref=f18e121]
+                - columnheader "Unit" [ref=f18e122]
+                - columnheader "Vendor" [ref=f18e123]
+                - columnheader "Billable" [ref=f18e124]
+                - columnheader "Invoice" [ref=f18e125]
+            - rowgroup [ref=f18e126]:
+              - row [ref=f18e127]:
+                - cell [ref=f18e128]:
+                  - link "11 Aug 2026" [ref=f18e129] [cursor=pointer]:
+                    - /url: /property/expenses/ea21bca7-c1c1-4f6a-bbea-9a865cbd4644
+                - cell [ref=f18e130]
+                - cell "OMR 45.500" [ref=f18e132]
+                - cell "Mawaleh Residences" [ref=f18e133]
+                - cell "504" [ref=f18e134]
+                - cell "Gulf Plumbing LLC" [ref=f18e135]
+                - cell "Billable to owner" [ref=f18e136]
+                - cell "No invoice attached" [ref=f18e140]: –
+              - row [ref=f18e142]:
+                - cell [ref=f18e143]:
+                  - link "30 Jul 2026" [ref=f18e144] [cursor=pointer]:
+                    - /url: /property/expenses/6cd53273-681b-5823-acdb-e452f8769da5
+                - cell [ref=f18e145]
+                - cell "OMR 410.000" [ref=f18e147]
+                - cell "Al Noor Tower" [ref=f18e148]
+                - cell "Building-level" [ref=f18e149]
+                - cell "Al Manara Property Management" [ref=f18e150]
+                - cell "Billable to owner" [ref=f18e151]
+                - cell "No invoice attached" [ref=f18e155]: –
+              - row [ref=f18e157]:
+                - cell [ref=f18e158]:
+                  - link "24 Jul 2026" [ref=f18e159] [cursor=pointer]:
+                    - /url: /property/expenses/c5238a4d-dfa9-527d-b38a-193dacf2a821
+                - cell [ref=f18e160]
+                - cell "OMR 130.000" [ref=f18e162]
+                - cell "Al Noor Tower" [ref=f18e163]
+                - cell "201" [ref=f18e164]
+                - cell "Al Madina Pest Control" [ref=f18e165]
+                - cell "Billable to owner" [ref=f18e166]
+                - cell "No invoice attached" [ref=f18e170]: –
+              - row [ref=f18e172]:
+                - cell [ref=f18e173]:
+                  - link "19 Jul 2026" [ref=f18e174] [cursor=pointer]:
+                    - /url: /property/expenses/30a052c8-c489-566b-95dd-e0ed19e8df41
+                - cell [ref=f18e175]
+                - cell "OMR 114.000" [ref=f18e177]
+                - cell "Bausher Plaza" [ref=f18e178]
+                - cell "Building-level" [ref=f18e179]
+                - cell "Al Bahja Electrical Services" [ref=f18e180]
+                - cell "Billable to owner" [ref=f18e181]
+                - cell "No invoice attached" [ref=f18e185]: –
+              - row [ref=f18e187]:
+                - cell [ref=f18e188]:
+                  - link "8 Jul 2026" [ref=f18e189] [cursor=pointer]:
+                    - /url: /property/expenses/069f9c4b-0aae-560c-8758-b6ba8f4a5f84
+                - cell [ref=f18e190]
+                - cell "OMR 280.000" [ref=f18e192]
+                - cell "Mawaleh Residences" [ref=f18e193]
+                - cell "Building-level" [ref=f18e194]
+                - cell "Nasser Trading & Contracting" [ref=f18e195]
+                - cell "Billable to owner" [ref=f18e196]
+                - cell "No invoice attached" [ref=f18e200]: –
+              - row [ref=f18e202]:
+                - cell [ref=f18e203]:
+                  - link "6 Jul 2026" [ref=f18e204] [cursor=pointer]:
+                    - /url: /property/expenses/eff948da-5985-5641-b6f1-057e57328e5b
+                - cell [ref=f18e205]
+                - cell "OMR 98.000" [ref=f18e207]
+                - cell "Al Noor Tower" [ref=f18e208]
+                - cell "202" [ref=f18e209]
+                - cell "Seeb Glass & Aluminium" [ref=f18e210]
+                - cell "Billable to owner" [ref=f18e211]
+                - cell "No invoice attached" [ref=f18e215]: –
+              - row [ref=f18e217]:
+                - cell [ref=f18e218]:
+                  - link "5 Jul 2026" [ref=f18e219] [cursor=pointer]:
+                    - /url: /property/expenses/12a58361-801c-5ab6-bc58-19cc92a1edb2
+                - cell [ref=f18e220]
+                - cell "OMR 285.000" [ref=f18e222]
+                - cell "Al Ghubra Heights" [ref=f18e223]
+                - cell "Building-level" [ref=f18e224]
+                - cell "Nasser Trading & Contracting" [ref=f18e225]
+                - cell "Billable to owner" [ref=f18e226]
+                - cell "No invoice attached" [ref=f18e230]: –
+              - row [ref=f18e232]:
+                - cell [ref=f18e233]:
+                  - link "30 Jun 2026" [ref=f18e234] [cursor=pointer]:
+                    - /url: /property/expenses/8e6d0cad-a74b-5aa1-9ed3-55f198e0e0d4
+                - cell [ref=f18e235]
+                - cell "OMR 350.000" [ref=f18e237]
+                - cell "Bait Al Zahra" [ref=f18e238]
+                - cell "601" [ref=f18e239]
+                - cell "Al Riyami Cleaning Services" [ref=f18e240]
+                - cell "Billable to owner" [ref=f18e241]
+                - cell "No invoice attached" [ref=f18e245]: –
+              - row [ref=f18e247]:
+                - cell [ref=f18e248]:
+                  - link "25 Jun 2026" [ref=f18e249] [cursor=pointer]:
+                    - /url: /property/expenses/15459882-52e9-51fa-a6a3-c9ec63bd7019
+                - cell [ref=f18e250]
+                - cell "OMR 369.000" [ref=f18e252]
+                - cell "Al Noor Tower" [ref=f18e253]
+                - cell "Building-level" [ref=f18e254]
+                - cell "Nasser Trading & Contracting" [ref=f18e255]
+                - cell "Billable to owner" [ref=f18e256]
+                - cell "No invoice attached" [ref=f18e260]: –
+              - row [ref=f18e262]:
+                - cell [ref=f18e263]:
+                  - link "21 Jun 2026" [ref=f18e264] [cursor=pointer]:
+                    - /url: /property/expenses/52e26a9c-b57c-59bc-a848-b2b1cd9d792e
+                - cell [ref=f18e265]
+                - cell "OMR 120.000" [ref=f18e267]
+                - cell "Bausher Plaza" [ref=f18e268]
+                - cell "Building-level" [ref=f18e269]
+                - cell "Sohar Elevator Services" [ref=f18e270]
+                - cell "Billable to owner" [ref=f18e271]
+                - cell "No invoice attached" [ref=f18e275]: –
+              - row [ref=f18e277]:
+                - cell [ref=f18e278]:
+                  - link "14 Jun 2026" [ref=f18e279] [cursor=pointer]:
+                    - /url: /property/expenses/f9c17e05-5068-5729-8e63-5443ddd0dca4
+                - cell [ref=f18e280]
+                - cell "OMR 74.000" [ref=f18e282]
+                - cell "Bausher Plaza" [ref=f18e283]
+                - cell "Building-level" [ref=f18e284]
+                - cell "Sohar Elevator Services" [ref=f18e285]
+                - cell "Billable to owner" [ref=f18e286]
+                - cell "No invoice attached" [ref=f18e290]: –
+              - row [ref=f18e292]:
+                - cell [ref=f18e293]:
+                  - link "12 Jun 2026" [ref=f18e294] [cursor=pointer]:
+                    - /url: /property/expenses/618da7c0-20f2-565c-a37f-c6ddeb1b9198
+                - cell [ref=f18e295]
+                - cell "OMR 142.000" [ref=f18e297]
+                - cell "Mawaleh Residences" [ref=f18e298]
+                - cell "Building-level" [ref=f18e299]
+                - cell "Seeb Glass & Aluminium" [ref=f18e300]
+                - cell "Billable to owner" [ref=f18e301]
+                - cell "No invoice attached" [ref=f18e305]: –
+              - row [ref=f18e307]:
+                - cell [ref=f18e308]:
+                  - link "11 Jun 2026" [ref=f18e309] [cursor=pointer]:
+                    - /url: /property/expenses/4ab9d38e-a3e0-58cd-9ddd-e1036a6a2601
+                - cell [ref=f18e310]
+                - cell "OMR 78.000" [ref=f18e312]
+                - cell "Bausher Plaza" [ref=f18e313]
+                - cell "Building-level" [ref=f18e314]
+                - cell "Gulf Plumbing Works" [ref=f18e315]
+                - cell "Billable to owner" [ref=f18e316]
+                - cell "No invoice attached" [ref=f18e320]: –
+              - row [ref=f18e322]:
+                - cell [ref=f18e323]:
+                  - link "21 May 2026" [ref=f18e324] [cursor=pointer]:
+                    - /url: /property/expenses/5a345940-27c7-5ecd-9ae1-f7b9fec69082
+                - cell [ref=f18e325]
+                - cell "OMR 36.000" [ref=f18e327]
+                - cell "Bausher Plaza" [ref=f18e328]
+                - cell "Building-level" [ref=f18e329]
+                - cell "Gulf Plumbing Works" [ref=f18e330]
+                - cell "Not billable" [ref=f18e331]: –
+                - cell "No invoice attached" [ref=f18e333]: –
+              - row [ref=f18e335]:
+                - cell [ref=f18e336]:
+                  - link "9 May 2026" [ref=f18e337] [cursor=pointer]:
+                    - /url: /property/expenses/3235c68a-ce57-5dc4-923e-58efbd7623b3
+                - cell [ref=f18e338]
+                - cell "OMR 182.000" [ref=f18e340]
+                - cell "Al Ghubra Heights" [ref=f18e341]
+                - cell "Building-level" [ref=f18e342]
+                - cell "Al Manara Property Management" [ref=f18e343]
+                - cell "Billable to owner" [ref=f18e344]
+                - cell "No invoice attached" [ref=f18e348]: –
+              - row [ref=f18e350]:
+                - cell [ref=f18e351]:
+                  - link "6 May 2026" [ref=f18e352] [cursor=pointer]:
+                    - /url: /property/expenses/c85f5931-0237-5643-9581-13de5419310d
+                - cell [ref=f18e353]
+                - cell "OMR 316.000" [ref=f18e355]
+                - cell "Al Noor Tower" [ref=f18e356]
+                - cell "403" [ref=f18e357]
+                - cell "Nasser Trading & Contracting" [ref=f18e358]
+                - cell "Billable to owner" [ref=f18e359]
+                - cell "No invoice attached" [ref=f18e363]: –
+              - row [ref=f18e365]:
+                - cell [ref=f18e366]:
+                  - link "5 May 2026" [ref=f18e367] [cursor=pointer]:
+                    - /url: /property/expenses/357111de-c821-556d-8dc3-ba913a7ab4a2
+                - cell [ref=f18e368]
+                - cell "OMR 205.000" [ref=f18e370]
+                - cell "Al Ghubra Heights" [ref=f18e371]
+                - cell "Building-level" [ref=f18e372]
+                - cell "Al Bahja Electrical Services" [ref=f18e373]
+                - cell "Billable to owner" [ref=f18e374]
+                - cell "No invoice attached" [ref=f18e378]: –
+              - row [ref=f18e380]:
+                - cell [ref=f18e381]:
+                  - link "4 May 2026" [ref=f18e382] [cursor=pointer]:
+                    - /url: /property/expenses/6e4197f7-25bf-52e6-a4c0-db71a7785a1d
+                - cell [ref=f18e383]
+                - cell "OMR 194.000" [ref=f18e385]
+                - cell "Bait Al Zahra" [ref=f18e386]
+                - cell "Building-level" [ref=f18e387]
+                - cell "Nasser Trading & Contracting" [ref=f18e388]
+                - cell "Billable to owner" [ref=f18e389]
+                - cell "No invoice attached" [ref=f18e393]: –
+              - row [ref=f18e395]:
+                - cell [ref=f18e396]:
+                  - link "25 Apr 2026" [ref=f18e397] [cursor=pointer]:
+                    - /url: /property/expenses/9d3adef6-6d0b-52d1-81d1-df2f37b4e922
+                - cell [ref=f18e398]
+                - cell "OMR 197.000" [ref=f18e400]
+                - cell "Al Ghubra Heights" [ref=f18e401]
+                - cell "Building-level" [ref=f18e402]
+                - cell "Al Riyami Cleaning Services" [ref=f18e403]
+                - cell "Billable to owner" [ref=f18e404]
+                - cell "No invoice attached" [ref=f18e408]: –
+              - row [ref=f18e410]:
+                - cell [ref=f18e411]:
+                  - link "21 Apr 2026" [ref=f18e412] [cursor=pointer]:
+                    - /url: /property/expenses/80ed42fa-e1ae-5ee9-8746-8ff8565b2ab2
+                - cell [ref=f18e413]
+                - cell "OMR 648.000" [ref=f18e415]
+                - cell "Bait Al Zahra" [ref=f18e416]
+                - cell "Building-level" [ref=f18e417]
+                - cell "Muscat Cool AC Maintenance" [ref=f18e418]
+                - cell "Billable to owner" [ref=f18e419]
+                - cell "No invoice attached" [ref=f18e423]: –
+              - row [ref=f18e425]:
+                - cell [ref=f18e426]:
+                  - link "17 Apr 2026" [ref=f18e427] [cursor=pointer]:
+                    - /url: /property/expenses/869a0a94-b95a-521c-aabf-a8eb73663595
+                - cell [ref=f18e428]
+                - cell "OMR 222.000" [ref=f18e430]
+                - cell "Al Ghubra Heights" [ref=f18e431]
+                - cell "Building-level" [ref=f18e432]
+                - cell "Nasser Trading & Contracting" [ref=f18e433]
+                - cell "Billable to owner" [ref=f18e434]
+                - cell "No invoice attached" [ref=f18e438]: –
+              - row [ref=f18e440]:
+                - cell [ref=f18e441]:
+                  - link "18 Mar 2026" [ref=f18e442] [cursor=pointer]:
+                    - /url: /property/expenses/db129e30-f2f6-5523-a0e5-713cdbced422
+                - cell [ref=f18e443]
+                - cell "OMR 108.000" [ref=f18e445]
+                - cell "Mawaleh Residences" [ref=f18e446]
+                - cell "Building-level" [ref=f18e447]
+                - cell "Sohar Elevator Services" [ref=f18e448]
+                - cell "Billable to owner" [ref=f18e449]
+                - cell "No invoice attached" [ref=f18e453]: –
+              - row [ref=f18e455]:
+                - cell [ref=f18e456]:
+                  - link "14 Mar 2026" [ref=f18e457] [cursor=pointer]:
+                    - /url: /property/expenses/99eab228-1c01-59db-b831-4516a9981cfd
+                - cell [ref=f18e458]
+                - cell "OMR 99.000" [ref=f18e460]
+                - cell "Bait Al Zahra" [ref=f18e461]
+                - cell "Building-level" [ref=f18e462]
+                - cell "Sohar Elevator Services" [ref=f18e463]
+                - cell "Billable to owner" [ref=f18e464]
+                - cell "No invoice attached" [ref=f18e468]: –
+              - row [ref=f18e470]:
+                - cell [ref=f18e471]:
+                  - link "12 Mar 2026" [ref=f18e472] [cursor=pointer]:
+                    - /url: /property/expenses/2c146b28-89ce-5d14-9070-de7be2fe32dd
+                - cell [ref=f18e473]
+                - cell "OMR 328.000" [ref=f18e475]
+                - cell "Al Ghubra Heights" [ref=f18e476]
+                - cell "Building-level" [ref=f18e477]
+                - cell "Al Manara Property Management" [ref=f18e478]
+                - cell "Billable to owner" [ref=f18e479]
+                - cell "No invoice attached" [ref=f18e483]: –
+              - row [ref=f18e485]:
+                - cell [ref=f18e486]:
+                  - link "8 Mar 2026" [ref=f18e487] [cursor=pointer]:
+                    - /url: /property/expenses/92d54228-7e5e-51f6-a844-2b75ad3a1be5
+                - cell [ref=f18e488]
+                - cell "OMR 206.000" [ref=f18e490]
+                - cell "Qurum Gardens" [ref=f18e491]
+                - cell "Building-level" [ref=f18e492]
+                - cell "Seeb Glass & Aluminium" [ref=f18e493]
+                - cell "Billable to owner" [ref=f18e494]
+                - cell "No invoice attached" [ref=f18e498]: –
+              - row [ref=f18e500]:
+                - cell [ref=f18e501]:
+                  - link "8 Mar 2026" [ref=f18e502] [cursor=pointer]:
+                    - /url: /property/expenses/526e78fb-5930-5ca8-adca-4fa4c3149810
+                - cell [ref=f18e503]
+                - cell "OMR 47.000" [ref=f18e505]
+                - cell "Bausher Plaza" [ref=f18e506]
+                - cell "Building-level" [ref=f18e507]
+                - cell "Seeb Glass & Aluminium" [ref=f18e508]
+                - cell "Billable to owner" [ref=f18e509]
+                - cell "No invoice attached" [ref=f18e513]: –
+              - row [ref=f18e515]:
+                - cell [ref=f18e516]:
+                  - link "25 Feb 2026" [ref=f18e517] [cursor=pointer]:
+                    - /url: /property/expenses/9bea0fcb-1c84-5647-ad0f-a134c22d4047
+                - cell [ref=f18e518]
+                - cell "OMR 80.000" [ref=f18e520]
+                - cell "Qurum Gardens" [ref=f18e521]
+                - cell "Building-level" [ref=f18e522]
+                - cell "Nasser Trading & Contracting" [ref=f18e523]
+                - cell "Billable to owner" [ref=f18e524]
+                - cell "No invoice attached" [ref=f18e528]: –
+              - row [ref=f18e530]:
+                - cell [ref=f18e531]:
+                  - link "16 Feb 2026" [ref=f18e532] [cursor=pointer]:
+                    - /url: /property/expenses/1a600e6b-6171-581f-8297-1a67d7a7bd5d
+                - cell [ref=f18e533]
+                - cell "OMR 161.000" [ref=f18e535]
+                - cell "Qurum Gardens" [ref=f18e536]
+                - cell "Building-level" [ref=f18e537]
+                - cell "Muscat Cool AC Maintenance" [ref=f18e538]
+                - cell "Billable to owner" [ref=f18e539]
+                - cell "No invoice attached" [ref=f18e543]: –
+              - row [ref=f18e545]:
+                - cell [ref=f18e546]:
+                  - link "14 Feb 2026" [ref=f18e547] [cursor=pointer]:
+                    - /url: /property/expenses/ab098b27-9f64-555f-a31e-6d51ecff8ff9
+                - cell [ref=f18e548]
+                - cell "OMR 11.000" [ref=f18e550]
+                - cell "Mawaleh Residences" [ref=f18e551]
+                - cell "Building-level" [ref=f18e552]
+                - cell "Sohar Elevator Services" [ref=f18e553]
+                - cell "Not billable" [ref=f18e554]: –
+                - cell "No invoice attached" [ref=f18e556]: –
+              - row [ref=f18e558]:
+                - cell [ref=f18e559]:
+                  - link "26 Jan 2026" [ref=f18e560] [cursor=pointer]:
+                    - /url: /property/expenses/125b72f2-2acc-5dfd-96b9-485019025503
+                - cell [ref=f18e561]
+                - cell "OMR 54.000" [ref=f18e563]
+                - cell "Bausher Plaza" [ref=f18e564]
+                - cell "Building-level" [ref=f18e565]
+                - cell "Sohar Elevator Services" [ref=f18e566]
+                - cell "Billable to owner" [ref=f18e567]
+                - cell "No invoice attached" [ref=f18e571]: –
+              - row [ref=f18e573]:
+                - cell [ref=f18e574]:
+                  - link "25 Jan 2026" [ref=f18e575] [cursor=pointer]:
+                    - /url: /property/expenses/16e4608a-5ff7-5ac5-ac08-668eea292605
+                - cell [ref=f18e576]
+                - cell "OMR 163.000" [ref=f18e578]
+                - cell "Mawaleh Residences" [ref=f18e579]
+                - cell "Building-level" [ref=f18e580]
+                - cell "Al Manara Property Management" [ref=f18e581]
+                - cell "Billable to owner" [ref=f18e582]
+                - cell "No invoice attached" [ref=f18e586]: –
+              - row [ref=f18e588]:
+                - cell [ref=f18e589]:
+                  - link "24 Jan 2026" [ref=f18e590] [cursor=pointer]:
+                    - /url: /property/expenses/bb1b8031-cc38-5e27-a91f-27370a1adf34
+                - cell [ref=f18e591]
+                - cell "OMR 23.000" [ref=f18e593]
+                - cell "Mawaleh Residences" [ref=f18e594]
+                - cell "401" [ref=f18e595]
+                - cell "Gulf Plumbing Works" [ref=f18e596]
+                - cell "Billable to owner" [ref=f18e597]
+                - cell "No invoice attached" [ref=f18e601]: –
+              - row [ref=f18e603]:
+                - cell [ref=f18e604]:
+                  - link "14 Jan 2026" [ref=f18e605] [cursor=pointer]:
+                    - /url: /property/expenses/a0bd745e-0166-5549-a49d-911c5bfb5d0c
+                - cell [ref=f18e606]
+                - cell "OMR 90.000" [ref=f18e608]
+                - cell "Al Ghubra Heights" [ref=f18e609]
+                - cell "Building-level" [ref=f18e610]
+                - cell "Seeb Glass & Aluminium" [ref=f18e611]
+                - cell "Billable to owner" [ref=f18e612]
+                - cell "No invoice attached" [ref=f18e616]: –
+              - row [ref=f18e618]:
+                - cell [ref=f18e619]:
+                  - link "11 Jan 2026" [ref=f18e620] [cursor=pointer]:
+                    - /url: /property/expenses/46f98dfa-996f-5272-b930-1aa8e65aa06a
+                - cell [ref=f18e621]
+                - cell "OMR 56.000" [ref=f18e623]
+                - cell "Al Noor Tower" [ref=f18e624]
+                - cell "Building-level" [ref=f18e625]
+                - cell "Al Riyami Cleaning Services" [ref=f18e626]
+                - cell "Billable to owner" [ref=f18e627]
+                - cell "No invoice attached" [ref=f18e631]: –
+              - row [ref=f18e633]:
+                - cell [ref=f18e634]:
+                  - link "1 Jan 2026" [ref=f18e635] [cursor=pointer]:
+                    - /url: /property/expenses/51e88729-4a31-52eb-a065-3ceb9693d8c4
+                - cell [ref=f18e636]
+                - cell "OMR 219.000" [ref=f18e638]
+                - cell "Bait Al Zahra" [ref=f18e639]
+                - cell "Building-level" [ref=f18e640]
+                - cell "Al Bahja Electrical Services" [ref=f18e641]
+                - cell "Billable to owner" [ref=f18e642]
+                - cell "No invoice attached" [ref=f18e646]: –
+              - row [ref=f18e648]:
+                - cell [ref=f18e649]:
+                  - link "20 Dec 2025" [ref=f18e650] [cursor=pointer]:
+                    - /url: /property/expenses/0cf08bc0-161b-5cf8-8d1b-702a2899b1b5
+                - cell [ref=f18e651]
+                - cell "OMR 194.000" [ref=f18e653]
+                - cell "Bausher Plaza" [ref=f18e654]
+                - cell "Building-level" [ref=f18e655]
+                - cell "Sohar Elevator Services" [ref=f18e656]
+                - cell "Billable to owner" [ref=f18e657]
+                - cell "No invoice attached" [ref=f18e661]: –
+              - row [ref=f18e663]:
+                - cell [ref=f18e664]:
+                  - link "12 Dec 2025" [ref=f18e665] [cursor=pointer]:
+                    - /url: /property/expenses/fa242f29-a5c0-528b-9ec6-ab9517f89fba
+                - cell [ref=f18e666]
+                - cell "OMR 137.000" [ref=f18e668]
+                - cell "Al Ghubra Heights" [ref=f18e669]
+                - cell "401" [ref=f18e670]
+                - cell "Muscat Cool AC Maintenance" [ref=f18e671]
+                - cell "Billable to owner" [ref=f18e672]
+                - cell "No invoice attached" [ref=f18e676]: –
+              - row [ref=f18e678]:
+                - cell [ref=f18e679]:
+                  - link "29 Nov 2025" [ref=f18e680] [cursor=pointer]:
+                    - /url: /property/expenses/c8dbb17e-b7d1-5b98-91e2-2fdc490886d5
+                - cell [ref=f18e681]
+                - cell "OMR 107.000" [ref=f18e683]
+                - cell "Qurum Gardens" [ref=f18e684]
+                - cell "Building-level" [ref=f18e685]
+                - cell "Muscat Cool AC Maintenance" [ref=f18e686]
+                - cell "Billable to owner" [ref=f18e687]
+                - cell "No invoice attached" [ref=f18e691]: –
+              - row [ref=f18e693]:
+                - cell [ref=f18e694]:
+                  - link "28 Nov 2025" [ref=f18e695] [cursor=pointer]:
+                    - /url: /property/expenses/6af04ef9-53a5-5d67-8fb1-fef47becfe73
+                - cell [ref=f18e696]
+                - cell "OMR 72.000" [ref=f18e698]
+                - cell "Bait Al Zahra" [ref=f18e699]
+                - cell "Building-level" [ref=f18e700]
+                - cell "Al Riyami Cleaning Services" [ref=f18e701]
+                - cell "Billable to owner" [ref=f18e702]
+                - cell "No invoice attached" [ref=f18e706]: –
+              - row [ref=f18e708]:
+                - cell [ref=f18e709]:
+                  - link "16 Nov 2025" [ref=f18e710] [cursor=pointer]:
+                    - /url: /property/expenses/5a1d97d6-15b2-5531-869e-32fef068fa3c
+                - cell [ref=f18e711]
+                - cell "OMR 348.000" [ref=f18e713]
+                - cell "Qurum Gardens" [ref=f18e714]
+                - cell "Building-level" [ref=f18e715]
+                - cell "Al Bahja Electrical Services" [ref=f18e716]
+                - cell "Billable to owner" [ref=f18e717]
+                - cell "No invoice attached" [ref=f18e721]: –
+              - row [ref=f18e723]:
+                - cell [ref=f18e724]:
+                  - link "16 Nov 2025" [ref=f18e725] [cursor=pointer]:
+                    - /url: /property/expenses/58e4dc68-634c-56ef-a961-0afd340e4ddc
+                - cell [ref=f18e726]
+                - cell "OMR 87.000" [ref=f18e728]
+                - cell "Mawaleh Residences" [ref=f18e729]
+                - cell "Building-level" [ref=f18e730]
+                - cell "Al Madina Pest Control" [ref=f18e731]
+                - cell "Billable to owner" [ref=f18e732]
+                - cell "No invoice attached" [ref=f18e736]: –
+              - row [ref=f18e738]:
+                - cell [ref=f18e739]:
+                  - link "9 Nov 2025" [ref=f18e740] [cursor=pointer]:
+                    - /url: /property/expenses/77061d30-bc9d-5206-b7e7-7670fed3474a
+                - cell [ref=f18e741]
+                - cell "OMR 265.000" [ref=f18e743]
+                - cell "Al Noor Tower" [ref=f18e744]
+                - cell "Building-level" [ref=f18e745]
+                - cell "Al Riyami Cleaning Services" [ref=f18e746]
+                - cell "Billable to owner" [ref=f18e747]
+                - cell "No invoice attached" [ref=f18e751]: –
+              - row [ref=f18e753]:
+                - cell [ref=f18e754]:
+                  - link "4 Nov 2025" [ref=f18e755] [cursor=pointer]:
+                    - /url: /property/expenses/b20482da-e7ef-57df-b32e-7c025e67d8c1
+                - cell [ref=f18e756]
+                - cell "OMR 221.000" [ref=f18e758]
+                - cell "Qurum Gardens" [ref=f18e759]
+                - cell "Building-level" [ref=f18e760]
+                - cell "Al Madina Pest Control" [ref=f18e761]
+                - cell "Billable to owner" [ref=f18e762]
+                - cell "No invoice attached" [ref=f18e766]: –
+              - row [ref=f18e768]:
+                - cell [ref=f18e769]:
+                  - link "26 Oct 2025" [ref=f18e770] [cursor=pointer]:
+                    - /url: /property/expenses/bcf74e0f-de04-5354-bee6-4849abbb5acf
+                - cell [ref=f18e771]
+                - cell "OMR 784.000" [ref=f18e773]
+                - cell "Mawaleh Residences" [ref=f18e774]
+                - cell "Building-level" [ref=f18e775]
+                - cell "Gulf Plumbing Works" [ref=f18e776]
+                - cell "Billable to owner" [ref=f18e777]
+                - cell "No invoice attached" [ref=f18e781]: –
+              - row [ref=f18e783]:
+                - cell [ref=f18e784]:
+                  - link "11 Oct 2025" [ref=f18e785] [cursor=pointer]:
+                    - /url: /property/expenses/39f1276f-1d5c-5e55-abdc-f4377773f8cb
+                - cell [ref=f18e786]
+                - cell "OMR 96.000" [ref=f18e788]
+                - cell "Qurum Gardens" [ref=f18e789]
+                - cell "Building-level" [ref=f18e790]
+                - cell "Al Bahja Electrical Services" [ref=f18e791]
+                - cell "Not billable" [ref=f18e792]: –
+                - cell "No invoice attached" [ref=f18e794]: –
+              - row [ref=f18e796]:
+                - cell [ref=f18e797]:
+                  - link "3 Oct 2025" [ref=f18e798] [cursor=pointer]:
+                    - /url: /property/expenses/c295d88c-4911-516e-9d35-9f47f7ae5862
+                - cell [ref=f18e799]
+                - cell "OMR 44.000" [ref=f18e801]
+                - cell "Qurum Gardens" [ref=f18e802]
+                - cell "Building-level" [ref=f18e803]
+                - cell "Al Madina Pest Control" [ref=f18e804]
+                - cell "Billable to owner" [ref=f18e805]
+                - cell "No invoice attached" [ref=f18e809]: –
+              - row [ref=f18e811]:
+                - cell [ref=f18e812]:
+                  - link "25 Sept 2025" [ref=f18e813] [cursor=pointer]:
+                    - /url: /property/expenses/e5befba9-6c05-5634-81ab-784bc2e86c91
+                - cell [ref=f18e814]
+                - cell "OMR 313.000" [ref=f18e816]
+                - cell "Bait Al Zahra" [ref=f18e817]
+                - cell "Building-level" [ref=f18e818]
+                - cell "Gulf Plumbing Works" [ref=f18e819]
+                - cell "Billable to owner" [ref=f18e820]
+                - cell "No invoice attached" [ref=f18e824]: –
+              - row [ref=f18e826]:
+                - cell [ref=f18e827]:
+                  - link "23 Sept 2025" [ref=f18e828] [cursor=pointer]:
+                    - /url: /property/expenses/4aa13720-2172-59f3-a792-966d1d46e9bc
+                - cell [ref=f18e829]
+                - cell "OMR 131.000" [ref=f18e831]
+                - cell "Bait Al Zahra" [ref=f18e832]
+                - cell "Building-level" [ref=f18e833]
+                - cell "Al Madina Pest Control" [ref=f18e834]
+                - cell "Billable to owner" [ref=f18e835]
+                - cell "No invoice attached" [ref=f18e839]: –
+              - row [ref=f18e841]:
+                - cell [ref=f18e842]:
+                  - link "22 Sept 2025" [ref=f18e843] [cursor=pointer]:
+                    - /url: /property/expenses/c50b8dd2-b028-5784-b135-fae7d39a2342
+                - cell [ref=f18e844]
+                - cell "OMR 237.000" [ref=f18e846]
+                - cell "Al Noor Tower" [ref=f18e847]
+                - cell "G1" [ref=f18e848]
+                - cell "Seeb Glass & Aluminium" [ref=f18e849]
+                - cell "Billable to owner" [ref=f18e850]
+                - cell "No invoice attached" [ref=f18e854]: –
+      - contentinfo [ref=f18e856]:
+        - link "Powered by Lucent" [ref=f18e857] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f18e858] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f18e865] [cursor=pointer]
+  - alert [ref=f18e869]

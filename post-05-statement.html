@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Lucent — كشوف الملّاك، جاهزة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0f1a2b;
+      --snow: #fefdfb;
+      --canvas: #f5f1ea;
+      --paper: #ffffff;
+      --product-ink: #182633;
+      --stellar: #70889e;
+      --hairline: #e7e3da;
+      --muted-band: #f1f5f8;
+    }
+    * {
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--night);
+    }
+    body {
+      position: relative;
+      color: var(--snow);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+    .marketing-header {
+      position: absolute;
+      top: 62px;
+      right: 96px;
+      left: 96px;
+      z-index: 2;
+      direction: rtl;
+      text-align: right;
+    }
+    .marketing-header h1 {
+      margin: 0;
+      color: var(--snow);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    .english-line {
+      margin-top: 2px;
+      color: rgba(250, 248, 244, 0.66);
+      font-family: "Jost", sans-serif;
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      direction: ltr;
+      text-align: right;
+    }
+    .statement-sheet {
+      position: absolute;
+      top: 338px;
+      left: 180px;
+      width: 720px;
+      height: 1018px;
+      padding: 46px 54px 38px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      color: var(--product-ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+    }
+    .letterhead {
+      min-height: 112px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: right;
+    }
+    .office-name {
+      margin: 0 0 6px;
+      color: var(--product-ink);
+      font-size: 26px;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    .office-details {
+      color: var(--stellar);
+      font-size: 14px;
+      line-height: 1.8;
+      letter-spacing: 0;
+    }
+    .office-details .latin {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .document-intro {
+      padding: 20px 0 19px;
+      text-align: right;
+    }
+    .document-intro h2 {
+      margin: 0 0 6px;
+      color: var(--product-ink);
+      font-size: 34px;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    .document-meta {
+      color: var(--stellar);
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: 0;
+      text-align: right;
+    }
+    .document-meta span {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .summary-row {
+      min-height: 91px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      direction: rtl;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--muted-band);
+    }
+    .summary-item {
+      padding: 15px 16px 13px;
+      border-left: 1px solid var(--hairline);
+      text-align: right;
+    }
+    .summary-item:last-child { border-left: 0; }
+    .summary-item span {
+      display: block;
+      min-height: 26px;
+      color: var(--stellar);
+      font-size: 15px;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+    .summary-item strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--product-ink);
+      font-family: "Inter", sans-serif;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 500;
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .statement-table-wrap {
+      flex: 1;
+      min-height: 0;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .section-label {
+      margin-bottom: 7px;
+      color: var(--stellar);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      direction: rtl;
+      color: var(--product-ink);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    col.unit { width: 10%; }
+    col.tenant { width: 30%; }
+    col.rent { width: 21%; }
+    col.fee { width: 18%; }
+    col.net { width: 21%; }
+    th {
+      height: 39px;
+      padding: 0 9px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--muted-band);
+      color: var(--stellar);
+      font-weight: 500;
+      text-align: right;
+      letter-spacing: 0;
+    }
+    td {
+      height: 38px;
+      padding: 0 9px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: right;
+      vertical-align: middle;
+      letter-spacing: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    td.unit-no,
+    td.money {
+      font-family: "Inter", sans-serif;
+      direction: ltr;
+      font-size: 13px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    tfoot td {
+      height: 44px;
+      border-top: 1px solid var(--product-ink);
+      border-bottom: 1px solid var(--hairline);
+      font-weight: 500;
+    }
+    tfoot td.total-label {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 15px;
+      direction: rtl;
+    }
+    .sheet-footer {
+      min-height: 38px;
+      padding-top: 14px;
+      color: var(--stellar);
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .sheet-footer .page-no {
+      font-family: "Inter", sans-serif;
+      direction: ltr;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .wordmark {
+      position: absolute;
+      right: 24px;
+      bottom: 34px;
+      z-index: 3;
+      color: rgba(250, 248, 244, 0.66);
+      font-family: "Jost", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.32em;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <header class="marketing-header">
+    <h1>كشوف الملّاك، جاهزة</h1>
+    <div class="english-line" lang="en" dir="ltr">Owner statements, ready to send</div>
+  </header>
+
+  <article class="statement-sheet" aria-label="كشف حساب مالك نموذجي">
+    <header class="letterhead">
+      <h2 class="office-name">شركة المنارة لإدارة الأملاك</h2>
+      <div class="office-details">
+        <span class="latin" lang="en" dir="ltr">CR 9917342 · VAT OM1199001234 · +968 2456 7890</span><br>
+        طريق 3011، مبنى 218، مكتب 4، الخوير، مسقط
+      </div>
+    </header>
+
+    <section class="document-intro">
+      <h2>كشف حساب المالك</h2>
+      <div class="document-meta">
+        <span>الفترة: 1 يوليو – 31 يوليو 2026</span><br>
+        <span>أعد في: 29 أغسطس 2026</span>
+      </div>
+    </section>
+
+    <section class="summary-row" aria-label="ملخص الكشف">
+      <div class="summary-item">
+        <span>إجمالي الإيجار المحصل</span>
+        <strong>OMR 3,935.000</strong>
+      </div>
+      <div class="summary-item">
+        <span>رسوم الإدارة</span>
+        <strong>OMR 393.500</strong>
+      </div>
+      <div class="summary-item">
+        <span>صافي المستحق</span>
+        <strong>OMR 3,541.500</strong>
+      </div>
+    </section>
+
+    <section class="statement-table-wrap">
+      <div class="section-label">تفاصيل الإيجارات المحصلة</div>
+      <table aria-label="تفاصيل كشف حساب المالك">
+        <colgroup>
+          <col class="unit"><col class="tenant"><col class="rent"><col class="fee"><col class="net">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>الوحدة</th>
+            <th>المستأجر</th>
+            <th>الإيجار</th>
+            <th>العمولة</th>
+            <th>الصافي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="unit-no">603</td><td>خالد بن سلطان الرواحي</td><td class="money">OMR 490.000</td><td class="money">OMR 49.000</td><td class="money">OMR 441.000</td></tr>
+          <tr><td class="unit-no">504</td><td>يوسف بن عبدالله الزدجالي</td><td class="money">OMR 490.000</td><td class="money">OMR 49.000</td><td class="money">OMR 441.000</td></tr>
+          <tr><td class="unit-no">402</td><td>ناصر العامري</td><td class="money">OMR 490.000</td><td class="money">OMR 49.000</td><td class="money">OMR 441.000</td></tr>
+          <tr><td class="unit-no">401</td><td>سلطان الفارسي</td><td class="money">OMR 405.000</td><td class="money">OMR 40.500</td><td class="money">OMR 364.500</td></tr>
+          <tr><td class="unit-no">305</td><td>ليلى الريامي</td><td class="money">OMR 405.000</td><td class="money">OMR 40.500</td><td class="money">OMR 364.500</td></tr>
+          <tr><td class="unit-no">304</td><td>خالد بن سلطان الرواحي</td><td class="money">OMR 405.000</td><td class="money">OMR 40.500</td><td class="money">OMR 364.500</td></tr>
+          <tr><td class="unit-no">204</td><td>يوسف بن عبدالله الزدجالي</td><td class="money">OMR 405.000</td><td class="money">OMR 40.500</td><td class="money">OMR 364.500</td></tr>
+          <tr><td class="unit-no">203</td><td>سلطان الفارسي</td><td class="money">OMR 405.000</td><td class="money">OMR 40.500</td><td class="money">OMR 364.500</td></tr>
+          <tr><td class="unit-no">102</td><td>ليلى الريامي</td><td class="money">OMR 220.000</td><td class="money">OMR 22.000</td><td class="money">OMR 198.000</td></tr>
+          <tr><td class="unit-no">101</td><td>ناصر العامري</td><td class="money">OMR 220.000</td><td class="money">OMR 22.000</td><td class="money">OMR 198.000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" class="total-label">الإجمالي</td>
+            <td class="money">OMR 3,935.000</td>
+            <td class="money">OMR 393.500</td>
+            <td class="money">OMR 3,541.500</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <footer class="sheet-footer">
+      <span>هذا الكشف صادر إلكترونيًا من شركة المنارة لإدارة الأملاك.</span>
+      <span class="page-no" lang="en" dir="ltr">Page 1 of 1</span>
+    </footer>
+  </article>
+
+  <div class="wordmark" lang="en" dir="ltr">LUCENT</div>
+</body>
+</html>

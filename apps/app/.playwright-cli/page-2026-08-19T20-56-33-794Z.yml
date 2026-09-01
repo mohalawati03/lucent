@@ -1,0 +1,293 @@
+- generic [active] [ref=f54e1]:
+  - generic [ref=f54e2]:
+    - link "Skip to content" [ref=f54e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f54e4]:
+      - complementary "Workspace navigation" [ref=f54e6]:
+        - link "Al Manara Property Management" [ref=f54e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f54e9]:
+            - generic [ref=f54e10]: A
+            - generic [ref=f54e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f54e12]:
+          - generic [ref=f54e13]:
+            - list [ref=f54e14]:
+              - listitem [ref=f54e15]:
+                - link "Overview" [ref=f54e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f54e24]:
+              - listitem [ref=f54e25]:
+                - link "Buildings" [ref=f54e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f54e33]:
+                - link "Units" [ref=f54e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f54e40]:
+                - link "Utilities" [ref=f54e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f54e46]:
+                - link "Maintenance" [ref=f54e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f54e52]:
+              - listitem [ref=f54e53]:
+                - link "Owners" [ref=f54e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f54e59]:
+                - link "Tenants" [ref=f54e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f54e68]:
+                - link "Contracts" [ref=f54e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f54e75]:
+              - listitem [ref=f54e76]:
+                - link "Payments" [ref=f54e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f54e83]:
+                - link "Cheques" [ref=f54e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f54e89]:
+                - link "Expenses" [ref=f54e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f54e96]:
+              - listitem [ref=f54e97]:
+                - link "Reports" [ref=f54e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f54e103]:
+                - link "Import and export" [ref=f54e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f54e110]:
+                - link "Settings" [ref=f54e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f54e117]:
+          - button "Show section names" [ref=f54e118] [cursor=pointer]
+          - button "Sign out" [ref=f54e123] [cursor=pointer]
+          - button "Account" [ref=f54e128] [cursor=pointer]:
+            - generic [ref=f54e129]: NA
+      - generic [ref=f54e132]:
+        - banner [ref=f54e133]:
+          - generic [ref=f54e135]:
+            - paragraph [ref=f54e136]: Units
+            - paragraph [ref=f54e137]: Al Manara Property Management
+          - generic [ref=f54e138]:
+            - 'button "Scope: All properties" [ref=f54e140] [cursor=pointer]':
+              - generic [ref=f54e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f54e148] [cursor=pointer]:
+              - generic [ref=f54e149]: Search by name, phone, or number
+            - button "Create new" [ref=f54e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f54e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f54e162] [cursor=pointer]
+        - main [ref=f54e170]:
+          - generic [ref=f54e172]:
+            - generic [ref=f54e174]:
+              - generic [ref=f54e175]:
+                - heading "Units" [level=1] [ref=f54e176]
+                - paragraph [ref=f54e177]: Every unit across your buildings, with status, rent and tenant.
+              - generic [ref=f54e178]:
+                - button "Export to Excel" [ref=f54e179] [cursor=pointer]
+                - link "Add unit" [ref=f54e180] [cursor=pointer]:
+                  - /url: /units/new
+            - region "Filters" [ref=f54e181]:
+              - generic [ref=f54e182]:
+                - searchbox "Search units" [ref=f54e184]
+                - combobox "Building" [ref=f54e185] [cursor=pointer]
+                - combobox [ref=f54e188] [cursor=pointer]
+                - combobox "Status" [ref=f54e189] [cursor=pointer]
+                - combobox [ref=f54e192] [cursor=pointer]
+                - combobox "Type" [ref=f54e193] [cursor=pointer]
+                - combobox [ref=f54e196] [cursor=pointer]
+                - generic [ref=f54e197]:
+                  - button "Views" [ref=f54e198] [cursor=pointer]
+                  - group "View" [ref=f54e200]:
+                    - button "Table" [pressed] [ref=f54e201] [cursor=pointer]
+                    - button "Cards" [ref=f54e203] [cursor=pointer]
+              - generic [ref=f54e205]:
+                - generic [ref=f54e206]:
+                  - generic [ref=f54e207]:
+                    - generic [ref=f54e208]: Status
+                    - generic [ref=f54e209]: Vacant
+                  - button "Clear Status" [ref=f54e210] [cursor=pointer]
+                - button "Clear all" [ref=f54e214] [cursor=pointer]
+                - paragraph [ref=f54e218]: Showing 8 of 8
+            - region "Units" [ref=f54e222]:
+              - table [ref=f54e223]:
+                - rowgroup [ref=f54e235]:
+                  - row [ref=f54e236]:
+                    - columnheader [ref=f54e237]:
+                      - checkbox "Select all units on this page" [ref=f54e238] [cursor=pointer]
+                      - checkbox
+                    - columnheader [ref=f54e239]:
+                      - button "Unit Sort descending" [ref=f54e240] [cursor=pointer]:
+                        - text: Unit
+                        - generic [ref=f54e243]: Sort descending
+                    - columnheader "Building" [ref=f54e244]
+                    - columnheader "Status" [ref=f54e245]
+                    - columnheader "Tenant" [ref=f54e246]
+                    - columnheader [ref=f54e247]:
+                      - button "Market rent Sort ascending" [ref=f54e248] [cursor=pointer]:
+                        - text: Market rent
+                        - generic [ref=f54e252]: Sort ascending
+                    - columnheader "Floor" [ref=f54e253]
+                    - columnheader "Type" [ref=f54e254]
+                    - columnheader [ref=f54e255]:
+                      - button "Area Sort ascending" [ref=f54e256] [cursor=pointer]:
+                        - text: Area
+                        - generic [ref=f54e260]: Sort ascending
+                    - columnheader "Row actions" [ref=f54e261]
+                - rowgroup [ref=f54e263]:
+                  - row [ref=f54e264]:
+                    - cell [ref=f54e265]:
+                      - checkbox "Select unit 201" [ref=f54e266] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e267]:
+                      - link "201" [ref=f54e268] [cursor=pointer]:
+                        - /url: /units/5048a342-dbbd-5896-9127-f9e03c4b572c
+                    - cell "Al Noor Tower" [ref=f54e269]
+                    - cell [ref=f54e270]
+                    - cell "–" [ref=f54e272]
+                    - cell [ref=f54e273]:
+                      - button "OMR 335.000" [ref=f54e274] [cursor=pointer]
+                    - cell "2" [ref=f54e275]
+                    - cell "Apartment" [ref=f54e276]
+                    - cell "133 m²" [ref=f54e277]
+                    - cell [ref=f54e278]:
+                      - button "Actions for unit 201" [ref=f54e280] [cursor=pointer]
+                  - row [ref=f54e281]:
+                    - cell [ref=f54e282]:
+                      - checkbox "Select unit 503" [ref=f54e283] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e284]:
+                      - link "503" [ref=f54e285] [cursor=pointer]:
+                        - /url: /units/0c08c05c-6b26-5e3b-b2a8-e149d48e7e70
+                    - cell "Al Noor Tower" [ref=f54e286]
+                    - cell [ref=f54e287]
+                    - cell "–" [ref=f54e289]
+                    - cell [ref=f54e290]:
+                      - button "OMR 215.000" [ref=f54e291] [cursor=pointer]
+                    - cell "5" [ref=f54e292]
+                    - cell "Apartment" [ref=f54e293]
+                    - cell "86 m²" [ref=f54e294]
+                    - cell [ref=f54e295]:
+                      - button "Actions for unit 503" [ref=f54e297] [cursor=pointer]
+                  - row [ref=f54e298]:
+                    - cell [ref=f54e299]:
+                      - checkbox "Select unit 602" [ref=f54e300] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e301]:
+                      - link "602" [ref=f54e302] [cursor=pointer]:
+                        - /url: /units/33e60db6-f49e-57e4-9c9b-c51de1d3510b
+                    - cell "Al Ghubra Heights" [ref=f54e303]
+                    - cell [ref=f54e304]
+                    - cell "–" [ref=f54e306]
+                    - cell [ref=f54e307]:
+                      - button "OMR 325.000" [ref=f54e308] [cursor=pointer]
+                    - cell "6" [ref=f54e309]
+                    - cell "Apartment" [ref=f54e310]
+                    - cell "118 m²" [ref=f54e311]
+                    - cell [ref=f54e312]:
+                      - button "Actions for unit 602" [ref=f54e314] [cursor=pointer]
+                  - row [ref=f54e315]:
+                    - cell [ref=f54e316]:
+                      - checkbox "Select unit G3" [ref=f54e317] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e318]:
+                      - link "G3" [ref=f54e319] [cursor=pointer]:
+                        - /url: /units/66fa4552-e49d-581b-8bdd-914e89ddd33b
+                    - cell "Bausher Plaza" [ref=f54e320]
+                    - cell [ref=f54e321]
+                    - cell "–" [ref=f54e323]
+                    - cell [ref=f54e324]:
+                      - button "OMR 325.000" [ref=f54e325] [cursor=pointer]
+                    - cell "Ground" [ref=f54e326]
+                    - cell "Shop" [ref=f54e327]
+                    - cell "71 m²" [ref=f54e328]
+                    - cell [ref=f54e329]:
+                      - button "Actions for unit G3" [ref=f54e331] [cursor=pointer]
+                  - row [ref=f54e332]:
+                    - cell [ref=f54e333]:
+                      - checkbox "Select unit 101" [ref=f54e334] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e335]:
+                      - link "101" [ref=f54e336] [cursor=pointer]:
+                        - /url: /units/dfe23416-82c5-547c-b9a3-bdd299708747
+                    - cell "Bausher Plaza" [ref=f54e337]
+                    - cell [ref=f54e338]
+                    - cell "–" [ref=f54e340]
+                    - cell [ref=f54e341]:
+                      - button "OMR 310.000" [ref=f54e342] [cursor=pointer]
+                    - cell "1" [ref=f54e343]
+                    - cell "Office" [ref=f54e344]
+                    - cell "64 m²" [ref=f54e345]
+                    - cell [ref=f54e346]:
+                      - button "Actions for unit 101" [ref=f54e348] [cursor=pointer]
+                  - row [ref=f54e349]:
+                    - cell [ref=f54e350]:
+                      - checkbox "Select unit 502" [ref=f54e351] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e352]:
+                      - link "502" [ref=f54e353] [cursor=pointer]:
+                        - /url: /units/1e8168f7-e184-58ae-b7ba-c4bc4543920b
+                    - cell "Qurum Gardens" [ref=f54e354]
+                    - cell [ref=f54e355]
+                    - cell "–" [ref=f54e357]
+                    - cell [ref=f54e358]:
+                      - button "OMR 380.000" [ref=f54e359] [cursor=pointer]
+                    - cell "5" [ref=f54e360]
+                    - cell "Apartment" [ref=f54e361]
+                    - cell "109 m²" [ref=f54e362]
+                    - cell [ref=f54e363]:
+                      - button "Actions for unit 502" [ref=f54e365] [cursor=pointer]
+                  - row [ref=f54e366]:
+                    - cell [ref=f54e367]:
+                      - checkbox "Select unit 103" [ref=f54e368] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e369]:
+                      - link "103" [ref=f54e370] [cursor=pointer]:
+                        - /url: /units/3f4f7b65-55ca-54da-ba5b-ce7acc1420d5
+                    - cell "Bait Al Zahra" [ref=f54e371]
+                    - cell [ref=f54e372]
+                    - cell "–" [ref=f54e374]
+                    - cell [ref=f54e375]:
+                      - button "OMR 170.000" [ref=f54e376] [cursor=pointer]
+                    - cell "1" [ref=f54e377]
+                    - cell "Apartment" [ref=f54e378]
+                    - cell "83 m²" [ref=f54e379]
+                    - cell [ref=f54e380]:
+                      - button "Actions for unit 103" [ref=f54e382] [cursor=pointer]
+                  - row [ref=f54e383]:
+                    - cell [ref=f54e384]:
+                      - checkbox "Select unit 204" [ref=f54e385] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f54e386]:
+                      - link "204" [ref=f54e387] [cursor=pointer]:
+                        - /url: /units/b1295b48-1606-5a08-baba-815d9394022f
+                    - cell "Bait Al Zahra" [ref=f54e388]
+                    - cell [ref=f54e389]
+                    - cell "–" [ref=f54e391]
+                    - cell [ref=f54e392]:
+                      - button "OMR 255.000" [ref=f54e393] [cursor=pointer]
+                    - cell "2" [ref=f54e394]
+                    - cell "Apartment" [ref=f54e395]
+                    - cell "128 m²" [ref=f54e396]
+                    - cell [ref=f54e397]:
+                      - button "Actions for unit 204" [ref=f54e399] [cursor=pointer]
+            - navigation "Pagination" [ref=f54e401]:
+              - paragraph [ref=f54e402]: Showing 8 of 8
+              - generic [ref=f54e403]:
+                - group "Rows per page" [ref=f54e404]:
+                  - generic [ref=f54e406]:
+                    - link "25" [ref=f54e407] [cursor=pointer]:
+                      - /url: /units?status=vacant&size=25
+                    - link "50" [ref=f54e408] [cursor=pointer]:
+                      - /url: /units?status=vacant
+                    - link "100" [ref=f54e409] [cursor=pointer]:
+                      - /url: /units?status=vacant&size=100
+                - generic [ref=f54e410]:
+                  - button "Previous" [disabled] [ref=f54e411]
+                  - button "Next" [disabled] [ref=f54e414]
+        - contentinfo [ref=f54e417]:
+          - link "Powered by Lucent" [ref=f54e418] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f54e424] [cursor=pointer]
+  - alert [ref=f54e428]

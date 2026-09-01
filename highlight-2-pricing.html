@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <title>Lucent Highlight — الأسعار</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; margin: 0; overflow: hidden; }
+    body { position: relative; background: #faf8f4; color: #1c2229; }
+    .safe { position: absolute; width: 620px; height: 620px; left: 230px; top: 650px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; }
+    svg { width: 108px; height: 108px; display: block; fill: none; stroke: #2c5fae; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .label { font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 54px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="safe" aria-label="الأسعار">
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <path d="M18 23H57L91 57L57 91L18 52Z"/>
+      <circle cx="35" cy="40" r="6"/>
+      <path d="M55 45C48 45 44 49 44 54C44 60 49 62 55 63C61 64 65 66 65 72C65 77 61 81 54 81M54 40V45M54 81V86"/>
+    </svg>
+    <div class="label">الأسعار</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1535 @@
+- generic [active] [ref=f122e1]:
+  - generic [ref=f122e2]:
+    - link "تخطي إلى المحتوى" [ref=f122e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f122e4]:
+      - complementary "قائمة مساحة العمل" [ref=f122e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f122e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f122e9]:
+            - generic [ref=f122e10]: ش
+            - generic [ref=f122e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f122e12]:
+          - generic [ref=f122e13]:
+            - list [ref=f122e14]:
+              - listitem [ref=f122e15]:
+                - link "نظرة عامة" [ref=f122e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f122e24]:
+              - listitem [ref=f122e25]:
+                - link "المباني" [ref=f122e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f122e33]:
+                - link "الوحدات" [ref=f122e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f122e40]:
+                - link "المرافق" [ref=f122e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f122e46]:
+                - link "الصيانة" [ref=f122e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f122e52]:
+              - listitem [ref=f122e53]:
+                - link "الملاك" [ref=f122e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f122e59]:
+                - link "المستأجرون" [ref=f122e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f122e68]:
+                - link "العقود" [ref=f122e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f122e75]:
+              - listitem [ref=f122e76]:
+                - link "المدفوعات" [ref=f122e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f122e83]:
+                - link "الشيكات" [ref=f122e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f122e89]:
+                - link "المصروفات" [ref=f122e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f122e96]:
+              - listitem [ref=f122e97]:
+                - link "التقارير" [ref=f122e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f122e103]:
+                - link "الاستيراد والتصدير" [ref=f122e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f122e110]:
+                - link "الإعدادات" [ref=f122e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f122e117]:
+          - button "إظهار أسماء الأقسام" [ref=f122e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f122e123] [cursor=pointer]
+          - button "الحساب" [ref=f122e128] [cursor=pointer]:
+            - generic [ref=f122e129]: نا
+      - generic [ref=f122e132]:
+        - banner [ref=f122e133]:
+          - generic [ref=f122e135]:
+            - paragraph [ref=f122e136]: المرافق
+            - paragraph [ref=f122e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f122e138]:
+            - 'button "النطاق: كل العقارات" [ref=f122e140] [cursor=pointer]':
+              - generic [ref=f122e145]: كل العقارات
+            - button "البحث في مساحة العمل (Ctrl+K)" [ref=f122e148] [cursor=pointer]:
+              - generic [ref=f122e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f122e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f122e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f122e162] [cursor=pointer]
+        - main [ref=f122e170]:
+          - generic [ref=f122e172]:
+            - generic [ref=f122e174]:
+              - generic [ref=f122e175]:
+                - heading "فواتير المرافق" [level=1] [ref=f122e176]
+                - paragraph [ref=f122e177]: فواتير الكهرباء والماء وغيرها المسجَّلة لوحداتك.
+              - link "إضافة فاتورة" [ref=f122e179] [cursor=pointer]:
+                - /url: /utilities/new
+            - region "عوامل التصفية" [ref=f122e180]:
+              - generic [ref=f122e181]:
+                - combobox "المبنى" [ref=f122e182] [cursor=pointer]
+                - combobox [ref=f122e185] [cursor=pointer]
+                - combobox "الحالة" [ref=f122e186] [cursor=pointer]
+                - combobox [ref=f122e189] [cursor=pointer]
+                - combobox "النوع" [ref=f122e190] [cursor=pointer]
+                - combobox [ref=f122e193] [cursor=pointer]
+                - combobox "يدفعها" [ref=f122e194] [cursor=pointer]
+                - combobox [ref=f122e197] [cursor=pointer]
+              - paragraph [ref=f122e199]: عرض 100 من 138
+            - region "فواتير المرافق" [ref=f122e202]:
+              - table [ref=f122e203]:
+                - rowgroup [ref=f122e213]:
+                  - row [ref=f122e214]:
+                    - columnheader "النوع" [ref=f122e215]
+                    - columnheader "الوحدة" [ref=f122e216]
+                    - columnheader [ref=f122e217]:
+                      - button "الفترة ترتيب تصاعدي" [ref=f122e218] [cursor=pointer]:
+                        - text: الفترة
+                        - generic [ref=f122e221]: ترتيب تصاعدي
+                    - columnheader "الاستهلاك" [ref=f122e222]
+                    - columnheader "المبلغ" [ref=f122e223]
+                    - columnheader "الحالة" [ref=f122e224]
+                    - columnheader "الاستحقاق" [ref=f122e225]
+                    - columnheader "إجراءات الصف" [ref=f122e226]
+                - rowgroup [ref=f122e228]:
+                  - row [ref=f122e229]:
+                    - cell "كهرباء" [ref=f122e230]
+                    - cell "603 مساكن المعبيلة" [ref=f122e231]:
+                      - generic [ref=f122e232]:
+                        - link "603" [ref=f122e233] [cursor=pointer]:
+                          - /url: /units/782a7d66-8bb6-5e6c-a354-adbd2d44b87a
+                        - generic [ref=f122e234]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e235]
+                    - cell "839" [ref=f122e236]
+                    - cell "‏31.000 OMR" [ref=f122e237]
+                    - cell [ref=f122e238]
+                    - cell "21 أغسطس 2026" [ref=f122e240]
+                    - cell [ref=f122e241]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 603" [ref=f122e243] [cursor=pointer]
+                  - row [ref=f122e244]:
+                    - cell "كهرباء" [ref=f122e245]
+                    - cell "102 حدائق القرم" [ref=f122e246]:
+                      - generic [ref=f122e247]:
+                        - link "102" [ref=f122e248] [cursor=pointer]:
+                          - /url: /units/708d3a2c-5775-55f4-9140-c3fc1a5d4a38
+                        - generic [ref=f122e249]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e250]
+                    - cell "420" [ref=f122e251]
+                    - cell "‏11.000 OMR" [ref=f122e252]
+                    - cell [ref=f122e253]
+                    - cell "21 أغسطس 2026" [ref=f122e255]
+                    - cell [ref=f122e256]:
+                      - button "إجراءات فاتورة حدائق القرم · 102" [ref=f122e258] [cursor=pointer]
+                  - row [ref=f122e259]:
+                    - cell "ماء" [ref=f122e260]
+                    - cell "504 مساكن المعبيلة" [ref=f122e261]:
+                      - generic [ref=f122e262]:
+                        - link "504" [ref=f122e263] [cursor=pointer]:
+                          - /url: /units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                        - generic [ref=f122e264]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e265]
+                    - cell "13" [ref=f122e266]
+                    - cell "‏6.000 OMR" [ref=f122e267]
+                    - cell [ref=f122e268]
+                    - cell "21 أغسطس 2026" [ref=f122e270]
+                    - cell [ref=f122e271]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 504" [ref=f122e273] [cursor=pointer]
+                  - row [ref=f122e274]:
+                    - cell "كهرباء" [ref=f122e275]
+                    - cell "G1 بلازا بوشر" [ref=f122e276]:
+                      - generic [ref=f122e277]:
+                        - link "G1" [ref=f122e278] [cursor=pointer]:
+                          - /url: /units/4842c30b-f7e4-5ca5-bcee-04f2c4268fd5
+                        - generic [ref=f122e279]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e280]
+                    - cell "578" [ref=f122e281]
+                    - cell "‏28.000 OMR" [ref=f122e282]
+                    - cell [ref=f122e283]
+                    - cell "21 أغسطس 2026" [ref=f122e285]
+                    - cell [ref=f122e286]:
+                      - button "إجراءات فاتورة بلازا بوشر · G1" [ref=f122e288] [cursor=pointer]
+                  - row [ref=f122e289]:
+                    - cell "ماء" [ref=f122e290]
+                    - cell "302 حدائق القرم" [ref=f122e291]:
+                      - generic [ref=f122e292]:
+                        - link "302" [ref=f122e293] [cursor=pointer]:
+                          - /url: /units/201e1061-ae9c-545b-b2ca-03ef0c070d76
+                        - generic [ref=f122e294]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e295]
+                    - cell "17" [ref=f122e296]
+                    - cell "‏11.000 OMR" [ref=f122e297]
+                    - cell [ref=f122e298]
+                    - cell "21 أغسطس 2026" [ref=f122e300]
+                    - cell [ref=f122e301]:
+                      - button "إجراءات فاتورة حدائق القرم · 302" [ref=f122e303] [cursor=pointer]
+                  - row [ref=f122e304]:
+                    - cell "كهرباء" [ref=f122e305]
+                    - cell "201 حدائق القرم" [ref=f122e306]:
+                      - generic [ref=f122e307]:
+                        - link "201" [ref=f122e308] [cursor=pointer]:
+                          - /url: /units/c6334e2e-589c-5638-bcda-57dbeac42c52
+                        - generic [ref=f122e309]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e310]
+                    - cell "677" [ref=f122e311]
+                    - cell "‏27.000 OMR" [ref=f122e312]
+                    - cell [ref=f122e313]
+                    - cell "21 أغسطس 2026" [ref=f122e315]
+                    - cell [ref=f122e316]:
+                      - button "إجراءات فاتورة حدائق القرم · 201" [ref=f122e318] [cursor=pointer]
+                  - row [ref=f122e319]:
+                    - cell "كهرباء" [ref=f122e320]
+                    - cell "102 مساكن المعبيلة" [ref=f122e321]:
+                      - generic [ref=f122e322]:
+                        - link "102" [ref=f122e323] [cursor=pointer]:
+                          - /url: /units/e1af68f3-a3b5-508a-b7bb-560402b01128
+                        - generic [ref=f122e324]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e325]
+                    - cell "228" [ref=f122e326]
+                    - cell "‏23.000 OMR" [ref=f122e327]
+                    - cell [ref=f122e328]
+                    - cell "21 أغسطس 2026" [ref=f122e330]
+                    - cell [ref=f122e331]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 102" [ref=f122e333] [cursor=pointer]
+                  - row [ref=f122e334]:
+                    - cell "ماء" [ref=f122e335]
+                    - cell "404 مرتفعات الغبرة" [ref=f122e336]:
+                      - generic [ref=f122e337]:
+                        - link "404" [ref=f122e338] [cursor=pointer]:
+                          - /url: /units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                        - generic [ref=f122e339]: مرتفعات الغبرة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e340]
+                    - cell "32" [ref=f122e341]
+                    - cell "‏4.000 OMR" [ref=f122e342]
+                    - cell [ref=f122e343]
+                    - cell "21 أغسطس 2026" [ref=f122e345]
+                    - cell [ref=f122e346]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 404" [ref=f122e348] [cursor=pointer]
+                  - row [ref=f122e349]:
+                    - cell "ماء" [ref=f122e350]
+                    - cell "403 مساكن المعبيلة" [ref=f122e351]:
+                      - generic [ref=f122e352]:
+                        - link "403" [ref=f122e353] [cursor=pointer]:
+                          - /url: /units/30fb971c-0ef3-5b21-a4c8-13a047c6347b
+                        - generic [ref=f122e354]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e355]
+                    - cell "29" [ref=f122e356]
+                    - cell "‏4.000 OMR" [ref=f122e357]
+                    - cell [ref=f122e358]
+                    - cell "21 أغسطس 2026" [ref=f122e360]
+                    - cell [ref=f122e361]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 403" [ref=f122e363] [cursor=pointer]
+                  - row [ref=f122e364]:
+                    - cell "كهرباء" [ref=f122e365]
+                    - cell "103 حدائق القرم" [ref=f122e366]:
+                      - generic [ref=f122e367]:
+                        - link "103" [ref=f122e368] [cursor=pointer]:
+                          - /url: /units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                        - generic [ref=f122e369]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e370]
+                    - cell "651" [ref=f122e371]
+                    - cell "‏30.000 OMR" [ref=f122e372]
+                    - cell [ref=f122e373]
+                    - cell "21 أغسطس 2026" [ref=f122e375]
+                    - cell [ref=f122e376]:
+                      - button "إجراءات فاتورة حدائق القرم · 103" [ref=f122e378] [cursor=pointer]
+                  - row [ref=f122e379]:
+                    - cell "ماء" [ref=f122e380]
+                    - cell "204 برج النور" [ref=f122e381]:
+                      - generic [ref=f122e382]:
+                        - link "204" [ref=f122e383] [cursor=pointer]:
+                          - /url: /units/303eff9d-b508-5fd5-a446-5df9572930d6
+                        - generic [ref=f122e384]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e385]
+                    - cell "19" [ref=f122e386]
+                    - cell "‏9.000 OMR" [ref=f122e387]
+                    - cell [ref=f122e388]
+                    - cell "21 أغسطس 2026" [ref=f122e390]
+                    - cell [ref=f122e391]:
+                      - button "إجراءات فاتورة برج النور · 204" [ref=f122e393] [cursor=pointer]
+                  - row [ref=f122e394]:
+                    - cell "ماء" [ref=f122e395]
+                    - cell "402 برج النور" [ref=f122e396]:
+                      - generic [ref=f122e397]:
+                        - link "402" [ref=f122e398] [cursor=pointer]:
+                          - /url: /units/7048c594-e576-528c-907c-1b0e87389e06
+                        - generic [ref=f122e399]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e400]
+                    - cell "25" [ref=f122e401]
+                    - cell "‏12.000 OMR" [ref=f122e402]
+                    - cell [ref=f122e403]
+                    - cell "21 أغسطس 2026" [ref=f122e405]
+                    - cell [ref=f122e406]:
+                      - button "إجراءات فاتورة برج النور · 402" [ref=f122e408] [cursor=pointer]
+                  - row [ref=f122e409]:
+                    - cell "ماء" [ref=f122e410]
+                    - cell "704 مرتفعات الغبرة" [ref=f122e411]:
+                      - generic [ref=f122e412]:
+                        - link "704" [ref=f122e413] [cursor=pointer]:
+                          - /url: /units/196cdf01-4f96-595e-a5f2-b26f36a6fdcb
+                        - generic [ref=f122e414]: مرتفعات الغبرة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e415]
+                    - cell "18" [ref=f122e416]
+                    - cell "‏14.000 OMR" [ref=f122e417]
+                    - cell [ref=f122e418]
+                    - cell "21 أغسطس 2026" [ref=f122e420]
+                    - cell [ref=f122e421]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 704" [ref=f122e423] [cursor=pointer]
+                  - row [ref=f122e424]:
+                    - cell "كهرباء" [ref=f122e425]
+                    - cell "202 مرتفعات الغبرة" [ref=f122e426]:
+                      - generic [ref=f122e427]:
+                        - link "202" [ref=f122e428] [cursor=pointer]:
+                          - /url: /units/07211b93-9000-5abe-b24c-a23fc5337763
+                        - generic [ref=f122e429]: مرتفعات الغبرة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e430]
+                    - cell "798" [ref=f122e431]
+                    - cell "‏31.000 OMR" [ref=f122e432]
+                    - cell [ref=f122e433]
+                    - cell "21 أغسطس 2026" [ref=f122e435]
+                    - cell [ref=f122e436]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 202" [ref=f122e438] [cursor=pointer]
+                  - row [ref=f122e439]:
+                    - cell "كهرباء" [ref=f122e440]
+                    - cell "101 مساكن المعبيلة" [ref=f122e441]:
+                      - generic [ref=f122e442]:
+                        - link "101" [ref=f122e443] [cursor=pointer]:
+                          - /url: /units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                        - generic [ref=f122e444]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e445]
+                    - cell "701" [ref=f122e446]
+                    - cell "‏27.000 OMR" [ref=f122e447]
+                    - cell [ref=f122e448]
+                    - cell "21 أغسطس 2026" [ref=f122e450]
+                    - cell [ref=f122e451]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 101" [ref=f122e453] [cursor=pointer]
+                  - row [ref=f122e454]:
+                    - cell "كهرباء" [ref=f122e455]
+                    - cell "602 برج النور" [ref=f122e456]:
+                      - generic [ref=f122e457]:
+                        - link "602" [ref=f122e458] [cursor=pointer]:
+                          - /url: /units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                        - generic [ref=f122e459]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e460]
+                    - cell "401" [ref=f122e461]
+                    - cell "‏21.000 OMR" [ref=f122e462]
+                    - cell [ref=f122e463]
+                    - cell "21 أغسطس 2026" [ref=f122e465]
+                    - cell [ref=f122e466]:
+                      - button "إجراءات فاتورة برج النور · 602" [ref=f122e468] [cursor=pointer]
+                  - row [ref=f122e469]:
+                    - cell "كهرباء" [ref=f122e470]
+                    - cell "401 حدائق القرم" [ref=f122e471]:
+                      - generic [ref=f122e472]:
+                        - link "401" [ref=f122e473] [cursor=pointer]:
+                          - /url: /units/7d81427b-da1c-5438-aef9-239f21e616b2
+                        - generic [ref=f122e474]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e475]
+                    - cell "192" [ref=f122e476]
+                    - cell "‏11.000 OMR" [ref=f122e477]
+                    - cell [ref=f122e478]
+                    - cell "21 أغسطس 2026" [ref=f122e480]
+                    - cell [ref=f122e481]:
+                      - button "إجراءات فاتورة حدائق القرم · 401" [ref=f122e483] [cursor=pointer]
+                  - row [ref=f122e484]:
+                    - cell "كهرباء" [ref=f122e485]
+                    - cell "201 مرتفعات الغبرة" [ref=f122e486]:
+                      - generic [ref=f122e487]:
+                        - link "201" [ref=f122e488] [cursor=pointer]:
+                          - /url: /units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                        - generic [ref=f122e489]: مرتفعات الغبرة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e490]
+                    - cell "356" [ref=f122e491]
+                    - cell "‏32.000 OMR" [ref=f122e492]
+                    - cell [ref=f122e493]
+                    - cell "21 أغسطس 2026" [ref=f122e495]
+                    - cell [ref=f122e496]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 201" [ref=f122e498] [cursor=pointer]
+                  - row [ref=f122e499]:
+                    - cell "كهرباء" [ref=f122e500]
+                    - cell "501 بيت الزهراء" [ref=f122e501]:
+                      - generic [ref=f122e502]:
+                        - link "501" [ref=f122e503] [cursor=pointer]:
+                          - /url: /units/daf195c7-d4f7-5fa2-94f2-232f34c1eb42
+                        - generic [ref=f122e504]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e505]
+                    - cell "685" [ref=f122e506]
+                    - cell "‏28.000 OMR" [ref=f122e507]
+                    - cell [ref=f122e508]
+                    - cell "21 أغسطس 2026" [ref=f122e510]
+                    - cell [ref=f122e511]:
+                      - button "إجراءات فاتورة بيت الزهراء · 501" [ref=f122e513] [cursor=pointer]
+                  - row [ref=f122e514]:
+                    - cell "ماء" [ref=f122e515]
+                    - cell "401 بيت الزهراء" [ref=f122e516]:
+                      - generic [ref=f122e517]:
+                        - link "401" [ref=f122e518] [cursor=pointer]:
+                          - /url: /units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                        - generic [ref=f122e519]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e520]
+                    - cell "8" [ref=f122e521]
+                    - cell "‏9.000 OMR" [ref=f122e522]
+                    - cell [ref=f122e523]
+                    - cell "21 أغسطس 2026" [ref=f122e525]
+                    - cell [ref=f122e526]:
+                      - button "إجراءات فاتورة بيت الزهراء · 401" [ref=f122e528] [cursor=pointer]
+                  - row [ref=f122e529]:
+                    - cell "كهرباء" [ref=f122e530]
+                    - cell "401 بلازا بوشر" [ref=f122e531]:
+                      - generic [ref=f122e532]:
+                        - link "401" [ref=f122e533] [cursor=pointer]:
+                          - /url: /units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                        - generic [ref=f122e534]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e535]
+                    - cell "610" [ref=f122e536]
+                    - cell "‏29.000 OMR" [ref=f122e537]
+                    - cell [ref=f122e538]
+                    - cell "21 أغسطس 2026" [ref=f122e540]
+                    - cell [ref=f122e541]:
+                      - button "إجراءات فاتورة بلازا بوشر · 401" [ref=f122e543] [cursor=pointer]
+                  - row [ref=f122e544]:
+                    - cell "كهرباء" [ref=f122e545]
+                    - cell "301 مساكن المعبيلة" [ref=f122e546]:
+                      - generic [ref=f122e547]:
+                        - link "301" [ref=f122e548] [cursor=pointer]:
+                          - /url: /units/9fbf46b1-201b-5d16-ba77-3188e95ce755
+                        - generic [ref=f122e549]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e550]
+                    - cell "852" [ref=f122e551]
+                    - cell "‏10.000 OMR" [ref=f122e552]
+                    - cell [ref=f122e553]
+                    - cell "21 أغسطس 2026" [ref=f122e555]
+                    - cell [ref=f122e556]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 301" [ref=f122e558] [cursor=pointer]
+                  - row [ref=f122e559]:
+                    - cell "كهرباء" [ref=f122e560]
+                    - cell "101 حدائق القرم" [ref=f122e561]:
+                      - generic [ref=f122e562]:
+                        - link "101" [ref=f122e563] [cursor=pointer]:
+                          - /url: /units/cf651545-0978-5733-a68f-7fcc65e4d870
+                        - generic [ref=f122e564]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e565]
+                    - cell "236" [ref=f122e566]
+                    - cell "‏23.000 OMR" [ref=f122e567]
+                    - cell [ref=f122e568]
+                    - cell "21 أغسطس 2026" [ref=f122e570]
+                    - cell [ref=f122e571]:
+                      - button "إجراءات فاتورة حدائق القرم · 101" [ref=f122e573] [cursor=pointer]
+                  - row [ref=f122e574]:
+                    - cell "ماء" [ref=f122e575]
+                    - cell "201 مساكن المعبيلة" [ref=f122e576]:
+                      - generic [ref=f122e577]:
+                        - link "201" [ref=f122e578] [cursor=pointer]:
+                          - /url: /units/ef367f5e-277b-5f58-ac19-bae35717b173
+                        - generic [ref=f122e579]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e580]
+                    - cell "36" [ref=f122e581]
+                    - cell "‏5.000 OMR" [ref=f122e582]
+                    - cell [ref=f122e583]
+                    - cell "21 أغسطس 2026" [ref=f122e585]
+                    - cell [ref=f122e586]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 201" [ref=f122e588] [cursor=pointer]
+                  - row [ref=f122e589]:
+                    - cell "كهرباء" [ref=f122e590]
+                    - cell "503 مساكن المعبيلة" [ref=f122e591]:
+                      - generic [ref=f122e592]:
+                        - link "503" [ref=f122e593] [cursor=pointer]:
+                          - /url: /units/c31905af-94c8-5c87-a982-a2265d709537
+                        - generic [ref=f122e594]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e595]
+                    - cell "746" [ref=f122e596]
+                    - cell "‏16.000 OMR" [ref=f122e597]
+                    - cell [ref=f122e598]
+                    - cell "21 أغسطس 2026" [ref=f122e600]
+                    - cell [ref=f122e601]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 503" [ref=f122e603] [cursor=pointer]
+                  - row [ref=f122e604]:
+                    - cell "كهرباء" [ref=f122e605]
+                    - cell "302 بيت الزهراء" [ref=f122e606]:
+                      - generic [ref=f122e607]:
+                        - link "302" [ref=f122e608] [cursor=pointer]:
+                          - /url: /units/f9b6926d-5338-51d1-a436-28bd2e190b74
+                        - generic [ref=f122e609]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e610]
+                    - cell "308" [ref=f122e611]
+                    - cell "‏39.000 OMR" [ref=f122e612]
+                    - cell [ref=f122e613]
+                    - cell "21 أغسطس 2026" [ref=f122e615]
+                    - cell [ref=f122e616]:
+                      - button "إجراءات فاتورة بيت الزهراء · 302" [ref=f122e618] [cursor=pointer]
+                  - row [ref=f122e619]:
+                    - cell "كهرباء" [ref=f122e620]
+                    - cell "504 بيت الزهراء" [ref=f122e621]:
+                      - generic [ref=f122e622]:
+                        - link "504" [ref=f122e623] [cursor=pointer]:
+                          - /url: /units/ed41b3df-3ccc-5fb4-a458-b2ad349333cd
+                        - generic [ref=f122e624]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e625]
+                    - cell "687" [ref=f122e626]
+                    - cell "‏36.000 OMR" [ref=f122e627]
+                    - cell [ref=f122e628]
+                    - cell "21 أغسطس 2026" [ref=f122e630]
+                    - cell [ref=f122e631]:
+                      - button "إجراءات فاتورة بيت الزهراء · 504" [ref=f122e633] [cursor=pointer]
+                  - row [ref=f122e634]:
+                    - cell "كهرباء" [ref=f122e635]
+                    - cell "203 برج النور" [ref=f122e636]:
+                      - generic [ref=f122e637]:
+                        - link "203" [ref=f122e638] [cursor=pointer]:
+                          - /url: /units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                        - generic [ref=f122e639]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e640]
+                    - cell "523" [ref=f122e641]
+                    - cell "‏38.000 OMR" [ref=f122e642]
+                    - cell [ref=f122e643]
+                    - cell "21 أغسطس 2026" [ref=f122e645]
+                    - cell [ref=f122e646]:
+                      - button "إجراءات فاتورة برج النور · 203" [ref=f122e648] [cursor=pointer]
+                  - row [ref=f122e649]:
+                    - cell "كهرباء" [ref=f122e650]
+                    - cell "G4 بلازا بوشر" [ref=f122e651]:
+                      - generic [ref=f122e652]:
+                        - link "G4" [ref=f122e653] [cursor=pointer]:
+                          - /url: /units/a8a6f59a-ad7c-5b13-a5a7-76695d09fdc6
+                        - generic [ref=f122e654]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e655]
+                    - cell "576" [ref=f122e656]
+                    - cell "‏30.000 OMR" [ref=f122e657]
+                    - cell [ref=f122e658]
+                    - cell "21 أغسطس 2026" [ref=f122e660]
+                    - cell [ref=f122e661]:
+                      - button "إجراءات فاتورة بلازا بوشر · G4" [ref=f122e663] [cursor=pointer]
+                  - row [ref=f122e664]:
+                    - cell "كهرباء" [ref=f122e665]
+                    - cell "302 بلازا بوشر" [ref=f122e666]:
+                      - generic [ref=f122e667]:
+                        - link "302" [ref=f122e668] [cursor=pointer]:
+                          - /url: /units/9f5f4a50-6e5f-5e27-8d14-f4f5d3a7c895
+                        - generic [ref=f122e669]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e670]
+                    - cell "701" [ref=f122e671]
+                    - cell "‏19.000 OMR" [ref=f122e672]
+                    - cell [ref=f122e673]
+                    - cell "21 أغسطس 2026" [ref=f122e675]
+                    - cell [ref=f122e676]:
+                      - button "إجراءات فاتورة بلازا بوشر · 302" [ref=f122e678] [cursor=pointer]
+                  - row [ref=f122e679]:
+                    - cell "ماء" [ref=f122e680]
+                    - cell "304 بلازا بوشر" [ref=f122e681]:
+                      - generic [ref=f122e682]:
+                        - link "304" [ref=f122e683] [cursor=pointer]:
+                          - /url: /units/3d3ea216-ab70-5e9b-aece-1ffb9cabe03b
+                        - generic [ref=f122e684]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e685]
+                    - cell "15" [ref=f122e686]
+                    - cell "‏6.000 OMR" [ref=f122e687]
+                    - cell [ref=f122e688]
+                    - cell "21 أغسطس 2026" [ref=f122e690]
+                    - cell [ref=f122e691]:
+                      - button "إجراءات فاتورة بلازا بوشر · 304" [ref=f122e693] [cursor=pointer]
+                  - row [ref=f122e694]:
+                    - cell "كهرباء" [ref=f122e695]
+                    - cell "301 بلازا بوشر" [ref=f122e696]:
+                      - generic [ref=f122e697]:
+                        - link "301" [ref=f122e698] [cursor=pointer]:
+                          - /url: /units/a6573926-b3c9-54b2-9010-92b5f980853e
+                        - generic [ref=f122e699]: بلازا بوشر
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e700]
+                    - cell "421" [ref=f122e701]
+                    - cell "‏23.000 OMR" [ref=f122e702]
+                    - cell [ref=f122e703]
+                    - cell "21 أغسطس 2026" [ref=f122e705]
+                    - cell [ref=f122e706]:
+                      - button "إجراءات فاتورة بلازا بوشر · 301" [ref=f122e708] [cursor=pointer]
+                  - row [ref=f122e709]:
+                    - cell "كهرباء" [ref=f122e710]
+                    - cell "402 مساكن المعبيلة" [ref=f122e711]:
+                      - generic [ref=f122e712]:
+                        - link "402" [ref=f122e713] [cursor=pointer]:
+                          - /url: /units/ec77d6ce-cf13-5eb1-bb73-42c117029c23
+                        - generic [ref=f122e714]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e715]
+                    - cell "499" [ref=f122e716]
+                    - cell "‏37.000 OMR" [ref=f122e717]
+                    - cell [ref=f122e718]
+                    - cell "21 أغسطس 2026" [ref=f122e720]
+                    - cell [ref=f122e721]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 402" [ref=f122e723] [cursor=pointer]
+                  - row [ref=f122e724]:
+                    - cell "كهرباء" [ref=f122e725]
+                    - cell "602 مساكن المعبيلة" [ref=f122e726]:
+                      - generic [ref=f122e727]:
+                        - link "602" [ref=f122e728] [cursor=pointer]:
+                          - /url: /units/7dd7de96-7bf8-52ca-8a9e-2d066160388c
+                        - generic [ref=f122e729]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e730]
+                    - cell "424" [ref=f122e731]
+                    - cell "‏42.000 OMR" [ref=f122e732]
+                    - cell [ref=f122e733]
+                    - cell "21 أغسطس 2026" [ref=f122e735]
+                    - cell [ref=f122e736]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 602" [ref=f122e738] [cursor=pointer]
+                  - row [ref=f122e739]:
+                    - cell "ماء" [ref=f122e740]
+                    - cell "601 برج النور" [ref=f122e741]:
+                      - generic [ref=f122e742]:
+                        - link "601" [ref=f122e743] [cursor=pointer]:
+                          - /url: /units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                        - generic [ref=f122e744]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e745]
+                    - cell "16" [ref=f122e746]
+                    - cell "‏9.000 OMR" [ref=f122e747]
+                    - cell [ref=f122e748]
+                    - cell "21 أغسطس 2026" [ref=f122e750]
+                    - cell [ref=f122e751]:
+                      - button "إجراءات فاتورة برج النور · 601" [ref=f122e753] [cursor=pointer]
+                  - row [ref=f122e754]:
+                    - cell "كهرباء" [ref=f122e755]
+                    - cell "201 بيت الزهراء" [ref=f122e756]:
+                      - generic [ref=f122e757]:
+                        - link "201" [ref=f122e758] [cursor=pointer]:
+                          - /url: /units/749e53e7-5fbc-5496-893e-23eeefc79916
+                        - generic [ref=f122e759]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e760]
+                    - cell "768" [ref=f122e761]
+                    - cell "‏15.000 OMR" [ref=f122e762]
+                    - cell [ref=f122e763]
+                    - cell "21 أغسطس 2026" [ref=f122e765]
+                    - cell [ref=f122e766]:
+                      - button "إجراءات فاتورة بيت الزهراء · 201" [ref=f122e768] [cursor=pointer]
+                  - row [ref=f122e769]:
+                    - cell "ماء" [ref=f122e770]
+                    - cell "203 مساكن المعبيلة" [ref=f122e771]:
+                      - generic [ref=f122e772]:
+                        - link "203" [ref=f122e773] [cursor=pointer]:
+                          - /url: /units/88fd50a8-66fd-5ec8-899a-af13b34b9da6
+                        - generic [ref=f122e774]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e775]
+                    - cell "31" [ref=f122e776]
+                    - cell "‏12.000 OMR" [ref=f122e777]
+                    - cell [ref=f122e778]
+                    - cell "21 أغسطس 2026" [ref=f122e780]
+                    - cell [ref=f122e781]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 203" [ref=f122e783] [cursor=pointer]
+                  - row [ref=f122e784]:
+                    - cell "ماء" [ref=f122e785]
+                    - cell "103 برج النور" [ref=f122e786]:
+                      - generic [ref=f122e787]:
+                        - link "103" [ref=f122e788] [cursor=pointer]:
+                          - /url: /units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                        - generic [ref=f122e789]: برج النور
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e790]
+                    - cell "35" [ref=f122e791]
+                    - cell "‏3.000 OMR" [ref=f122e792]
+                    - cell [ref=f122e793]
+                    - cell "21 أغسطس 2026" [ref=f122e795]
+                    - cell [ref=f122e796]:
+                      - button "إجراءات فاتورة برج النور · 103" [ref=f122e798] [cursor=pointer]
+                  - row [ref=f122e799]:
+                    - cell "كهرباء" [ref=f122e800]
+                    - cell "103 مساكن المعبيلة" [ref=f122e801]:
+                      - generic [ref=f122e802]:
+                        - link "103" [ref=f122e803] [cursor=pointer]:
+                          - /url: /units/9fc282fa-f8dc-5544-95c1-1f6ae4562655
+                        - generic [ref=f122e804]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e805]
+                    - cell "532" [ref=f122e806]
+                    - cell "‏26.000 OMR" [ref=f122e807]
+                    - cell [ref=f122e808]
+                    - cell "21 أغسطس 2026" [ref=f122e810]
+                    - cell [ref=f122e811]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 103" [ref=f122e813] [cursor=pointer]
+                  - row [ref=f122e814]:
+                    - cell "ماء" [ref=f122e815]
+                    - cell "204 حدائق القرم" [ref=f122e816]:
+                      - generic [ref=f122e817]:
+                        - link "204" [ref=f122e818] [cursor=pointer]:
+                          - /url: /units/8ed2f0fc-82ac-5654-b805-440c293b4633
+                        - generic [ref=f122e819]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e820]
+                    - cell "25" [ref=f122e821]
+                    - cell "‏12.000 OMR" [ref=f122e822]
+                    - cell [ref=f122e823]
+                    - cell "21 أغسطس 2026" [ref=f122e825]
+                    - cell [ref=f122e826]:
+                      - button "إجراءات فاتورة حدائق القرم · 204" [ref=f122e828] [cursor=pointer]
+                  - row [ref=f122e829]:
+                    - cell "كهرباء" [ref=f122e830]
+                    - cell "304 مساكن المعبيلة" [ref=f122e831]:
+                      - generic [ref=f122e832]:
+                        - link "304" [ref=f122e833] [cursor=pointer]:
+                          - /url: /units/0423a8c6-a3c7-558f-a912-8b950d02990f
+                        - generic [ref=f122e834]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e835]
+                    - cell "402" [ref=f122e836]
+                    - cell "‏21.000 OMR" [ref=f122e837]
+                    - cell [ref=f122e838]
+                    - cell "21 أغسطس 2026" [ref=f122e840]
+                    - cell [ref=f122e841]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 304" [ref=f122e843] [cursor=pointer]
+                  - row [ref=f122e844]:
+                    - cell "كهرباء" [ref=f122e845]
+                    - cell "303 مساكن المعبيلة" [ref=f122e846]:
+                      - generic [ref=f122e847]:
+                        - link "303" [ref=f122e848] [cursor=pointer]:
+                          - /url: /units/928fbb44-2fc1-548d-89ff-79ddd6723cf1
+                        - generic [ref=f122e849]: مساكن المعبيلة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e850]
+                    - cell "721" [ref=f122e851]
+                    - cell "‏9.000 OMR" [ref=f122e852]
+                    - cell [ref=f122e853]
+                    - cell "21 أغسطس 2026" [ref=f122e855]
+                    - cell [ref=f122e856]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 303" [ref=f122e858] [cursor=pointer]
+                  - row [ref=f122e859]:
+                    - cell "ماء" [ref=f122e860]
+                    - cell "602 بيت الزهراء" [ref=f122e861]:
+                      - generic [ref=f122e862]:
+                        - link "602" [ref=f122e863] [cursor=pointer]:
+                          - /url: /units/fa4f7583-c5d1-5f51-83e1-9dcf69a9d75b
+                        - generic [ref=f122e864]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e865]
+                    - cell "40" [ref=f122e866]
+                    - cell "‏14.000 OMR" [ref=f122e867]
+                    - cell [ref=f122e868]
+                    - cell "21 أغسطس 2026" [ref=f122e870]
+                    - cell [ref=f122e871]:
+                      - button "إجراءات فاتورة بيت الزهراء · 602" [ref=f122e873] [cursor=pointer]
+                  - row [ref=f122e874]:
+                    - cell "كهرباء" [ref=f122e875]
+                    - cell "304 حدائق القرم" [ref=f122e876]:
+                      - generic [ref=f122e877]:
+                        - link "304" [ref=f122e878] [cursor=pointer]:
+                          - /url: /units/acafb867-79ea-5f8d-b98a-5c875b0bfb6a
+                        - generic [ref=f122e879]: حدائق القرم
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e880]
+                    - cell "800" [ref=f122e881]
+                    - cell "‏35.000 OMR" [ref=f122e882]
+                    - cell [ref=f122e883]
+                    - cell "21 أغسطس 2026" [ref=f122e885]
+                    - cell [ref=f122e886]:
+                      - button "إجراءات فاتورة حدائق القرم · 304" [ref=f122e888] [cursor=pointer]
+                  - row [ref=f122e889]:
+                    - cell "كهرباء" [ref=f122e890]
+                    - cell "102 بيت الزهراء" [ref=f122e891]:
+                      - generic [ref=f122e892]:
+                        - link "102" [ref=f122e893] [cursor=pointer]:
+                          - /url: /units/87c3c86d-7e7f-5c40-8e86-df999cdb3fd9
+                        - generic [ref=f122e894]: بيت الزهراء
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e895]
+                    - cell "786" [ref=f122e896]
+                    - cell "‏20.000 OMR" [ref=f122e897]
+                    - cell [ref=f122e898]
+                    - cell "21 أغسطس 2026" [ref=f122e900]
+                    - cell [ref=f122e901]:
+                      - button "إجراءات فاتورة بيت الزهراء · 102" [ref=f122e903] [cursor=pointer]
+                  - row [ref=f122e904]:
+                    - cell "ماء" [ref=f122e905]
+                    - cell "703 مرتفعات الغبرة" [ref=f122e906]:
+                      - generic [ref=f122e907]:
+                        - link "703" [ref=f122e908] [cursor=pointer]:
+                          - /url: /units/7bec794c-c689-516e-a76b-b3b87769ed8f
+                        - generic [ref=f122e909]: مرتفعات الغبرة
+                    - cell "1 يوليو 2026 – 31 يوليو 2026" [ref=f122e910]
+                    - cell "28" [ref=f122e911]
+                    - cell "‏14.000 OMR" [ref=f122e912]
+                    - cell [ref=f122e913]
+                    - cell "21 أغسطس 2026" [ref=f122e915]
+                    - cell [ref=f122e916]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 703" [ref=f122e918] [cursor=pointer]
+                  - row [ref=f122e919]:
+                    - cell "كهرباء" [ref=f122e920]
+                    - cell "102 بيت الزهراء" [ref=f122e921]:
+                      - generic [ref=f122e922]:
+                        - link "102" [ref=f122e923] [cursor=pointer]:
+                          - /url: /units/87c3c86d-7e7f-5c40-8e86-df999cdb3fd9
+                        - generic [ref=f122e924]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e925]
+                    - cell "687" [ref=f122e926]
+                    - cell "‏44.000 OMR" [ref=f122e927]
+                    - cell [ref=f122e928]
+                    - cell "21 يوليو 2026" [ref=f122e930]
+                    - cell [ref=f122e931]:
+                      - button "إجراءات فاتورة بيت الزهراء · 102" [ref=f122e933] [cursor=pointer]
+                  - row [ref=f122e934]:
+                    - cell "كهرباء" [ref=f122e935]
+                    - cell "504 بيت الزهراء" [ref=f122e936]:
+                      - generic [ref=f122e937]:
+                        - link "504" [ref=f122e938] [cursor=pointer]:
+                          - /url: /units/ed41b3df-3ccc-5fb4-a458-b2ad349333cd
+                        - generic [ref=f122e939]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e940]
+                    - cell "682" [ref=f122e941]
+                    - cell "‏34.000 OMR" [ref=f122e942]
+                    - cell [ref=f122e943]
+                    - cell "21 يوليو 2026" [ref=f122e945]
+                    - cell [ref=f122e946]:
+                      - button "إجراءات فاتورة بيت الزهراء · 504" [ref=f122e948] [cursor=pointer]
+                  - row [ref=f122e949]:
+                    - cell "كهرباء" [ref=f122e950]
+                    - cell "401 حدائق القرم" [ref=f122e951]:
+                      - generic [ref=f122e952]:
+                        - link "401" [ref=f122e953] [cursor=pointer]:
+                          - /url: /units/7d81427b-da1c-5438-aef9-239f21e616b2
+                        - generic [ref=f122e954]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e955]
+                    - cell "449" [ref=f122e956]
+                    - cell "‏14.000 OMR" [ref=f122e957]
+                    - cell [ref=f122e958]
+                    - cell "21 يوليو 2026" [ref=f122e960]
+                    - cell [ref=f122e961]:
+                      - button "إجراءات فاتورة حدائق القرم · 401" [ref=f122e963] [cursor=pointer]
+                  - row [ref=f122e964]:
+                    - cell "كهرباء" [ref=f122e965]
+                    - cell "603 مساكن المعبيلة" [ref=f122e966]:
+                      - generic [ref=f122e967]:
+                        - link "603" [ref=f122e968] [cursor=pointer]:
+                          - /url: /units/782a7d66-8bb6-5e6c-a354-adbd2d44b87a
+                        - generic [ref=f122e969]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e970]
+                    - cell "536" [ref=f122e971]
+                    - cell "‏34.000 OMR" [ref=f122e972]
+                    - cell [ref=f122e973]
+                    - cell "21 يوليو 2026" [ref=f122e975]
+                    - cell [ref=f122e976]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 603" [ref=f122e978] [cursor=pointer]
+                  - row [ref=f122e979]:
+                    - cell "كهرباء" [ref=f122e980]
+                    - cell "601 برج النور" [ref=f122e981]:
+                      - generic [ref=f122e982]:
+                        - link "601" [ref=f122e983] [cursor=pointer]:
+                          - /url: /units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                        - generic [ref=f122e984]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e985]
+                    - cell "708" [ref=f122e986]
+                    - cell "‏42.000 OMR" [ref=f122e987]
+                    - cell [ref=f122e988]
+                    - cell "21 يوليو 2026" [ref=f122e990]
+                    - cell [ref=f122e991]:
+                      - button "إجراءات فاتورة برج النور · 601" [ref=f122e993] [cursor=pointer]
+                  - row [ref=f122e994]:
+                    - cell "كهرباء" [ref=f122e995]
+                    - cell "501 بيت الزهراء" [ref=f122e996]:
+                      - generic [ref=f122e997]:
+                        - link "501" [ref=f122e998] [cursor=pointer]:
+                          - /url: /units/daf195c7-d4f7-5fa2-94f2-232f34c1eb42
+                        - generic [ref=f122e999]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1000]
+                    - cell "320" [ref=f122e1001]
+                    - cell "‏19.000 OMR" [ref=f122e1002]
+                    - cell [ref=f122e1003]
+                    - cell "21 يوليو 2026" [ref=f122e1005]
+                    - cell [ref=f122e1006]:
+                      - button "إجراءات فاتورة بيت الزهراء · 501" [ref=f122e1008] [cursor=pointer]
+                  - row [ref=f122e1009]:
+                    - cell "كهرباء" [ref=f122e1010]
+                    - cell "101 مساكن المعبيلة" [ref=f122e1011]:
+                      - generic [ref=f122e1012]:
+                        - link "101" [ref=f122e1013] [cursor=pointer]:
+                          - /url: /units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                        - generic [ref=f122e1014]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1015]
+                    - cell "525" [ref=f122e1016]
+                    - cell "‏44.000 OMR" [ref=f122e1017]
+                    - cell [ref=f122e1018]
+                    - cell "21 يوليو 2026" [ref=f122e1020]
+                    - cell [ref=f122e1021]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 101" [ref=f122e1023] [cursor=pointer]
+                  - row [ref=f122e1024]:
+                    - cell "كهرباء" [ref=f122e1025]
+                    - cell "103 حدائق القرم" [ref=f122e1026]:
+                      - generic [ref=f122e1027]:
+                        - link "103" [ref=f122e1028] [cursor=pointer]:
+                          - /url: /units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                        - generic [ref=f122e1029]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1030]
+                    - cell "827" [ref=f122e1031]
+                    - cell "‏14.000 OMR" [ref=f122e1032]
+                    - cell [ref=f122e1033]
+                    - cell "21 يوليو 2026" [ref=f122e1035]
+                    - cell [ref=f122e1036]:
+                      - button "إجراءات فاتورة حدائق القرم · 103" [ref=f122e1038] [cursor=pointer]
+                  - row [ref=f122e1039]:
+                    - cell "كهرباء" [ref=f122e1040]
+                    - cell "202 مرتفعات الغبرة" [ref=f122e1041]:
+                      - generic [ref=f122e1042]:
+                        - link "202" [ref=f122e1043] [cursor=pointer]:
+                          - /url: /units/07211b93-9000-5abe-b24c-a23fc5337763
+                        - generic [ref=f122e1044]: مرتفعات الغبرة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1045]
+                    - cell "755" [ref=f122e1046]
+                    - cell "‏27.000 OMR" [ref=f122e1047]
+                    - cell [ref=f122e1048]
+                    - cell "21 يوليو 2026" [ref=f122e1050]
+                    - cell [ref=f122e1051]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 202" [ref=f122e1053] [cursor=pointer]
+                  - row [ref=f122e1054]:
+                    - cell "كهرباء" [ref=f122e1055]
+                    - cell "602 بيت الزهراء" [ref=f122e1056]:
+                      - generic [ref=f122e1057]:
+                        - link "602" [ref=f122e1058] [cursor=pointer]:
+                          - /url: /units/fa4f7583-c5d1-5f51-83e1-9dcf69a9d75b
+                        - generic [ref=f122e1059]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1060]
+                    - cell "315" [ref=f122e1061]
+                    - cell "‏43.000 OMR" [ref=f122e1062]
+                    - cell [ref=f122e1063]
+                    - cell "21 يوليو 2026" [ref=f122e1065]
+                    - cell [ref=f122e1066]:
+                      - button "إجراءات فاتورة بيت الزهراء · 602" [ref=f122e1068] [cursor=pointer]
+                  - row [ref=f122e1069]:
+                    - cell "كهرباء" [ref=f122e1070]
+                    - cell "G1 بلازا بوشر" [ref=f122e1071]:
+                      - generic [ref=f122e1072]:
+                        - link "G1" [ref=f122e1073] [cursor=pointer]:
+                          - /url: /units/4842c30b-f7e4-5ca5-bcee-04f2c4268fd5
+                        - generic [ref=f122e1074]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1075]
+                    - cell "413" [ref=f122e1076]
+                    - cell "‏18.000 OMR" [ref=f122e1077]
+                    - cell [ref=f122e1078]
+                    - cell "21 يوليو 2026" [ref=f122e1080]
+                    - cell [ref=f122e1081]:
+                      - button "إجراءات فاتورة بلازا بوشر · G1" [ref=f122e1083] [cursor=pointer]
+                  - row [ref=f122e1084]:
+                    - cell "كهرباء" [ref=f122e1085]
+                    - cell "203 مساكن المعبيلة" [ref=f122e1086]:
+                      - generic [ref=f122e1087]:
+                        - link "203" [ref=f122e1088] [cursor=pointer]:
+                          - /url: /units/88fd50a8-66fd-5ec8-899a-af13b34b9da6
+                        - generic [ref=f122e1089]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1090]
+                    - cell "186" [ref=f122e1091]
+                    - cell "‏25.000 OMR" [ref=f122e1092]
+                    - cell [ref=f122e1093]
+                    - cell "21 يوليو 2026" [ref=f122e1095]
+                    - cell [ref=f122e1096]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 203" [ref=f122e1098] [cursor=pointer]
+                  - row [ref=f122e1099]:
+                    - cell "كهرباء" [ref=f122e1100]
+                    - cell "204 برج النور" [ref=f122e1101]:
+                      - generic [ref=f122e1102]:
+                        - link "204" [ref=f122e1103] [cursor=pointer]:
+                          - /url: /units/303eff9d-b508-5fd5-a446-5df9572930d6
+                        - generic [ref=f122e1104]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1105]
+                    - cell "625" [ref=f122e1106]
+                    - cell "‏13.000 OMR" [ref=f122e1107]
+                    - cell [ref=f122e1108]
+                    - cell "21 يوليو 2026" [ref=f122e1110]
+                    - cell [ref=f122e1111]:
+                      - button "إجراءات فاتورة برج النور · 204" [ref=f122e1113] [cursor=pointer]
+                  - row [ref=f122e1114]:
+                    - cell "كهرباء" [ref=f122e1115]
+                    - cell "404 مرتفعات الغبرة" [ref=f122e1116]:
+                      - generic [ref=f122e1117]:
+                        - link "404" [ref=f122e1118] [cursor=pointer]:
+                          - /url: /units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                        - generic [ref=f122e1119]: مرتفعات الغبرة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1120]
+                    - cell "259" [ref=f122e1121]
+                    - cell "‏38.000 OMR" [ref=f122e1122]
+                    - cell [ref=f122e1123]
+                    - cell "21 يوليو 2026" [ref=f122e1125]
+                    - cell [ref=f122e1126]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 404" [ref=f122e1128] [cursor=pointer]
+                  - row [ref=f122e1129]:
+                    - cell "كهرباء" [ref=f122e1130]
+                    - cell "403 مساكن المعبيلة" [ref=f122e1131]:
+                      - generic [ref=f122e1132]:
+                        - link "403" [ref=f122e1133] [cursor=pointer]:
+                          - /url: /units/30fb971c-0ef3-5b21-a4c8-13a047c6347b
+                        - generic [ref=f122e1134]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1135]
+                    - cell "509" [ref=f122e1136]
+                    - cell "‏17.000 OMR" [ref=f122e1137]
+                    - cell [ref=f122e1138]
+                    - cell "21 يوليو 2026" [ref=f122e1140]
+                    - cell [ref=f122e1141]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 403" [ref=f122e1143] [cursor=pointer]
+                  - row [ref=f122e1144]:
+                    - cell "كهرباء" [ref=f122e1145]
+                    - cell "402 مساكن المعبيلة" [ref=f122e1146]:
+                      - generic [ref=f122e1147]:
+                        - link "402" [ref=f122e1148] [cursor=pointer]:
+                          - /url: /units/ec77d6ce-cf13-5eb1-bb73-42c117029c23
+                        - generic [ref=f122e1149]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1150]
+                    - cell "556" [ref=f122e1151]
+                    - cell "‏45.000 OMR" [ref=f122e1152]
+                    - cell [ref=f122e1153]
+                    - cell "21 يوليو 2026" [ref=f122e1155]
+                    - cell [ref=f122e1156]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 402" [ref=f122e1158] [cursor=pointer]
+                  - row [ref=f122e1159]:
+                    - cell "كهرباء" [ref=f122e1160]
+                    - cell "602 مساكن المعبيلة" [ref=f122e1161]:
+                      - generic [ref=f122e1162]:
+                        - link "602" [ref=f122e1163] [cursor=pointer]:
+                          - /url: /units/7dd7de96-7bf8-52ca-8a9e-2d066160388c
+                        - generic [ref=f122e1164]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1165]
+                    - cell "503" [ref=f122e1166]
+                    - cell "‏18.000 OMR" [ref=f122e1167]
+                    - cell [ref=f122e1168]
+                    - cell "21 يوليو 2026" [ref=f122e1170]
+                    - cell [ref=f122e1171]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 602" [ref=f122e1173] [cursor=pointer]
+                  - row [ref=f122e1174]:
+                    - cell "كهرباء" [ref=f122e1175]
+                    - cell "704 مرتفعات الغبرة" [ref=f122e1176]:
+                      - generic [ref=f122e1177]:
+                        - link "704" [ref=f122e1178] [cursor=pointer]:
+                          - /url: /units/196cdf01-4f96-595e-a5f2-b26f36a6fdcb
+                        - generic [ref=f122e1179]: مرتفعات الغبرة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1180]
+                    - cell "496" [ref=f122e1181]
+                    - cell "‏39.000 OMR" [ref=f122e1182]
+                    - cell [ref=f122e1183]
+                    - cell "21 يوليو 2026" [ref=f122e1185]
+                    - cell [ref=f122e1186]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 704" [ref=f122e1188] [cursor=pointer]
+                  - row [ref=f122e1189]:
+                    - cell "كهرباء" [ref=f122e1190]
+                    - cell "302 بلازا بوشر" [ref=f122e1191]:
+                      - generic [ref=f122e1192]:
+                        - link "302" [ref=f122e1193] [cursor=pointer]:
+                          - /url: /units/9f5f4a50-6e5f-5e27-8d14-f4f5d3a7c895
+                        - generic [ref=f122e1194]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1195]
+                    - cell "451" [ref=f122e1196]
+                    - cell "‏42.000 OMR" [ref=f122e1197]
+                    - cell [ref=f122e1198]
+                    - cell "21 يوليو 2026" [ref=f122e1200]
+                    - cell [ref=f122e1201]:
+                      - button "إجراءات فاتورة بلازا بوشر · 302" [ref=f122e1203] [cursor=pointer]
+                  - row [ref=f122e1204]:
+                    - cell "كهرباء" [ref=f122e1205]
+                    - cell "103 برج النور" [ref=f122e1206]:
+                      - generic [ref=f122e1207]:
+                        - link "103" [ref=f122e1208] [cursor=pointer]:
+                          - /url: /units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                        - generic [ref=f122e1209]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1210]
+                    - cell "274" [ref=f122e1211]
+                    - cell "‏30.000 OMR" [ref=f122e1212]
+                    - cell [ref=f122e1213]
+                    - cell "21 يوليو 2026" [ref=f122e1215]
+                    - cell [ref=f122e1216]:
+                      - button "إجراءات فاتورة برج النور · 103" [ref=f122e1218] [cursor=pointer]
+                  - row [ref=f122e1219]:
+                    - cell "كهرباء" [ref=f122e1220]
+                    - cell "201 مرتفعات الغبرة" [ref=f122e1221]:
+                      - generic [ref=f122e1222]:
+                        - link "201" [ref=f122e1223] [cursor=pointer]:
+                          - /url: /units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                        - generic [ref=f122e1224]: مرتفعات الغبرة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1225]
+                    - cell "329" [ref=f122e1226]
+                    - cell "‏10.000 OMR" [ref=f122e1227]
+                    - cell [ref=f122e1228]
+                    - cell "21 يوليو 2026" [ref=f122e1230]
+                    - cell [ref=f122e1231]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 201" [ref=f122e1233] [cursor=pointer]
+                  - row [ref=f122e1234]:
+                    - cell "كهرباء" [ref=f122e1235]
+                    - cell "402 برج النور" [ref=f122e1236]:
+                      - generic [ref=f122e1237]:
+                        - link "402" [ref=f122e1238] [cursor=pointer]:
+                          - /url: /units/7048c594-e576-528c-907c-1b0e87389e06
+                        - generic [ref=f122e1239]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1240]
+                    - cell "637" [ref=f122e1241]
+                    - cell "‏14.000 OMR" [ref=f122e1242]
+                    - cell [ref=f122e1243]
+                    - cell "21 يوليو 2026" [ref=f122e1245]
+                    - cell [ref=f122e1246]:
+                      - button "إجراءات فاتورة برج النور · 402" [ref=f122e1248] [cursor=pointer]
+                  - row [ref=f122e1249]:
+                    - cell "كهرباء" [ref=f122e1250]
+                    - cell "602 برج النور" [ref=f122e1251]:
+                      - generic [ref=f122e1252]:
+                        - link "602" [ref=f122e1253] [cursor=pointer]:
+                          - /url: /units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                        - generic [ref=f122e1254]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1255]
+                    - cell "673" [ref=f122e1256]
+                    - cell "‏28.000 OMR" [ref=f122e1257]
+                    - cell [ref=f122e1258]
+                    - cell "21 يوليو 2026" [ref=f122e1260]
+                    - cell [ref=f122e1261]:
+                      - button "إجراءات فاتورة برج النور · 602" [ref=f122e1263] [cursor=pointer]
+                  - row [ref=f122e1264]:
+                    - cell "كهرباء" [ref=f122e1265]
+                    - cell "301 مساكن المعبيلة" [ref=f122e1266]:
+                      - generic [ref=f122e1267]:
+                        - link "301" [ref=f122e1268] [cursor=pointer]:
+                          - /url: /units/9fbf46b1-201b-5d16-ba77-3188e95ce755
+                        - generic [ref=f122e1269]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1270]
+                    - cell "690" [ref=f122e1271]
+                    - cell "‏38.000 OMR" [ref=f122e1272]
+                    - cell [ref=f122e1273]
+                    - cell "21 يوليو 2026" [ref=f122e1275]
+                    - cell [ref=f122e1276]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 301" [ref=f122e1278] [cursor=pointer]
+                  - row [ref=f122e1279]:
+                    - cell "كهرباء" [ref=f122e1280]
+                    - cell "G4 بلازا بوشر" [ref=f122e1281]:
+                      - generic [ref=f122e1282]:
+                        - link "G4" [ref=f122e1283] [cursor=pointer]:
+                          - /url: /units/a8a6f59a-ad7c-5b13-a5a7-76695d09fdc6
+                        - generic [ref=f122e1284]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1285]
+                    - cell "799" [ref=f122e1286]
+                    - cell "‏38.000 OMR" [ref=f122e1287]
+                    - cell [ref=f122e1288]
+                    - cell "21 يوليو 2026" [ref=f122e1290]
+                    - cell [ref=f122e1291]:
+                      - button "إجراءات فاتورة بلازا بوشر · G4" [ref=f122e1293] [cursor=pointer]
+                  - row [ref=f122e1294]:
+                    - cell "كهرباء" [ref=f122e1295]
+                    - cell "304 بلازا بوشر" [ref=f122e1296]:
+                      - generic [ref=f122e1297]:
+                        - link "304" [ref=f122e1298] [cursor=pointer]:
+                          - /url: /units/3d3ea216-ab70-5e9b-aece-1ffb9cabe03b
+                        - generic [ref=f122e1299]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1300]
+                    - cell "334" [ref=f122e1301]
+                    - cell "‏15.000 OMR" [ref=f122e1302]
+                    - cell [ref=f122e1303]
+                    - cell "21 يوليو 2026" [ref=f122e1305]
+                    - cell [ref=f122e1306]:
+                      - button "إجراءات فاتورة بلازا بوشر · 304" [ref=f122e1308] [cursor=pointer]
+                  - row [ref=f122e1309]:
+                    - cell "كهرباء" [ref=f122e1310]
+                    - cell "201 بيت الزهراء" [ref=f122e1311]:
+                      - generic [ref=f122e1312]:
+                        - link "201" [ref=f122e1313] [cursor=pointer]:
+                          - /url: /units/749e53e7-5fbc-5496-893e-23eeefc79916
+                        - generic [ref=f122e1314]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1315]
+                    - cell "624" [ref=f122e1316]
+                    - cell "‏39.000 OMR" [ref=f122e1317]
+                    - cell [ref=f122e1318]
+                    - cell "21 يوليو 2026" [ref=f122e1320]
+                    - cell [ref=f122e1321]:
+                      - button "إجراءات فاتورة بيت الزهراء · 201" [ref=f122e1323] [cursor=pointer]
+                  - row [ref=f122e1324]:
+                    - cell "كهرباء" [ref=f122e1325]
+                    - cell "102 مساكن المعبيلة" [ref=f122e1326]:
+                      - generic [ref=f122e1327]:
+                        - link "102" [ref=f122e1328] [cursor=pointer]:
+                          - /url: /units/e1af68f3-a3b5-508a-b7bb-560402b01128
+                        - generic [ref=f122e1329]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1330]
+                    - cell "189" [ref=f122e1331]
+                    - cell "‏45.000 OMR" [ref=f122e1332]
+                    - cell [ref=f122e1333]
+                    - cell "21 يوليو 2026" [ref=f122e1335]
+                    - cell [ref=f122e1336]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 102" [ref=f122e1338] [cursor=pointer]
+                  - row [ref=f122e1339]:
+                    - cell "كهرباء" [ref=f122e1340]
+                    - cell "103 مساكن المعبيلة" [ref=f122e1341]:
+                      - generic [ref=f122e1342]:
+                        - link "103" [ref=f122e1343] [cursor=pointer]:
+                          - /url: /units/9fc282fa-f8dc-5544-95c1-1f6ae4562655
+                        - generic [ref=f122e1344]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1345]
+                    - cell "402" [ref=f122e1346]
+                    - cell "‏44.000 OMR" [ref=f122e1347]
+                    - cell [ref=f122e1348]
+                    - cell "21 يوليو 2026" [ref=f122e1350]
+                    - cell [ref=f122e1351]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 103" [ref=f122e1353] [cursor=pointer]
+                  - row [ref=f122e1354]:
+                    - cell "كهرباء" [ref=f122e1355]
+                    - cell "703 مرتفعات الغبرة" [ref=f122e1356]:
+                      - generic [ref=f122e1357]:
+                        - link "703" [ref=f122e1358] [cursor=pointer]:
+                          - /url: /units/7bec794c-c689-516e-a76b-b3b87769ed8f
+                        - generic [ref=f122e1359]: مرتفعات الغبرة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1360]
+                    - cell "864" [ref=f122e1361]
+                    - cell "‏27.000 OMR" [ref=f122e1362]
+                    - cell [ref=f122e1363]
+                    - cell "21 يوليو 2026" [ref=f122e1365]
+                    - cell [ref=f122e1366]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 703" [ref=f122e1368] [cursor=pointer]
+                  - row [ref=f122e1369]:
+                    - cell "كهرباء" [ref=f122e1370]
+                    - cell "201 مساكن المعبيلة" [ref=f122e1371]:
+                      - generic [ref=f122e1372]:
+                        - link "201" [ref=f122e1373] [cursor=pointer]:
+                          - /url: /units/ef367f5e-277b-5f58-ac19-bae35717b173
+                        - generic [ref=f122e1374]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1375]
+                    - cell "610" [ref=f122e1376]
+                    - cell "‏45.000 OMR" [ref=f122e1377]
+                    - cell [ref=f122e1378]
+                    - cell "21 يوليو 2026" [ref=f122e1380]
+                    - cell [ref=f122e1381]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 201" [ref=f122e1383] [cursor=pointer]
+                  - row [ref=f122e1384]:
+                    - cell "كهرباء" [ref=f122e1385]
+                    - cell "401 بيت الزهراء" [ref=f122e1386]:
+                      - generic [ref=f122e1387]:
+                        - link "401" [ref=f122e1388] [cursor=pointer]:
+                          - /url: /units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                        - generic [ref=f122e1389]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1390]
+                    - cell "406" [ref=f122e1391]
+                    - cell "‏24.000 OMR" [ref=f122e1392]
+                    - cell [ref=f122e1393]
+                    - cell "21 يوليو 2026" [ref=f122e1395]
+                    - cell [ref=f122e1396]:
+                      - button "إجراءات فاتورة بيت الزهراء · 401" [ref=f122e1398] [cursor=pointer]
+                  - row [ref=f122e1399]:
+                    - cell "كهرباء" [ref=f122e1400]
+                    - cell "302 بيت الزهراء" [ref=f122e1401]:
+                      - generic [ref=f122e1402]:
+                        - link "302" [ref=f122e1403] [cursor=pointer]:
+                          - /url: /units/f9b6926d-5338-51d1-a436-28bd2e190b74
+                        - generic [ref=f122e1404]: بيت الزهراء
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1405]
+                    - cell "223" [ref=f122e1406]
+                    - cell "‏15.000 OMR" [ref=f122e1407]
+                    - cell [ref=f122e1408]
+                    - cell "21 يوليو 2026" [ref=f122e1410]
+                    - cell [ref=f122e1411]:
+                      - button "إجراءات فاتورة بيت الزهراء · 302" [ref=f122e1413] [cursor=pointer]
+                  - row [ref=f122e1414]:
+                    - cell "كهرباء" [ref=f122e1415]
+                    - cell "304 مساكن المعبيلة" [ref=f122e1416]:
+                      - generic [ref=f122e1417]:
+                        - link "304" [ref=f122e1418] [cursor=pointer]:
+                          - /url: /units/0423a8c6-a3c7-558f-a912-8b950d02990f
+                        - generic [ref=f122e1419]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1420]
+                    - cell "728" [ref=f122e1421]
+                    - cell "‏35.000 OMR" [ref=f122e1422]
+                    - cell [ref=f122e1423]
+                    - cell "21 يوليو 2026" [ref=f122e1425]
+                    - cell [ref=f122e1426]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 304" [ref=f122e1428] [cursor=pointer]
+                  - row [ref=f122e1429]:
+                    - cell "كهرباء" [ref=f122e1430]
+                    - cell "303 مساكن المعبيلة" [ref=f122e1431]:
+                      - generic [ref=f122e1432]:
+                        - link "303" [ref=f122e1433] [cursor=pointer]:
+                          - /url: /units/928fbb44-2fc1-548d-89ff-79ddd6723cf1
+                        - generic [ref=f122e1434]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1435]
+                    - cell "199" [ref=f122e1436]
+                    - cell "‏14.000 OMR" [ref=f122e1437]
+                    - cell [ref=f122e1438]
+                    - cell "21 يوليو 2026" [ref=f122e1440]
+                    - cell [ref=f122e1441]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 303" [ref=f122e1443] [cursor=pointer]
+                  - row [ref=f122e1444]:
+                    - cell "كهرباء" [ref=f122e1445]
+                    - cell "203 برج النور" [ref=f122e1446]:
+                      - generic [ref=f122e1447]:
+                        - link "203" [ref=f122e1448] [cursor=pointer]:
+                          - /url: /units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                        - generic [ref=f122e1449]: برج النور
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1450]
+                    - cell "669" [ref=f122e1451]
+                    - cell "‏13.000 OMR" [ref=f122e1452]
+                    - cell [ref=f122e1453]
+                    - cell "21 يوليو 2026" [ref=f122e1455]
+                    - cell [ref=f122e1456]:
+                      - button "إجراءات فاتورة برج النور · 203" [ref=f122e1458] [cursor=pointer]
+                  - row [ref=f122e1459]:
+                    - cell "كهرباء" [ref=f122e1460]
+                    - cell "304 حدائق القرم" [ref=f122e1461]:
+                      - generic [ref=f122e1462]:
+                        - link "304" [ref=f122e1463] [cursor=pointer]:
+                          - /url: /units/acafb867-79ea-5f8d-b98a-5c875b0bfb6a
+                        - generic [ref=f122e1464]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1465]
+                    - cell "850" [ref=f122e1466]
+                    - cell "‏34.000 OMR" [ref=f122e1467]
+                    - cell [ref=f122e1468]
+                    - cell "21 يوليو 2026" [ref=f122e1470]
+                    - cell [ref=f122e1471]:
+                      - button "إجراءات فاتورة حدائق القرم · 304" [ref=f122e1473] [cursor=pointer]
+                  - row [ref=f122e1474]:
+                    - cell "كهرباء" [ref=f122e1475]
+                    - cell "504 مساكن المعبيلة" [ref=f122e1476]:
+                      - generic [ref=f122e1477]:
+                        - link "504" [ref=f122e1478] [cursor=pointer]:
+                          - /url: /units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                        - generic [ref=f122e1479]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1480]
+                    - cell "773" [ref=f122e1481]
+                    - cell "‏37.000 OMR" [ref=f122e1482]
+                    - cell [ref=f122e1483]
+                    - cell "21 يوليو 2026" [ref=f122e1485]
+                    - cell [ref=f122e1486]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 504" [ref=f122e1488] [cursor=pointer]
+                  - row [ref=f122e1489]:
+                    - cell "كهرباء" [ref=f122e1490]
+                    - cell "204 حدائق القرم" [ref=f122e1491]:
+                      - generic [ref=f122e1492]:
+                        - link "204" [ref=f122e1493] [cursor=pointer]:
+                          - /url: /units/8ed2f0fc-82ac-5654-b805-440c293b4633
+                        - generic [ref=f122e1494]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1495]
+                    - cell "474" [ref=f122e1496]
+                    - cell "‏11.000 OMR" [ref=f122e1497]
+                    - cell [ref=f122e1498]
+                    - cell "21 يوليو 2026" [ref=f122e1500]
+                    - cell [ref=f122e1501]:
+                      - button "إجراءات فاتورة حدائق القرم · 204" [ref=f122e1503] [cursor=pointer]
+                  - row [ref=f122e1504]:
+                    - cell "كهرباء" [ref=f122e1505]
+                    - cell "301 بلازا بوشر" [ref=f122e1506]:
+                      - generic [ref=f122e1507]:
+                        - link "301" [ref=f122e1508] [cursor=pointer]:
+                          - /url: /units/a6573926-b3c9-54b2-9010-92b5f980853e
+                        - generic [ref=f122e1509]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1510]
+                    - cell "699" [ref=f122e1511]
+                    - cell "‏30.000 OMR" [ref=f122e1512]
+                    - cell [ref=f122e1513]
+                    - cell "21 يوليو 2026" [ref=f122e1515]
+                    - cell [ref=f122e1516]:
+                      - button "إجراءات فاتورة بلازا بوشر · 301" [ref=f122e1518] [cursor=pointer]
+                  - row [ref=f122e1519]:
+                    - cell "كهرباء" [ref=f122e1520]
+                    - cell "302 حدائق القرم" [ref=f122e1521]:
+                      - generic [ref=f122e1522]:
+                        - link "302" [ref=f122e1523] [cursor=pointer]:
+                          - /url: /units/201e1061-ae9c-545b-b2ca-03ef0c070d76
+                        - generic [ref=f122e1524]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1525]
+                    - cell "602" [ref=f122e1526]
+                    - cell "‏34.000 OMR" [ref=f122e1527]
+                    - cell [ref=f122e1528]
+                    - cell "21 يوليو 2026" [ref=f122e1530]
+                    - cell [ref=f122e1531]:
+                      - button "إجراءات فاتورة حدائق القرم · 302" [ref=f122e1533] [cursor=pointer]
+                  - row [ref=f122e1534]:
+                    - cell "كهرباء" [ref=f122e1535]
+                    - cell "201 حدائق القرم" [ref=f122e1536]:
+                      - generic [ref=f122e1537]:
+                        - link "201" [ref=f122e1538] [cursor=pointer]:
+                          - /url: /units/c6334e2e-589c-5638-bcda-57dbeac42c52
+                        - generic [ref=f122e1539]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1540]
+                    - cell "524" [ref=f122e1541]
+                    - cell "‏45.000 OMR" [ref=f122e1542]
+                    - cell [ref=f122e1543]
+                    - cell "21 يوليو 2026" [ref=f122e1545]
+                    - cell [ref=f122e1546]:
+                      - button "إجراءات فاتورة حدائق القرم · 201" [ref=f122e1548] [cursor=pointer]
+                  - row [ref=f122e1549]:
+                    - cell "كهرباء" [ref=f122e1550]
+                    - cell "401 بلازا بوشر" [ref=f122e1551]:
+                      - generic [ref=f122e1552]:
+                        - link "401" [ref=f122e1553] [cursor=pointer]:
+                          - /url: /units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                        - generic [ref=f122e1554]: بلازا بوشر
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1555]
+                    - cell "269" [ref=f122e1556]
+                    - cell "‏9.000 OMR" [ref=f122e1557]
+                    - cell [ref=f122e1558]
+                    - cell "21 يوليو 2026" [ref=f122e1560]
+                    - cell [ref=f122e1561]:
+                      - button "إجراءات فاتورة بلازا بوشر · 401" [ref=f122e1563] [cursor=pointer]
+                  - row [ref=f122e1564]:
+                    - cell "كهرباء" [ref=f122e1565]
+                    - cell "101 حدائق القرم" [ref=f122e1566]:
+                      - generic [ref=f122e1567]:
+                        - link "101" [ref=f122e1568] [cursor=pointer]:
+                          - /url: /units/cf651545-0978-5733-a68f-7fcc65e4d870
+                        - generic [ref=f122e1569]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1570]
+                    - cell "775" [ref=f122e1571]
+                    - cell "‏28.000 OMR" [ref=f122e1572]
+                    - cell [ref=f122e1573]
+                    - cell "21 يوليو 2026" [ref=f122e1575]
+                    - cell [ref=f122e1576]:
+                      - button "إجراءات فاتورة حدائق القرم · 101" [ref=f122e1578] [cursor=pointer]
+                  - row [ref=f122e1579]:
+                    - cell "كهرباء" [ref=f122e1580]
+                    - cell "503 مساكن المعبيلة" [ref=f122e1581]:
+                      - generic [ref=f122e1582]:
+                        - link "503" [ref=f122e1583] [cursor=pointer]:
+                          - /url: /units/c31905af-94c8-5c87-a982-a2265d709537
+                        - generic [ref=f122e1584]: مساكن المعبيلة
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1585]
+                    - cell "618" [ref=f122e1586]
+                    - cell "‏25.000 OMR" [ref=f122e1587]
+                    - cell [ref=f122e1588]
+                    - cell "21 يوليو 2026" [ref=f122e1590]
+                    - cell [ref=f122e1591]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 503" [ref=f122e1593] [cursor=pointer]
+                  - row [ref=f122e1594]:
+                    - cell "كهرباء" [ref=f122e1595]
+                    - cell "102 حدائق القرم" [ref=f122e1596]:
+                      - generic [ref=f122e1597]:
+                        - link "102" [ref=f122e1598] [cursor=pointer]:
+                          - /url: /units/708d3a2c-5775-55f4-9140-c3fc1a5d4a38
+                        - generic [ref=f122e1599]: حدائق القرم
+                    - cell "1 يونيو 2026 – 30 يونيو 2026" [ref=f122e1600]
+                    - cell "387" [ref=f122e1601]
+                    - cell "‏31.000 OMR" [ref=f122e1602]
+                    - cell [ref=f122e1603]
+                    - cell "21 يوليو 2026" [ref=f122e1605]
+                    - cell [ref=f122e1606]:
+                      - button "إجراءات فاتورة حدائق القرم · 102" [ref=f122e1608] [cursor=pointer]
+                  - row [ref=f122e1609]:
+                    - cell "كهرباء" [ref=f122e1610]
+                    - cell "103 حدائق القرم" [ref=f122e1611]:
+                      - generic [ref=f122e1612]:
+                        - link "103" [ref=f122e1613] [cursor=pointer]:
+                          - /url: /units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                        - generic [ref=f122e1614]: حدائق القرم
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1615]
+                    - cell "882" [ref=f122e1616]
+                    - cell "‏16.000 OMR" [ref=f122e1617]
+                    - cell [ref=f122e1618]
+                    - cell "21 يونيو 2026" [ref=f122e1620]
+                    - cell [ref=f122e1621]:
+                      - button "إجراءات فاتورة حدائق القرم · 103" [ref=f122e1623] [cursor=pointer]
+                  - row [ref=f122e1624]:
+                    - cell "كهرباء" [ref=f122e1625]
+                    - cell "101 مساكن المعبيلة" [ref=f122e1626]:
+                      - generic [ref=f122e1627]:
+                        - link "101" [ref=f122e1628] [cursor=pointer]:
+                          - /url: /units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                        - generic [ref=f122e1629]: مساكن المعبيلة
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1630]
+                    - cell "778" [ref=f122e1631]
+                    - cell "‏17.000 OMR" [ref=f122e1632]
+                    - cell [ref=f122e1633]
+                    - cell "21 يونيو 2026" [ref=f122e1635]
+                    - cell [ref=f122e1636]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 101" [ref=f122e1638] [cursor=pointer]
+                  - row [ref=f122e1639]:
+                    - cell "كهرباء" [ref=f122e1640]
+                    - cell "201 مساكن المعبيلة" [ref=f122e1641]:
+                      - generic [ref=f122e1642]:
+                        - link "201" [ref=f122e1643] [cursor=pointer]:
+                          - /url: /units/ef367f5e-277b-5f58-ac19-bae35717b173
+                        - generic [ref=f122e1644]: مساكن المعبيلة
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1645]
+                    - cell "736" [ref=f122e1646]
+                    - cell "‏27.000 OMR" [ref=f122e1647]
+                    - cell [ref=f122e1648]
+                    - cell "21 يونيو 2026" [ref=f122e1650]
+                    - cell [ref=f122e1651]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 201" [ref=f122e1653] [cursor=pointer]
+                  - row [ref=f122e1654]:
+                    - cell "كهرباء" [ref=f122e1655]
+                    - cell "101 حدائق القرم" [ref=f122e1656]:
+                      - generic [ref=f122e1657]:
+                        - link "101" [ref=f122e1658] [cursor=pointer]:
+                          - /url: /units/cf651545-0978-5733-a68f-7fcc65e4d870
+                        - generic [ref=f122e1659]: حدائق القرم
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1660]
+                    - cell "688" [ref=f122e1661]
+                    - cell "‏27.000 OMR" [ref=f122e1662]
+                    - cell [ref=f122e1663]
+                    - cell "21 يونيو 2026" [ref=f122e1665]
+                    - cell [ref=f122e1666]:
+                      - button "إجراءات فاتورة حدائق القرم · 101" [ref=f122e1668] [cursor=pointer]
+                  - row [ref=f122e1669]:
+                    - cell "كهرباء" [ref=f122e1670]
+                    - cell "202 مرتفعات الغبرة" [ref=f122e1671]:
+                      - generic [ref=f122e1672]:
+                        - link "202" [ref=f122e1673] [cursor=pointer]:
+                          - /url: /units/07211b93-9000-5abe-b24c-a23fc5337763
+                        - generic [ref=f122e1674]: مرتفعات الغبرة
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1675]
+                    - cell "581" [ref=f122e1676]
+                    - cell "‏33.000 OMR" [ref=f122e1677]
+                    - cell [ref=f122e1678]
+                    - cell "21 يونيو 2026" [ref=f122e1680]
+                    - cell [ref=f122e1681]:
+                      - button "إجراءات فاتورة مرتفعات الغبرة · 202" [ref=f122e1683] [cursor=pointer]
+                  - row [ref=f122e1684]:
+                    - cell "كهرباء" [ref=f122e1685]
+                    - cell "401 بيت الزهراء" [ref=f122e1686]:
+                      - generic [ref=f122e1687]:
+                        - link "401" [ref=f122e1688] [cursor=pointer]:
+                          - /url: /units/d4e20213-1c40-5f36-9cfd-14fa63161a92
+                        - generic [ref=f122e1689]: بيت الزهراء
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1690]
+                    - cell "548" [ref=f122e1691]
+                    - cell "‏38.000 OMR" [ref=f122e1692]
+                    - cell [ref=f122e1693]
+                    - cell "21 يونيو 2026" [ref=f122e1695]
+                    - cell [ref=f122e1696]:
+                      - button "إجراءات فاتورة بيت الزهراء · 401" [ref=f122e1698] [cursor=pointer]
+                  - row [ref=f122e1699]:
+                    - cell "كهرباء" [ref=f122e1700]
+                    - cell "401 بلازا بوشر" [ref=f122e1701]:
+                      - generic [ref=f122e1702]:
+                        - link "401" [ref=f122e1703] [cursor=pointer]:
+                          - /url: /units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                        - generic [ref=f122e1704]: بلازا بوشر
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1705]
+                    - cell "803" [ref=f122e1706]
+                    - cell "‏29.000 OMR" [ref=f122e1707]
+                    - cell [ref=f122e1708]
+                    - cell "21 يونيو 2026" [ref=f122e1710]
+                    - cell [ref=f122e1711]:
+                      - button "إجراءات فاتورة بلازا بوشر · 401" [ref=f122e1713] [cursor=pointer]
+                  - row [ref=f122e1714]:
+                    - cell "كهرباء" [ref=f122e1715]
+                    - cell "504 مساكن المعبيلة" [ref=f122e1716]:
+                      - generic [ref=f122e1717]:
+                        - link "504" [ref=f122e1718] [cursor=pointer]:
+                          - /url: /units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                        - generic [ref=f122e1719]: مساكن المعبيلة
+                    - cell "1 مايو 2026 – 31 مايو 2026" [ref=f122e1720]
+                    - cell "381" [ref=f122e1721]
+                    - cell "‏22.000 OMR" [ref=f122e1722]
+                    - cell [ref=f122e1723]
+                    - cell "21 يونيو 2026" [ref=f122e1725]
+                    - cell [ref=f122e1726]:
+                      - button "إجراءات فاتورة مساكن المعبيلة · 504" [ref=f122e1728] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f122e1730]:
+              - paragraph [ref=f122e1731]: عرض 100 من 138
+              - generic [ref=f122e1732]:
+                - group "صفوف في الصفحة" [ref=f122e1733]:
+                  - generic [ref=f122e1735]:
+                    - link "25" [ref=f122e1736] [cursor=pointer]:
+                      - /url: /utilities?size=25
+                    - link "50" [ref=f122e1737] [cursor=pointer]:
+                      - /url: /utilities?size=50
+                    - link "100" [ref=f122e1738] [cursor=pointer]:
+                      - /url: /utilities
+                - generic [ref=f122e1739]:
+                  - button "السابق" [disabled] [ref=f122e1740]
+                  - link "التالي" [ref=f122e1743] [cursor=pointer]:
+                    - /url: /utilities?after=eyJwIjoiMjAyNi0wNS0zMSIsImlkIjoiZGIzNzVlOTgtNDdkYS01OTY2LTlmOTctY2M1NmQ3Yzc4NzVlIn0
+        - contentinfo [ref=f122e1746]:
+          - link "مدعوم من لوسنت" [ref=f122e1747] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f122e1753] [cursor=pointer]
+  - alert [ref=f122e1757]

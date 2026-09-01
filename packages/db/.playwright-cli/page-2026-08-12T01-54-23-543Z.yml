@@ -1,0 +1,219 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e248]:
+    - link "تخطي إلى المحتوى" [ref=f27e249] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f27e251]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f27e253] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f27e254]:
+          - generic [ref=f27e255]: ش
+          - generic [ref=f27e256]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f27e257]:
+        - generic [ref=f27e258]:
+          - heading "الأنظمة" [level=2] [ref=f27e259]
+          - list [ref=f27e260]:
+            - listitem [ref=f27e261]:
+              - link "العقارات" [ref=f27e262] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f27e263]:
+              - link "أنظمة أخرى" [ref=f27e264] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f27e268]:
+          - heading "العقارات" [level=2] [ref=f27e269]
+          - list [ref=f27e270]:
+            - listitem [ref=f27e271]:
+              - link "نظرة عامة" [ref=f27e272] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f27e273]:
+              - link "المباني" [ref=f27e274] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f27e275]:
+              - link "الوحدات" [ref=f27e276] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f27e277]:
+              - link "المرافق" [ref=f27e278] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f27e279]:
+              - link "الملاك" [ref=f27e280] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f27e281]:
+              - link "المستأجرون" [ref=f27e282] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f27e283]:
+              - link "العقود" [ref=f27e284] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f27e285]:
+              - link "الشيكات" [ref=f27e286] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f27e287]:
+              - link "المدفوعات" [ref=f27e288] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f27e289]:
+              - link "الصيانة" [ref=f27e290] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f27e291]:
+              - link "المصروفات" [ref=f27e292] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f27e293]:
+              - link "التقارير" [ref=f27e294] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f27e295]:
+              - link "الاستيراد والتصدير" [ref=f27e296] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f27e297]:
+              - link "الإعدادات" [ref=f27e298] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f27e299]:
+        - generic [ref=f27e300]:
+          - paragraph [ref=f27e301]: سلطان الفارسي
+          - paragraph [ref=f27e302]: مدير
+        - generic [ref=f27e303]:
+          - group "المظهر" [ref=f27e305]:
+            - button "فاتح" [ref=f27e306] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f27e307] [cursor=pointer]
+            - button "تلقائي" [ref=f27e308] [cursor=pointer]
+          - group "اللغة" [ref=f27e310]:
+            - button "English" [ref=f27e311] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f27e312] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f27e314] [cursor=pointer]
+    - generic [ref=f27e315]:
+      - banner [ref=f27e316]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=f27e317] [cursor=pointer]:
+          - generic [ref=f27e321]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=f27e322]:
+            - text: Ctrl
+            - generic [ref=f27e323]: K
+        - generic [ref=f27e324]:
+          - button "اللغة" [ref=f27e325] [cursor=pointer]:
+            - generic [ref=f27e326]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f27e327] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f27e329] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f27e333]:
+        - generic [ref=f27e334]:
+          - generic [ref=f27e335]:
+            - generic [ref=f27e336]:
+              - heading "الملاك" [level=1] [ref=f27e337]
+              - paragraph [ref=f27e338]: ملاك العقارات الذين يدير مكتبك مبانيهم.
+            - generic [ref=f27e340]:
+              - button "تصدير إلى إكسل" [ref=f27e341] [cursor=pointer]
+              - link "إضافة مالك" [ref=f27e342] [cursor=pointer]:
+                - /url: /property/owners/new
+          - generic [ref=f27e343]:
+            - combobox "الترتيب" [ref=f27e344] [cursor=pointer]:
+              - option "الاسم" [selected]
+              - option "المباني المملوكة"
+              - option "رسوم الإدارة"
+            - button "تصاعدي" [ref=f27e345] [cursor=pointer]
+            - group "طريقة العرض" [ref=f27e346]:
+              - button "جدول" [pressed] [ref=f27e347] [cursor=pointer]
+              - button "بطاقات" [ref=f27e349] [cursor=pointer]
+          - region "الملاك" [ref=f27e353]:
+            - table [ref=f27e354]:
+              - rowgroup [ref=f27e355]:
+                - row [ref=f27e356]:
+                  - columnheader [ref=f27e357]:
+                    - link "الاسم" [ref=f27e358] [cursor=pointer]:
+                      - /url: /property/owners?sort=name&dir=desc
+                  - columnheader "الهاتف" [ref=f27e361]
+                  - columnheader [ref=f27e362]:
+                    - link "المباني المملوكة" [ref=f27e363] [cursor=pointer]:
+                      - /url: /property/owners?sort=buildings&dir=asc
+                  - columnheader [ref=f27e364]:
+                    - link "رسوم الإدارة" [ref=f27e365] [cursor=pointer]:
+                      - /url: /property/owners?sort=fee&dir=asc
+              - rowgroup [ref=f27e366]:
+                - row [ref=f27e367]:
+                  - cell [ref=f27e368]:
+                    - link "حمد بن سعيد الكندي" [ref=f27e369] [cursor=pointer]:
+                      - /url: /property/owners/7598c514-89ad-506d-82eb-91c6dad17183
+                  - cell "+968 9299 1358" [ref=f27e370]
+                  - cell "1 مرتفعات الغبرة 25%" [ref=f27e371]:
+                    - generic [ref=f27e372]:
+                      - generic [ref=f27e373]: "1"
+                      - generic [ref=f27e374]: مرتفعات الغبرة 25%
+                  - cell "7.5%" [ref=f27e375]
+                - row [ref=f27e376]:
+                  - cell [ref=f27e377]:
+                    - link "خالد بن سلطان الرواحي" [ref=f27e378] [cursor=pointer]:
+                      - /url: /property/owners/91fb4123-76e0-5a7f-866f-0d86f7bbcf15
+                  - cell "+968 9905 5995" [ref=f27e379]
+                  - cell "2 بلازا بوشر 100% · بيت الزهراء 40%" [ref=f27e380]:
+                    - generic [ref=f27e381]:
+                      - generic [ref=f27e382]: "2"
+                      - generic [ref=f27e383]: بلازا بوشر 100% · بيت الزهراء 40%
+                  - cell "6%" [ref=f27e384]
+                - row [ref=f27e385]:
+                  - cell [ref=f27e386]:
+                    - link "سالم بن خلفان الحبسي" [ref=f27e387] [cursor=pointer]:
+                      - /url: /property/owners/a7db439e-9f2d-5a62-8bd7-4dbca3c1ee15
+                  - cell "+968 7408 9870" [ref=f27e388]
+                  - cell "2 برج النور 100% · حدائق القرم 100%" [ref=f27e389]:
+                    - generic [ref=f27e390]:
+                      - generic [ref=f27e391]: "2"
+                      - generic [ref=f27e392]: برج النور 100% · حدائق القرم 100%
+                  - cell "5%" [ref=f27e393]
+                - row [ref=f27e394]:
+                  - cell [ref=f27e395]:
+                    - link "شركة الوافي للتجارة ش.م.م" [ref=f27e396] [cursor=pointer]:
+                      - /url: /property/owners/c0dea1d5-65b3-5516-a13e-40385feb23d3
+                  - cell "+968 7859 1987" [ref=f27e397]
+                  - cell "1 مساكن المعبيلة 50%" [ref=f27e398]:
+                    - generic [ref=f27e399]:
+                      - generic [ref=f27e400]: "1"
+                      - generic [ref=f27e401]: مساكن المعبيلة 50%
+                  - cell "4%" [ref=f27e402]
+                - row [ref=f27e403]:
+                  - cell [ref=f27e404]:
+                    - link "طلال بن ناصر السيابي" [ref=f27e405] [cursor=pointer]:
+                      - /url: /property/owners/1dd40d14-25cf-5f52-b4e3-a4236cfaa6c4
+                  - cell "+968 9424 9875" [ref=f27e406]
+                  - cell "1 مساكن المعبيلة 50%" [ref=f27e407]:
+                    - generic [ref=f27e408]:
+                      - generic [ref=f27e409]: "1"
+                      - generic [ref=f27e410]: مساكن المعبيلة 50%
+                  - cell "5%" [ref=f27e411]
+                - row [ref=f27e412]:
+                  - cell [ref=f27e413]:
+                    - link "عائشة بنت ناصر البلوشي" [ref=f27e414] [cursor=pointer]:
+                      - /url: /property/owners/66771443-a5ed-520b-9da6-52cda846be4e
+                  - cell "+968 9895 7480" [ref=f27e415]
+                  - cell "1 بيت الزهراء 60%" [ref=f27e416]:
+                    - generic [ref=f27e417]:
+                      - generic [ref=f27e418]: "1"
+                      - generic [ref=f27e419]: بيت الزهراء 60%
+                  - cell "5%" [ref=f27e420]
+                - row [ref=f27e421]:
+                  - cell [ref=f27e422]:
+                    - link "فاطمة بنت سعيد الكندي" [ref=f27e423] [cursor=pointer]:
+                      - /url: /property/owners/a912302f-1b39-5475-92b6-623387662311
+                  - cell "+968 7566 3041" [ref=f27e424]
+                  - cell "1 مرتفعات الغبرة 50%" [ref=f27e425]:
+                    - generic [ref=f27e426]:
+                      - generic [ref=f27e427]: "1"
+                      - generic [ref=f27e428]: مرتفعات الغبرة 50%
+                  - cell "7.5%" [ref=f27e429]
+                - row [ref=f27e430]:
+                  - cell [ref=f27e431]:
+                    - link "منى بنت سعيد الكندي" [ref=f27e432] [cursor=pointer]:
+                      - /url: /property/owners/1017785e-3b8f-515f-97ab-0046e47c3926
+                  - cell "+968 7803 6990" [ref=f27e433]
+                  - cell "1 مرتفعات الغبرة 25%" [ref=f27e434]:
+                    - generic [ref=f27e435]:
+                      - generic [ref=f27e436]: "1"
+                      - generic [ref=f27e437]: مرتفعات الغبرة 25%
+                  - cell "7.5%" [ref=f27e438]
+                - row [ref=f27e439]:
+                  - cell [ref=f27e440]:
+                    - link "يوسف بن عبدالله الزدجالي" [ref=f27e441] [cursor=pointer]:
+                      - /url: /property/owners/8b62fe55-3bce-5c0e-b0e9-21b36c85b5c0
+                  - cell "+968 7346 8710" [ref=f27e442]
+                  - cell "لا توجد مبان" [ref=f27e443]
+                  - cell "5%" [ref=f27e444]
+      - contentinfo [ref=f27e445]:
+        - link "مدعوم من لوسنت" [ref=f27e446] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f27e447] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f27e209] [cursor=pointer]
+  - alert [ref=f27e213]: الملاك · شركة المنارة لإدارة الأملاك

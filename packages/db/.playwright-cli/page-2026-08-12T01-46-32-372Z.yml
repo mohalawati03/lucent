@@ -1,0 +1,176 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - link "Skip to content" [ref=f7e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f7e5]:
+      - link "Al Manara Property Management" [ref=f7e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e8]:
+          - generic [ref=f7e9]: A
+          - generic [ref=f7e10]: Al Manara Property Management
+      - navigation [ref=f7e11]:
+        - generic [ref=f7e12]:
+          - heading "Systems" [level=2] [ref=f7e13]
+          - list [ref=f7e14]:
+            - listitem [ref=f7e15]:
+              - link "Property" [ref=f7e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f7e17]:
+              - link "Explore more" [ref=f7e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f7e22]:
+          - heading "Property" [level=2] [ref=f7e23]
+          - list [ref=f7e24]:
+            - listitem [ref=f7e25]:
+              - link "Overview" [ref=f7e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f7e27]:
+              - link "Buildings" [ref=f7e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f7e29]:
+              - link "Units" [ref=f7e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f7e31]:
+              - link "Utilities" [ref=f7e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f7e33]:
+              - link "Owners" [ref=f7e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f7e35]:
+              - link "Tenants" [ref=f7e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f7e37]:
+              - link "Contracts" [ref=f7e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f7e39]:
+              - link "Cheques" [ref=f7e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f7e41]:
+              - link "Payments" [ref=f7e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f7e43]:
+              - link "Maintenance" [ref=f7e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f7e45]:
+              - link "Expenses" [ref=f7e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f7e47]:
+              - link "Reports" [ref=f7e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f7e49]:
+              - link "Import and export" [ref=f7e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f7e51]:
+              - link "Settings" [ref=f7e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f7e53]:
+        - generic [ref=f7e54]:
+          - paragraph [ref=f7e55]: سلطان الفارسي
+          - paragraph [ref=f7e56]: Manager
+        - generic [ref=f7e57]:
+          - group "Appearance" [ref=f7e59]:
+            - button "Light" [pressed] [ref=f7e60] [cursor=pointer]
+            - button "Dark" [ref=f7e61] [cursor=pointer]
+            - button "System" [ref=f7e62] [cursor=pointer]
+          - group "Language" [ref=f7e64]:
+            - button "English" [pressed] [ref=f7e65] [cursor=pointer]
+            - button "العربية" [ref=f7e66] [cursor=pointer]
+        - button "Sign out" [ref=f7e68] [cursor=pointer]
+    - generic [ref=f7e69]:
+      - banner [ref=f7e70]:
+        - button "Search by name, phone, or number Ctrl K" [ref=f7e71] [cursor=pointer]:
+          - generic [ref=f7e75]: Search by name, phone, or number
+          - generic [ref=f7e76]:
+            - text: Ctrl
+            - generic [ref=f7e77]: K
+        - generic [ref=f7e78]:
+          - button "Language" [ref=f7e79] [cursor=pointer]:
+            - generic [ref=f7e80]: English
+          - button "Toggle light or dark theme" [ref=f7e81] [cursor=pointer]
+          - button "3 unread notifications" [ref=f7e83] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f7e87]:
+        - generic [ref=f7e88]:
+          - generic [ref=f7e89]:
+            - generic [ref=f7e90]:
+              - heading "Units" [level=1] [ref=f7e91]
+              - paragraph [ref=f7e92]: Every unit across your buildings, with status, rent and tenant.
+            - generic [ref=f7e94]:
+              - button "Export to Excel" [ref=f7e95] [cursor=pointer]
+              - link "Add unit" [ref=f7e96] [cursor=pointer]:
+                - /url: /property/units/new
+          - generic [ref=f7e97]:
+            - button "Filters 1" [ref=f7e99] [cursor=pointer]:
+              - text: Filters
+              - generic [ref=f7e100]: "1"
+            - button "Default order Ascending" [ref=f7e101] [cursor=pointer]:
+              - text: Default order
+              - generic [ref=f7e102]: Ascending
+            - group "View" [ref=f7e103]:
+              - button "Table" [pressed] [ref=f7e104] [cursor=pointer]
+              - button "Cards" [ref=f7e106] [cursor=pointer]
+          - generic [ref=f7e108]:
+            - generic [ref=f7e109]: Vacant over 30 days
+            - link "Clear filter" [ref=f7e110] [cursor=pointer]:
+              - /url: /property/units?status=vacant
+          - region "Units" [ref=f7e117]:
+            - table [ref=f7e118]:
+              - rowgroup [ref=f7e119]:
+                - row [ref=f7e120]:
+                  - columnheader "Unit" [ref=f7e121]
+                  - columnheader "Building" [ref=f7e122]
+                  - columnheader "Status" [ref=f7e123]
+                  - columnheader "Tenant" [ref=f7e124]
+                  - columnheader "Market rent" [ref=f7e125]
+                  - columnheader "Floor" [ref=f7e126]
+                  - columnheader "Type" [ref=f7e127]
+                  - columnheader "Beds" [ref=f7e128]
+                  - columnheader "Baths" [ref=f7e129]
+                  - columnheader "Area" [ref=f7e130]
+              - rowgroup [ref=f7e131]:
+                - row [ref=f7e132]:
+                  - cell [ref=f7e133]:
+                    - link "201" [ref=f7e134] [cursor=pointer]:
+                      - /url: /property/units/5048a342-dbbd-5896-9127-f9e03c4b572c
+                  - cell "Al Noor Tower" [ref=f7e135]
+                  - cell [ref=f7e136]
+                  - cell "–" [ref=f7e138]
+                  - cell "OMR 335.000" [ref=f7e139]
+                  - cell "2" [ref=f7e140]
+                  - cell "Apartment" [ref=f7e141]
+                  - cell "2" [ref=f7e142]
+                  - cell "2" [ref=f7e143]
+                  - cell "133 m²" [ref=f7e144]
+                - row [ref=f7e145]:
+                  - cell [ref=f7e146]:
+                    - link "602" [ref=f7e147] [cursor=pointer]:
+                      - /url: /property/units/33e60db6-f49e-57e4-9c9b-c51de1d3510b
+                  - cell "Al Ghubra Heights" [ref=f7e148]
+                  - cell [ref=f7e149]
+                  - cell "–" [ref=f7e151]
+                  - cell "OMR 325.000" [ref=f7e152]
+                  - cell "6" [ref=f7e153]
+                  - cell "Apartment" [ref=f7e154]
+                  - cell "2" [ref=f7e155]
+                  - cell "2" [ref=f7e156]
+                  - cell "118 m²" [ref=f7e157]
+                - row [ref=f7e158]:
+                  - cell [ref=f7e159]:
+                    - link "502" [ref=f7e160] [cursor=pointer]:
+                      - /url: /property/units/1e8168f7-e184-58ae-b7ba-c4bc4543920b
+                  - cell "Qurum Gardens" [ref=f7e161]
+                  - cell [ref=f7e162]
+                  - cell "–" [ref=f7e164]
+                  - cell "OMR 380.000" [ref=f7e165]
+                  - cell "5" [ref=f7e166]
+                  - cell "Apartment" [ref=f7e167]
+                  - cell "2" [ref=f7e168]
+                  - cell "2" [ref=f7e169]
+                  - cell "109 m²" [ref=f7e170]
+      - contentinfo [ref=f7e171]:
+        - link "Powered by Lucent" [ref=f7e172] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f7e173] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f7e180] [cursor=pointer]
+  - alert [ref=f7e184]

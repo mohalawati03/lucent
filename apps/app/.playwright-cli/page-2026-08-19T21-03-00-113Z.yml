@@ -1,0 +1,251 @@
+- generic [active] [ref=f71e1]:
+  - generic [ref=f71e2]:
+    - link "تخطي إلى المحتوى" [ref=f71e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f71e4]:
+      - complementary "قائمة مساحة العمل" [ref=f71e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f71e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f71e9]:
+            - generic [ref=f71e10]: ش
+            - generic [ref=f71e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f71e12]:
+          - generic [ref=f71e13]:
+            - list [ref=f71e14]:
+              - listitem [ref=f71e15]:
+                - link "نظرة عامة" [ref=f71e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f71e24]:
+              - listitem [ref=f71e25]:
+                - link "المباني" [ref=f71e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f71e33]:
+                - link "الوحدات" [ref=f71e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f71e40]:
+                - link "المرافق" [ref=f71e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f71e46]:
+                - link "الصيانة" [ref=f71e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f71e52]:
+              - listitem [ref=f71e53]:
+                - link "الملاك" [ref=f71e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f71e59]:
+                - link "المستأجرون" [ref=f71e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f71e68]:
+                - link "العقود" [ref=f71e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f71e75]:
+              - listitem [ref=f71e76]:
+                - link "المدفوعات" [ref=f71e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f71e83]:
+                - link "الشيكات" [ref=f71e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f71e89]:
+                - link "المصروفات" [ref=f71e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f71e96]:
+              - listitem [ref=f71e97]:
+                - link "التقارير" [ref=f71e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f71e103]:
+                - link "الاستيراد والتصدير" [ref=f71e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f71e110]:
+                - link "الإعدادات" [ref=f71e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f71e117]:
+          - button "إظهار أسماء الأقسام" [ref=f71e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f71e123] [cursor=pointer]
+          - button "الحساب" [ref=f71e128] [cursor=pointer]:
+            - generic [ref=f71e129]: نا
+      - generic [ref=f71e132]:
+        - banner [ref=f71e133]:
+          - generic [ref=f71e135]:
+            - paragraph [ref=f71e136]: الملاك
+            - paragraph [ref=f71e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f71e138]:
+            - 'button "النطاق: كل العقارات" [ref=f71e140] [cursor=pointer]':
+              - generic [ref=f71e145]: كل العقارات
+            - button "البحث في مساحة العمل" [ref=f71e148] [cursor=pointer]:
+              - generic [ref=f71e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f71e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f71e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f71e162] [cursor=pointer]
+        - main [ref=f71e170]:
+          - generic [ref=f71e172]:
+            - generic [ref=f71e174]:
+              - generic [ref=f71e175]:
+                - heading "الملاك" [level=1] [ref=f71e176]
+                - paragraph [ref=f71e177]: ملاك العقارات الذين يدير مكتبك مبانيهم.
+              - generic [ref=f71e178]:
+                - button "تصدير إلى إكسل" [ref=f71e179] [cursor=pointer]
+                - link "إضافة مالك" [ref=f71e180] [cursor=pointer]:
+                  - /url: /owners/new
+            - region "عوامل التصفية" [ref=f71e181]:
+              - generic [ref=f71e182]:
+                - combobox "المبنى" [ref=f71e183] [cursor=pointer]
+                - combobox [ref=f71e186] [cursor=pointer]
+                - combobox "الملكيات" [ref=f71e187] [cursor=pointer]
+                - combobox [ref=f71e190] [cursor=pointer]
+                - group "العرض" [ref=f71e192]:
+                  - button "جدول" [pressed] [ref=f71e193] [cursor=pointer]
+                  - button "بطاقات" [ref=f71e195] [cursor=pointer]
+              - paragraph [ref=f71e198]: عرض 9 من 9
+            - region "الملاك" [ref=f71e202]:
+              - table [ref=f71e203]:
+                - rowgroup [ref=f71e211]:
+                  - row [ref=f71e212]:
+                    - columnheader [ref=f71e213]:
+                      - button "الاسم ترتيب تنازلي" [ref=f71e214] [cursor=pointer]:
+                        - text: الاسم
+                        - generic [ref=f71e217]: ترتيب تنازلي
+                    - columnheader "البوابة" [ref=f71e218]
+                    - columnheader [ref=f71e219]:
+                      - button "المباني المملوكة ترتيب تصاعدي" [ref=f71e220] [cursor=pointer]:
+                        - text: المباني المملوكة
+                        - generic [ref=f71e224]: ترتيب تصاعدي
+                    - columnheader "الهاتف" [ref=f71e225]
+                    - columnheader [ref=f71e226]:
+                      - button "رسوم الإدارة ترتيب تصاعدي" [ref=f71e227] [cursor=pointer]:
+                        - text: رسوم الإدارة
+                        - generic [ref=f71e231]: ترتيب تصاعدي
+                    - columnheader "إجراءات الصف" [ref=f71e232]
+                - rowgroup [ref=f71e234]:
+                  - row [ref=f71e235]:
+                    - cell [ref=f71e236]:
+                      - link "حمد بن سعيد الكندي" [ref=f71e237] [cursor=pointer]:
+                        - /url: /owners/7598c514-89ad-506d-82eb-91c6dad17183
+                    - cell [ref=f71e238]
+                    - cell "1 مرتفعات الغبرة 25%" [ref=f71e240]:
+                      - generic [ref=f71e241]:
+                        - generic [ref=f71e242]: "1"
+                        - generic "مرتفعات الغبرة 25%" [ref=f71e243]
+                    - cell "+968 9299 1358" [ref=f71e244]
+                    - cell "7.5%" [ref=f71e245]
+                    - cell [ref=f71e246]:
+                      - button "إجراءات حمد بن سعيد الكندي" [ref=f71e248] [cursor=pointer]
+                  - row [ref=f71e249]:
+                    - cell [ref=f71e250]:
+                      - link "خالد بن سلطان الرواحي" [ref=f71e251] [cursor=pointer]:
+                        - /url: /owners/91fb4123-76e0-5a7f-866f-0d86f7bbcf15
+                    - cell [ref=f71e252]
+                    - cell "2 بلازا بوشر 100% · بيت الزهراء 40%" [ref=f71e254]:
+                      - generic [ref=f71e255]:
+                        - generic [ref=f71e256]: "2"
+                        - generic "بلازا بوشر 100% · بيت الزهراء 40%" [ref=f71e257]
+                    - cell "+968 9905 5995" [ref=f71e258]
+                    - cell "6%" [ref=f71e259]
+                    - cell [ref=f71e260]:
+                      - button "إجراءات خالد بن سلطان الرواحي" [ref=f71e262] [cursor=pointer]
+                  - row [ref=f71e263]:
+                    - cell [ref=f71e264]:
+                      - link "سالم بن خلفان الحبسي" [ref=f71e265] [cursor=pointer]:
+                        - /url: /owners/a7db439e-9f2d-5a62-8bd7-4dbca3c1ee15
+                    - cell [ref=f71e266]
+                    - cell "2 برج النور 100% · حدائق القرم 100%" [ref=f71e268]:
+                      - generic [ref=f71e269]:
+                        - generic [ref=f71e270]: "2"
+                        - generic "برج النور 100% · حدائق القرم 100%" [ref=f71e271]
+                    - cell "+968 7408 9870" [ref=f71e272]
+                    - cell "5%" [ref=f71e273]
+                    - cell [ref=f71e274]:
+                      - button "إجراءات سالم بن خلفان الحبسي" [ref=f71e276] [cursor=pointer]
+                  - row [ref=f71e277]:
+                    - cell [ref=f71e278]:
+                      - link "شركة الوافي للتجارة ش.م.م" [ref=f71e279] [cursor=pointer]:
+                        - /url: /owners/c0dea1d5-65b3-5516-a13e-40385feb23d3
+                    - cell [ref=f71e280]
+                    - cell "1 مساكن المعبيلة 50%" [ref=f71e282]:
+                      - generic [ref=f71e283]:
+                        - generic [ref=f71e284]: "1"
+                        - generic "مساكن المعبيلة 50%" [ref=f71e285]
+                    - cell "+968 7859 1987" [ref=f71e286]
+                    - cell "4%" [ref=f71e287]
+                    - cell [ref=f71e288]:
+                      - button "إجراءات شركة الوافي للتجارة ش.م.م" [ref=f71e290] [cursor=pointer]
+                  - row [ref=f71e291]:
+                    - cell [ref=f71e292]:
+                      - link "طلال بن ناصر السيابي" [ref=f71e293] [cursor=pointer]:
+                        - /url: /owners/1dd40d14-25cf-5f52-b4e3-a4236cfaa6c4
+                    - cell [ref=f71e294]
+                    - cell "1 مساكن المعبيلة 50%" [ref=f71e296]:
+                      - generic [ref=f71e297]:
+                        - generic [ref=f71e298]: "1"
+                        - generic "مساكن المعبيلة 50%" [ref=f71e299]
+                    - cell "+968 9424 9875" [ref=f71e300]
+                    - cell "5%" [ref=f71e301]
+                    - cell [ref=f71e302]:
+                      - button "إجراءات طلال بن ناصر السيابي" [ref=f71e304] [cursor=pointer]
+                  - row [ref=f71e305]:
+                    - cell [ref=f71e306]:
+                      - link "عائشة بنت ناصر البلوشي" [ref=f71e307] [cursor=pointer]:
+                        - /url: /owners/66771443-a5ed-520b-9da6-52cda846be4e
+                    - cell [ref=f71e308]
+                    - cell "1 بيت الزهراء 60%" [ref=f71e310]:
+                      - generic [ref=f71e311]:
+                        - generic [ref=f71e312]: "1"
+                        - generic "بيت الزهراء 60%" [ref=f71e313]
+                    - cell "+968 9895 7480" [ref=f71e314]
+                    - cell "5%" [ref=f71e315]
+                    - cell [ref=f71e316]:
+                      - button "إجراءات عائشة بنت ناصر البلوشي" [ref=f71e318] [cursor=pointer]
+                  - row [ref=f71e319]:
+                    - cell [ref=f71e320]:
+                      - link "فاطمة بنت سعيد الكندي" [ref=f71e321] [cursor=pointer]:
+                        - /url: /owners/a912302f-1b39-5475-92b6-623387662311
+                    - cell [ref=f71e322]
+                    - cell "1 مرتفعات الغبرة 50%" [ref=f71e324]:
+                      - generic [ref=f71e325]:
+                        - generic [ref=f71e326]: "1"
+                        - generic "مرتفعات الغبرة 50%" [ref=f71e327]
+                    - cell "+968 7566 3041" [ref=f71e328]
+                    - cell "7.5%" [ref=f71e329]
+                    - cell [ref=f71e330]:
+                      - button "إجراءات فاطمة بنت سعيد الكندي" [ref=f71e332] [cursor=pointer]
+                  - row [ref=f71e333]:
+                    - cell [ref=f71e334]:
+                      - link "منى بنت سعيد الكندي" [ref=f71e335] [cursor=pointer]:
+                        - /url: /owners/1017785e-3b8f-515f-97ab-0046e47c3926
+                    - cell [ref=f71e336]
+                    - cell "1 مرتفعات الغبرة 25%" [ref=f71e338]:
+                      - generic [ref=f71e339]:
+                        - generic [ref=f71e340]: "1"
+                        - generic "مرتفعات الغبرة 25%" [ref=f71e341]
+                    - cell "+968 7803 6990" [ref=f71e342]
+                    - cell "7.5%" [ref=f71e343]
+                    - cell [ref=f71e344]:
+                      - button "إجراءات منى بنت سعيد الكندي" [ref=f71e346] [cursor=pointer]
+                  - row [ref=f71e347]:
+                    - cell [ref=f71e348]:
+                      - link "يوسف بن عبدالله الزدجالي" [ref=f71e349] [cursor=pointer]:
+                        - /url: /owners/8b62fe55-3bce-5c0e-b0e9-21b36c85b5c0
+                    - cell [ref=f71e350]
+                    - cell "لا توجد مبان" [ref=f71e352]
+                    - cell "+968 7346 8710" [ref=f71e353]
+                    - cell "5%" [ref=f71e354]
+                    - cell [ref=f71e355]:
+                      - button "إجراءات يوسف بن عبدالله الزدجالي" [ref=f71e357] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f71e359]:
+              - paragraph [ref=f71e360]: عرض 9 من 9
+              - generic [ref=f71e361]:
+                - group "صفوف في الصفحة" [ref=f71e362]:
+                  - generic [ref=f71e364]:
+                    - link "25" [ref=f71e365] [cursor=pointer]:
+                      - /url: /owners
+                    - link "50" [ref=f71e366] [cursor=pointer]:
+                      - /url: /owners?size=50
+                    - link "100" [ref=f71e367] [cursor=pointer]:
+                      - /url: /owners?size=100
+                - generic [ref=f71e368]:
+                  - button "السابق" [disabled] [ref=f71e369]
+                  - button "التالي" [disabled] [ref=f71e372]
+        - contentinfo [ref=f71e375]:
+          - link "مدعوم من لوسنت" [ref=f71e376] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"

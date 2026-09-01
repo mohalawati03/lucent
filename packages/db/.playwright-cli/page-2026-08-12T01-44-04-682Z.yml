@@ -1,0 +1,174 @@
+- generic:
+  - generic:
+    - link:
+      - /url: "#main"
+      - text: Skip to content
+    - generic:
+      - complementary:
+        - generic:
+          - link:
+            - /url: /
+            - generic:
+              - generic: A
+              - generic: Al Manara Property Management
+        - navigation:
+          - generic:
+            - heading [level=2]: Systems
+            - list:
+              - listitem:
+                - link:
+                  - /url: /property
+                  - text: Property
+              - listitem:
+                - link:
+                  - /url: http://lvh.me
+                  - text: Explore more
+          - generic:
+            - heading [level=2]: Property
+            - list:
+              - listitem:
+                - link:
+                  - /url: /property
+                  - text: Overview
+              - listitem:
+                - link:
+                  - /url: /property/buildings
+                  - text: Buildings
+              - listitem:
+                - link:
+                  - /url: /property/units
+                  - text: Units
+              - listitem:
+                - link:
+                  - /url: /property/utilities
+                  - text: Utilities
+              - listitem:
+                - link:
+                  - /url: /property/owners
+                  - text: Owners
+              - listitem:
+                - link:
+                  - /url: /property/tenants
+                  - text: Tenants
+              - listitem:
+                - link:
+                  - /url: /property/contracts
+                  - text: Contracts
+              - listitem:
+                - link:
+                  - /url: /property/payments
+                  - text: Payments
+              - listitem:
+                - link:
+                  - /url: /property/maintenance
+                  - text: Maintenance
+              - listitem:
+                - link:
+                  - /url: /property/import
+                  - text: Import and export
+        - generic:
+          - generic:
+            - paragraph: ليلى الريامي
+            - paragraph: Staff
+          - generic:
+            - generic:
+              - group:
+                - button: Light
+                - button: Dark
+                - button [pressed]: System
+            - generic:
+              - group:
+                - button [pressed]: English
+                - button: العربية
+          - generic:
+            - button: Sign out
+    - generic:
+      - banner:
+        - button:
+          - generic: Search by name, phone, or number
+          - generic:
+            - text: Ctrl
+            - generic: K
+        - generic:
+          - button:
+            - generic: English
+          - button
+          - generic:
+            - button
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=1]: Dashboard
+          - region:
+            - button
+            - generic:
+              - generic: A quick question
+              - generic: How likely are you to recommend Lucent to another property office?
+            - generic:
+              - generic:
+                - button: "0"
+                - button: "1"
+                - button: "2"
+                - button: "3"
+                - button: "4"
+                - button: "5"
+                - button: "6"
+                - button: "7"
+                - button: "8"
+                - button: "9"
+                - button: "10"
+              - generic:
+                - generic: Not likely
+                - generic: Very likely
+          - region:
+            - heading [level=2]: Needs attention
+            - list:
+              - listitem:
+                - link:
+                  - /url: /property/cheques?status=bounced
+                  - generic: 3 cheques bounced
+                  - generic: Follow up
+              - listitem:
+                - generic: 5 rent payments overdue
+              - listitem:
+                - link:
+                  - /url: /property/cheques?status=pending&ready=1
+                  - generic: 9 cheques ready to deposit
+                  - generic: Mark deposited
+              - listitem:
+                - link:
+                  - /url: /property/contracts?expiring=soon
+                  - generic: 10 contracts expiring within 30 days
+                  - generic: Renew
+              - listitem:
+                - link:
+                  - /url: /property/maintenance?status=active
+                  - generic: 9 maintenance requests open
+                  - generic: Assign
+              - listitem:
+                - link:
+                  - /url: /property/units?status=vacant&over30=1
+                  - generic: 3 units vacant over 30 days
+                  - generic: View
+      - contentinfo:
+        - link:
+          - /url: http://lvh.me
+          - text: Powered by Lucent
+    - button [expanded]
+  - region "Notifications alt+T"
+  - generic [ref=f29e133] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=f29e134]
+    - generic [ref=f29e206]:
+      - button "Open issues overlay" [ref=f29e207]:
+        - generic [ref=f29e208]:
+          - generic [ref=f29e209]: "0"
+          - generic [ref=f29e210]: "1"
+        - generic [ref=f29e211]: Issue
+      - button "Collapse issues badge" [ref=f29e212]
+  - alert
+  - menu "Quick add" [active] [ref=f29e216]:
+    - menuitem "New tenant" [ref=f29e218] [cursor=pointer]
+    - menuitem "New contract" [ref=f29e224] [cursor=pointer]
+    - menuitem "New payment" [ref=f29e228] [cursor=pointer]
+    - menuitem "New maintenance request" [ref=f29e232] [cursor=pointer]

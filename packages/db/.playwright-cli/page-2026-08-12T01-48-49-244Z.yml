@@ -1,0 +1,255 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - link "Skip to content" [ref=f12e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f12e5]:
+      - link "Al Manara Property Management" [ref=f12e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f12e8]:
+          - generic [ref=f12e9]: A
+          - generic [ref=f12e10]: Al Manara Property Management
+      - navigation [ref=f12e11]:
+        - generic [ref=f12e12]:
+          - heading "Systems" [level=2] [ref=f12e13]
+          - list [ref=f12e14]:
+            - listitem [ref=f12e15]:
+              - link "Property" [ref=f12e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f12e17]:
+              - link "Explore more" [ref=f12e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f12e22]:
+          - heading "Property" [level=2] [ref=f12e23]
+          - list [ref=f12e24]:
+            - listitem [ref=f12e25]:
+              - link "Overview" [ref=f12e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f12e27]:
+              - link "Buildings" [ref=f12e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f12e29]:
+              - link "Units" [ref=f12e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f12e31]:
+              - link "Utilities" [ref=f12e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f12e33]:
+              - link "Owners" [ref=f12e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f12e35]:
+              - link "Tenants" [ref=f12e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f12e37]:
+              - link "Contracts" [ref=f12e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f12e39]:
+              - link "Cheques" [ref=f12e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f12e41]:
+              - link "Payments" [ref=f12e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f12e43]:
+              - link "Maintenance" [ref=f12e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f12e45]:
+              - link "Expenses" [ref=f12e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f12e47]:
+              - link "Reports" [ref=f12e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f12e49]:
+              - link "Import and export" [ref=f12e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f12e51]:
+              - link "Settings" [ref=f12e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f12e53]:
+        - generic [ref=f12e54]:
+          - paragraph [ref=f12e55]: سلطان الفارسي
+          - paragraph [ref=f12e56]: Manager
+        - generic [ref=f12e57]:
+          - group "Appearance" [ref=f12e59]:
+            - button "Light" [ref=f12e60] [cursor=pointer]
+            - button "Dark" [pressed] [ref=f12e61] [cursor=pointer]
+            - button "System" [ref=f12e62] [cursor=pointer]
+          - group "Language" [ref=f12e64]:
+            - button "English" [pressed] [ref=f12e65] [cursor=pointer]
+            - button "العربية" [ref=f12e66] [cursor=pointer]
+        - button "Sign out" [ref=f12e68] [cursor=pointer]
+    - generic [ref=f12e69]:
+      - banner [ref=f12e70]:
+        - button "Search by name, phone, or number" [ref=f12e71] [cursor=pointer]
+        - generic [ref=f12e76]:
+          - button "Language" [ref=f12e77] [cursor=pointer]:
+            - generic [ref=f12e78]: English
+          - button "Toggle light or dark theme" [ref=f12e79] [cursor=pointer]
+          - button "3 unread notifications" [ref=f12e81] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f12e85]:
+        - generic [ref=f12e86]:
+          - generic [ref=f12e87]:
+            - generic [ref=f12e88]:
+              - heading "Contracts" [level=1] [ref=f12e89]
+              - paragraph [ref=f12e90]: Every tenancy your office manages, with its rent schedule and cheques.
+            - link "Add contract" [ref=f12e92] [cursor=pointer]:
+              - /url: /property/contracts/new
+          - generic [ref=f12e93]:
+            - generic [ref=f12e94]: Expiring within 30 days
+            - link "Clear filter" [ref=f12e95] [cursor=pointer]:
+              - /url: /property/contracts
+          - generic [ref=f12e100]:
+            - button "Filters" [ref=f12e102] [cursor=pointer]
+            - button "Sort by end date Ascending" [ref=f12e103] [cursor=pointer]:
+              - text: Sort by end date
+              - generic [ref=f12e104]: Ascending
+            - group "View" [ref=f12e105]:
+              - button "Table" [pressed] [ref=f12e106] [cursor=pointer]
+              - button "Cards" [ref=f12e108] [cursor=pointer]
+          - region "Contracts" [ref=f12e112]:
+            - table [ref=f12e113]:
+              - rowgroup [ref=f12e114]:
+                - row [ref=f12e115]:
+                  - columnheader "Number" [ref=f12e116]
+                  - columnheader "Unit" [ref=f12e117]
+                  - columnheader "Tenant" [ref=f12e118]
+                  - columnheader "Status" [ref=f12e119]
+                  - columnheader "Term" [ref=f12e120]
+                  - columnheader "Pays" [ref=f12e121]
+                  - columnheader "Rent" [ref=f12e122]
+                  - columnheader "Balance" [ref=f12e123]
+              - rowgroup [ref=f12e124]:
+                - row [ref=f12e125]:
+                  - cell [ref=f12e126]:
+                    - link "MNR-C-0004" [ref=f12e127] [cursor=pointer]:
+                      - /url: /property/contracts/a05e7589-cdf3-5b89-8664-0db0f00618d1
+                  - cell "301 · Qurum Gardens" [ref=f12e128]:
+                    - text: "301"
+                    - generic [ref=f12e129]: · Qurum Gardens
+                  - cell "Fatma Al Nabhani" [ref=f12e130]
+                  - cell [ref=f12e131]
+                  - cell "30 Aug 2025 – 29 Aug 2026" [ref=f12e133]
+                  - cell "Monthly" [ref=f12e134]
+                  - cell "OMR 570.000" [ref=f12e135]
+                  - cell "OMR 570.000" [ref=f12e136]
+                - row [ref=f12e137]:
+                  - cell [ref=f12e138]:
+                    - link "MNR-C-0001" [ref=f12e139] [cursor=pointer]:
+                      - /url: /property/contracts/5d350b09-f495-5c9f-bbdd-b1a8a93621a5
+                  - cell "301 · Mawaleh Residences" [ref=f12e140]:
+                    - text: "301"
+                    - generic [ref=f12e141]: · Mawaleh Residences
+                  - cell "Angelo Cruz" [ref=f12e142]
+                  - cell [ref=f12e143]
+                  - cell "2 Sept 2025 – 1 Sept 2026" [ref=f12e145]
+                  - cell "Quarterly" [ref=f12e146]
+                  - cell "OMR 185.000" [ref=f12e147]
+                  - cell "OMR 0.000" [ref=f12e148]
+                - row [ref=f12e149]:
+                  - cell [ref=f12e150]:
+                    - link "MNR-C-0002" [ref=f12e151] [cursor=pointer]:
+                      - /url: /property/contracts/1053001c-32fd-5103-82f6-1dd0b1bc7c9c
+                  - cell "102 · Al Ghubra Heights" [ref=f12e152]:
+                    - text: "102"
+                    - generic [ref=f12e153]: · Al Ghubra Heights
+                  - cell "Arun Kumar" [ref=f12e154]
+                  - cell [ref=f12e155]
+                  - cell "5 Sept 2025 – 4 Sept 2026" [ref=f12e157]
+                  - cell "Every 6 months" [ref=f12e158]
+                  - cell "OMR 320.000" [ref=f12e159]
+                  - cell "OMR 0.000" [ref=f12e160]
+                - row [ref=f12e161]:
+                  - cell [ref=f12e162]:
+                    - link "MNR-C-0005" [ref=f12e163] [cursor=pointer]:
+                      - /url: /property/contracts/e1d00ab5-aa36-569c-b0be-a72354f167ed
+                  - cell "102 · Qurum Gardens" [ref=f12e164]:
+                    - text: "102"
+                    - generic [ref=f12e165]: · Qurum Gardens
+                  - cell "Samer Al Khatib" [ref=f12e166]
+                  - cell [ref=f12e167]
+                  - cell "7 Sept 2025 – 6 Sept 2026" [ref=f12e169]
+                  - cell "Monthly" [ref=f12e170]
+                  - cell "OMR 395.000" [ref=f12e171]
+                  - cell "OMR 0.000" [ref=f12e172]
+                - row [ref=f12e173]:
+                  - cell [ref=f12e174]:
+                    - link "MNR-C-0014" [ref=f12e175] [cursor=pointer]:
+                      - /url: /property/contracts/98a74b54-e4f0-5a8a-a45e-f763dbd52390
+                  - cell "101 · Qurum Gardens" [ref=f12e176]:
+                    - text: "101"
+                    - generic [ref=f12e177]: · Qurum Gardens
+                  - cell "Sharifa Al Jabri" [ref=f12e178]
+                  - cell [ref=f12e179]
+                  - cell "14 Sept 2025 – 13 Sept 2026" [ref=f12e181]
+                  - cell "Monthly" [ref=f12e182]
+                  - cell "OMR 520.000" [ref=f12e183]
+                  - cell "OMR 520.000" [ref=f12e184]
+                - row [ref=f12e185]:
+                  - cell [ref=f12e186]:
+                    - link "MNR-C-0013" [ref=f12e187] [cursor=pointer]:
+                      - /url: /property/contracts/c0559be2-6bec-5e59-b599-f7e9bb69405f
+                  - cell "502 · Al Noor Tower" [ref=f12e188]:
+                    - text: "502"
+                    - generic [ref=f12e189]: · Al Noor Tower
+                  - cell "Yousuf Al Farsi" [ref=f12e190]
+                  - cell [ref=f12e191]
+                  - cell "17 Sept 2025 – 16 Sept 2026" [ref=f12e193]
+                  - cell "Every 6 months" [ref=f12e194]
+                  - cell "OMR 295.000" [ref=f12e195]
+                  - cell "OMR 0.000" [ref=f12e196]
+                - row [ref=f12e197]:
+                  - cell [ref=f12e198]:
+                    - link "MNR-C-0007" [ref=f12e199] [cursor=pointer]:
+                      - /url: /property/contracts/1b0b322d-c966-5dc9-b156-db79d2079987
+                  - cell "504 · Mawaleh Residences" [ref=f12e200]:
+                    - text: "504"
+                    - generic [ref=f12e201]: · Mawaleh Residences
+                  - cell "Abdul Rahman Rahman" [ref=f12e202]
+                  - cell [ref=f12e203]
+                  - cell "18 Sept 2025 – 17 Sept 2026" [ref=f12e205]
+                  - cell "Monthly" [ref=f12e206]
+                  - cell "OMR 180.000" [ref=f12e207]
+                  - cell "OMR 180.000" [ref=f12e208]
+                - row [ref=f12e209]:
+                  - cell [ref=f12e210]:
+                    - link "MNR-C-0009" [ref=f12e211] [cursor=pointer]:
+                      - /url: /property/contracts/9448293c-cdff-5a3d-bb1b-b97a5387f774
+                  - cell "401 · Al Noor Tower" [ref=f12e212]:
+                    - text: "401"
+                    - generic [ref=f12e213]: · Al Noor Tower
+                  - cell "Maria Reyes" [ref=f12e214]
+                  - cell [ref=f12e215]
+                  - cell "22 Sept 2025 – 21 Sept 2026" [ref=f12e217]
+                  - cell "Every 6 months" [ref=f12e218]
+                  - cell "OMR 300.000" [ref=f12e219]
+                  - cell "OMR 0.000" [ref=f12e220]
+                - row [ref=f12e221]:
+                  - cell [ref=f12e222]:
+                    - link "MNR-C-0016" [ref=f12e223] [cursor=pointer]:
+                      - /url: /property/contracts/87246687-3005-534f-b779-f2b4eb72d03e
+                  - cell "402 · Mawaleh Residences" [ref=f12e224]:
+                    - text: "402"
+                    - generic [ref=f12e225]: · Mawaleh Residences
+                  - cell "Suresh Joseph" [ref=f12e226]
+                  - cell [ref=f12e227]
+                  - cell "1 Oct 2025 – 30 Sept 2026" [ref=f12e229]
+                  - cell "Yearly" [ref=f12e230]
+                  - cell "OMR 255.000" [ref=f12e231]
+                  - cell "OMR 0.000" [ref=f12e232]
+                - row [ref=f12e233]:
+                  - cell [ref=f12e234]:
+                    - link "MNR-C-0011" [ref=f12e235] [cursor=pointer]:
+                      - /url: /property/contracts/aef8f339-6a56-5b10-9444-6aa6b731300e
+                  - cell "501 · Bait Al Zahra" [ref=f12e236]:
+                    - text: "501"
+                    - generic [ref=f12e237]: · Bait Al Zahra
+                  - cell "Anil Varghese" [ref=f12e238]
+                  - cell [ref=f12e239]
+                  - cell "3 Oct 2025 – 2 Oct 2026" [ref=f12e241]
+                  - cell "Yearly" [ref=f12e242]
+                  - cell "OMR 255.000" [ref=f12e243]
+                  - cell "OMR 0.000" [ref=f12e244]
+      - contentinfo [ref=f12e245]:
+        - link "Powered by Lucent" [ref=f12e246] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f12e247] [cursor=pointer]
+  - region "Notifications alt+T"

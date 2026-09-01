@@ -1,0 +1,159 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - link "تخطي إلى المحتوى" [ref=f5e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f5e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f5e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e8]:
+          - generic [ref=f5e9]: ش
+          - generic [ref=f5e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f5e11]:
+        - generic [ref=f5e12]:
+          - heading "الأنظمة" [level=2] [ref=f5e13]
+          - list [ref=f5e14]:
+            - listitem [ref=f5e15]:
+              - link "العقارات" [ref=f5e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f5e17]:
+              - link "أنظمة أخرى" [ref=f5e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f5e22]:
+          - heading "العقارات" [level=2] [ref=f5e23]
+          - list [ref=f5e24]:
+            - listitem [ref=f5e25]:
+              - link "نظرة عامة" [ref=f5e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f5e27]:
+              - link "المباني" [ref=f5e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f5e29]:
+              - link "الوحدات" [ref=f5e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f5e31]:
+              - link "المرافق" [ref=f5e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f5e33]:
+              - link "الملاك" [ref=f5e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f5e35]:
+              - link "المستأجرون" [ref=f5e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f5e37]:
+              - link "العقود" [ref=f5e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f5e39]:
+              - link "الشيكات" [ref=f5e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f5e41]:
+              - link "المدفوعات" [ref=f5e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f5e43]:
+              - link "الصيانة" [ref=f5e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f5e45]:
+              - link "المصروفات" [ref=f5e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f5e47]:
+              - link "التقارير" [ref=f5e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f5e49]:
+              - link "الاستيراد والتصدير" [ref=f5e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f5e51]:
+              - link "الإعدادات" [ref=f5e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f5e53]:
+        - generic [ref=f5e54]:
+          - paragraph [ref=f5e55]: سلطان الفارسي
+          - paragraph [ref=f5e56]: مدير
+        - generic [ref=f5e57]:
+          - group "المظهر" [ref=f5e59]:
+            - button "فاتح" [pressed] [ref=f5e60] [cursor=pointer]
+            - button "داكن" [ref=f5e61] [cursor=pointer]
+            - button "تلقائي" [ref=f5e62] [cursor=pointer]
+          - group "اللغة" [ref=f5e64]:
+            - button "English" [ref=f5e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f5e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f5e68] [cursor=pointer]
+    - generic [ref=f5e69]:
+      - banner [ref=f5e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f5e71] [cursor=pointer]
+        - generic [ref=f5e76]:
+          - button "اللغة" [ref=f5e77] [cursor=pointer]:
+            - generic [ref=f5e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f5e79] [cursor=pointer]
+          - button "لا إشعارات غير مقروءة" [ref=f5e81] [cursor=pointer]
+      - main [ref=f5e85]:
+        - generic [ref=f5e86]:
+          - generic [ref=f5e88]:
+            - heading "الاستيراد والتصدير" [level=1] [ref=f5e89]
+            - paragraph [ref=f5e90]: أدخل مبانيك ووحداتك وملّاكك ومستأجريك من إكسل، وأخرج بياناتك متى شئت.
+          - generic [ref=f5e91]:
+            - generic [ref=f5e92]:
+              - heading "الاستيراد من إكسل" [level=2] [ref=f5e93]
+              - paragraph [ref=f5e94]: ارفع جدولا، طابق أعمدته مع أعمدتنا، وراجع ما سيتم إنشاؤه بالضبط قبل حفظ أي شيء.
+            - generic [ref=f5e97]:
+              - generic [ref=f5e98]:
+                - paragraph [ref=f5e99]: اختر ما تريد استيراده، ثم اختر ملفك.
+                - radiogroup "اختر ما تريد استيراده، ثم اختر ملفك." [ref=f5e100]:
+                  - radio "الملاك" [ref=f5e101] [cursor=pointer]
+                  - radio "المستأجرون" [ref=f5e106] [cursor=pointer]
+                  - radio "المباني" [ref=f5e111] [cursor=pointer]
+                  - radio "الوحدات" [ref=f5e116] [cursor=pointer]
+                  - radio "حصص الملكية المديرون والملاك" [ref=f5e121] [cursor=pointer]:
+                    - generic [ref=f5e125]: حصص الملكية
+                    - generic [ref=f5e126]: المديرون والملاك
+              - generic [ref=f5e127]:
+                - generic [ref=f5e131]: اختر نوع البيانات المراد استيرادها أولاً
+                - generic [ref=f5e132]: ملف Excel أو CSV (.xlsx, .xls, .csv)
+                - button "اختر نوع البيانات المراد استيرادها أولاً ملف Excel أو CSV (.xlsx, .xls, .csv)" [disabled] [ref=f5e133]
+          - generic [ref=f5e134]:
+            - generic [ref=f5e135]:
+              - heading "القوالب" [level=2] [ref=f5e136]
+              - paragraph [ref=f5e137]: نزّل جدولا فارغا بالأعمدة الصحيحة، املأه، ثم ارفعه أعلاه.
+            - list [ref=f5e138]:
+              - listitem [ref=f5e139]:
+                - button "المباني" [ref=f5e140] [cursor=pointer]
+              - listitem [ref=f5e143]:
+                - button "الوحدات" [ref=f5e144] [cursor=pointer]
+              - listitem [ref=f5e147]:
+                - button "الملاك" [ref=f5e148] [cursor=pointer]
+              - listitem [ref=f5e151]:
+                - button "حصص الملكية" [ref=f5e152] [cursor=pointer]
+              - listitem [ref=f5e155]:
+                - button "المستأجرون" [ref=f5e156] [cursor=pointer]
+              - listitem [ref=f5e159]:
+                - button "العقود للمرجع فقط" [ref=f5e160] [cursor=pointer]:
+                  - generic [ref=f5e162]:
+                    - text: العقود
+                    - generic [ref=f5e163]: للمرجع فقط
+              - listitem [ref=f5e164]:
+                - button "الشيكات للمرجع فقط" [ref=f5e165] [cursor=pointer]:
+                  - generic [ref=f5e167]:
+                    - text: الشيكات
+                    - generic [ref=f5e168]: للمرجع فقط
+          - generic [ref=f5e169]:
+            - generic [ref=f5e170]:
+              - heading "التصدير إلى إكسل" [level=2] [ref=f5e171]
+              - paragraph [ref=f5e172]: صدّر أي قائمة كملف إكسل، أو نزّل حسابك كاملا دفعة واحدة.
+            - generic [ref=f5e173]:
+              - generic [ref=f5e174]:
+                - generic [ref=f5e175]: تصدير قائمة
+                - generic [ref=f5e176]: ملف إكسل واحد لكل قائمة، بلغتك.
+              - generic [ref=f5e178]:
+                - button "المباني" [ref=f5e179] [cursor=pointer]
+                - button "الوحدات" [ref=f5e180] [cursor=pointer]
+                - button "الملاك" [ref=f5e181] [cursor=pointer]
+                - button "المستأجرون" [ref=f5e182] [cursor=pointer]
+                - button "حصص الملكية" [ref=f5e183] [cursor=pointer]
+            - generic [ref=f5e184]:
+              - generic [ref=f5e185]:
+                - generic [ref=f5e186]: أرشيف الحساب الكامل
+                - generic [ref=f5e187]: كل مبنى ووحدة ومالك ومستأجر وحصة ملكية في ملف إكسل واحد. متاح في أي وقت، حتى لو توقف اشتراكك.
+              - button "تنزيل الأرشيف الكامل" [ref=f5e189] [cursor=pointer]
+      - contentinfo [ref=f5e190]:
+        - link "مدعوم من لوسنت" [ref=f5e191] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f5e192] [cursor=pointer]
+  - region "Notifications alt+T"

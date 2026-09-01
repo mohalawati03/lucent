@@ -1,0 +1,220 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - link "تخطي إلى المحتوى" [ref=f3e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f3e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f3e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e8]:
+          - generic [ref=f3e9]: ش
+          - generic [ref=f3e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f3e11]:
+        - generic [ref=f3e12]:
+          - heading "الأنظمة" [level=2] [ref=f3e13]
+          - list [ref=f3e14]:
+            - listitem [ref=f3e15]:
+              - link "العقارات" [ref=f3e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f3e17]:
+              - link "أنظمة أخرى" [ref=f3e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f3e22]:
+          - heading "العقارات" [level=2] [ref=f3e23]
+          - list [ref=f3e24]:
+            - listitem [ref=f3e25]:
+              - link "نظرة عامة" [ref=f3e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f3e27]:
+              - link "المباني" [ref=f3e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f3e29]:
+              - link "الوحدات" [ref=f3e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f3e31]:
+              - link "المرافق" [ref=f3e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f3e33]:
+              - link "الملاك" [ref=f3e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f3e35]:
+              - link "المستأجرون" [ref=f3e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f3e37]:
+              - link "العقود" [ref=f3e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f3e39]:
+              - link "الشيكات" [ref=f3e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f3e41]:
+              - link "المدفوعات" [ref=f3e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f3e43]:
+              - link "الصيانة" [ref=f3e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f3e45]:
+              - link "المصروفات" [ref=f3e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f3e47]:
+              - link "التقارير" [ref=f3e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f3e49]:
+              - link "الاستيراد والتصدير" [ref=f3e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f3e51]:
+              - link "الإعدادات" [ref=f3e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f3e53]:
+        - generic [ref=f3e54]:
+          - paragraph [ref=f3e55]: سلطان الفارسي
+          - paragraph [ref=f3e56]: مدير
+        - generic [ref=f3e57]:
+          - group "المظهر" [ref=f3e59]:
+            - button "فاتح" [ref=f3e60] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f3e61] [cursor=pointer]
+            - button "تلقائي" [ref=f3e62] [cursor=pointer]
+          - group "اللغة" [ref=f3e64]:
+            - button "English" [ref=f3e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f3e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f3e68] [cursor=pointer]
+    - generic [ref=f3e69]:
+      - banner [ref=f3e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=f3e145] [cursor=pointer]:
+          - generic [ref=f3e75]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=f3e146]:
+            - text: Ctrl
+            - generic [ref=f3e147]: K
+        - generic [ref=f3e76]:
+          - button "اللغة" [ref=f3e77] [cursor=pointer]:
+            - generic [ref=f3e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f3e79] [cursor=pointer]
+          - button "لا إشعارات غير مقروءة" [ref=f3e81] [cursor=pointer]
+      - main [ref=f3e85]:
+        - generic [ref=f3e546]:
+          - generic [ref=f3e547]:
+            - generic [ref=f3e548]:
+              - heading "Collections" [level=1] [ref=f3e549]
+              - paragraph [ref=f3e550]: Expected rent against rent collected, by month and by building.
+            - generic [ref=f3e552]:
+              - button "Excel" [ref=f3e553] [cursor=pointer]
+              - link "PDF" [ref=f3e554] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=collections&lang=en
+              - link "PDF بـالعربية" [ref=f3e555] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=collections&lang=ar
+          - generic [ref=f3e556]:
+            - generic [ref=f3e557]:
+              - generic [ref=f3e558]:
+                - generic [ref=f3e559] [cursor=pointer]: المبنى
+                - combobox "المبنى" [ref=f3e560] [cursor=pointer]:
+                  - option "كل المباني" [selected]
+                  - option "Al Ghubra Heights"
+                  - option "Al Noor Tower"
+                  - option "Bait Al Zahra"
+                  - option "Bausher Plaza"
+                  - option "Mawaleh Residences"
+                  - option "Qurum Gardens"
+              - generic [ref=f3e561]:
+                - generic [ref=f3e562] [cursor=pointer]: من
+                - textbox "من" [ref=f3e563]
+              - generic [ref=f3e564]:
+                - generic [ref=f3e565] [cursor=pointer]: إلى
+                - textbox "إلى" [ref=f3e566]
+            - generic [ref=f3e567]:
+              - generic [ref=f3e568]:
+                - term [ref=f3e569]: "Period:"
+                - definition [ref=f3e570]: 1 Aug 2026 – 31 Aug 2026
+              - generic [ref=f3e571]:
+                - term [ref=f3e572]: "Scope:"
+                - definition [ref=f3e573]: All buildings
+              - generic [ref=f3e574]:
+                - term [ref=f3e575]: "Prepared:"
+                - definition [ref=f3e576]: 12 Aug 2026
+            - generic [ref=f3e577]:
+              - generic [ref=f3e578]:
+                - generic [ref=f3e579]:
+                  - term [ref=f3e580]: Expected
+                  - definition [ref=f3e581]: OMR 25,795.000
+                - generic [ref=f3e582]:
+                  - term [ref=f3e583]: Collected
+                  - definition [ref=f3e584]: OMR 3,936.000
+                - generic [ref=f3e585]:
+                  - term [ref=f3e586]: Collection rate
+                  - definition [ref=f3e587]: 15%
+                - generic [ref=f3e588]:
+                  - term [ref=f3e589]: Outstanding
+                  - definition [ref=f3e590]: OMR 21,859.000
+              - generic [ref=f3e591]:
+                - heading "By month" [level=2] [ref=f3e592]
+                - table [ref=f3e595]:
+                  - rowgroup [ref=f3e596]:
+                    - row [ref=f3e597]:
+                      - columnheader "Month" [ref=f3e598]
+                      - columnheader "Expected (OMR)" [ref=f3e599]
+                      - columnheader "Collected (OMR)" [ref=f3e600]
+                      - columnheader "Rate" [ref=f3e601]
+                  - rowgroup [ref=f3e602]:
+                    - row [ref=f3e603]:
+                      - cell "Aug 2026" [ref=f3e604]
+                      - cell "25,795.000" [ref=f3e605]
+                      - cell "3,936.000" [ref=f3e606]
+                      - cell "15%" [ref=f3e607]
+                  - rowgroup [ref=f3e608]:
+                    - row [ref=f3e609]:
+                      - cell "Total" [ref=f3e610]
+                      - cell "25,795.000" [ref=f3e611]
+                      - cell "3,936.000" [ref=f3e612]
+                      - cell "15%" [ref=f3e613]
+              - generic [ref=f3e614]:
+                - heading "By building" [level=2] [ref=f3e615]
+                - table [ref=f3e618]:
+                  - rowgroup [ref=f3e619]:
+                    - row [ref=f3e620]:
+                      - columnheader "Building" [ref=f3e621]
+                      - columnheader "Expected (OMR)" [ref=f3e622]
+                      - columnheader "Collected (OMR)" [ref=f3e623]
+                      - columnheader "Rate" [ref=f3e624]
+                  - rowgroup [ref=f3e625]:
+                    - row [ref=f3e626]:
+                      - cell "Bait Al Zahra" [ref=f3e627]
+                      - cell "4,745.000" [ref=f3e628]
+                      - cell "1,450.000" [ref=f3e629]
+                      - cell "31%" [ref=f3e630]
+                    - row [ref=f3e631]:
+                      - cell "Mawaleh Residences" [ref=f3e632]
+                      - cell "3,195.000" [ref=f3e633]
+                      - cell "1,050.000" [ref=f3e634]
+                      - cell "33%" [ref=f3e635]
+                    - row [ref=f3e636]:
+                      - cell "Al Ghubra Heights" [ref=f3e637]
+                      - cell "6,605.000" [ref=f3e638]
+                      - cell "725.000" [ref=f3e639]
+                      - cell "11%" [ref=f3e640]
+                    - row [ref=f3e641]:
+                      - cell "Qurum Gardens" [ref=f3e642]
+                      - cell "4,450.000" [ref=f3e643]
+                      - cell "396.000" [ref=f3e644]
+                      - cell "9%" [ref=f3e645]
+                    - row [ref=f3e646]:
+                      - cell "Al Noor Tower" [ref=f3e647]
+                      - cell "3,150.000" [ref=f3e648]
+                      - cell "315.000" [ref=f3e649]
+                      - cell "10%" [ref=f3e650]
+                    - row [ref=f3e651]:
+                      - cell "Bausher Plaza" [ref=f3e652]
+                      - cell "3,650.000" [ref=f3e653]
+                      - cell "0.000" [ref=f3e654]
+                      - cell "0%" [ref=f3e655]
+                  - rowgroup [ref=f3e656]:
+                    - row [ref=f3e657]:
+                      - cell "Total" [ref=f3e658]
+                      - cell "25,795.000" [ref=f3e659]
+                      - cell "3,936.000" [ref=f3e660]
+                      - cell "15%" [ref=f3e661]
+              - paragraph [ref=f3e662]: Expected is rent due in the period; collected is payments received in the period. A month may collect more or less than expected as arrears are paid or fall due.
+      - contentinfo [ref=f3e141]:
+        - link "مدعوم من لوسنت" [ref=f3e142] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f3e143] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e540] [cursor=pointer]
+  - alert [ref=f3e544]
+  - generic [ref=f3e545]: 0%

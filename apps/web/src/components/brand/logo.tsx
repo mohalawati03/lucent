@@ -40,7 +40,7 @@ export function LucentWordmark({ className }: { className?: string }) {
 export function LucentLogo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <LucentMark className="size-6" />
+      <LucentMark className="animate-breathe size-6" />
       <LucentWordmark />
     </span>
   )

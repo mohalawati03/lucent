@@ -1,0 +1,612 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - link "تخطي إلى المحتوى" [ref=f9e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f9e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f9e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e8]:
+          - generic [ref=f9e9]: ش
+          - generic [ref=f9e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f9e11]:
+        - generic [ref=f9e12]:
+          - heading "الأنظمة" [level=2] [ref=f9e13]
+          - list [ref=f9e14]:
+            - listitem [ref=f9e15]:
+              - link "العقارات" [ref=f9e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f9e17]:
+              - link "أنظمة أخرى" [ref=f9e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f9e22]:
+          - heading "العقارات" [level=2] [ref=f9e23]
+          - list [ref=f9e24]:
+            - listitem [ref=f9e25]:
+              - link "نظرة عامة" [ref=f9e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f9e27]:
+              - link "المباني" [ref=f9e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f9e29]:
+              - link "الوحدات" [ref=f9e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f9e31]:
+              - link "المرافق" [ref=f9e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f9e33]:
+              - link "الملاك" [ref=f9e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f9e35]:
+              - link "المستأجرون" [ref=f9e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f9e37]:
+              - link "العقود" [ref=f9e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f9e39]:
+              - link "الشيكات" [ref=f9e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f9e41]:
+              - link "المدفوعات" [ref=f9e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f9e43]:
+              - link "الصيانة" [ref=f9e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f9e45]:
+              - link "المصروفات" [ref=f9e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f9e47]:
+              - link "التقارير" [ref=f9e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f9e49]:
+              - link "الاستيراد والتصدير" [ref=f9e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f9e51]:
+              - link "الإعدادات" [ref=f9e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f9e53]:
+        - generic [ref=f9e54]:
+          - paragraph [ref=f9e55]: سلطان الفارسي
+          - paragraph [ref=f9e56]: مدير
+        - generic [ref=f9e57]:
+          - group "المظهر" [ref=f9e59]:
+            - button "فاتح" [pressed] [ref=f9e60] [cursor=pointer]
+            - button "داكن" [ref=f9e61] [cursor=pointer]
+            - button "تلقائي" [ref=f9e62] [cursor=pointer]
+          - group "اللغة" [ref=f9e64]:
+            - button "English" [ref=f9e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f9e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f9e68] [cursor=pointer]
+    - generic [ref=f9e69]:
+      - banner [ref=f9e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=f9e71] [cursor=pointer]:
+          - generic [ref=f9e75]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=f9e76]:
+            - text: Ctrl
+            - generic [ref=f9e77]: K
+        - generic [ref=f9e78]:
+          - button "اللغة" [ref=f9e79] [cursor=pointer]:
+            - generic [ref=f9e80]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f9e81] [cursor=pointer]
+          - button "لا إشعارات غير مقروءة" [ref=f9e83] [cursor=pointer]
+      - main [ref=f9e87]:
+        - generic [ref=f9e89]:
+          - generic [ref=f9e90]:
+            - generic [ref=f9e91]:
+              - heading "المستأجرون" [level=1] [ref=f9e92]
+              - paragraph [ref=f9e93]: كل من يستأجر وحدة يديرها مكتبك.
+            - generic [ref=f9e95]:
+              - button "تصدير إلى إكسل" [ref=f9e96] [cursor=pointer]
+              - link "إضافة مستأجر" [ref=f9e97] [cursor=pointer]:
+                - /url: /property/tenants/new
+          - generic [ref=f9e98]:
+            - button "الاسم تصاعدي" [ref=f9e99] [cursor=pointer]:
+              - text: الاسم
+              - generic [ref=f9e100]: تصاعدي
+            - group "طريقة العرض" [ref=f9e101]:
+              - button "جدول" [pressed] [ref=f9e102] [cursor=pointer]
+              - button "بطاقات" [ref=f9e104] [cursor=pointer]
+          - region "المستأجرون" [ref=f9e108]:
+            - table [ref=f9e109]:
+              - rowgroup [ref=f9e110]:
+                - row [ref=f9e111]:
+                  - columnheader [ref=f9e112]:
+                    - link "الاسم" [ref=f9e113] [cursor=pointer]:
+                      - /url: /property/tenants?dir=desc
+                  - columnheader "الهاتف" [ref=f9e116]
+                  - columnheader "الوحدة" [ref=f9e117]
+                  - columnheader "الجنسية" [ref=f9e118]
+              - rowgroup [ref=f9e119]:
+                - row [ref=f9e120]:
+                  - cell [ref=f9e121]:
+                    - link "عبدالرحمن حسين" [ref=f9e122] [cursor=pointer]:
+                      - /url: /property/tenants/740dbebe-e666-5932-9467-6a985724da41
+                  - cell "+968 9635 2059" [ref=f9e123]
+                  - cell "بلا سكن" [ref=f9e124]
+                  - cell "Bangladeshi" [ref=f9e125]
+                - row [ref=f9e126]:
+                  - cell [ref=f9e127]:
+                    - link "عبدالرحمن حسين" [ref=f9e128] [cursor=pointer]:
+                      - /url: /property/tenants/a7db1842-364a-5d3b-88b9-b1430b383ca6
+                  - cell "+968 9629 1183" [ref=f9e129]
+                  - cell "103 · مرتفعات الغبرة" [ref=f9e130]:
+                    - generic [ref=f9e131]:
+                      - text: "103"
+                      - generic [ref=f9e132]: · مرتفعات الغبرة
+                  - cell "Bangladeshi" [ref=f9e133]
+                - row [ref=f9e134]:
+                  - cell [ref=f9e135]:
+                    - link "عبدالرحمن إسلام" [ref=f9e136] [cursor=pointer]:
+                      - /url: /property/tenants/dad7af65-7a65-551e-bf99-733571100f71
+                  - cell "+968 9647 7591" [ref=f9e137]
+                  - cell "703 · مرتفعات الغبرة" [ref=f9e138]:
+                    - generic [ref=f9e139]:
+                      - text: "703"
+                      - generic [ref=f9e140]: · مرتفعات الغبرة
+                  - cell "Bangladeshi" [ref=f9e141]
+                - row [ref=f9e142]:
+                  - cell [ref=f9e143]:
+                    - link "عبدالرحمن رحمن" [ref=f9e144] [cursor=pointer]:
+                      - /url: /property/tenants/c3270ad4-5691-5a6a-b8e1-5ef04de7d1a5
+                  - cell "+968 7603 7357" [ref=f9e145]
+                  - cell "504 · مساكن المعبيلة" [ref=f9e146]:
+                    - generic [ref=f9e147]:
+                      - text: "504"
+                      - generic [ref=f9e148]: · مساكن المعبيلة
+                  - cell "Bangladeshi" [ref=f9e149]
+                - row [ref=f9e150]:
+                  - cell [ref=f9e151]:
+                    - link "عبدالرحمن رحمن" [ref=f9e152] [cursor=pointer]:
+                      - /url: /property/tenants/e1f438e0-698e-5008-89f1-bf3f8986f4b2
+                  - cell "+968 7244 8623" [ref=f9e153]
+                  - cell "بلا سكن" [ref=f9e154]
+                  - cell "Bangladeshi" [ref=f9e155]
+                - row [ref=f9e156]:
+                  - cell [ref=f9e157]:
+                    - link "عبدالله الوهيبي" [ref=f9e158] [cursor=pointer]:
+                      - /url: /property/tenants/ae0e65bb-4693-5873-be38-ce470d4f0c3c
+                  - cell "+968 9126 6916" [ref=f9e159]
+                  - cell "403 · بيت الزهراء" [ref=f9e160]:
+                    - generic [ref=f9e161]:
+                      - text: "403"
+                      - generic [ref=f9e162]: · بيت الزهراء
+                  - cell "Omani" [ref=f9e163]
+                - row [ref=f9e164]:
+                  - cell [ref=f9e165]:
+                    - link "أحمد كامل" [ref=f9e166] [cursor=pointer]:
+                      - /url: /property/tenants/c4c6f3e6-c3f5-5549-92c6-19adc817eb99
+                  - cell "+968 9930 7485" [ref=f9e167]
+                  - cell "بلا سكن" [ref=f9e168]
+                  - cell "Egyptian" [ref=f9e169]
+                - row [ref=f9e170]:
+                  - cell [ref=f9e171]:
+                    - link "أحمد زكي" [ref=f9e172] [cursor=pointer]:
+                      - /url: /property/tenants/e8a8d60f-7f11-56fc-b735-d3f05fd3355a
+                  - cell "+968 9740 2398" [ref=f9e173]
+                  - cell "104 · بلازا بوشر" [ref=f9e174]:
+                    - generic [ref=f9e175]:
+                      - text: "104"
+                      - generic [ref=f9e176]: · بلازا بوشر
+                  - cell "Egyptian" [ref=f9e177]
+                - row [ref=f9e178]:
+                  - cell [ref=f9e179]:
+                    - link "عائشة الهاجري" [ref=f9e180] [cursor=pointer]:
+                      - /url: /property/tenants/b432a655-5c51-5f5b-9a8b-1842958525ca
+                  - cell "+968 7949 1388" [ref=f9e181]
+                  - cell "101 · مرتفعات الغبرة" [ref=f9e182]:
+                    - generic [ref=f9e183]:
+                      - text: "101"
+                      - generic [ref=f9e184]: · مرتفعات الغبرة
+                  - cell "Omani" [ref=f9e185]
+                - row [ref=f9e186]:
+                  - cell [ref=f9e187]:
+                    - link "عائشة السعدي" [ref=f9e188] [cursor=pointer]:
+                      - /url: /property/tenants/6c84a589-4515-5160-886a-2110dda8f8ed
+                  - cell "+968 7902 3904" [ref=f9e189]
+                  - cell "404 · مرتفعات الغبرة" [ref=f9e190]:
+                    - generic [ref=f9e191]:
+                      - text: "404"
+                      - generic [ref=f9e192]: · مرتفعات الغبرة
+                  - cell "Omani" [ref=f9e193]
+                - row [ref=f9e194]:
+                  - cell [ref=f9e195]:
+                    - link "عائشة السيابي" [ref=f9e196] [cursor=pointer]:
+                      - /url: /property/tenants/7fd3a356-3196-568e-984f-6d229dbfd57f
+                  - cell "+968 9837 2816" [ref=f9e197]
+                  - cell "102 · بلازا بوشر" [ref=f9e198]:
+                    - generic [ref=f9e199]:
+                      - text: "102"
+                      - generic [ref=f9e200]: · بلازا بوشر
+                  - cell "Omani" [ref=f9e201]
+                - row [ref=f9e202]:
+                  - cell [ref=f9e203]:
+                    - link "علي المحروقي" [ref=f9e204] [cursor=pointer]:
+                      - /url: /property/tenants/b0cbeea5-4605-556b-ab88-5d5c14140e94
+                  - cell "+968 9858 1931" [ref=f9e205]
+                  - cell "101 · مساكن المعبيلة" [ref=f9e206]:
+                    - generic [ref=f9e207]:
+                      - text: "101"
+                      - generic [ref=f9e208]: · مساكن المعبيلة
+                  - cell "Omani" [ref=f9e209]
+                - row [ref=f9e210]:
+                  - cell [ref=f9e211]:
+                    - link "علي الرواحي" [ref=f9e212] [cursor=pointer]:
+                      - /url: /property/tenants/37e6d6ee-025b-567b-88d6-9d59aaabd49a
+                  - cell "+968 9315 3161" [ref=f9e213]
+                  - cell "103 · مساكن المعبيلة" [ref=f9e214]:
+                    - generic [ref=f9e215]:
+                      - text: "103"
+                      - generic [ref=f9e216]: · مساكن المعبيلة
+                  - cell "Omani" [ref=f9e217]
+                - row [ref=f9e218]:
+                  - cell [ref=f9e219]:
+                    - link "أمل الفارسي" [ref=f9e220] [cursor=pointer]:
+                      - /url: /property/tenants/21774252-30f8-552f-ad4d-27f92a73bbb9
+                  - cell "+968 9995 1024" [ref=f9e221]
+                  - cell "201 · مساكن المعبيلة" [ref=f9e222]:
+                    - generic [ref=f9e223]:
+                      - text: "201"
+                      - generic [ref=f9e224]: · مساكن المعبيلة
+                  - cell "Omani" [ref=f9e225]
+                - row [ref=f9e226]:
+                  - cell [ref=f9e227]:
+                    - link "أمل الجابري" [ref=f9e228] [cursor=pointer]:
+                      - /url: /property/tenants/b38fcb99-bb23-5b35-bac0-a0e2ab932a7f
+                  - cell "+968 7560 9396" [ref=f9e229]
+                  - cell "103 · بلازا بوشر" [ref=f9e230]:
+                    - generic [ref=f9e231]:
+                      - text: "103"
+                      - generic [ref=f9e232]: · بلازا بوشر
+                  - cell "Omani" [ref=f9e233]
+                - row [ref=f9e234]:
+                  - cell [ref=f9e235]:
+                    - link "أمل الريامي" [ref=f9e236] [cursor=pointer]:
+                      - /url: /property/tenants/8ffd91c9-3568-560a-ad3f-e6dec15603ee
+                  - cell "+968 7982 1308" [ref=f9e237]
+                  - cell "304 · بيت الزهراء" [ref=f9e238]:
+                    - generic [ref=f9e239]:
+                      - text: "304"
+                      - generic [ref=f9e240]: · بيت الزهراء
+                  - cell "Omani" [ref=f9e241]
+                - row [ref=f9e242]:
+                  - cell [ref=f9e243]:
+                    - link "عامر الكندي" [ref=f9e244] [cursor=pointer]:
+                      - /url: /property/tenants/b4bbcb1c-90a8-5936-9110-71e861d5cd16
+                  - cell "+968 9540 5234" [ref=f9e245]
+                  - cell "604 · مرتفعات الغبرة" [ref=f9e246]:
+                    - generic [ref=f9e247]:
+                      - text: "604"
+                      - generic [ref=f9e248]: · مرتفعات الغبرة
+                  - cell "Omani" [ref=f9e249]
+                - row [ref=f9e250]:
+                  - cell [ref=f9e251]:
+                    - link "عامر المعمري" [ref=f9e252] [cursor=pointer]:
+                      - /url: /property/tenants/b891b2b0-c0ff-5d72-a221-b8bb8e9901d5
+                  - cell "+968 7400 1900" [ref=f9e253]
+                  - cell "601 · مرتفعات الغبرة" [ref=f9e254]:
+                    - generic [ref=f9e255]:
+                      - text: "601"
+                      - generic [ref=f9e256]: · مرتفعات الغبرة
+                  - cell "Omani" [ref=f9e257]
+                - row [ref=f9e258]:
+                  - cell [ref=f9e259]:
+                    - link "عامر الزدجالي" [ref=f9e260] [cursor=pointer]:
+                      - /url: /property/tenants/c5541878-498e-5925-80e1-e1d3a6141a05
+                  - cell "+968 9242 7563" [ref=f9e261]
+                  - cell "203 · بيت الزهراء" [ref=f9e262]:
+                    - generic [ref=f9e263]:
+                      - text: "203"
+                      - generic [ref=f9e264]: · بيت الزهراء
+                  - cell "Omani" [ref=f9e265]
+                - row [ref=f9e266]:
+                  - cell [ref=f9e267]:
+                    - link "أنجيلو أكينو" [ref=f9e268] [cursor=pointer]:
+                      - /url: /property/tenants/15c2dda8-40dd-5feb-80ed-716ecd86e0b0
+                  - cell "+968 7395 8252" [ref=f9e269]
+                  - cell "404 · حدائق القرم" [ref=f9e270]:
+                    - generic [ref=f9e271]:
+                      - text: "404"
+                      - generic [ref=f9e272]: · حدائق القرم
+                  - cell "Filipino" [ref=f9e273]
+                - row [ref=f9e274]:
+                  - cell [ref=f9e275]:
+                    - link "أنجيلو كروز" [ref=f9e276] [cursor=pointer]:
+                      - /url: /property/tenants/c0ad558f-da77-551c-a252-038be9794a2f
+                  - cell "+968 7808 1504" [ref=f9e277]
+                  - cell "301 · مساكن المعبيلة" [ref=f9e278]:
+                    - generic [ref=f9e279]:
+                      - text: "301"
+                      - generic [ref=f9e280]: · مساكن المعبيلة
+                  - cell "Filipino" [ref=f9e281]
+                - row [ref=f9e282]:
+                  - cell [ref=f9e283]:
+                    - link "أنيل نائير" [ref=f9e284] [cursor=pointer]:
+                      - /url: /property/tenants/d95b3f06-65f2-500d-85e5-9382bfe162ca
+                  - cell "+968 9905 8361" [ref=f9e285]
+                  - cell "202 · بيت الزهراء" [ref=f9e286]:
+                    - generic [ref=f9e287]:
+                      - text: "202"
+                      - generic [ref=f9e288]: · بيت الزهراء
+                  - cell "Indian" [ref=f9e289]
+                - row [ref=f9e290]:
+                  - cell [ref=f9e291]:
+                    - link "أنيل ريدي" [ref=f9e292] [cursor=pointer]:
+                      - /url: /property/tenants/5fe62678-ecc0-5c2b-9f7e-361c4a4cf31b
+                  - cell "+968 7325 2191" [ref=f9e293]
+                  - cell "بلا سكن" [ref=f9e294]
+                  - cell "Indian" [ref=f9e295]
+                - row [ref=f9e296]:
+                  - cell [ref=f9e297]:
+                    - link "أنيل توماس" [ref=f9e298] [cursor=pointer]:
+                      - /url: /property/tenants/c3831d5f-1071-5731-a50c-4293ed8b46da
+                  - cell "+968 9110 6014" [ref=f9e299]
+                  - cell "402 · مرتفعات الغبرة" [ref=f9e300]:
+                    - generic [ref=f9e301]:
+                      - text: "402"
+                      - generic [ref=f9e302]: · مرتفعات الغبرة
+                  - cell "Indian" [ref=f9e303]
+                - row [ref=f9e304]:
+                  - cell [ref=f9e305]:
+                    - link "أنيل فارغيز" [ref=f9e306] [cursor=pointer]:
+                      - /url: /property/tenants/a81a644c-85f7-5fa7-8ee1-591fae811ee5
+                  - cell "+968 7832 5564" [ref=f9e307]
+                  - cell "501 · بيت الزهراء" [ref=f9e308]:
+                    - generic [ref=f9e309]:
+                      - text: "501"
+                      - generic [ref=f9e310]: · بيت الزهراء
+                  - cell "Indian" [ref=f9e311]
+                - row [ref=f9e312]:
+                  - cell [ref=f9e313]:
+                    - link "أرون جوزيف" [ref=f9e314] [cursor=pointer]:
+                      - /url: /property/tenants/60953c05-45b0-58e2-bb07-23371d16ef33
+                  - cell "+968 9140 9520" [ref=f9e315]
+                  - cell "401 · بلازا بوشر" [ref=f9e316]:
+                    - generic [ref=f9e317]:
+                      - text: "401"
+                      - generic [ref=f9e318]: · بلازا بوشر
+                  - cell "Indian" [ref=f9e319]
+                - row [ref=f9e320]:
+                  - cell [ref=f9e321]:
+                    - link "أرون كومار" [ref=f9e322] [cursor=pointer]:
+                      - /url: /property/tenants/19ac1742-be1f-5ee1-9771-63a2f1180384
+                  - cell "+968 7661 3775" [ref=f9e323]
+                  - cell "102 · مرتفعات الغبرة" [ref=f9e324]:
+                    - generic [ref=f9e325]:
+                      - text: "102"
+                      - generic [ref=f9e326]: · مرتفعات الغبرة
+                  - cell "Indian" [ref=f9e327]
+                - row [ref=f9e328]:
+                  - cell [ref=f9e329]:
+                    - link "أرون نائير" [ref=f9e330] [cursor=pointer]:
+                      - /url: /property/tenants/4d38ecf0-8653-5806-8e99-ee86ca352eb4
+                  - cell "+968 7992 1189" [ref=f9e331]
+                  - cell "601 · برج النور" [ref=f9e332]:
+                    - generic [ref=f9e333]:
+                      - text: "601"
+                      - generic [ref=f9e334]: · برج النور
+                  - cell "Indian" [ref=f9e335]
+                - row [ref=f9e336]:
+                  - cell [ref=f9e337]:
+                    - link "أرون توماس" [ref=f9e338] [cursor=pointer]:
+                      - /url: /property/tenants/1388e8d8-bec3-5a75-9b47-ac5e91b68a91
+                  - cell "+968 7399 7969" [ref=f9e339]
+                  - cell "302 · مساكن المعبيلة" [ref=f9e340]:
+                    - generic [ref=f9e341]:
+                      - text: "302"
+                      - generic [ref=f9e342]: · مساكن المعبيلة
+                  - cell "Indian" [ref=f9e343]
+                - row [ref=f9e344]:
+                  - cell [ref=f9e345]:
+                    - link "أرون فارغيز" [ref=f9e346] [cursor=pointer]:
+                      - /url: /property/tenants/0d4c5c31-19d8-5851-9001-a0088066a3d8
+                  - cell "+968 9606 1737" [ref=f9e347]
+                  - cell "403 · برج النور" [ref=f9e348]:
+                    - generic [ref=f9e349]:
+                      - text: "403"
+                      - generic [ref=f9e350]: · برج النور
+                  - cell "Indian" [ref=f9e351]
+                - row [ref=f9e352]:
+                  - cell [ref=f9e353]:
+                    - link "آصف تشودري" [ref=f9e354] [cursor=pointer]:
+                      - /url: /property/tenants/cd7749ba-feae-56e3-8a07-3ae9b89abf53
+                  - cell "+968 7613 6186" [ref=f9e355]
+                  - cell "203 · برج النور" [ref=f9e356]:
+                    - generic [ref=f9e357]:
+                      - text: "203"
+                      - generic [ref=f9e358]: · برج النور
+                  - cell "Pakistani" [ref=f9e359]
+                - row [ref=f9e360]:
+                  - cell [ref=f9e361]:
+                    - link "آصف شيخ" [ref=f9e362] [cursor=pointer]:
+                      - /url: /property/tenants/a37c4dde-92ad-52c9-a3db-edb6fbdb4c8f
+                  - cell "+968 9680 7501" [ref=f9e363]
+                  - cell "104 · برج النور" [ref=f9e364]:
+                    - generic [ref=f9e365]:
+                      - text: "104"
+                      - generic [ref=f9e366]: · برج النور
+                  - cell "Pakistani" [ref=f9e367]
+                - row [ref=f9e368]:
+                  - cell [ref=f9e369]:
+                    - link "أسماء الهنائي" [ref=f9e370] [cursor=pointer]:
+                      - /url: /property/tenants/e98f9cbf-435a-5faa-81c2-3d9260da64db
+                  - cell "+968 9145 4364" [ref=f9e371]
+                  - cell "204 · مرتفعات الغبرة" [ref=f9e372]:
+                    - generic [ref=f9e373]:
+                      - text: "204"
+                      - generic [ref=f9e374]: · مرتفعات الغبرة
+                  - cell "Omani" [ref=f9e375]
+                - row [ref=f9e376]:
+                  - cell [ref=f9e377]:
+                    - link "أسماء الكندي" [ref=f9e378] [cursor=pointer]:
+                      - /url: /property/tenants/9c49d843-4470-5726-87fc-f7089ec7c2a5
+                  - cell "+968 9755 7154" [ref=f9e379]
+                  - cell "بلا سكن" [ref=f9e380]
+                  - cell "Omani" [ref=f9e381]
+                - row [ref=f9e382]:
+                  - cell [ref=f9e383]:
+                    - link "بدر العبري" [ref=f9e384] [cursor=pointer]:
+                      - /url: /property/tenants/986ddeca-90f8-5b2f-9137-63dcec645190
+                  - cell "+968 9116 9354" [ref=f9e385]
+                  - cell "601 · مساكن المعبيلة" [ref=f9e386]:
+                    - generic [ref=f9e387]:
+                      - text: "601"
+                      - generic [ref=f9e388]: · مساكن المعبيلة
+                  - cell "Omani" [ref=f9e389]
+                - row [ref=f9e390]:
+                  - cell [ref=f9e391]:
+                    - link "بدر الرواحي" [ref=f9e392] [cursor=pointer]:
+                      - /url: /property/tenants/73360fcb-ae30-5b3f-8806-3ef1d546007f
+                  - cell "+968 7990 5028" [ref=f9e393]
+                  - cell "401 · بيت الزهراء" [ref=f9e394]:
+                    - generic [ref=f9e395]:
+                      - text: "401"
+                      - generic [ref=f9e396]: · بيت الزهراء
+                  - cell "Omani" [ref=f9e397]
+                - row [ref=f9e398]:
+                  - cell [ref=f9e399]:
+                    - link "بلال تشودري" [ref=f9e400] [cursor=pointer]:
+                      - /url: /property/tenants/cfed7fb8-9711-5e50-b70f-f17925261152
+                  - cell "+968 7849 4234" [ref=f9e401]
+                  - cell "201 · حدائق القرم" [ref=f9e402]:
+                    - generic [ref=f9e403]:
+                      - text: "201"
+                      - generic [ref=f9e404]: · حدائق القرم
+                  - cell "Pakistani" [ref=f9e405]
+                - row [ref=f9e406]:
+                  - cell [ref=f9e407]:
+                    - link "بلال مالك" [ref=f9e408] [cursor=pointer]:
+                      - /url: /property/tenants/2a0d5c62-b314-5a56-90c2-b732828bca02
+                  - cell "+968 7892 2043" [ref=f9e409]
+                  - cell "204 · مساكن المعبيلة" [ref=f9e410]:
+                    - generic [ref=f9e411]:
+                      - text: "204"
+                      - generic [ref=f9e412]: · مساكن المعبيلة
+                  - cell "Pakistani" [ref=f9e413]
+                - row [ref=f9e414]:
+                  - cell [ref=f9e415]:
+                    - link "بلال قريشي" [ref=f9e416] [cursor=pointer]:
+                      - /url: /property/tenants/f26bec30-7bfd-5f92-a25b-de8435e7447a
+                  - cell "+968 9524 7377" [ref=f9e417]
+                  - cell "601 · بيت الزهراء" [ref=f9e418]:
+                    - generic [ref=f9e419]:
+                      - text: "601"
+                      - generic [ref=f9e420]: · بيت الزهراء
+                  - cell "Pakistani" [ref=f9e421]
+                - row [ref=f9e422]:
+                  - cell [ref=f9e423]:
+                    - link "بلال شيخ" [ref=f9e424] [cursor=pointer]:
+                      - /url: /property/tenants/79ac94d4-6ea9-536c-b171-ec1314f478bc
+                  - cell "+968 7178 3303" [ref=f9e425]
+                  - cell "201 · مرتفعات الغبرة" [ref=f9e426]:
+                    - generic [ref=f9e427]:
+                      - text: "201"
+                      - generic [ref=f9e428]: · مرتفعات الغبرة
+                  - cell "Pakistani" [ref=f9e429]
+                - row [ref=f9e430]:
+                  - cell [ref=f9e431]:
+                    - link "بثينة الراشدي" [ref=f9e432] [cursor=pointer]:
+                      - /url: /property/tenants/cde573af-dd69-5983-a32e-2f0207ce1705
+                  - cell "+968 9125 9757" [ref=f9e433]
+                  - cell "203 · مساكن المعبيلة" [ref=f9e434]:
+                    - generic [ref=f9e435]:
+                      - text: "203"
+                      - generic [ref=f9e436]: · مساكن المعبيلة
+                  - cell "Omani" [ref=f9e437]
+                - row [ref=f9e438]:
+                  - cell [ref=f9e439]:
+                    - link "دانيال إليس" [ref=f9e440] [cursor=pointer]:
+                      - /url: /property/tenants/b8ae13ad-4302-59c5-8455-50e981015eb3
+                  - cell "+968 7257 1645" [ref=f9e441]
+                  - cell "202 · حدائق القرم" [ref=f9e442]:
+                    - generic [ref=f9e443]:
+                      - text: "202"
+                      - generic [ref=f9e444]: · حدائق القرم
+                  - cell "British" [ref=f9e445]
+                - row [ref=f9e446]:
+                  - cell [ref=f9e447]:
+                    - link "ديباك آير" [ref=f9e448] [cursor=pointer]:
+                      - /url: /property/tenants/2fa47694-ebd9-5f55-9f51-e95a1ea3597b
+                  - cell "+968 7743 9085" [ref=f9e449]
+                  - cell "G2 · بلازا بوشر" [ref=f9e450]:
+                    - generic [ref=f9e451]:
+                      - text: G2
+                      - generic [ref=f9e452]: · بلازا بوشر
+                  - cell "Indian" [ref=f9e453]
+                - row [ref=f9e454]:
+                  - cell [ref=f9e455]:
+                    - link "ديباك جوزيف" [ref=f9e456] [cursor=pointer]:
+                      - /url: /property/tenants/b28f680a-48ad-50bc-b9c6-db0944d76a57
+                  - cell "+968 9505 6216" [ref=f9e457]
+                  - cell "304 · بلازا بوشر" [ref=f9e458]:
+                    - generic [ref=f9e459]:
+                      - text: "304"
+                      - generic [ref=f9e460]: · بلازا بوشر
+                  - cell "Indian" [ref=f9e461]
+                - row [ref=f9e462]:
+                  - cell [ref=f9e463]:
+                    - link "ديباك مينون" [ref=f9e464] [cursor=pointer]:
+                      - /url: /property/tenants/c421c58e-e430-5fda-a2fa-7a877f9fac9c
+                  - cell "+968 9677 6563" [ref=f9e465]
+                  - cell "604 · بيت الزهراء" [ref=f9e466]:
+                    - generic [ref=f9e467]:
+                      - text: "604"
+                      - generic [ref=f9e468]: · بيت الزهراء
+                  - cell "Indian" [ref=f9e469]
+                - row [ref=f9e470]:
+                  - cell [ref=f9e471]:
+                    - link "ديباك توماس" [ref=f9e472] [cursor=pointer]:
+                      - /url: /property/tenants/bfedadef-75d0-5324-88e3-aabbc3b89e6c
+                  - cell "+968 9148 4812" [ref=f9e473]
+                  - cell "204 · بلازا بوشر" [ref=f9e474]:
+                    - generic [ref=f9e475]:
+                      - text: "204"
+                      - generic [ref=f9e476]: · بلازا بوشر
+                  - cell "Indian" [ref=f9e477]
+                - row [ref=f9e478]:
+                  - cell [ref=f9e479]:
+                    - link "فيصل مالك" [ref=f9e480] [cursor=pointer]:
+                      - /url: /property/tenants/913553dd-2a94-5724-8c0d-1f071fd57af1
+                  - cell "+968 7325 2868" [ref=f9e481]
+                  - cell "603 · مساكن المعبيلة" [ref=f9e482]:
+                    - generic [ref=f9e483]:
+                      - text: "603"
+                      - generic [ref=f9e484]: · مساكن المعبيلة
+                  - cell "Pakistani" [ref=f9e485]
+                - row [ref=f9e486]:
+                  - cell [ref=f9e487]:
+                    - link "فيصل شيخ" [ref=f9e488] [cursor=pointer]:
+                      - /url: /property/tenants/1c8476eb-3c52-5a95-86aa-2cee2d86f418
+                  - cell "+968 7688 6154" [ref=f9e489]
+                  - cell "102 · مساكن المعبيلة" [ref=f9e490]:
+                    - generic [ref=f9e491]:
+                      - text: "102"
+                      - generic [ref=f9e492]: · مساكن المعبيلة
+                  - cell "Pakistani" [ref=f9e493]
+                - row [ref=f9e494]:
+                  - cell [ref=f9e495]:
+                    - link "فاطمة العبري" [ref=f9e496] [cursor=pointer]:
+                      - /url: /property/tenants/5b77c843-1759-5912-8334-e7195ce20b66
+                  - cell "+968 7660 4788" [ref=f9e497]
+                  - cell "302 · برج النور" [ref=f9e498]:
+                    - generic [ref=f9e499]:
+                      - text: "302"
+                      - generic [ref=f9e500]: · برج النور
+                  - cell "Omani" [ref=f9e501]
+                - row [ref=f9e502]:
+                  - cell [ref=f9e503]:
+                    - link "فاطمة النبهاني" [ref=f9e504] [cursor=pointer]:
+                      - /url: /property/tenants/1898c0d4-b03c-5239-aeee-89d497544118
+                  - cell "+968 7471 5537" [ref=f9e505]
+                  - cell "301 · حدائق القرم" [ref=f9e506]:
+                    - generic [ref=f9e507]:
+                      - text: "301"
+                      - generic [ref=f9e508]: · حدائق القرم
+                  - cell "Omani" [ref=f9e509]
+          - link "عرض المزيد" [ref=f9e511] [cursor=pointer]:
+            - /url: /property/tenants?limit=100
+      - contentinfo [ref=f9e512]:
+        - link "مدعوم من لوسنت" [ref=f9e513] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f9e514] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f9e521] [cursor=pointer]
+  - alert [ref=f9e525]

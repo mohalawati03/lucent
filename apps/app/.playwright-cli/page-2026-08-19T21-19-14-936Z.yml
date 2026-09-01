@@ -1,0 +1,846 @@
+- generic [active] [ref=f117e1]:
+  - generic [ref=f117e2]:
+    - link "تخطي إلى المحتوى" [ref=f117e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f117e4]:
+      - complementary "قائمة مساحة العمل" [ref=f117e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f117e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f117e9]:
+            - generic [ref=f117e10]: ش
+            - generic [ref=f117e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f117e12]:
+          - generic [ref=f117e13]:
+            - list [ref=f117e14]:
+              - listitem [ref=f117e15]:
+                - link "نظرة عامة" [ref=f117e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f117e24]:
+              - listitem [ref=f117e25]:
+                - link "المباني" [ref=f117e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f117e33]:
+                - link "الوحدات" [ref=f117e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f117e40]:
+                - link "المرافق" [ref=f117e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f117e46]:
+                - link "الصيانة" [ref=f117e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f117e52]:
+              - listitem [ref=f117e53]:
+                - link "الملاك" [ref=f117e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f117e59]:
+                - link "المستأجرون" [ref=f117e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f117e68]:
+                - link "العقود" [ref=f117e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f117e75]:
+              - listitem [ref=f117e76]:
+                - link "المدفوعات" [ref=f117e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f117e83]:
+                - link "الشيكات" [ref=f117e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f117e89]:
+                - link "المصروفات" [ref=f117e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f117e96]:
+              - listitem [ref=f117e97]:
+                - link "التقارير" [ref=f117e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f117e103]:
+                - link "الاستيراد والتصدير" [ref=f117e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f117e110]:
+                - link "الإعدادات" [ref=f117e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f117e117]:
+          - button "إظهار أسماء الأقسام" [ref=f117e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f117e123] [cursor=pointer]
+          - button "الحساب" [ref=f117e128] [cursor=pointer]:
+            - generic [ref=f117e129]: نا
+      - generic [ref=f117e132]:
+        - banner [ref=f117e133]:
+          - generic [ref=f117e135]:
+            - paragraph [ref=f117e136]: المدفوعات
+            - paragraph [ref=f117e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f117e138]:
+            - 'button "النطاق: كل العقارات" [ref=f117e140] [cursor=pointer]':
+              - generic [ref=f117e145]: كل العقارات
+            - button "البحث في مساحة العمل (Ctrl+K)" [ref=f117e148] [cursor=pointer]:
+              - generic [ref=f117e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f117e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f117e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f117e162] [cursor=pointer]
+        - main [ref=f117e170]:
+          - generic [ref=f117e172]:
+            - generic [ref=f117e174]:
+              - generic [ref=f117e175]:
+                - heading "المدفوعات" [level=1] [ref=f117e176]
+                - paragraph [ref=f117e177]: كل دفعة مستلمة عبر مبانيك، ولكل منها إيصال مرقّم.
+              - generic [ref=f117e178]:
+                - link "تأكيد الحوالات" [ref=f117e179] [cursor=pointer]:
+                  - /url: /payments/confirm
+                - link "تسجيل دفعة" [ref=f117e180] [cursor=pointer]:
+                  - /url: /payments/new
+            - generic [ref=f117e181]:
+              - generic [ref=f117e182]:
+                - generic [ref=f117e183]: "637"
+                - generic [ref=f117e184]: المدفوعات
+              - generic [ref=f117e185]:
+                - generic [ref=f117e186]: ‏455,118.000 OMR
+                - generic [ref=f117e187]: الإجمالي
+            - region "عوامل التصفية" [ref=f117e188]:
+              - generic [ref=f117e189]:
+                - searchbox "بحث" [ref=f117e191]
+                - combobox "الطريقة" [ref=f117e192] [cursor=pointer]
+                - combobox [ref=f117e195] [cursor=pointer]
+                - button "تاريخ الاستلام" [ref=f117e196] [cursor=pointer]
+                - combobox "المبنى" [ref=f117e202] [cursor=pointer]
+                - combobox [ref=f117e205] [cursor=pointer]
+                - group "العرض" [ref=f117e207]:
+                  - button "جدول" [pressed] [ref=f117e208] [cursor=pointer]
+                  - button "بطاقات" [ref=f117e210] [cursor=pointer]
+              - paragraph [ref=f117e213]: عرض 50 من 637
+            - region "المدفوعات" [ref=f117e217]:
+              - table [ref=f117e218]:
+                - rowgroup [ref=f117e228]:
+                  - row [ref=f117e229]:
+                    - columnheader "الإيصال" [ref=f117e230]
+                    - columnheader [ref=f117e231]:
+                      - button "التاريخ ترتيب تصاعدي" [ref=f117e232] [cursor=pointer]:
+                        - text: التاريخ
+                        - generic [ref=f117e235]: ترتيب تصاعدي
+                    - columnheader "المبلغ" [ref=f117e236]
+                    - columnheader "الطريقة" [ref=f117e237]
+                    - columnheader "المستأجر" [ref=f117e238]
+                    - columnheader "الوحدة" [ref=f117e239]
+                    - columnheader "المرجع" [ref=f117e240]
+                    - columnheader "إجراءات الصف" [ref=f117e241]
+                - rowgroup [ref=f117e243]:
+                  - row [ref=f117e244]:
+                    - cell [ref=f117e245]:
+                      - link "MNR-0637" [ref=f117e246] [cursor=pointer]:
+                        - /url: /payments/8ac24e4c-ef59-59ae-8dd4-2cd08fa9f978
+                    - cell "14 أغسطس 2026" [ref=f117e247]
+                    - cell "‏175.000 OMR" [ref=f117e248]
+                    - cell [ref=f117e249]
+                    - cell "أمل الفارسي" [ref=f117e251]
+                    - cell "201 مساكن المعبيلة" [ref=f117e252]:
+                      - text: "201"
+                      - generic [ref=f117e253]: مساكن المعبيلة
+                    - cell "–" [ref=f117e254]
+                    - cell [ref=f117e255]:
+                      - button "إجراءات الإيصال MNR-0637" [ref=f117e257] [cursor=pointer]
+                  - row [ref=f117e258]:
+                    - cell [ref=f117e259]:
+                      - link "MNR-0636" [ref=f117e260] [cursor=pointer]:
+                        - /url: /payments/d3c1bc51-6a22-57c0-875f-dc5bb300869a
+                    - cell "9 أغسطس 2026" [ref=f117e261]
+                    - cell "‏270.000 OMR" [ref=f117e262]
+                    - cell [ref=f117e263]
+                    - cell "فيصل مالك" [ref=f117e265]
+                    - cell "603 مساكن المعبيلة" [ref=f117e266]:
+                      - text: "603"
+                      - generic [ref=f117e267]: مساكن المعبيلة
+                    - cell "950004" [ref=f117e268]
+                    - cell [ref=f117e269]:
+                      - button "إجراءات الإيصال MNR-0636" [ref=f117e271] [cursor=pointer]
+                  - row [ref=f117e272]:
+                    - cell [ref=f117e273]:
+                      - link "MNR-0635" [ref=f117e274] [cursor=pointer]:
+                        - /url: /payments/bc0036c1-57c5-50cd-8662-9d87347477c0
+                    - cell "9 أغسطس 2026" [ref=f117e275]
+                    - cell "‏395.000 OMR" [ref=f117e276]
+                    - cell [ref=f117e277]
+                    - cell "سامر الخطيب" [ref=f117e279]
+                    - cell "102 حدائق القرم" [ref=f117e280]:
+                      - text: "102"
+                      - generic [ref=f117e281]: حدائق القرم
+                    - cell "–" [ref=f117e282]
+                    - cell [ref=f117e283]:
+                      - button "إجراءات الإيصال MNR-0635" [ref=f117e285] [cursor=pointer]
+                  - row [ref=f117e286]:
+                    - cell [ref=f117e287]:
+                      - link "MNR-0634" [ref=f117e288] [cursor=pointer]:
+                        - /url: /payments/9b3d9754-ecb9-5f91-bdd0-a73eb0193e45
+                    - cell "9 أغسطس 2026" [ref=f117e289]
+                    - cell "‏795.000 OMR" [ref=f117e290]
+                    - cell [ref=f117e291]
+                    - cell "راجيش آير" [ref=f117e293]
+                    - cell "201 بيت الزهراء" [ref=f117e294]:
+                      - text: "201"
+                      - generic [ref=f117e295]: بيت الزهراء
+                    - cell "–" [ref=f117e296]
+                    - cell [ref=f117e297]:
+                      - button "إجراءات الإيصال MNR-0634" [ref=f117e299] [cursor=pointer]
+                  - row [ref=f117e300]:
+                    - cell [ref=f117e301]:
+                      - link "MNR-0633" [ref=f117e302] [cursor=pointer]:
+                        - /url: /payments/a21f5b8b-ae4f-5efb-a867-2f0caad1c4da
+                    - cell "8 أغسطس 2026" [ref=f117e303]
+                    - cell "‏175.000 OMR" [ref=f117e304]
+                    - cell [ref=f117e305]
+                    - cell "منى الشكيلي" [ref=f117e307]
+                    - cell "404 مساكن المعبيلة" [ref=f117e308]:
+                      - text: "404"
+                      - generic [ref=f117e309]: مساكن المعبيلة
+                    - cell "–" [ref=f117e310]
+                    - cell [ref=f117e311]:
+                      - button "إجراءات الإيصال MNR-0633" [ref=f117e313] [cursor=pointer]
+                  - row [ref=f117e314]:
+                    - cell [ref=f117e315]:
+                      - link "MNR-0632" [ref=f117e316] [cursor=pointer]:
+                        - /url: /payments/5bf03447-dce2-557c-9381-f1177709390d
+                    - cell "4 أغسطس 2026" [ref=f117e317]
+                    - cell "‏310.000 OMR" [ref=f117e318]
+                    - cell [ref=f117e319]
+                    - cell "سلطان الهاجري" [ref=f117e321]
+                    - cell "202 مرتفعات الغبرة" [ref=f117e322]:
+                      - text: "202"
+                      - generic [ref=f117e323]: مرتفعات الغبرة
+                    - cell "–" [ref=f117e324]
+                    - cell [ref=f117e325]:
+                      - button "إجراءات الإيصال MNR-0632" [ref=f117e327] [cursor=pointer]
+                  - row [ref=f117e328]:
+                    - cell [ref=f117e329]:
+                      - link "MNR-0631" [ref=f117e330] [cursor=pointer]:
+                        - /url: /payments/22f8fc45-9b9b-59ce-8d0d-b55c4b632e5b
+                    - cell "4 أغسطس 2026" [ref=f117e331]
+                    - cell "‏415.000 OMR" [ref=f117e332]
+                    - cell [ref=f117e333]
+                    - cell "عبدالرحمن حسين" [ref=f117e335]
+                    - cell "103 مرتفعات الغبرة" [ref=f117e336]:
+                      - text: "103"
+                      - generic [ref=f117e337]: مرتفعات الغبرة
+                    - cell "–" [ref=f117e338]
+                    - cell [ref=f117e339]:
+                      - button "إجراءات الإيصال MNR-0631" [ref=f117e341] [cursor=pointer]
+                  - row [ref=f117e342]:
+                    - cell [ref=f117e343]:
+                      - link "MNR-0630" [ref=f117e344] [cursor=pointer]:
+                        - /url: /payments/639a3df3-8deb-546d-9da2-33ba8ae13c7f
+                    - cell "2 أغسطس 2026" [ref=f117e345]
+                    - cell "‏170.000 OMR" [ref=f117e346]
+                    - cell [ref=f117e347]
+                    - cell "سوريش كومار" [ref=f117e349]
+                    - cell "401 مساكن المعبيلة" [ref=f117e350]:
+                      - text: "401"
+                      - generic [ref=f117e351]: مساكن المعبيلة
+                    - cell "–" [ref=f117e352]
+                    - cell [ref=f117e353]:
+                      - button "إجراءات الإيصال MNR-0630" [ref=f117e355] [cursor=pointer]
+                  - row [ref=f117e356]:
+                    - cell [ref=f117e357]:
+                      - link "MNR-0629" [ref=f117e358] [cursor=pointer]:
+                        - /url: /payments/3068c496-9fa6-589e-b11d-49cf569280c7
+                    - cell "2 أغسطس 2026" [ref=f117e359]
+                    - cell "‏160.000 OMR" [ref=f117e360]
+                    - cell [ref=f117e361]
+                    - cell "يوسف السعدي" [ref=f117e363]
+                    - cell "503 بيت الزهراء" [ref=f117e364]:
+                      - text: "503"
+                      - generic [ref=f117e365]: بيت الزهراء
+                    - cell "–" [ref=f117e366]
+                    - cell [ref=f117e367]:
+                      - button "إجراءات الإيصال MNR-0629" [ref=f117e369] [cursor=pointer]
+                  - row [ref=f117e370]:
+                    - cell [ref=f117e371]:
+                      - link "MNR-0628" [ref=f117e372] [cursor=pointer]:
+                        - /url: /payments/72bf9360-30f9-5cae-aa46-e99ea930f164
+                    - cell "1 أغسطس 2026" [ref=f117e373]
+                    - cell "‏315.000 OMR" [ref=f117e374]
+                    - cell [ref=f117e375]
+                    - cell "ناصر الوهيبي" [ref=f117e377]
+                    - cell "102 برج النور" [ref=f117e378]:
+                      - text: "102"
+                      - generic [ref=f117e379]: برج النور
+                    - cell "616076" [ref=f117e380]
+                    - cell [ref=f117e381]:
+                      - button "إجراءات الإيصال MNR-0628" [ref=f117e383] [cursor=pointer]
+                  - row [ref=f117e384]:
+                    - cell [ref=f117e385]:
+                      - link "MNR-0627" [ref=f117e386] [cursor=pointer]:
+                        - /url: /payments/4c67c21f-cab6-59d1-bf7c-4e0dddac01de
+                    - cell "1 أغسطس 2026" [ref=f117e387]
+                    - cell "‏495.000 OMR" [ref=f117e388]
+                    - cell [ref=f117e389]
+                    - cell "سونيل شارما" [ref=f117e391]
+                    - cell "302 بيت الزهراء" [ref=f117e392]:
+                      - text: "302"
+                      - generic [ref=f117e393]: بيت الزهراء
+                    - cell "–" [ref=f117e394]
+                    - cell [ref=f117e395]:
+                      - button "إجراءات الإيصال MNR-0627" [ref=f117e397] [cursor=pointer]
+                  - row [ref=f117e398]:
+                    - cell [ref=f117e399]:
+                      - link "MNR-0626" [ref=f117e400] [cursor=pointer]:
+                        - /url: /payments/2ef35555-74d9-584e-8af4-66f4d8d6c234
+                    - cell "1 أغسطس 2026" [ref=f117e401]
+                    - cell "‏260.000 OMR" [ref=f117e402]
+                    - cell [ref=f117e403]
+                    - cell "فيصل شيخ" [ref=f117e405]
+                    - cell "102 مساكن المعبيلة" [ref=f117e406]:
+                      - text: "102"
+                      - generic [ref=f117e407]: مساكن المعبيلة
+                    - cell "564573" [ref=f117e408]
+                    - cell [ref=f117e409]:
+                      - button "إجراءات الإيصال MNR-0626" [ref=f117e411] [cursor=pointer]
+                  - row [ref=f117e412]:
+                    - cell [ref=f117e413]:
+                      - link "MNR-0625" [ref=f117e414] [cursor=pointer]:
+                        - /url: /payments/88ef8ad1-3151-504d-93c2-6df5dc4a2adf
+                    - cell "30 يوليو 2026" [ref=f117e415]
+                    - cell "‏576.000 OMR" [ref=f117e416]
+                    - cell [ref=f117e417]
+                    - cell "بدر الرواحي" [ref=f117e419]
+                    - cell "401 بيت الزهراء" [ref=f117e420]:
+                      - text: "401"
+                      - generic [ref=f117e421]: بيت الزهراء
+                    - cell "–" [ref=f117e422]
+                    - cell [ref=f117e423]:
+                      - button "إجراءات الإيصال MNR-0625" [ref=f117e425] [cursor=pointer]
+                  - row [ref=f117e426]:
+                    - cell [ref=f117e427]:
+                      - link "MNR-0624" [ref=f117e428] [cursor=pointer]:
+                        - /url: /payments/e9c1a714-2fb4-513e-9d84-3843a04f6f57
+                    - cell "29 يوليو 2026" [ref=f117e429]
+                    - cell "‏62.000 OMR" [ref=f117e430]
+                    - cell [ref=f117e431]
+                    - cell "ماجد الفارسي" [ref=f117e433]
+                    - cell "102 بيت الزهراء" [ref=f117e434]:
+                      - text: "102"
+                      - generic [ref=f117e435]: بيت الزهراء
+                    - cell "–" [ref=f117e436]
+                    - cell [ref=f117e437]:
+                      - button "إجراءات الإيصال MNR-0624" [ref=f117e439] [cursor=pointer]
+                  - row [ref=f117e440]:
+                    - cell [ref=f117e441]:
+                      - link "MNR-0623" [ref=f117e442] [cursor=pointer]:
+                        - /url: /payments/92074dd1-7825-51aa-967e-17dcdceda1b6
+                    - cell "29 يوليو 2026" [ref=f117e443]
+                    - cell "‏1,410.000 OMR" [ref=f117e444]
+                    - cell [ref=f117e445]
+                    - cell "نادية مالك" [ref=f117e447]
+                    - cell "204 برج النور" [ref=f117e448]:
+                      - text: "204"
+                      - generic [ref=f117e449]: برج النور
+                    - cell "185076" [ref=f117e450]
+                    - cell [ref=f117e451]:
+                      - button "إجراءات الإيصال MNR-0623" [ref=f117e453] [cursor=pointer]
+                  - row [ref=f117e454]:
+                    - cell [ref=f117e455]:
+                      - link "MNR-0622" [ref=f117e456] [cursor=pointer]:
+                        - /url: /payments/07f3e0a3-ddb6-534e-bffa-831ea783429b
+                    - cell "29 يوليو 2026" [ref=f117e457]
+                    - cell "‏315.000 OMR" [ref=f117e458]
+                    - cell [ref=f117e459]
+                    - cell "يوسف العامري" [ref=f117e461]
+                    - cell "602 برج النور" [ref=f117e462]:
+                      - text: "602"
+                      - generic [ref=f117e463]: برج النور
+                    - cell "–" [ref=f117e464]
+                    - cell [ref=f117e465]:
+                      - button "إجراءات الإيصال MNR-0622" [ref=f117e467] [cursor=pointer]
+                  - row [ref=f117e468]:
+                    - cell [ref=f117e469]:
+                      - link "MNR-0621" [ref=f117e470] [cursor=pointer]:
+                        - /url: /payments/6c3318ea-05ea-55d4-ac95-850164882167
+                    - cell "28 يوليو 2026" [ref=f117e471]
+                    - cell "‏3,600.000 OMR" [ref=f117e472]
+                    - cell [ref=f117e473]
+                    - cell "ديباك جوزيف" [ref=f117e475]
+                    - cell "304 بلازا بوشر" [ref=f117e476]:
+                      - text: "304"
+                      - generic [ref=f117e477]: بلازا بوشر
+                    - cell "877576" [ref=f117e478]
+                    - cell [ref=f117e479]:
+                      - button "إجراءات الإيصال MNR-0621" [ref=f117e481] [cursor=pointer]
+                  - row [ref=f117e482]:
+                    - cell [ref=f117e483]:
+                      - link "MNR-0620" [ref=f117e484] [cursor=pointer]:
+                        - /url: /payments/e5bc0796-2c0e-50c6-995f-107ffdade41e
+                    - cell "27 يوليو 2026" [ref=f117e485]
+                    - cell "‏1,560.000 OMR" [ref=f117e486]
+                    - cell [ref=f117e487]
+                    - cell "رحمة الكندي" [ref=f117e489]
+                    - cell "504 حدائق القرم" [ref=f117e490]:
+                      - text: "504"
+                      - generic [ref=f117e491]: حدائق القرم
+                    - cell "209723" [ref=f117e492]
+                    - cell [ref=f117e493]:
+                      - button "إجراءات الإيصال MNR-0620" [ref=f117e495] [cursor=pointer]
+                  - row [ref=f117e496]:
+                    - cell [ref=f117e497]:
+                      - link "MNR-0619" [ref=f117e498] [cursor=pointer]:
+                        - /url: /payments/af63025d-ff5e-5403-801f-1f9db83f2dac
+                    - cell "27 يوليو 2026" [ref=f117e499]
+                    - cell "‏340.000 OMR" [ref=f117e500]
+                    - cell [ref=f117e501]
+                    - cell "زاهر العبري" [ref=f117e503]
+                    - cell "G1 بلازا بوشر" [ref=f117e504]:
+                      - text: G1
+                      - generic [ref=f117e505]: بلازا بوشر
+                    - cell "192220" [ref=f117e506]
+                    - cell [ref=f117e507]:
+                      - button "إجراءات الإيصال MNR-0619" [ref=f117e509] [cursor=pointer]
+                  - row [ref=f117e510]:
+                    - cell [ref=f117e511]:
+                      - link "MNR-0618" [ref=f117e512] [cursor=pointer]:
+                        - /url: /payments/82c5463e-78af-59da-9ee2-71a0cb21f027
+                    - cell "27 يوليو 2026" [ref=f117e513]
+                    - cell "‏1,005.000 OMR" [ref=f117e514]
+                    - cell [ref=f117e515]
+                    - cell "هالة زكي" [ref=f117e517]
+                    - cell "202 برج النور" [ref=f117e518]:
+                      - text: "202"
+                      - generic [ref=f117e519]: برج النور
+                    - cell "861597" [ref=f117e520]
+                    - cell [ref=f117e521]:
+                      - button "إجراءات الإيصال MNR-0618" [ref=f117e523] [cursor=pointer]
+                  - row [ref=f117e524]:
+                    - cell [ref=f117e525]:
+                      - link "MNR-0617" [ref=f117e526] [cursor=pointer]:
+                        - /url: /payments/e942dc17-aa82-53c0-b3f0-b62e1dff3161
+                    - cell "26 يوليو 2026" [ref=f117e527]
+                    - cell "‏320.000 OMR" [ref=f117e528]
+                    - cell [ref=f117e529]
+                    - cell "شاهين حسين" [ref=f117e531]
+                    - cell "G4 بلازا بوشر" [ref=f117e532]:
+                      - text: G4
+                      - generic [ref=f117e533]: بلازا بوشر
+                    - cell "–" [ref=f117e534]
+                    - cell [ref=f117e535]:
+                      - button "إجراءات الإيصال MNR-0617" [ref=f117e537] [cursor=pointer]
+                  - row [ref=f117e538]:
+                    - cell [ref=f117e539]:
+                      - link "MNR-0616" [ref=f117e540] [cursor=pointer]:
+                        - /url: /payments/e780993c-545a-555b-a018-678f9513120a
+                    - cell "26 يوليو 2026" [ref=f117e541]
+                    - cell "‏1,320.000 OMR" [ref=f117e542]
+                    - cell [ref=f117e543]
+                    - cell "بريا كومار" [ref=f117e545]
+                    - cell "303 مرتفعات الغبرة" [ref=f117e546]:
+                      - text: "303"
+                      - generic [ref=f117e547]: مرتفعات الغبرة
+                    - cell "932582" [ref=f117e548]
+                    - cell [ref=f117e549]:
+                      - button "إجراءات الإيصال MNR-0616" [ref=f117e551] [cursor=pointer]
+                  - row [ref=f117e552]:
+                    - cell [ref=f117e553]:
+                      - link "MNR-0615" [ref=f117e554] [cursor=pointer]:
+                        - /url: /payments/be48f4e0-9275-5823-882b-e3595178d86e
+                    - cell "26 يوليو 2026" [ref=f117e555]
+                    - cell "‏3,420.000 OMR" [ref=f117e556]
+                    - cell [ref=f117e557]
+                    - cell "خالد النبهاني" [ref=f117e559]
+                    - cell "701 مرتفعات الغبرة" [ref=f117e560]:
+                      - text: "701"
+                      - generic [ref=f117e561]: مرتفعات الغبرة
+                    - cell "–" [ref=f117e562]
+                    - cell [ref=f117e563]:
+                      - button "إجراءات الإيصال MNR-0615" [ref=f117e565] [cursor=pointer]
+                  - row [ref=f117e566]:
+                    - cell [ref=f117e567]:
+                      - link "MNR-0614" [ref=f117e568] [cursor=pointer]:
+                        - /url: /payments/309ceab1-a20b-5ded-b823-087a36423428
+                    - cell "26 يوليو 2026" [ref=f117e569]
+                    - cell "‏480.000 OMR" [ref=f117e570]
+                    - cell [ref=f117e571]
+                    - cell "عامر الزدجالي" [ref=f117e573]
+                    - cell "203 بيت الزهراء" [ref=f117e574]:
+                      - text: "203"
+                      - generic [ref=f117e575]: بيت الزهراء
+                    - cell "228665" [ref=f117e576]
+                    - cell [ref=f117e577]:
+                      - button "إجراءات الإيصال MNR-0614" [ref=f117e579] [cursor=pointer]
+                  - row [ref=f117e580]:
+                    - cell [ref=f117e581]:
+                      - link "MNR-0613" [ref=f117e582] [cursor=pointer]:
+                        - /url: /payments/744ab901-ff1a-50a4-86b6-4147d8e8ae89
+                    - cell "25 يوليو 2026" [ref=f117e583]
+                    - cell "‏440.000 OMR" [ref=f117e584]
+                    - cell [ref=f117e585]
+                    - cell "يارا حداد" [ref=f117e587]
+                    - cell "604 برج النور" [ref=f117e588]:
+                      - text: "604"
+                      - generic [ref=f117e589]: برج النور
+                    - cell "713831" [ref=f117e590]
+                    - cell [ref=f117e591]:
+                      - button "إجراءات الإيصال MNR-0613" [ref=f117e593] [cursor=pointer]
+                  - row [ref=f117e594]:
+                    - cell [ref=f117e595]:
+                      - link "MNR-0612" [ref=f117e596] [cursor=pointer]:
+                        - /url: /payments/99587c39-2839-5a66-a124-cdc0cc7d1066
+                    - cell "24 يوليو 2026" [ref=f117e597]
+                    - cell "‏220.000 OMR" [ref=f117e598]
+                    - cell [ref=f117e599]
+                    - cell "ناصر المحروقي" [ref=f117e601]
+                    - cell "103 برج النور" [ref=f117e602]:
+                      - text: "103"
+                      - generic [ref=f117e603]: برج النور
+                    - cell "417906" [ref=f117e604]
+                    - cell [ref=f117e605]:
+                      - button "إجراءات الإيصال MNR-0612" [ref=f117e607] [cursor=pointer]
+                  - row [ref=f117e608]:
+                    - cell [ref=f117e609]:
+                      - link "MNR-0611" [ref=f117e610] [cursor=pointer]:
+                        - /url: /payments/5601631c-fe86-5b82-8041-22b9767b9ed1
+                    - cell "24 يوليو 2026" [ref=f117e611]
+                    - cell "‏780.000 OMR" [ref=f117e612]
+                    - cell [ref=f117e613]
+                    - cell "ديباك مينون" [ref=f117e615]
+                    - cell "604 بيت الزهراء" [ref=f117e616]:
+                      - text: "604"
+                      - generic [ref=f117e617]: بيت الزهراء
+                    - cell "660278" [ref=f117e618]
+                    - cell [ref=f117e619]:
+                      - button "إجراءات الإيصال MNR-0611" [ref=f117e621] [cursor=pointer]
+                  - row [ref=f117e622]:
+                    - cell [ref=f117e623]:
+                      - link "MNR-0610" [ref=f117e624] [cursor=pointer]:
+                        - /url: /payments/5ef74740-c176-5f96-a092-30f0bad26ec1
+                    - cell "22 يوليو 2026" [ref=f117e625]
+                    - cell "‏180.000 OMR" [ref=f117e626]
+                    - cell [ref=f117e627]
+                    - cell "عبدالرحمن رحمن" [ref=f117e629]
+                    - cell "504 مساكن المعبيلة" [ref=f117e630]:
+                      - text: "504"
+                      - generic [ref=f117e631]: مساكن المعبيلة
+                    - cell "701408" [ref=f117e632]
+                    - cell [ref=f117e633]:
+                      - button "إجراءات الإيصال MNR-0610" [ref=f117e635] [cursor=pointer]
+                  - row [ref=f117e636]:
+                    - cell [ref=f117e637]:
+                      - link "MNR-0609" [ref=f117e638] [cursor=pointer]:
+                        - /url: /payments/18aa102c-c6a0-57c9-ad6a-4144675de095
+                    - cell "22 يوليو 2026" [ref=f117e639]
+                    - cell "‏960.000 OMR" [ref=f117e640]
+                    - cell [ref=f117e641]
+                    - cell "ديباك آير" [ref=f117e643]
+                    - cell "G2 بلازا بوشر" [ref=f117e644]:
+                      - text: G2
+                      - generic [ref=f117e645]: بلازا بوشر
+                    - cell "662423" [ref=f117e646]
+                    - cell [ref=f117e647]:
+                      - button "إجراءات الإيصال MNR-0609" [ref=f117e649] [cursor=pointer]
+                  - row [ref=f117e650]:
+                    - cell [ref=f117e651]:
+                      - link "MNR-0608" [ref=f117e652] [cursor=pointer]:
+                        - /url: /payments/09908107-d354-5958-bc86-6f90fe3e97e5
+                    - cell "22 يوليو 2026" [ref=f117e653]
+                    - cell "‏1,470.000 OMR" [ref=f117e654]
+                    - cell [ref=f117e655]
+                    - cell "آصف شيخ" [ref=f117e657]
+                    - cell "104 برج النور" [ref=f117e658]:
+                      - text: "104"
+                      - generic [ref=f117e659]: برج النور
+                    - cell "498316" [ref=f117e660]
+                    - cell [ref=f117e661]:
+                      - button "إجراءات الإيصال MNR-0608" [ref=f117e663] [cursor=pointer]
+                  - row [ref=f117e664]:
+                    - cell [ref=f117e665]:
+                      - link "MNR-0607" [ref=f117e666] [cursor=pointer]:
+                        - /url: /payments/dbd93048-35a2-5972-98d2-8a4b9355b4b7
+                    - cell "21 يوليو 2026" [ref=f117e667]
+                    - cell "‏200.000 OMR" [ref=f117e668]
+                    - cell [ref=f117e669]
+                    - cell "نادية قريشي" [ref=f117e671]
+                    - cell "704 مرتفعات الغبرة" [ref=f117e672]:
+                      - text: "704"
+                      - generic [ref=f117e673]: مرتفعات الغبرة
+                    - cell "590049" [ref=f117e674]
+                    - cell [ref=f117e675]:
+                      - button "إجراءات الإيصال MNR-0607" [ref=f117e677] [cursor=pointer]
+                  - row [ref=f117e678]:
+                    - cell [ref=f117e679]:
+                      - link "MNR-0606" [ref=f117e680] [cursor=pointer]:
+                        - /url: /payments/4df26728-3851-5df8-adaf-31616c7cdd9d
+                    - cell "21 يوليو 2026" [ref=f117e681]
+                    - cell "‏180.000 OMR" [ref=f117e682]
+                    - cell [ref=f117e683]
+                    - cell "مانوج مينون" [ref=f117e685]
+                    - cell "304 مساكن المعبيلة" [ref=f117e686]:
+                      - text: "304"
+                      - generic [ref=f117e687]: مساكن المعبيلة
+                    - cell "237068" [ref=f117e688]
+                    - cell [ref=f117e689]:
+                      - button "إجراءات الإيصال MNR-0606" [ref=f117e691] [cursor=pointer]
+                  - row [ref=f117e692]:
+                    - cell [ref=f117e693]:
+                      - link "MNR-0605" [ref=f117e694] [cursor=pointer]:
+                        - /url: /payments/3d49c980-0481-5fad-b075-837641e043c7
+                    - cell "21 يوليو 2026" [ref=f117e695]
+                    - cell "‏260.000 OMR" [ref=f117e696]
+                    - cell [ref=f117e697]
+                    - cell "فيصل شيخ" [ref=f117e699]
+                    - cell "102 مساكن المعبيلة" [ref=f117e700]:
+                      - text: "102"
+                      - generic [ref=f117e701]: مساكن المعبيلة
+                    - cell "950001" [ref=f117e702]
+                    - cell [ref=f117e703]:
+                      - button "إجراءات الإيصال MNR-0605" [ref=f117e705] [cursor=pointer]
+                  - row [ref=f117e706]:
+                    - cell [ref=f117e707]:
+                      - link "MNR-0604" [ref=f117e708] [cursor=pointer]:
+                        - /url: /payments/31eeb7a3-0736-53e0-b2a0-886b6cb2e7e0
+                    - cell "21 يوليو 2026" [ref=f117e709]
+                    - cell "‏795.000 OMR" [ref=f117e710]
+                    - cell [ref=f117e711]
+                    - cell "علي الرواحي" [ref=f117e713]
+                    - cell "103 مساكن المعبيلة" [ref=f117e714]:
+                      - text: "103"
+                      - generic [ref=f117e715]: مساكن المعبيلة
+                    - cell "–" [ref=f117e716]
+                    - cell [ref=f117e717]:
+                      - button "إجراءات الإيصال MNR-0604" [ref=f117e719] [cursor=pointer]
+                  - row [ref=f117e720]:
+                    - cell [ref=f117e721]:
+                      - link "MNR-0603" [ref=f117e722] [cursor=pointer]:
+                        - /url: /payments/a75e5c9f-3b85-5ae4-b512-b6bc2b96ad49
+                    - cell "20 يوليو 2026" [ref=f117e723]
+                    - cell "‏870.000 OMR" [ref=f117e724]
+                    - cell [ref=f117e725]
+                    - cell "أحمد زكي" [ref=f117e727]
+                    - cell "104 بلازا بوشر" [ref=f117e728]:
+                      - text: "104"
+                      - generic [ref=f117e729]: بلازا بوشر
+                    - cell "101258" [ref=f117e730]
+                    - cell [ref=f117e731]:
+                      - button "إجراءات الإيصال MNR-0603" [ref=f117e733] [cursor=pointer]
+                  - row [ref=f117e734]:
+                    - cell [ref=f117e735]:
+                      - link "MNR-0602" [ref=f117e736] [cursor=pointer]:
+                        - /url: /payments/a6382d35-fe0f-5c4a-a12b-3b9167ce9177
+                    - cell "20 يوليو 2026" [ref=f117e737]
+                    - cell "‏945.000 OMR" [ref=f117e738]
+                    - cell [ref=f117e739]
+                    - cell "عائشة الهاجري" [ref=f117e741]
+                    - cell "101 مرتفعات الغبرة" [ref=f117e742]:
+                      - text: "101"
+                      - generic [ref=f117e743]: مرتفعات الغبرة
+                    - cell "908862" [ref=f117e744]
+                    - cell [ref=f117e745]:
+                      - button "إجراءات الإيصال MNR-0602" [ref=f117e747] [cursor=pointer]
+                  - row [ref=f117e748]:
+                    - cell [ref=f117e749]:
+                      - link "MNR-0601" [ref=f117e750] [cursor=pointer]:
+                        - /url: /payments/5d9d0681-ff8d-5f70-bed8-50ab63778900
+                    - cell "20 يوليو 2026" [ref=f117e751]
+                    - cell "‏495.000 OMR" [ref=f117e752]
+                    - cell [ref=f117e753]
+                    - cell "بريا جوزيف" [ref=f117e755]
+                    - cell "502 بيت الزهراء" [ref=f117e756]:
+                      - text: "502"
+                      - generic [ref=f117e757]: بيت الزهراء
+                    - cell "101616" [ref=f117e758]
+                    - cell [ref=f117e759]:
+                      - button "إجراءات الإيصال MNR-0601" [ref=f117e761] [cursor=pointer]
+                  - row [ref=f117e762]:
+                    - cell [ref=f117e763]:
+                      - link "MNR-0600" [ref=f117e764] [cursor=pointer]:
+                        - /url: /payments/be65821a-a15f-5ad4-b903-ba649a25e870
+                    - cell "19 يوليو 2026" [ref=f117e765]
+                    - cell "‏345.000 OMR" [ref=f117e766]
+                    - cell [ref=f117e767]
+                    - cell "دانيال إليس" [ref=f117e769]
+                    - cell "202 حدائق القرم" [ref=f117e770]:
+                      - text: "202"
+                      - generic [ref=f117e771]: حدائق القرم
+                    - cell "950002" [ref=f117e772]
+                    - cell [ref=f117e773]:
+                      - button "إجراءات الإيصال MNR-0600" [ref=f117e775] [cursor=pointer]
+                  - row [ref=f117e776]:
+                    - cell [ref=f117e777]:
+                      - link "MNR-0599" [ref=f117e778] [cursor=pointer]:
+                        - /url: /payments/e92ad092-68fa-530d-90be-c273f5858c34
+                    - cell "18 يوليو 2026" [ref=f117e779]
+                    - cell "‏975.000 OMR" [ref=f117e780]
+                    - cell [ref=f117e781]
+                    - cell "سونيل كومار" [ref=f117e783]
+                    - cell "301 برج النور" [ref=f117e784]:
+                      - text: "301"
+                      - generic [ref=f117e785]: برج النور
+                    - cell "650080" [ref=f117e786]
+                    - cell [ref=f117e787]:
+                      - button "إجراءات الإيصال MNR-0599" [ref=f117e789] [cursor=pointer]
+                  - row [ref=f117e790]:
+                    - cell [ref=f117e791]:
+                      - link "MNR-0598" [ref=f117e792] [cursor=pointer]:
+                        - /url: /payments/9888a53b-33de-5239-8ac3-35eeb91cce5d
+                    - cell "18 يوليو 2026" [ref=f117e793]
+                    - cell "‏520.000 OMR" [ref=f117e794]
+                    - cell [ref=f117e795]
+                    - cell "شريفة الجابري" [ref=f117e797]
+                    - cell "101 حدائق القرم" [ref=f117e798]:
+                      - text: "101"
+                      - generic [ref=f117e799]: حدائق القرم
+                    - cell "338804" [ref=f117e800]
+                    - cell [ref=f117e801]:
+                      - button "إجراءات الإيصال MNR-0598" [ref=f117e803] [cursor=pointer]
+                  - row [ref=f117e804]:
+                    - cell [ref=f117e805]:
+                      - link "MNR-0597" [ref=f117e806] [cursor=pointer]:
+                        - /url: /payments/5e858123-3538-5548-8d9b-147e987a02f2
+                    - cell "18 يوليو 2026" [ref=f117e807]
+                    - cell "‏930.000 OMR" [ref=f117e808]
+                    - cell [ref=f117e809]
+                    - cell "سامر النابلسي" [ref=f117e811]
+                    - cell "202 بلازا بوشر" [ref=f117e812]:
+                      - text: "202"
+                      - generic [ref=f117e813]: بلازا بوشر
+                    - cell "829977" [ref=f117e814]
+                    - cell [ref=f117e815]:
+                      - button "إجراءات الإيصال MNR-0597" [ref=f117e817] [cursor=pointer]
+                  - row [ref=f117e818]:
+                    - cell [ref=f117e819]:
+                      - link "MNR-0596" [ref=f117e820] [cursor=pointer]:
+                        - /url: /payments/c7d27af1-c01c-584d-b3d5-a8fcca71aacb
+                    - cell "17 يوليو 2026" [ref=f117e821]
+                    - cell "‏260.000 OMR" [ref=f117e822]
+                    - cell [ref=f117e823]
+                    - cell "بثينة الراشدي" [ref=f117e825]
+                    - cell "203 مساكن المعبيلة" [ref=f117e826]:
+                      - text: "203"
+                      - generic [ref=f117e827]: مساكن المعبيلة
+                    - cell "370972" [ref=f117e828]
+                    - cell [ref=f117e829]:
+                      - button "إجراءات الإيصال MNR-0596" [ref=f117e831] [cursor=pointer]
+                  - row [ref=f117e832]:
+                    - cell [ref=f117e833]:
+                      - link "MNR-0595" [ref=f117e834] [cursor=pointer]:
+                        - /url: /payments/b58005f0-77bf-579c-82b3-8ff189fe13b6
+                    - cell "17 يوليو 2026" [ref=f117e835]
+                    - cell "‏765.000 OMR" [ref=f117e836]
+                    - cell [ref=f117e837]
+                    - cell "أمل الريامي" [ref=f117e839]
+                    - cell "304 بيت الزهراء" [ref=f117e840]:
+                      - text: "304"
+                      - generic [ref=f117e841]: بيت الزهراء
+                    - cell "599473" [ref=f117e842]
+                    - cell [ref=f117e843]:
+                      - button "إجراءات الإيصال MNR-0595" [ref=f117e845] [cursor=pointer]
+                  - row [ref=f117e846]:
+                    - cell [ref=f117e847]:
+                      - link "MNR-0594" [ref=f117e848] [cursor=pointer]:
+                        - /url: /payments/f684e356-c8fc-5899-918b-11d79cd2243c
+                    - cell "16 يوليو 2026" [ref=f117e849]
+                    - cell "‏375.000 OMR" [ref=f117e850]
+                    - cell [ref=f117e851]
+                    - cell "لاكشمي فارغيز" [ref=f117e853]
+                    - cell "103 حدائق القرم" [ref=f117e854]:
+                      - text: "103"
+                      - generic [ref=f117e855]: حدائق القرم
+                    - cell "774876" [ref=f117e856]
+                    - cell [ref=f117e857]:
+                      - button "إجراءات الإيصال MNR-0594" [ref=f117e859] [cursor=pointer]
+                  - row [ref=f117e860]:
+                    - cell [ref=f117e861]:
+                      - link "MNR-0593" [ref=f117e862] [cursor=pointer]:
+                        - /url: /payments/7ff4ff0e-a2e2-5216-bd18-7d59055d2623
+                    - cell "16 يوليو 2026" [ref=f117e863]
+                    - cell "‏930.000 OMR" [ref=f117e864]
+                    - cell [ref=f117e865]
+                    - cell "ديباك توماس" [ref=f117e867]
+                    - cell "204 بلازا بوشر" [ref=f117e868]:
+                      - text: "204"
+                      - generic [ref=f117e869]: بلازا بوشر
+                    - cell "371539" [ref=f117e870]
+                    - cell [ref=f117e871]:
+                      - button "إجراءات الإيصال MNR-0593" [ref=f117e873] [cursor=pointer]
+                  - row [ref=f117e874]:
+                    - cell [ref=f117e875]:
+                      - link "MNR-0592" [ref=f117e876] [cursor=pointer]:
+                        - /url: /payments/9bbbd1a7-0bc3-51ab-969b-6d4450f94c1f
+                    - cell "15 يوليو 2026" [ref=f117e877]
+                    - cell "‏915.000 OMR" [ref=f117e878]
+                    - cell [ref=f117e879]
+                    - cell "راجيش ريدي" [ref=f117e881]
+                    - cell "302 بلازا بوشر" [ref=f117e882]:
+                      - text: "302"
+                      - generic [ref=f117e883]: بلازا بوشر
+                    - cell "564019" [ref=f117e884]
+                    - cell [ref=f117e885]:
+                      - button "إجراءات الإيصال MNR-0592" [ref=f117e887] [cursor=pointer]
+                  - row [ref=f117e888]:
+                    - cell [ref=f117e889]:
+                      - link "MNR-0591" [ref=f117e890] [cursor=pointer]:
+                        - /url: /payments/72294571-98ee-5b8e-ba58-36d407f9ba9c
+                    - cell "15 يوليو 2026" [ref=f117e891]
+                    - cell "‏930.000 OMR" [ref=f117e892]
+                    - cell [ref=f117e893]
+                    - cell "فينود شارما" [ref=f117e895]
+                    - cell "501 مرتفعات الغبرة" [ref=f117e896]:
+                      - text: "501"
+                      - generic [ref=f117e897]: مرتفعات الغبرة
+                    - cell "415455" [ref=f117e898]
+                    - cell [ref=f117e899]:
+                      - button "إجراءات الإيصال MNR-0591" [ref=f117e901] [cursor=pointer]
+                  - row [ref=f117e902]:
+                    - cell [ref=f117e903]:
+                      - link "MNR-0590" [ref=f117e904] [cursor=pointer]:
+                        - /url: /payments/4320540f-3052-545f-b4c8-400bc5aa42d7
+                    - cell "15 يوليو 2026" [ref=f117e905]
+                    - cell "‏1,410.000 OMR" [ref=f117e906]
+                    - cell [ref=f117e907]
+                    - cell "منى الجابري" [ref=f117e909]
+                    - cell "503 مرتفعات الغبرة" [ref=f117e910]:
+                      - text: "503"
+                      - generic [ref=f117e911]: مرتفعات الغبرة
+                    - cell "423148" [ref=f117e912]
+                    - cell [ref=f117e913]:
+                      - button "إجراءات الإيصال MNR-0590" [ref=f117e915] [cursor=pointer]
+                  - row [ref=f117e916]:
+                    - cell [ref=f117e917]:
+                      - link "MNR-0589" [ref=f117e918] [cursor=pointer]:
+                        - /url: /payments/0509d4e0-e844-59c4-925b-b9feae7aed6c
+                    - cell "15 يوليو 2026" [ref=f117e919]
+                    - cell "‏190.000 OMR" [ref=f117e920]
+                    - cell [ref=f117e921]
+                    - cell "شاهين رحمن" [ref=f117e923]
+                    - cell "104 مرتفعات الغبرة" [ref=f117e924]:
+                      - text: "104"
+                      - generic [ref=f117e925]: مرتفعات الغبرة
+                    - cell "859089" [ref=f117e926]
+                    - cell [ref=f117e927]:
+                      - button "إجراءات الإيصال MNR-0589" [ref=f117e929] [cursor=pointer]
+                  - row [ref=f117e930]:
+                    - cell [ref=f117e931]:
+                      - link "MNR-0588" [ref=f117e932] [cursor=pointer]:
+                        - /url: /payments/8fe93d84-1404-5d0b-a578-2101480409d3
+                    - cell "14 يوليو 2026" [ref=f117e933]
+                    - cell "‏340.000 OMR" [ref=f117e934]
+                    - cell [ref=f117e935]
+                    - cell "مصطفى فؤاد" [ref=f117e937]
+                    - cell "503 حدائق القرم" [ref=f117e938]:
+                      - text: "503"
+                      - generic [ref=f117e939]: حدائق القرم
+                    - cell "705758" [ref=f117e940]
+                    - cell [ref=f117e941]:
+                      - button "إجراءات الإيصال MNR-0588" [ref=f117e943] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f117e945]:
+              - paragraph [ref=f117e946]: عرض 50 من 637
+              - generic [ref=f117e947]:
+                - group "صفوف في الصفحة" [ref=f117e948]:
+                  - generic [ref=f117e950]:
+                    - link "25" [ref=f117e951] [cursor=pointer]:
+                      - /url: /payments?size=25
+                    - link "50" [ref=f117e952] [cursor=pointer]:
+                      - /url: /payments
+                    - link "100" [ref=f117e953] [cursor=pointer]:
+                      - /url: /payments?size=100
+                - generic [ref=f117e954]:
+                  - button "السابق" [disabled] [ref=f117e955]
+                  - link "التالي" [ref=f117e958] [cursor=pointer]:
+                    - /url: /payments?after=eyJyIjoiMjAyNi0wNy0xNFQxMToyMDowMCswMDowMCIsImlkIjoiOGZlOTNkODQtMTQwNC01ZDBiLWE1NzgtMjEwMTQ4MDQwOWQzIn0
+        - contentinfo [ref=f117e961]:
+          - link "مدعوم من لوسنت" [ref=f117e962] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f117e968] [cursor=pointer]
+  - alert [ref=f117e972]

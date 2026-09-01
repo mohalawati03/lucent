@@ -1,0 +1,1707 @@
+@import "tailwindcss";
+@import "./interaction.css";
+@import "./responsive.css";
+
+/*
+ * Three theme states, not two: light, dark, and system, which is the default
+ * and follows the operating system.
+ *
+ * The whole switch is CSS. The root layout stamps data-theme="light" or
+ * data-theme="dark" on <html> only when the cookie holds an explicit choice,
+ * and stamps nothing for system, so the server renders the right palette in
+ * the first byte and there is no blocking script and no flash of the wrong
+ * theme. Nothing below needs JavaScript to be correct.
+ *
+ * The `dark:` variant follows the same three rules, for the rare utility that
+ * needs a different value rather than a different token.
+ *
+ * Every dark branch is guarded by `screen`: paper is not a dark surface, so on
+ * print the bare `:root` light palette below is the only one that can apply and
+ * every descendant inherits printable colours (§8.16). One guard at the source
+ * beats chasing dark backgrounds div by div inside the @media print block.
+ */
+@custom-variant dark {
+  @media screen and (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  @media screen {
+    &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+
+  /* ── THE RAIL ─────────────────────────────────────────────────────────────
+     ONE LOGIC, BOTH PALETTES (founder, notes 12/14, then 44). By day it is
+     the reference's WHITE floating pill on the beige page — the raised
+     surface the cards share, the same white for every office, whatever it
+     branded itself. By night the SAME sentence holds in the dark ladder: the
+     pill wears the card's own lifted navy on the deep canvas (the --dark-rail
+     block), so pill and cards are one raised plane in both palettes. The
+     office's colour stays in the rail's glyph ink and active circle
+     (--org-rail-ink-dark in the dark bindings); the org derivation in
+     contrast.ts still runs and still ships every --org-rail-* property for
+     the login switch, the previews and the wizard morph, in the same override
+     order as ever — the workspace surface simply stopped listening, exactly
+     as daylight's white pill did first.
+
+     It is deliberately NOT --sidebar. That token is the light chrome surface
+     the portal headers and the onboarding preview paint themselves with; the
+     rail is its own plane and says so. */
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-muted-foreground: var(--rail-muted-foreground);
+  --color-rail-accent: var(--rail-accent);
+  --color-rail-border: var(--rail-border);
+  /* THE ACTIVE DESTINATION IS THE OFFICE'S OWN COLOUR (the standing
+     brand-colour law, and the founder's sixth telling of it). It used to be
+     the fixed near-black ink by day and porcelain by night — a circle that
+     said "you are here" in a colour no office ever chose, on the ONE control
+     a person looks at more than any other. Both palettes now ride the
+     --primary chain (see the binding blocks), so the selected page circle and
+     the travelling indicator ARE the Primary Colour set in Branding and
+     retheme the instant it saves. It is still a change of FILL rather than of
+     hue, which is why the rail reads as a lit column rather than as a list
+     with a hole punched in it, and contrast.ts has already measured both
+     halves of the pair in both palettes: the fill clears 3:1 on the surface
+     behind it and --primary-foreground clears 4.5:1 on the fill. */
+  --color-rail-active: var(--rail-active);
+  --color-rail-active-foreground: var(--rail-active-foreground);
+
+  /* the client's brand, injected per organisation by the root layout */
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-wash: var(--brand-wash);
+  --color-brand-accent-ink: var(--brand-accent-ink);
+
+  /* ── the redesign's structure colours ─────────────────────────────────────
+     The page is the ground the CANVAS floats on; the canvas is the warm panel
+     the whole workspace sits inside; a card is white on top of it. Three
+     planes, and every component knows which one it is on. */
+  --color-page: var(--page);
+  --color-canvas: var(--canvas);
+  --color-hairline: var(--hairline);
+
+  /* The fixed high-contrast chip: Deep Navy Ink carrying porcelain. NEVER
+     client-themed (ruling 2). It lost two of its three call sites in this pass
+     — the rail's active button is a porcelain circle now, and the header's
+     search circle became the brand (see below) — and keeps the third, the
+     hard-contrast count chips on the dashboard. */
+  --color-ink: var(--ink-fill);
+  --color-ink-foreground: var(--ink-fill-foreground);
+
+  /* ── the categorical palette ──────────────────────────────────────────────
+     Fixed, never client-themed (ruling 2): these are CATEGORIES, not brand. A
+     maroon-branded office still gets the same four chart series and the same
+     four stat-card chips, because the categories mean the same thing in every
+     office. Each tint ships with an ink measured to read on it.
+
+     RE-HUED for the navy identity. The old four were the Figma's, chosen beside
+     a GREEN brand: a soft green, a beige, a tosca and a purple. Two of them do
+     not survive the move. Tosca (#C1D8DA) is a pale blue that sits 20° from
+     Deep Blue's own hue, so a tosca segment beside a navy rail reads as the
+     brand rather than as a category; the soft green and the beige were the
+     Figma's brand-adjacent neutrals for a palette that no longer exists. The
+     replacements — sage, gold, clay, plum — are chosen so that none is within
+     57° of the brand's hue, and they are spread across luminance rather than
+     bunched: every neighbouring pair is 1.34:1 apart, where the old four were
+     within 1.3:1 of EACH OTHER in total. Hue still is not the only signal and
+     the legend still does the naming, but the marks are now separable in
+     greyscale as well.
+
+     The raw Figma names below (--army, --soft-green-*, --beige-*, --purple-*,
+     --tosca*) have no call sites of their own — they were only ever ingredients
+     for the chips and series — so they are re-pointed onto the new ramp rather
+     than deleted, and the @theme aliases that expose them still resolve. */
+  --color-army: var(--army);
+  --color-soft-green-100: var(--soft-green-100);
+  --color-soft-green-200: var(--soft-green-200);
+  --color-beige-100: var(--beige-100);
+  --color-beige-200: var(--beige-200);
+  --color-beige-300: var(--beige-300);
+  --color-purple-100: var(--purple-100);
+  --color-purple-200: var(--purple-200);
+  --color-purple-300: var(--purple-300);
+  --color-tosca: var(--tosca);
+  --color-tosca-100: var(--tosca-100);
+  --color-alert: var(--alert);
+
+  /* the stat-card icon chips: a tinted circle carrying a glyph */
+  --color-chip-green: var(--chip-green);
+  --color-chip-green-ink: var(--chip-green-ink);
+  --color-chip-beige: var(--chip-beige);
+  --color-chip-beige-ink: var(--chip-beige-ink);
+  --color-chip-tosca: var(--chip-tosca);
+  --color-chip-tosca-ink: var(--chip-tosca-ink);
+  --color-chip-purple: var(--chip-purple);
+  --color-chip-purple-ink: var(--chip-purple-ink);
+
+  /* the four chart series. `-ink` is the same hue at a lightness that can
+     carry a legend label or a 1px line; the bare token is the fill. */
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-1-ink: var(--series-1-ink);
+  --color-series-2-ink: var(--series-2-ink);
+  --color-series-3-ink: var(--series-3-ink);
+  --color-series-4-ink: var(--series-4-ink);
+
+  /* chart furniture */
+  --color-chart-track: var(--chart-track);
+  --color-chart-bar: var(--chart-bar);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-tooltip: var(--chart-tooltip);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+
+  /* Legacy names kept alive because components still spell them (bg-dune,
+     text-ice, bg-comet). Re-pointed onto the new palette rather than removed,
+     so nothing breaks while the shell and page agents land. */
+  --color-dune: var(--dune);
+  --color-ice: var(--ice);
+  --color-comet: var(--comet);
+
+  --color-cleared: var(--status-cleared);
+  --color-cleared-surface: var(--status-cleared-surface);
+  --color-pending: var(--status-pending);
+  --color-pending-surface: var(--status-pending-surface);
+  --color-bounced: var(--status-bounced);
+  --color-bounced-surface: var(--status-bounced-surface);
+  --color-overdue: var(--status-overdue);
+  --color-overdue-surface: var(--status-overdue-surface);
+
+  --font-sans: var(--font-stack-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── radii ────────────────────────────────────────────────────────────────
+     The Figma names six steps: 8 (small pills) · 27 (cards) · 32 (canvas) ·
+     54 (rail) · 100 (circles) · 180 (fully round). The t-shirt ladder below
+     covers the app's existing call sites; the NAMED steps beside it are the
+     design's own vocabulary and are what new work should spell, because
+     `rounded-card` cannot drift away from what a card is. */
+  --radius-sm: 0.5rem; /* 8  — chips, small pills, the stat-card delta pill */
+  --radius-md: 0.75rem; /* 12 — buttons, inputs, menu items */
+  --radius-lg: 1.25rem; /* 20 — panels, menus, modals */
+  --radius-xl: 1.6875rem; /* 27 — cards */
+  --radius-2xl: 2rem; /* 32 — the canvas */
+  --radius-3xl: 3.375rem; /* 54 — the rail */
+
+  --radius-chip: 0.5rem; /* 8 */
+  --radius-card: 1.6875rem; /* 27 */
+  --radius-canvas: 2rem; /* 32 */
+  --radius-rail: 3.375rem; /* 54 */
+  --radius-circle: 6.25rem; /* 100 */
+  --radius-pill: 11.25rem; /* 180 — the search bar */
+
+  /* ── type scale ───────────────────────────────────────────────────────────
+     Ruling 1: the Figma's ladder with its bottom raised. The Figma runs
+     12 / 14 / 16 / 20 / 24 / 32 / 36; the reader is an office manager of 35 to
+     60 who sits with this for an hour, so 12 becomes 15, 14 becomes 15 or 16,
+     and everything above is unchanged. NOTHING in this app renders body or
+     secondary copy below 15px.
+
+     `lg` and `xl` are deliberately the same rung: the Figma has ONE 20px
+     heading step between 16 and 24. A title that must sit above a card title
+     goes to `text-2xl` (24), not to a size the design does not contain. */
+  --text-2xs: 0.9375rem; /* 15 — was 12; lifted */
+  --text-xs: 0.9375rem; /* 15 — was 14; lifted */
+  --text-sm: 1rem; /* 16 — body */
+  --text-base: 1rem; /* 16 — body */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.25rem; /* 20 */
+  --text-2xl: 1.5rem; /* 24 — the donut's centred total */
+  --text-3xl: 2rem; /* 32 */
+  --text-4xl: 2.25rem; /* 36 — the stat-card figure */
+
+  /* ── shadows ──────────────────────────────────────────────────────────────
+     Two of these are the Figma's own, de-scaled from the 1087px export by
+     ÷ 0.754861: the canvas's enormous soft lift and the chart tooltip's
+     two-layer drop. The xs/sm/md ladder is the app's own furniture, re-tuned
+     onto the new near-black so a shadow on a warm canvas is not a blue one. */
+  --shadow-xs: 0 1px 2px rgb(24 38 51 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(24 38 51 / 0.07), 0 1px 2px rgb(24 38 51 / 0.04);
+  --shadow-md: 0 4px 12px rgb(24 38 51 / 0.09), 0 2px 4px rgb(24 38 51 / 0.05);
+  --shadow-canvas: var(--canvas-shadow);
+  --shadow-tooltip:
+    0 20px 25px -5px rgb(17 30 44 / 0.12), 0 8px 10px -6px rgb(17 30 44 / 0.12);
+}
+
+/*
+ * THE PALETTE — the founder's brand identity.
+ *
+ * PEARL BEIGE is the environment · DEEP BLUE is brand and action · PORCELAIN is
+ * surface · DEEP NAVY INK is content · STELLAR BLUE is supporting detail. The
+ * interface has to read as DEEP NAVY AND WARM BEIGE first, which is why Stellar
+ * Blue appears below as icons, edges and dividers and almost never as a field:
+ * leaning on it is what turns this palette grey-blue and ordinary.
+ *
+ *   Pearl Beige   #ECEBE5   the canvas, the atmosphere (deepened to the
+ *                           founder's reference beige so white floats on it)
+ *   Porcelain     #FFFFFF   cards, modals, forms, tables, every raised surface
+ *                           (walked up to the reference's pure white)
+ *   Deep Navy Ink #182633   body text, labels, headings, table text
+ *   Stellar Blue  #70889E   icons, dividers, borders, subtle highlights
+ *   Deep Blue     #111E2C   NOT here — it is the default VALUE of the brand
+ *                           token in lib/brand.ts, and an office that picks
+ *                           maroon replaces it wholesale (ruling 2).
+ *
+ * ONE MEASURED CORRECTION, and it is not negotiable. Stellar Blue FAILS as text
+ * on both light surfaces: 2.96:1 on Pearl Beige and 3.47:1 on Porcelain against
+ * a gate of 4.5. Secondary copy therefore uses #52697E — Stellar Blue's exact
+ * hue and chroma darkened to L 0.51 — which measures 4.58 and 5.38. #70889E
+ * itself stays for icons, dividers, borders and highlights, and as muted text on
+ * the deep rail, where it clears comfortably.
+ *
+ * This block holds the live light values AND the dark values, under --dark-*
+ * names. Every colour in the workspace therefore has its definition here, in
+ * one place, on one element; the two blocks further down only re-point the live
+ * token at the value beside it. A colour defined only inside a media query or
+ * an attribute selector is a colour that can go missing in one of the three
+ * states without anyone noticing.
+ *
+ * Three rules govern which value a component may reach for:
+ *   1. THE NEUTRALS AND THE HIGH-CONTRAST CHIP ARE FIXED. Pearl Beige,
+ *      Porcelain, Navy Ink and the greys are the product's own and are never
+ *      client-themed (ruling 2).
+ *   2. DEEP BLUE IS ONLY A DEFAULT. #111E2C is the fallback value of the client
+ *      brand token in lib/brand.ts, not a constant. Anything branded reads
+ *      --primary / --brand-ink / --rail, and NOTHING here spells the hex.
+ *   3. THE TINTS ARE CATEGORIES. Sage, gold, clay and plum identify series and
+ *      card types; they are fixed for the same reason the status colours are.
+ */
+:root {
+  --radius: 0.5rem;
+
+  color-scheme: light;
+
+  /* ── the brand identity's own five ─────────────────────────────────────── */
+  /* The reference dashboard's beige, one field: page and canvas are the SAME
+     surface (--page points here), so the whole ground is this beige and the
+     white surfaces float on it. Deeper than the old linen on purpose — the
+     lift under a pure-white card is 1.19:1, which is what makes borderless
+     cards read as raised at all. Ink on it: 13.42:1. */
+  /* Wool, the brand ground (founder) — not the Figma export beige. The white
+     surfaces stand on it exactly as they did on the beige; text rungs were
+     re-measured on Wool: stellar-text 4.87, grey-400 3.32, ink 13.6. */
+  /* one breath deeper than Wool itself (founder: loves the colour, but the
+     white cards were vanishing into it) — same warmth, a step more ground */
+  --canvas: #f5f1ea;
+  /* PURE WHITE now, the reference's surface colour: every raised plane — card,
+     popover, the rail's pill — is #FFFFFF on the beige. Ink on it: 16.03:1. */
+  --paper: #ffffff;
+  --ink: #1c2229; /* INK — all content */
+  --stellar: #5f89ad; /* ICY — icons, dividers, edges, highlights */
+  /* The ice darkened one lightness step on its own hue, because #5F89AD
+     measures 3.10:1 on the beige and secondary copy needs 4.5. This is 4.88 on
+     the canvas and 5.83 on a card. */
+  --stellar-text: #45688a;
+  /* The ground the canvas floats on. A pearl one step ABOVE Pearl Beige, so the
+     beige panel reads as a warm document lifted onto a paler frame — the same
+     relationship the previous skin had, with both ends moved onto the identity.
+     It is lighter than the canvas, which is what keeps the invariant below
+     true. */
+  /* THE PAGE IS THE CANVAS NOW (founder): the floating panel-on-a-paler-
+     ground read as a screen inside a screen. One surface, no lift. */
+  --page: var(--canvas);
+
+  /* The greys are the two measured text rungs plus the field edge. The quiet
+     rung clears the gate on the darkest light surface (--stellar-text: 4.88 on
+     the beige canvas, 5.83 on a card), so nothing quieter than it can also be
+     legible everywhere. The third rung is therefore separated by TEMPERATURE
+     rather than by lightness — a warm grey at close to the same measured
+     contrast (4.77 canvas / 5.70 card), which sinks into a warm ground the way
+     a blue-grey does not, and is what timestamps and metadata wear. */
+  --grey-200: var(--stellar-text);
+  --grey-300: var(--stellar-text);
+  --grey-350: #6c665a; /* the warm twin of --stellar-text, 4.77 canvas / 5.70 card */
+  /* Dusty itself clears the 3:1 field-edge gate on the beige canvas (3.10) and
+     on the white it encloses (3.70), so the extra step the old Stellar
+     needed is retired and the edge is simply the icon tone. */
+  --grey-400: var(--stellar);
+
+  /* ── the categorical ramp: sage · gold · clay · plum ───────────────────────
+     Four hues, none within 57° of the brand, all four inside the one luminance
+     band that holds a shape on porcelain AND on a dark card (see "chart series"
+     below for the arithmetic of that band). The old Figma names are kept as
+     aliases directly beneath so the @theme exposures still resolve. */
+  --sage-fill: #5e8d77;
+  --sage-chip: #deebe4;
+  --sage-ink: #347355;
+  --gold-fill: #a07406;
+  --gold-chip: #efe7d6;
+  --gold-ink: #83621e;
+  --clay-fill: #c8745a;
+  --clay-chip: #f2e4e0;
+  --clay-ink: #aa4a2d;
+  --plum-fill: #9860a6;
+  --plum-chip: #ece5ee;
+  --plum-ink: #904ca1;
+
+  /* Retired Figma names, re-pointed onto the ramp above. No component spells
+     any of these; they survive only because @theme exposes them. */
+  --army: var(--sage-ink);
+  --soft-green-100: var(--sage-chip);
+  --soft-green-150: var(--sage-chip);
+  --soft-green-200: var(--sage-fill);
+  --beige-100: var(--gold-chip);
+  --beige-200: var(--gold-fill);
+  --beige-300: var(--gold-ink);
+  --purple-100: var(--plum-chip);
+  --purple-200: var(--plum-fill);
+  --purple-300: var(--plum-ink);
+  --tosca: var(--clay-fill);
+  --tosca-100: var(--clay-chip);
+
+  --red: #98140b;
+  --alert: #ff1212; /* the notification dot — never a text colour */
+  /* The row divider, and the component edge above it: Stellar Blue mixed into
+     the porcelain it divides, which is the brief's "Stellar Blue for dividers"
+     at the weight a divider actually wants. A cool line on a warm surface is
+     the detail that keeps this palette from reading as beige-on-beige. */
+  --hairline: #dbe2e8; /* Sky-mixed — 1.3:1 on a card */
+
+  /* The canvas shadow, de-scaled: the export reads
+     -47.5563px -23.4007px 153.992px, and ÷ 0.754861 gives -63 / -31 / 204,
+     which is the shadow the founder drew at 1440. It is enormous and almost
+     invisible, which is the point: the canvas is lifted, not outlined. */
+  --canvas-shadow: none;
+  --canvas-pad-start: 2.5rem; /* 40 */
+  --canvas-pad-end: 3rem; /* 48 */
+  --canvas-gap: 2.5rem; /* 40 */
+
+  /* ── surfaces ─────────────────────────────────────────────────────────────
+     One invariant holds this palette together: THE CANVAS IS THE DARKEST LIGHT
+     SURFACE any text sits on. Every other surface — card, popover, hover,
+     band, rail — is lighter than it. So a text tone measured against the
+     canvas has been measured against its worst case and cannot fail somewhere
+     else in the app. */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --secondary: #f3f7fa;
+  --secondary-foreground: var(--ink);
+  --muted: #f1f5f8; /* the quiet band: a table head, a skeleton */
+  --muted-foreground: var(--stellar-text); /* 4.88 canvas / 5.83 card */
+  --tertiary-foreground: var(--grey-350); /* 4.77 canvas / 5.70 card */
+  --accent: #eef4f8; /* the hover surface: the darkest light surface after the canvas */
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --destructive-ink: var(--red); /* 7.43:1 on its own wash, 8.11 on a card */
+  --border: #c8d9e6; /* Sky in the porcelain: a cool line on the warm card */
+  /* A field edge has to be findable before it can be filled, which means 3:1
+     against BOTH the white it encloses and the canvas behind it. On the beige
+     ladder --grey-400 (Stellar's own tone) clears both: 3.10 on the canvas
+     and 3.70 on a card. */
+  --input: var(--grey-400);
+  /* --sidebar IS NO LONGER THE RAIL. The rail became a deep brand field
+     (ruling 1) and moved to --rail-* below. These stay the light chrome surface
+     that the owner/tenant portal headers and the onboarding rail preview paint
+     with, re-pointed onto porcelain so they still belong to this palette. */
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-muted-foreground: var(--stellar-text);
+
+  /* The fixed high-contrast chip. Ruling 2 keeps it out of the client's hands,
+     in both palettes. 14.51:1. */
+  --ink-fill: var(--ink);
+  --ink-fill-foreground: var(--paper);
+
+  /* ── categorical chips ────────────────────────────────────────────────────
+     A tinted circle carrying a glyph. Each ink is measured on its own tint. */
+  --chip-green: var(--sage-chip);
+  --chip-green-ink: var(--sage-ink); /* 4.59:1 on the chip */
+  --chip-beige: var(--gold-chip);
+  --chip-beige-ink: var(--gold-ink); /* 4.58:1 on the chip */
+  --chip-tosca: var(--clay-chip);
+  --chip-tosca-ink: var(--clay-ink); /* 4.55:1 on the chip */
+  --chip-purple: var(--plum-chip);
+  --chip-purple-ink: var(--plum-ink); /* 4.55:1 on the chip */
+
+  /* ── chart series ─────────────────────────────────────────────────────────
+     These are the LIGHT fills. One set used to serve both palettes, and that
+     shared duty is what pinned the band they live in: each had to clear the
+     3:1 non-text gate against porcelain (a shape on a light card) AND against
+     the dark card. Measure both ends and the band is arithmetic rather than
+     taste — a fill may be no lighter than (L + 0.05) = 0.330 and no darker
+     than 0.208, a window 1.59:1 wide. Four fills spread evenly across it are
+     1.10:1 apart, and 1.10 is the most any four can be. Night borrowed a
+     brighter ladder of its own for one round (note 32) and the founder sent
+     it back (note 53, third round): the pastel character of THESE four is the
+     thing loved, so the dark blocks point --series-1..4 at these very hexes
+     again and the two-sided fit above is load-bearing once more — each fill
+     clears 3:1 on porcelain AND on the dark card, and the dark series block
+     carries the night measurements.
+
+     The previous set bought a wider 1.34:1 ladder by spending the light end,
+     and the light end is where the reader is: sage measured 1.80:1 on porcelain
+     and gold 2.41:1, so the two commonest series were shapes that could not
+     reliably be seen on the card they were drawn on. Both are darkened here
+     along their OWN hues (OKLCH hue and chroma held, lightness lowered) onto
+     the even ladder; clay and plum already sat inside the band and are
+     untouched. The cost is paid knowingly: sage and gold now fall BETWEEN clay
+     and plum in luminance, so the ramp no longer runs light-to-dark in series
+     order. A fill nobody can see has no order to be in.
+
+     Hue was never the only signal and still is not: segments are separated by a
+     stroke of the surface and named in the legend, as before.
+       fills on porcelain / on the dark card:
+         sage 3.56 / 4.01   gold 3.96 / 3.61   clay 3.24 / 4.41   plum 4.34 / 3.30
+     The `-ink` twins carry everything the fills cannot: a legend label, a 1px
+     line, a small mark. Each clears 4.5:1 on the worst surface of its palette. */
+  --series-1: var(--sage-fill);
+  --series-2: var(--gold-fill);
+  --series-3: var(--clay-fill);
+  --series-4: var(--plum-fill);
+  --series-1-ink: var(--sage-ink); /* 4.52 canvas / 5.31 card */
+  --series-2-ink: var(--gold-ink); /* 4.52 / 5.30 */
+  --series-3-ink: var(--clay-ink); /* 4.53 / 5.31 */
+  --series-4-ink: var(--plum-ink); /* 4.52 / 5.30 */
+
+  /* ── the soft series: the pastel the charts actually paint ────────────────
+     The 42%-into-white pastel that the donut used to spell inline is a TOKEN
+     now, because night finally needed a different value (founder note 53,
+     fourth round — see the dark block): the identical light pastel read
+     washed-out on the navy card. By day nothing changes — these ARE the mixes
+     the charts always drew. Decorative fills only: a pastel cannot clear the
+     3:1 non-text gate and is not asked to; every chart that spends one pairs
+     it with a legend in the measured text tones. */
+  --series-1-soft: color-mix(in oklab, var(--series-1) 42%, white);
+  --series-2-soft: color-mix(in oklab, var(--series-2) 42%, white);
+  --series-3-soft: color-mix(in oklab, var(--series-3) 42%, white);
+  --series-4-soft: color-mix(in oklab, var(--series-4) 42%, white);
+
+  /* ── chart furniture ──────────────────────────────────────────────────────
+     The active bar is the CLIENT's colour (the Figma's #4C6C5A is only its
+     default value); the track behind it is fixed. The Figma's axis labels are
+     the ink at 60% opacity, which measures 4.06:1 on the canvas and fails, so
+     they are a solid tertiary here instead. The gridline is drawn at 0.2px in
+     Figma, which no browser renders — the same visual weight arrives as a 1px
+     line at 18%. */
+  /* THE COLLECTIONS PAIR IS THE BRAND'S OWN PASTELS (founder, this round,
+     superseding round 10's donut pair, note 29's ink-and-track and note 24's
+     full-strength brand bar). The two bar colours must belong to the OFFICE,
+     not to the fixed categorical ramp: re-branding has to recolour both
+     collections charts the way it recolours the buttons. THE ONE DERIVATION,
+     stated once and spent twice: Collected = the org PRIMARY mixed 38% into
+     the white card; Expected = the org ACCENT mixed 40% into the same card —
+     the brand's second variation, read through --brand-accent (--org-accent),
+     because the workspace's own --accent token is the fixed neutral hover
+     surface: a pastel of near-white would neither show on the card nor
+     repaint on a re-brand. Both mixes ride the runtime chain (--primary /
+     --brand-accent resolve from the --org-* properties the layout stamps on
+     <html>), so a Branding save repaints light AND dark with nothing here to
+     edit; the night twins (--dark-chart-bar/--dark-chart-track, the dark
+     block) re-mix these same two pastels toward the dark card, each at its
+     own depth — night has to open by hand the gap that daylight gets free
+     from the brand's own tones, and that block carries the numbers. The
+     accent runs 2% deeper than the primary so a pale-accent office still gets
+     a visible track. Both collections charts —
+     the overview dashboard's (dashboard/analytics/collections-chart.tsx) and
+     the reports summary's (reports/overview/charts.tsx) — spend THESE two
+     tokens and nothing else, so the two pages are identical by construction.
+     Decorative fills by the standing rule: a pastel is not asked to clear
+     the 3:1 non-text gate — the legend and tooltip beside the bars carry
+     every word and figure in measured text tones. THE DONUT IS DELIBERATELY
+     NOT MOVED: --series-N-soft stays the fixed categorical pastel family
+     (ruling 2 — categories are never client-themed); only the two-bar pair
+     is the brand's. */
+  --chart-track: color-mix(in oklab, var(--brand-accent) 40%, var(--card));
+  --chart-bar: color-mix(in oklab, var(--primary) 38%, var(--card));
+  --chart-grid: rgb(24 38 51 / 0.16);
+  --chart-axis: var(--tertiary-foreground);
+  /* The tooltip was a purple tint, which is now a CATEGORY colour and would read
+     as "the plum series" hovering over a chart. It is Deep Navy Ink carrying
+     porcelain instead: 14.51:1, fixed, and unmistakably furniture. */
+  --chart-tooltip: var(--ink);
+  --chart-tooltip-foreground: var(--paper);
+
+  /* Legacy aliases (see @theme inline). Dune was the warm band, Ice the cool
+     secondary ink, Comet the pale accent fill; each now points at its nearest
+     relative in the Figma palette so existing call sites stay coherent instead
+     of stranded. */
+  --dune: var(--gold-chip); /* the warm band; Navy Ink reads on it at 12.52 */
+  --ice: var(--stellar-text); /* the cool info ink; 5.38 on a card */
+  --comet: var(--sage-chip); /* the pale fill; Navy Ink reads on it at 12.54 */
+
+  /*
+   * THE DARK PALETTE.
+   *
+   * Not an inversion and not a sepia. Pearl Beige cannot survive the trip — a
+   * warm cream is a light-palette idea — so the identity travels by its OTHER
+   * axis: the dark ladder is built entirely on DEEP NAVY INK'S OWN HUE (h 209),
+   * so night is the same navy the day's text is written in, and porcelain
+   * becomes the ink instead of the surface. The result reads as navy-and-warm-
+   * white where the light palette reads as navy-on-warm-beige, which is the same
+   * pairing with the ground and the figure swapped.
+   *
+   * The ladder, darkest first: page = canvas #0F1A2B · muted #14213A ·
+   * card #182740 · secondary #1B2A40 · hover/popover #22334D. The invariant
+   * mirrors light's exactly: THE POPOVER IS THE LIGHTEST DARK SURFACE text sits
+   * on, so every dark text tone below is measured against it and cannot fail
+   * anywhere else. The card lifts off the canvas by 1.17:1 — the same gentle
+   * lift as light's, both ways round.
+   */
+  --dark-page: var(--dark-canvas);
+  --dark-canvas: #0f1a2b;
+  --dark-background: var(--dark-canvas);
+  /* Porcelain, a hair off full strength: at night the card is the figure and a
+     paper-white at 96.7% lightness glares. 15.71 canvas / 13.22 card. */
+  --dark-foreground: #faf8f4;
+  --dark-card: #182740;
+  --dark-card-foreground: var(--dark-foreground);
+  --dark-popover: #22334d;
+  --dark-popover-foreground: #f7f5f0;
+  --dark-secondary: #1b2a40;
+  --dark-secondary-foreground: var(--dark-foreground);
+  --dark-muted: #14213a;
+  /* Stellar Blue lifted onto the dark ground — the same tone doing the same job
+     as #52697E does in light, walked the other way. 4.55 popover / 5.70 card. */
+  --dark-muted-foreground: #a2bdd6;
+  /* THE THIRD RUNG IS THE OFFICE'S TEMPERATURE NOW, NOT A BROWN (founder,
+     notes 30/31 — "a dark brown text tone against the navy").
+     It was #a49e92: light's warm grey sent across unchanged. That works over
+     Pearl Beige, where warm IS the ground's own temperature — but the same
+     tone over #0F1A2B reads as a tan smudge, a colour that belongs to no
+     office and to no palette. The rung's JOB is unchanged (quieter than the
+     muted rung by temperature rather than by lightness); only its source
+     moves, onto the brand chain: the client's ACCENT as contrast.ts has
+     already fitted it for the night (--org-accent-ink-dark), lifted 30% toward
+     porcelain. Accent and not primary, so the third rung stays visibly apart
+     from --brand-ink, which IS the primary and is what an ACTIVE caption wears
+     right beside it (see the wizard's step labels).
+     LEGIBILITY IS BY CONSTRUCTION, which is the only way a per-office colour
+     can promise anything: --org-accent-ink-dark is fitted to clear 3:1 on
+     #22334D, the lightest surface any dark text sits on, and the 30% porcelain
+     lift carries the worst case from 3.0 to 4.75:1 there and to 5.9:1 on the
+     dark card. The old brown measured 4.56 popover / 5.70 card, so the rung
+     did not get quieter — it got louder by a hair and changed hands.
+     The LIGHT twin (--grey-350 / --tertiary-foreground, #6c665a) is
+     deliberately untouched: warm grey on warm beige is the same temperature
+     idea working correctly. Only the navy could not hold it. */
+  --dark-tertiary-foreground: color-mix(
+    in oklab,
+    var(--org-accent-ink-dark, var(--dark-muted-foreground)) 70%,
+    var(--dark-foreground)
+  );
+  --dark-accent: #22334d;
+  --dark-accent-foreground: #f7f5f0;
+  --dark-destructive: #f0736a;
+  --dark-destructive-ink: #d48b83; /* 4.88:1 on its own dark wash */
+  --dark-border: #26374e;
+  /* Lighter than the border, as in light: an edge that has to be found is not
+     the same line as an edge that only closes a shape. Dusty's dark twin from
+     the founder's table would sit under the border; the light Dusty itself
+     measures 3.3:1 on the dark card and serves. */
+  --dark-input: #5f89ad;
+  /* Again: NOT the rail. The light chrome surface's dark twin, for the portal
+     headers and the onboarding preview. */
+  --dark-sidebar: #182740;
+  --dark-sidebar-foreground: var(--dark-foreground);
+  --dark-sidebar-border: #26374e;
+  --dark-sidebar-accent: #22334d;
+  --dark-sidebar-accent-foreground: #f7f5f0;
+  --dark-sidebar-muted-foreground: #8ca1b5;
+
+  /* The high-contrast chip inverts, because a navy circle on a navy card is
+     nothing at all. It stays the highest-contrast thing on the screen, which is
+     what made it read as emphatic in the first place. 15.71:1. */
+  --dark-ink-fill: #faf8f4;
+  --dark-ink-fill-foreground: #0f1a2b;
+
+  /* NIGHT IS DAY'S INVERSE NOW (founder, round 10, ending note 53's rounds):
+     light mode is a light pastel plate under a deep glyph, and dark mode is
+     the OPPOSITE — a DEEP plate of the same hue under a LIGHT PASTEL glyph.
+     The plate is the hue's own full-strength fill sunk 30% into the dark
+     card, so the circle sits down in the card's register while the hue
+     survives; the glyph is the bright dark-tuned pastel the `-ink` twins
+     already are (--dark-series-N-ink), so plate and glyph invert without a
+     new token. Measured (glyph on its own plate / plate's lift off the card):
+       green  #2b4451 → 5.08 / 1.46      beige  #3f3f3f → 5.45 / 1.42
+       tosca  #4b3f4b → 4.90 / 1.51      purple #3e385d → 5.12 / 1.37
+     Every glyph clears the 3:1 non-text gate with room; the same `-ink`
+     doubles as the KPI delta pill's text on the card itself, unchanged at
+     7.03:1+ AA (the dark series block's own numbers). The plate-scoped
+     daylight-ink overrides that used to redress the glyph at night are gone
+     with this inversion — one token now serves the glyph in both palettes. */
+  --dark-chip-green: color-mix(in oklab, var(--sage-fill) 30%, var(--dark-card));
+  --dark-chip-green-ink: var(--dark-series-1-ink); /* 5.08 plate / 7.41 card */
+  --dark-chip-beige: color-mix(in oklab, var(--gold-fill) 30%, var(--dark-card));
+  --dark-chip-beige-ink: var(--dark-series-2-ink); /* 5.45 / 7.73 */
+  --dark-chip-tosca: color-mix(in oklab, var(--clay-fill) 30%, var(--dark-card));
+  --dark-chip-tosca-ink: var(--dark-series-3-ink); /* 4.90 / 7.38 */
+  --dark-chip-purple: color-mix(in oklab, var(--plum-fill) 30%, var(--dark-card));
+  --dark-chip-purple-ink: var(--dark-series-4-ink); /* 5.12 / 7.03 */
+
+  /* NIGHT SAYS THE SAME FOUR WORDS AS DAY (founder, note 53). The dark-only
+     brighter ladder that note 32 bought was the second attempt at "not dull"
+     and still read as a translation, so the third round ends the translating:
+     the fills are the LIGHT fills' own hexes, by reference, and a chart says
+     the same four colours at noon and at midnight. The old shared-band
+     arithmetic already measured this pairing and still holds:
+       fills on the dark card / the dark popover:
+         sage 4.01 / 3.41   gold 3.61 / 3.07   clay 4.41 / 3.75   plum 3.30 / 2.81
+     Every fill clears the 3:1 non-text gate on the card, where every chart in
+     the app is drawn; plum alone dips to 2.81 on the popover, a surface no
+     chart lives on, and the founder spends that corner knowingly for fills
+     that match daylight. Segments keep their surface-coloured stroke and the
+     legend keeps the naming, so hue was never carrying the meaning alone.
+     The `-ink` twins are the one thing that does NOT cross over: they carry
+     text — legend labels, the delta pill, a 1px line — on the dark surfaces
+     themselves, so they stay the bright dark-tuned pastels and clear the
+     popover, their worst surface, by 5.99 or better. */
+  --dark-series-1: var(--sage-fill);
+  --dark-series-2: var(--gold-fill);
+  --dark-series-3: var(--clay-fill);
+  --dark-series-4: var(--plum-fill);
+  --dark-series-1-ink: #7fc5a1; /* 7.41 card / 6.31 popover */
+  --dark-series-2-ink: #e0b45c; /* 7.73 / 6.58 */
+  --dark-series-3-ink: #eda58b; /* 7.38 / 6.28 */
+  --dark-series-4-ink: #cda3dc; /* 7.03 / 5.99 */
+
+  /* THE SOFT SERIES AT NIGHT (founder, note 53 — fourth round, then note 33's
+     fifth): the identical light pastel stood ~8.5–9.4:1 off the navy card and
+     read washed-out, so night's pastel is the light value re-mixed toward the
+     card it sits on: the inner mix rebuilds the 42%-into-white light pastel
+     (from the raw fill, so this line cannot chase a binding), the outer sinks
+     it into the card. The fourth round's 83/17 measured 6.16–6.68 off the
+     card and the founder asked for ONE TOUCH DARKER STILL (note 33), so the
+     dark share steps 17% → 25%: visibly more of the night in the plate,
+     still unmistakably the pastel — well clear of the raw fills' own
+     3.3–4.4, nowhere near them. Decorative, like their light twins: the 3:1
+     gate is carried by legends in the `-ink` tones, not by these. Nothing
+     stands inside a chart fill — there is no glyph gate to protect — so the
+     pastel can sink deeper than a chip plate ever could. */
+  --dark-series-1-soft: color-mix(in oklab, color-mix(in oklab, var(--dark-series-1) 42%, white) 75%, var(--dark-card));
+  --dark-series-2-soft: color-mix(in oklab, color-mix(in oklab, var(--dark-series-2) 42%, white) 75%, var(--dark-card));
+  --dark-series-3-soft: color-mix(in oklab, color-mix(in oklab, var(--dark-series-3) 42%, white) 75%, var(--dark-card));
+  --dark-series-4-soft: color-mix(in oklab, color-mix(in oklab, var(--dark-series-4) 42%, white) 75%, var(--dark-card));
+
+  /* The collections pair is the BRAND's pastel in both palettes (see the light
+     block's chart-furniture note for the one derivation): Collected is the org
+     PRIMARY, Expected the org ACCENT. Inside the dark bindings --primary /
+     --brand-accent resolve to --org-primary-dark / --org-accent-dark, the
+     tones contrast.ts already lifted for the night, so a Branding save
+     repaints the bars at night exactly as it repaints them by day.
+
+     THE WHITE IS GONE (founder, this round: the pair read "way too dull,
+     cause gray on gray"). The night twins used to be the light pastel recipe
+     re-mixed — the brand into WHITE, then that into the card — and every mix
+     step drags chroma toward the neutral it is mixed with. On the office
+     measured on screen that left Collected at oklab C 0.028 and Expected at
+     0.049, and 0.051 of that second figure is the CARD'S OWN navy rather than
+     the brand's colour: two greys, one of them the ground. No pair of shares
+     can fix it, because the two aims fight — the lightness the founder
+     approved (Collected up off the card, Expected down into it) is only
+     reachable through white, and white is exactly what drains the hue.
+
+     So night states both outright instead of hoping a share lands there.
+     oklch(from …) keeps the office's HUE, pins the lightness, and asks for the
+     chroma by name: TWICE the brand's own, capped at 0.08. Doubled rather than
+     fixed because a greyscale office has no hue to state, and c * 2 leaves it
+     at zero instead of inventing one for it; capped because a neon brand must
+     still arrive pastel. 0.08 is inside sRGB at both lightnesses for EVERY
+     hue — the tightest, hue 200, allows 0.128 at L 0.75 and 0.089 at L 0.52 —
+     so no engine has to gamut-map this pair and every office is painted the
+     colour it was promised.
+
+     The lightnesses are the approved pair lifted one hundredth each, which
+     buys the reddest accent its floor and is not a difference an eye can find:
+       night, the office on screen, on the #182740 card (was → is):
+         --dark-chart-bar    L 0.740 C 0.028 → L 0.750 C 0.079, 6.71:1 off the card
+         --dark-chart-track  L 0.510 C 0.049 → L 0.520 C 0.079, 2.69:1 off the card
+     Still 0.230 of lightness apart and 2.50:1 against each other — the gap the
+     founder approved, now with colour running through it. DAY IS UNTOUCHED:
+     its pair is perfect on a WHITE card, where 0.012 of chroma reads as a tint
+     and 0.079 would read as paint.
+
+     WHITE-LABEL: lightness and chroma are stated rather than inherited, so
+     only the HUE varies with the office — walked across the default navy,
+     maroon/sand, forest/sage, gold with a cream accent, violet/cyan,
+     teal/rose, the pathological primary ≈ accent (8° apart) and a greyscale
+     office, the pair stayed 0.230 of lightness apart and 2.36:1 against each
+     other, the bar never fell under 6.48:1 off the card and the track never
+     came nearer than 2.60:1. Chroma was 0.079–0.081 everywhere a hue existed;
+     the greyscale office lands at 0.000 and must — an office with no colour
+     gets no colour, and its pair is carried by lightness alone. Decorative
+     fills by the standing rule: the 3:1 non-text gate is carried by the legend
+     beside the bars, not by these.
+
+     A custom property accepts any token stream, so an engine that cannot read
+     relative colour syntax cannot fall back on its own. The two mixes below are
+     that fallback — exactly what shipped before this round, dull but never
+     missing — and the live pair is the @supports block just past this :root.
+     Every engine this app already requires (Tailwind v4's floor: Safari 16.4,
+     Firefox 128, Chrome 111) reads that block bar Chrome 111–118. */
+  --dark-chart-bar: color-mix(in oklab, color-mix(in oklab, var(--primary) 38%, white) 82%, var(--dark-card));
+  --dark-chart-track: color-mix(in oklab, color-mix(in oklab, var(--brand-accent) 40%, white) 42%, var(--dark-card));
+  --dark-chart-grid: rgb(242 239 232 / 0.16);
+  --dark-chart-tooltip: #22334d;
+  --dark-chart-tooltip-foreground: #f2efe8;
+
+  --dark-hairline: #26374e;
+  --dark-canvas-shadow: none;
+
+  /* Dune and Comet STOPPED following the chip washes when note 53 sent the
+     plates to daylight's pastels: a plate is a circle under a deep glyph now,
+     but Dune is a BAND and Comet a fill under the palette's own porcelain
+     foreground, and a band that turned cream at night would carry that
+     foreground at ~1.2:1. They freeze at the deep hue-rich washes the chips
+     wore before the crossover — the founder-approved night surfaces for a
+     warm band and a pale fill, with the foreground reading on them at 11.1
+     and 11.9. */
+  --dark-dune: #463512;
+  --dark-ice: #8ca1b5;
+  --dark-comet: #1a392c;
+
+  /* ── THE RAIL AT NIGHT (founder, note 44; supersedes note 22) ─────────────
+     ONE aesthetic, both palettes. By day the pill and the cards share ONE
+     raised surface — the same white on the wool. Night used to break that
+     sentence: note 22 pinned the org's hue to its own deeper rungs, so the
+     cards sat in the #182740 family while the rail pooled in a different navy
+     beside them — two raised planes where daylight has one. Note 44 makes
+     night say what day says: the pill IS the card surface. All four tokens
+     below sit on the card's own ladder — surface, hover, hairline and quiet
+     glyph are the very tokens the cards already wear — so the two planes
+     cannot drift apart again.
+
+     The OFFICE is not gone from the rail, and the override order is intact:
+     --rail-foreground still reads --org-rail-ink-dark in the binding blocks
+     exactly as before, the org derivation still runs, and every --org-rail-*
+     property is still stamped on <html> for the login switch, the onboarding
+     preview and the wizard morph, which read them directly. Only the
+     workspace surface stopped listening — the same white-label move
+     daylight's white pill made first.
+
+     THE ACTIVE CIRCLE LEFT THIS LADDER ENTIRELY (brand-colour law): it was
+     porcelain, a fixed near-white, and it is the org's own --primary now in
+     both palettes — see the binding blocks. The rail's neutral surface is
+     what makes that safe: a brand circle needs a colourless field to stand
+     on, and this is one.
+
+     Measured on the ladder: the pill lifts 1.17:1 off the canvas (the card's
+     own lift), porcelain reads on it at 13.2, the quiet glyph at 5.70, and
+     the hover is the popover's own 1.17 step. */
+  /* THE SURFACE stays the card's own navy: a brand circle needs a colourless
+     field to stand on, and paper is the one thing the white-label law exempts.
+     THE TWO STATEFUL TOKENS DO NOT (founder, notes 30/31). The resting glyph
+     was --dark-muted-foreground (#a2bdd6, Stellar Blue lifted) and the hover
+     was --dark-accent (#22334d) — two fixed blue-greys that a maroon-branded
+     office also got, on the surface it looks at more than any other. Both ride
+     the brand chain now, and contrast.ts has ALREADY solved this exact pair:
+     `withWash` fits --org-ink-dark against the lightest dark surface AND
+     against the 10% wash of itself it will sit on, and refuses to stop until
+     both clear 4.5:1 — so the glyph reading on its own hover is a measured
+     guarantee rather than a hope, for every colour an office can pick. The
+     wash's chrome is #182740, which IS --dark-rail, so --org-wash-dark is
+     literally "this rail lifted 10% toward the office's ink".
+     Measured floors: glyph ≥4.5:1 on the hover by construction, and ≥5.5:1 on
+     the rail itself (the rail is darker than the popover the fit was made
+     against — it was 5.70 before). The hover's lift off the rail is the same
+     ~1.1–1.2 step --dark-accent gave. Hover still resolves to
+     --rail-foreground, which stays porcelain, so the tone lift under the
+     cursor is unchanged and larger than it was. */
+  --dark-rail: var(--dark-card);
+  --dark-rail-hover: var(--org-wash-dark, var(--dark-accent));
+  --dark-rail-border: var(--dark-border);
+  --dark-rail-muted: var(--org-ink-dark, var(--dark-muted-foreground));
+
+  /* The brand properties are deliberately absent here. The root layout writes
+     --org-primary, --org-accent, --org-ink and their dark twins onto <html> on
+     every request, falling back to the default theme in lib/brand.ts when no
+     organisation resolved; the bindings below choose which pair is live. */
+}
+
+/*
+ * THE COLLECTIONS PAIR AT NIGHT, live values. The derivation and every number
+ * behind them is the --dark-chart-bar note in the block above; only the two
+ * lines are down here. They sit outside :root because a nested @supports would
+ * take every declaration that follows it in the same block down with it on any
+ * engine older than the mixed-declarations fix — and what follows it up there
+ * is the rest of the dark palette. Same specificity, later in the file, so
+ * these win wherever relative colour syntax is understood.
+ */
+@supports (color: oklch(from white l c h)) {
+  :root {
+    --dark-chart-bar: oklch(from var(--primary) 0.75 min(0.08, calc(c * 2)) h);
+    --dark-chart-track: oklch(from var(--brand-accent) 0.52 min(0.08, calc(c * 2)) h);
+  }
+}
+
+/*
+ * Status colours are semantic and fixed (§6). A red-branded client still needs
+ * red to mean bounced, so nothing below reads the org theme, and no
+ * organisation can override it.
+ *
+ * The brief's rule about WHICH states carry colour is applied here for the
+ * first time: settled, healthy and historical states are COLOURLESS — a
+ * cleared cheque is a fact, not a warning, and a table where every settled row
+ * glows green is a table where nothing stands out. `cleared` is therefore the
+ * plain secondary ink on a plain neutral wash. Only states that want something
+ * from a human carry tone: `pending` (deposit it) a quiet tosca, `overdue` an
+ * ochre, `bounced` the Figma's red. Every chip still carries a glyph and a
+ * word, so no meaning rests on hue.
+ *
+ * Measured (ink on its own wash / on a card / on the canvas), all ≥ 4.5:
+ *   cleared  5.91 / 6.46 / 5.50      pending  5.18 / 5.66 / 4.82
+ *   bounced  7.43 / 8.11 / 6.91      overdue  5.71 / 6.26 / 5.34
+ *
+ * The washes are lighter than the canvas rather than darker: on a warm panel a
+ * darker wash reads as a stain sunk into it, a lighter one as a pill lifted off
+ * it, which is what a status chip is.
+ */
+:root {
+  /* Colourless, and a WARM neutral rather than the blue-grey secondary: a
+     settled cheque should recede into the beige, not sit in the brand family. */
+  --status-cleared: #5f5a50;
+  --status-cleared-surface: #efeeed;
+  --status-pending: #3f6a6e;
+  --status-pending-surface: #e6f0f2;
+  --status-bounced: var(--red);
+  --status-bounced-surface: #faebe9;
+  --status-overdue: #6e5a2a;
+  --status-overdue-surface: #f6edd9;
+
+  /* The same four meanings at night: the ink lifts, the wash deepens, the hue
+     stays, and every wash lifts ~1.16:1 off the card so the chip is a chip.
+     Measured (ink on its own wash / on a card / on the popover):
+       cleared  4.75 / 5.68 / 4.84      pending  4.90 / 5.64 / 4.51
+       bounced  4.89 / 5.65 / 4.52      overdue  4.93 / 5.67 / 4.53
+     (cleared was 4.92 / 5.70 / 4.56 before it was re-cut — see below.) */
+  /* CLEARED STOPS READING BROWN AT NIGHT (founder, notes 30/31). It may not
+     take the brand — §6 above is explicit that no organisation reaches these
+     four — so this is the one sweep entry that stays a fixed hex, and the fix
+     is to make it actually mean what it already claimed to. `cleared` is the
+     COLOURLESS state, and #a49e92 over #0F1A2B is not colourless: it is the
+     light palette's warm grey, which reads as a tan smudge on navy exactly as
+     --dark-tertiary-foreground did. The pair is re-cut on the dark ladder's
+     own hue instead, so a settled cheque recedes into the night the way it
+     recedes into the beige by day.
+     Measured, same three surfaces the block quotes:
+       ink  #a49e92 → #93a1b1   own wash 4.92 → 4.75 · card 5.70 → 5.68 ·
+                                popover 4.56 → 4.84
+       wash #2e3133 → #2b3444   lift off the card 1.16 → 1.20:1
+     Every figure still clears the block's own 4.5 floor, and the wash still
+     reads as a chip lifted off the card rather than a stain sunk into it. */
+  --dark-status-cleared: #93a1b1;
+  --dark-status-cleared-surface: #2b3444;
+  --dark-status-pending: #79a5ad;
+  --dark-status-pending-surface: #203337;
+  --dark-status-bounced: #d48b83;
+  --dark-status-bounced-surface: #492724;
+  --dark-status-overdue: #bf9940;
+  --dark-status-overdue-surface: #382f1b;
+}
+
+/*
+ * The brand, chosen per organisation and computed per palette. An inline style
+ * attribute cannot answer a media query, so the layout stamps both variants and
+ * the palette picks one. contrast.ts derives each set against the surface it
+ * will actually sit on, which is why a navy that is a button fill on paper is a
+ * lighter navy here (§6).
+ */
+:root {
+  --surface-base: var(--background);
+  --surface-raised: var(--card);
+  --surface-sunken: var(--muted);
+  --border-subtle: var(--border);
+  --border-strong: var(--input);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  /* Was a color-mix of the secondary into the page, which measures 3.6:1 on
+     the new canvas and fails the gate. It is a measured value now. */
+  --text-tertiary: var(--tertiary-foreground);
+
+  --primary: var(--org-primary);
+  --primary-hover: var(--org-primary-hover);
+  --primary-foreground: var(--org-primary-foreground);
+  --brand-accent: var(--org-accent);
+  --brand-accent-foreground: var(--org-accent-foreground);
+  --brand-ink: var(--org-ink);
+  --brand-wash: var(--org-wash);
+  --brand-accent-ink: var(--org-accent-ink);
+  --ring: var(--org-ink);
+
+  /* THE RAIL, IN LIGHT (founder, notes 12/14): the reference's WHITE floating
+     pill on the beige. The org-rail derivation in contrast.ts still runs and
+     still ships its values; light mode simply stops pointing the SURFACE
+     tokens at it, because the founder's call is that by day the rail is white
+     for every office. The DARK palette follows the same logic on its own
+     ladder (note 44; the --dark-rail block): the pill is the dark card
+     surface for every office.
+     Measured, worst pair first:
+       ink glyph on the white pill          16.03:1
+       stellar-text (quiet glyph) on white   5.83:1
+       stellar-text on the #F1F0EA hover     5.11:1
+       the white pill's lift off the beige   1.19:1 (the shadow does the rest) */
+  --rail: #ffffff;
+  --rail-foreground: var(--ink);
+  /* THE QUIET GLYPH AND ITS HOVER ARE THE OFFICE'S, IN LIGHT TOO (founder,
+     notes 30/31 — one rule, both palettes; the night half is on --dark-rail-*).
+     They were --stellar-text and a #F1F0EA beige: Lucent's own companion blue
+     and a wash of Lucent's own paper, handed to every client. Fourteen glyphs
+     in the office's colour is the single most visible thing a re-brand can
+     repaint, and contrast.ts has already measured this exact pair — `withWash`
+     fits --org-ink against the page AND against the 10% wash of itself, and
+     stops only when BOTH clear 4.5:1. The wash's chrome is #FFFFFF, which IS
+     this pill, so --brand-wash is literally "this rail dipped 10% toward the
+     office's ink" — the same gesture the beige made, in the right hue.
+     Measured floors: the glyph clears 4.5:1 on the wash by construction and
+     more than that on the white pill itself, since the pill is lighter than
+     the canvas --org-ink was fitted against (it read 5.83 before). Hover still
+     lifts to --rail-foreground, the fixed near-black ink, so the tone change
+     under the cursor is if anything larger than it was. */
+  --rail-muted-foreground: var(--brand-ink);
+  --rail-accent: var(--brand-wash);
+  --rail-border: var(--hairline);
+  /* THE ACTIVE CIRCLE IS THE ORG PRIMARY, NOT THE INK (brand-colour law).
+     This line was `var(--ink)` — the fixed near-black — which is precisely
+     what made the selected destination refuse to retheme when an office
+     changed its Primary Colour in Branding. It rides the --primary chain
+     instead, which resolves to --org-primary here and to --org-primary-dark
+     in the two dark blocks below, so one binding serves both palettes and the
+     circle repaints in the same breath the header's search circle and the
+     primary button do. Measured for free: contrast.ts fits --org-primary to
+     clear 3:1 against the CANVAS, and the white pill is lighter than the
+     canvas, so the circle clears the pill by more than that for every office;
+     --org-primary-foreground is the ink measured at 4.5:1 on that exact
+     fill, so the glyph inside is legible whatever colour was picked. */
+  --rail-active: var(--primary);
+  --rail-active-foreground: var(--primary-foreground);
+}
+
+/*
+ * The two dark states. The mapping is written twice because a selector list
+ * cannot span a media query; it carries no values of its own, so the two copies
+ * cannot drift into two different palettes.
+ *
+ * `system` is the absence of the attribute, so the media query claims
+ * everything that is not an explicit "light", and the explicit "dark" rule sits
+ * outside the query so a person on a light desktop can still choose it.
+ *
+ * Both carry the `screen` guard: on print neither fires, the bare :root light
+ * palette stays live, and the whole page prints in light ink without a
+ * per-element fight in @media print.
+ */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --page: var(--dark-page);
+    --canvas: var(--dark-canvas);
+    --canvas-shadow: var(--dark-canvas-shadow);
+    --hairline: var(--dark-hairline);
+
+    --background: var(--dark-background);
+    --foreground: var(--dark-foreground);
+    --card: var(--dark-card);
+    --card-foreground: var(--dark-card-foreground);
+    --popover: var(--dark-popover);
+    --popover-foreground: var(--dark-popover-foreground);
+    --secondary: var(--dark-secondary);
+    --secondary-foreground: var(--dark-secondary-foreground);
+    --muted: var(--dark-muted);
+    --muted-foreground: var(--dark-muted-foreground);
+    --tertiary-foreground: var(--dark-tertiary-foreground);
+    --accent: var(--dark-accent);
+    --accent-foreground: var(--dark-accent-foreground);
+    --destructive: var(--dark-destructive);
+    --destructive-ink: var(--dark-destructive-ink);
+    --border: var(--dark-border);
+    --input: var(--dark-input);
+    --sidebar: var(--dark-sidebar);
+    --sidebar-foreground: var(--dark-sidebar-foreground);
+    --sidebar-border: var(--dark-sidebar-border);
+    --sidebar-accent: var(--dark-sidebar-accent);
+    --sidebar-accent-foreground: var(--dark-sidebar-accent-foreground);
+    --sidebar-muted-foreground: var(--dark-sidebar-muted-foreground);
+
+    --ink-fill: var(--dark-ink-fill);
+    --ink-fill-foreground: var(--dark-ink-fill-foreground);
+
+    --chip-green: var(--dark-chip-green);
+    --chip-green-ink: var(--dark-chip-green-ink);
+    --chip-beige: var(--dark-chip-beige);
+    --chip-beige-ink: var(--dark-chip-beige-ink);
+    --chip-tosca: var(--dark-chip-tosca);
+    --chip-tosca-ink: var(--dark-chip-tosca-ink);
+    --chip-purple: var(--dark-chip-purple);
+    --chip-purple-ink: var(--dark-chip-purple-ink);
+
+    --series-1: var(--dark-series-1);
+    --series-2: var(--dark-series-2);
+    --series-3: var(--dark-series-3);
+    --series-4: var(--dark-series-4);
+    --series-1-ink: var(--dark-series-1-ink);
+    --series-2-ink: var(--dark-series-2-ink);
+    --series-3-ink: var(--dark-series-3-ink);
+    --series-4-ink: var(--dark-series-4-ink);
+    --series-1-soft: var(--dark-series-1-soft);
+    --series-2-soft: var(--dark-series-2-soft);
+    --series-3-soft: var(--dark-series-3-soft);
+    --series-4-soft: var(--dark-series-4-soft);
+
+    /* --chart-bar joins the re-point (it used to ride --series-1-soft's own
+       re-binding; a brand mix needs its explicitly sunk night twin). */
+    --chart-bar: var(--dark-chart-bar);
+    --chart-track: var(--dark-chart-track);
+    --chart-grid: var(--dark-chart-grid);
+    --chart-tooltip: var(--dark-chart-tooltip);
+    --chart-tooltip-foreground: var(--dark-chart-tooltip-foreground);
+
+    --dune: var(--dark-dune);
+    --ice: var(--dark-ice);
+    --comet: var(--dark-comet);
+
+    --status-cleared: var(--dark-status-cleared);
+    --status-cleared-surface: var(--dark-status-cleared-surface);
+    --status-pending: var(--dark-status-pending);
+    --status-pending-surface: var(--dark-status-pending-surface);
+    --status-bounced: var(--dark-status-bounced);
+    --status-bounced-surface: var(--dark-status-bounced-surface);
+    --status-overdue: var(--dark-status-overdue);
+    --status-overdue-surface: var(--dark-status-overdue-surface);
+
+    --primary: var(--org-primary-dark);
+    --primary-hover: var(--org-primary-hover-dark);
+    --primary-foreground: var(--org-primary-foreground-dark);
+    --brand-accent: var(--org-accent-dark);
+    --brand-accent-foreground: var(--org-accent-foreground-dark);
+    --brand-ink: var(--org-ink-dark);
+    --brand-wash: var(--org-wash-dark);
+    --brand-accent-ink: var(--org-accent-ink-dark);
+    --ring: var(--org-ink-dark);
+
+    --rail: var(--dark-rail);
+    --rail-foreground: var(--org-rail-ink-dark);
+    --rail-muted-foreground: var(--dark-rail-muted);
+    --rail-accent: var(--dark-rail-hover);
+    --rail-border: var(--dark-rail-border);
+    /* THE ACTIVE CIRCLE IS THE ORG PRIMARY AT NIGHT TOO (brand-colour law).
+       It was --org-rail-ink-dark, which is PORCELAIN — a fixed near-white that
+       no office chooses and that never changed when Branding did. --primary
+       here is --org-primary-dark, which contrast.ts has already lifted until
+       it clears 3:1 against the dark POPOVER; the rail's surface (--dark-card)
+       is darker than the popover, so the circle clears its own field by more
+       than that, and --primary-foreground-dark is measured 4.5:1 on the fill,
+       so the glyph inside reads for every office. */
+    --rail-active: var(--primary);
+    --rail-active-foreground: var(--primary-foreground);
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page: var(--dark-page);
+    --canvas: var(--dark-canvas);
+    --canvas-shadow: var(--dark-canvas-shadow);
+    --hairline: var(--dark-hairline);
+
+    --background: var(--dark-background);
+    --foreground: var(--dark-foreground);
+    --card: var(--dark-card);
+    --card-foreground: var(--dark-card-foreground);
+    --popover: var(--dark-popover);
+    --popover-foreground: var(--dark-popover-foreground);
+    --secondary: var(--dark-secondary);
+    --secondary-foreground: var(--dark-secondary-foreground);
+    --muted: var(--dark-muted);
+    --muted-foreground: var(--dark-muted-foreground);
+    --tertiary-foreground: var(--dark-tertiary-foreground);
+    --accent: var(--dark-accent);
+    --accent-foreground: var(--dark-accent-foreground);
+    --destructive: var(--dark-destructive);
+    --destructive-ink: var(--dark-destructive-ink);
+    --border: var(--dark-border);
+    --input: var(--dark-input);
+    --sidebar: var(--dark-sidebar);
+    --sidebar-foreground: var(--dark-sidebar-foreground);
+    --sidebar-border: var(--dark-sidebar-border);
+    --sidebar-accent: var(--dark-sidebar-accent);
+    --sidebar-accent-foreground: var(--dark-sidebar-accent-foreground);
+    --sidebar-muted-foreground: var(--dark-sidebar-muted-foreground);
+
+    --ink-fill: var(--dark-ink-fill);
+    --ink-fill-foreground: var(--dark-ink-fill-foreground);
+
+    --chip-green: var(--dark-chip-green);
+    --chip-green-ink: var(--dark-chip-green-ink);
+    --chip-beige: var(--dark-chip-beige);
+    --chip-beige-ink: var(--dark-chip-beige-ink);
+    --chip-tosca: var(--dark-chip-tosca);
+    --chip-tosca-ink: var(--dark-chip-tosca-ink);
+    --chip-purple: var(--dark-chip-purple);
+    --chip-purple-ink: var(--dark-chip-purple-ink);
+
+    --series-1: var(--dark-series-1);
+    --series-2: var(--dark-series-2);
+    --series-3: var(--dark-series-3);
+    --series-4: var(--dark-series-4);
+    --series-1-ink: var(--dark-series-1-ink);
+    --series-2-ink: var(--dark-series-2-ink);
+    --series-3-ink: var(--dark-series-3-ink);
+    --series-4-ink: var(--dark-series-4-ink);
+    --series-1-soft: var(--dark-series-1-soft);
+    --series-2-soft: var(--dark-series-2-soft);
+    --series-3-soft: var(--dark-series-3-soft);
+    --series-4-soft: var(--dark-series-4-soft);
+
+    /* --chart-bar joins the re-point (it used to ride --series-1-soft's own
+       re-binding; a brand mix needs its explicitly sunk night twin). */
+    --chart-bar: var(--dark-chart-bar);
+    --chart-track: var(--dark-chart-track);
+    --chart-grid: var(--dark-chart-grid);
+    --chart-tooltip: var(--dark-chart-tooltip);
+    --chart-tooltip-foreground: var(--dark-chart-tooltip-foreground);
+
+    --dune: var(--dark-dune);
+    --ice: var(--dark-ice);
+    --comet: var(--dark-comet);
+
+    --status-cleared: var(--dark-status-cleared);
+    --status-cleared-surface: var(--dark-status-cleared-surface);
+    --status-pending: var(--dark-status-pending);
+    --status-pending-surface: var(--dark-status-pending-surface);
+    --status-bounced: var(--dark-status-bounced);
+    --status-bounced-surface: var(--dark-status-bounced-surface);
+    --status-overdue: var(--dark-status-overdue);
+    --status-overdue-surface: var(--dark-status-overdue-surface);
+
+    --primary: var(--org-primary-dark);
+    --primary-hover: var(--org-primary-hover-dark);
+    --primary-foreground: var(--org-primary-foreground-dark);
+    --brand-accent: var(--org-accent-dark);
+    --brand-accent-foreground: var(--org-accent-foreground-dark);
+    --brand-ink: var(--org-ink-dark);
+    --brand-wash: var(--org-wash-dark);
+    --brand-accent-ink: var(--org-accent-ink-dark);
+    --ring: var(--org-ink-dark);
+
+    --rail: var(--dark-rail);
+    --rail-foreground: var(--org-rail-ink-dark);
+    --rail-muted-foreground: var(--dark-rail-muted);
+    --rail-accent: var(--dark-rail-hover);
+    --rail-border: var(--dark-rail-border);
+    /* THE ACTIVE CIRCLE IS THE ORG PRIMARY AT NIGHT TOO (brand-colour law).
+       It was --org-rail-ink-dark, which is PORCELAIN — a fixed near-white that
+       no office chooses and that never changed when Branding did. --primary
+       here is --org-primary-dark, which contrast.ts has already lifted until
+       it clears 3:1 against the dark POPOVER; the rail's surface (--dark-card)
+       is darker than the popover, so the circle clears its own field by more
+       than that, and --primary-foreground-dark is measured 4.5:1 on the fill,
+       so the glyph inside reads for every office. */
+    --rail-active: var(--primary);
+    --rail-active-foreground: var(--primary-foreground);
+  }
+}
+
+/*
+ * (The plate-scoped chip-glyph overrides that lived here — note 53's
+ * daylight-ink-on-the-night-plate rules — are retired by round 10's
+ * inversion: dark chips are a deep plate under a light pastel glyph now, so
+ * --chip-*-ink serves the glyph correctly in BOTH palettes by itself. See the
+ * --dark-chip-* block for the inversion and its measurements.)
+ */
+
+/*
+ * Typography, direction-driven.
+ *
+ * The Latin face is General Sans (Fontshare, ITF Free Font License) — the
+ * founder's Figma face, self-hosted in ./fonts and wired with next/font/local.
+ * It has NO ARABIC, so Arabic keeps IBM Plex Sans Arabic and the stack flips
+ * under rtl. Inter sits between the two as the design's own second face and as
+ * the thing that renders if General Sans ever fails to load.
+ *
+ * next/font appends a metric-matched Arial fallback to each font variable, and
+ * Arial carries Arabic glyphs, so a Latin-first stack never falls through to
+ * Plex Arabic. Under rtl the stack becomes Arabic-first instead; Plex Arabic
+ * ships Latin glyphs designed to sit beside it, which is what keeps a unit
+ * number or an OMR figure inside an Arabic sentence from changing face.
+ *
+ * Arabic sits taller on the line and needs more leading than Latin (§5), and it
+ * must never be letter-spaced, which breaks the joins.
+ */
+:root {
+  --font-stack-sans: var(--font-latin), var(--font-inter), var(--font-arabic),
+    ui-sans-serif, system-ui, sans-serif;
+  --leading-ui: 1.5;
+  /* The Figma's headings run 130% to 136%; 1.3 is that rhythm. */
+  --leading-heading: 1.3;
+  --track-heading: -0.011em;
+  --track-label: 0.07em;
+  /* Ruling 1: no secondary copy below 15px, and a tracked uppercase label is
+     secondary copy. This was 12px. */
+  --size-label: 0.9375rem;
+}
+[dir="rtl"] {
+  --font-stack-sans: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --leading-ui: 1.85;
+  --leading-heading: 1.6;
+  --track-heading: 0;
+  --track-label: 0;
+  /* Arabic has no capitals, so a label set at the Latin size reads a step
+     smaller than the Latin one beside it — it keeps a step above. */
+  --size-label: 1rem;
+}
+
+@utility heading {
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--track-heading);
+}
+
+@utility label-caps {
+  font-size: var(--size-label);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+}
+
+/* Money and dates only ever align in a column when the figures are tabular
+   (§12). Numerals stay Western in Arabic, matching Omani business documents. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── THE CANVAS — the redesign's one piece of new structure ──────────────────
+ *
+ * The whole workspace sits inside a rounded warm panel that floats on the page
+ * under a very large, very faint shadow. It is the first thing the eye reads,
+ * and the thing that makes a browser window feel like a document rather than a
+ * website.
+ *
+ * The padding is asymmetric in the Figma (40 at the inline-start, 48 at the
+ * inline-end) and logical here, so it mirrors in Arabic without a second rule.
+ *
+ * Below 640px the panel flattens: a rounded panel with 40px of padding inside a
+ * 375px viewport leaves nothing for content, and a shadow nobody can see is
+ * paint nobody should pay for.
+ */
+@utility app-canvas {
+  background-color: var(--canvas);
+  border-radius: var(--radius-canvas);
+  box-shadow: var(--canvas-shadow);
+  padding-inline-start: var(--canvas-pad-start);
+  padding-inline-end: var(--canvas-pad-end);
+
+  @media (width < 40rem) {
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 1rem;
+  }
+}
+
+/* The in-progress bar's diagonal hatching. A texture, not a colour: it is
+   what tells the current month's bar from the ones beside it without asking
+   anyone to compare two greens. 30% FOREGROUND now, not 30% white: white
+   stripes were legible over the old deep brand fill, but round 10 sent the
+   collections bars to the donut's pastels and a white stripe on a
+   near-white pastel is no texture at all. --foreground flips with the
+   palette, so the stripes are dark on the light pastel by day and light on
+   the sunken pastel at night from one declaration. */
+@utility bar-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    color-mix(in oklab, var(--foreground) 30%, transparent) 6px 12px
+  );
+}
+
+/* ── RETIRED: the ledger rule ────────────────────────────────────────────────
+ *
+ * The previous skin's shape signature — a hairline inset 1rem from the
+ * inline-start edge of every surface. The Figma replaces it with plain
+ * full-width dividers, so both utilities are RETIRED and kept defined only so
+ * the call sites that still spell them do not break before the shell and page
+ * agents remove them. The 1rem inset is gone already, because a signature that
+ * is half-retired is just an inconsistency. Do not add new uses.
+ */
+@utility ledger-rule {
+  border: 0;
+  border-block-start: 1px solid var(--hairline);
+  margin-inline: 0;
+  block-size: 0;
+}
+
+@utility ledger-edge {
+  border-block-end: 1px solid var(--hairline);
+  background-clip: padding-box;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    font-family: var(--font-stack-sans);
+    line-height: var(--leading-ui);
+  }
+  body {
+    /* The page is the ground the canvas floats on, not the canvas itself. */
+    background-color: var(--page);
+    color: var(--foreground);
+  }
+  th,
+  td,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* This is a data-entry tool: motion is close to none to begin with (§12), and
+   none at all for anyone who asks for that. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Delays as well as durations: a staggered entrance with only its duration
+       zeroed would hold content at the keyframe's invisible `from` state for
+       the length of the delay. */
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Print (§8.16): every page prints cleanly. The workspace is chrome around a
+ * content column; on paper the chrome is noise, so the rail, the top search
+ * bar, the footer, the skip link, the toasts and anything marked .no-print are
+ * removed, and what is left — the main content, its tables above all — flows on
+ * a plain white page in black ink.
+ */
+@media print {
+  /* Chrome and overlays never belong on paper. The chrome headers all sit
+     OUTSIDE <main>; a page's own <header> lives inside <main> and is precisely
+     what a printed receipt or list must keep, so the hide is scoped to headers
+     that are not descendants of main. */
+  aside,
+  header:not(main *),
+  footer,
+  [data-sonner-toaster],
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* The canvas is a screen device: on paper it is a grey rectangle with a
+     shadow around it, which is exactly what a printer should never be asked
+     for. It flattens to the sheet. */
+  .app-canvas {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  [data-slot="card"],
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl,
+  .shadow-md,
+  .shadow-sm,
+  .shadow-xs {
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th,
+  td {
+    border-color: #999 !important;
+    color: #000 !important;
+  }
+  tr,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+}
+
+/*
+ * Theme reveal (#3): when the header toggle flips the palette, the new theme
+ * expands as a circle from the button. The browser's default view-transition
+ * crossfade is disabled here; the WAAPI clip-path animation in
+ * components/theme/theme-toggle.tsx drives ::view-transition-new(root)
+ * instead. Reduced motion never reaches this — the toggle checks the media
+ * query and stamps the attribute plainly.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/*
+ * ── THE SCROLLBAR — one neutral by day, the office's own at night ───────────
+ *
+ * Note 11 made it INVISIBLE, because the branded thumb before it (a --primary
+ * bar, quiet at rest and the brand outright on hover) made every scrollable
+ * region look like a widget. The founder rejected the invisible bar too — no
+ * bar at all cost the position indicator on a workspace where a table is often
+ * taller than the screen — and rejected the browser's stock bar with it. The
+ * answer since has been a thin rounded bar whose track was the ground it sat
+ * on and whose thumb was that ground one step off.
+ *
+ * What changes now is where those two colours come from. The site's bar had to
+ * abandon the ground-following recipe outright — its footer descends into
+ * night on a page that stays light, so the bar re-coloured mid-scroll, and
+ * scrollbar colours cannot transition, so every crossing was a hard cut. The
+ * same answer turns out to be the better one here for a plainer reason. The
+ * TRACK IS FULLY TRANSPARENT, so the gutter is whatever the thumb is actually
+ * riding — the page, a card, a sheet, the command palette — instead of the
+ * PAGE's ground painted over a panel that is not it. And the DAY THUMB is one
+ * translucent mid-tone rather than a mix baked against --background, so it
+ * lands correctly on every one of those surfaces from a single declaration.
+ *
+ * rgb(125 136 152) at 55% composites to #b3b7bd on the wool canvas (#f5f1ea):
+ * 1.81:1 — findable down a tall table, and half again more visible than the
+ * 1.39:1 of the mix it replaces, without becoming furniture that shouts. Both
+ * low-chroma and NOT the office's colour, on purpose: ruling 2's neutrals are
+ * the product's own, and a brand-coloured day bar is the exact thing note 11
+ * threw out.
+ *
+ * Note 17's stepper-button removal survives verbatim below, and there is still
+ * no scrollbar-gutter anywhere: a region that begins to scroll now takes 8px
+ * for the bar, which is the cost of having one.
+ */
+:root {
+  --scrollbar-thumb: rgb(125 136 152 / 0.55);
+}
+
+/*
+ * AT NIGHT THE THUMB IS THE BRAND CHAIN, AND IT STAYS THERE (founder, note
+ * 10: "the thumb reads brown in dark mode"). Note 10 is not what the site's
+ * de-swap overturned. What the founder threw out there was a bar that
+ * re-coloured WHILE HE SCROLLED, because one page there carries two grounds;
+ * a theme change is not that. The workspace repaints entire — canvas, cards,
+ * ink and all — and a bar that alone refused to move with it would be the odd
+ * thing left on screen.
+ *
+ * So the night thumb keeps its recipe: --primary, which here is already
+ * --org-primary-dark, the office's own hue fitted for the night, sunk 40% into
+ * the ground. Findable, hue-coherent with the header's search circle, and
+ * repainted by a re-brand in the same breath as it. This is the one place the
+ * bar carries the office at all, which is precisely why it is worth keeping —
+ * the day tone above is a neutral and asks for no repaint, so nothing in this
+ * bar is left stranded when the palette changes. Both guards mirror the
+ * palette binding blocks so the toggle and the system setting agree.
+ */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --scrollbar-thumb: color-mix(in oklab, var(--primary) 40%, var(--background));
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --scrollbar-thumb: color-mix(in oklab, var(--primary) 40%, var(--background));
+  }
+}
+
+/*
+ * Chromium and WebKit paint the bar through these pseudo-elements — but only
+ * while the scrolling element carries NO scrollbar-width / scrollbar-color of
+ * its own. Either standard property flips that engine onto its own bar and
+ * silently drops every rule below for that element. That is why the Firefox
+ * pair is quarantined inside the @supports block further down and may never be
+ * hoisted up here to "share" a declaration, and why the reset after these
+ * rules exists at all.
+ *
+ * 8px on both axes, so a horizontal bar under a wide table is the same weight
+ * as the vertical one down the page. The scrollbar BOX is cleared as well as
+ * the track: the engine's default gutter fill lives on the box, and clearing
+ * only the track would leave that fill sitting behind the thumb.
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+/* Note 17, kept: the stepper arrows are two more pieces of chrome on a bar
+   whose whole job is to vanish, and they cannot be made round. The corner
+   (where a horizontal and a vertical bar meet) is cleared rather than
+   display:none, which would leave the engine's own default square sitting in
+   it. */
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  /*
+   * THE RESET, and the reason the `!important` from note 11 does not simply
+   * disappear with it. A few scrollers still carry their own thin-bar styling
+   * from the previous skin (dashboard.module.css's .scrollArea among them),
+   * and in THIS engine a local scrollbar-width / scrollbar-color does not just
+   * add a second look — it switches that one element off the pseudo-elements
+   * above entirely, so the "Next 30 days" list would be the only bar in the
+   * workspace that is not the page's own. Clearing both properties back to
+   * their initial value hands every element back to the rules above; the dead
+   * local declarations can then leave at their owners' pace, exactly as note
+   * 11 intended.
+   *
+   * The scrollers that deliberately hide their bar (the rail, the tab strips,
+   * the record-page skeletons) are untouched by this: every one of them pairs
+   * [scrollbar-width:none] with [&::-webkit-scrollbar]:hidden, and it is that
+   * second utility this engine reads.
+   */
+  * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+}
+
+@layer base {
+  /*
+   * Firefox has no ::-webkit pseudo-elements and takes the standard pair
+   * instead. `thin` is its own ~8px bar, the same weight as the width above.
+   *
+   * scrollbar-width does not inherit, so it has to land on every element — and
+   * it sits in @layer base on purpose: a scroller that deliberately hides its
+   * own bar with a [scrollbar-width:none] utility still outranks this, because
+   * utilities are a later layer.
+   */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+}
+
+/*
+ * ZEBRA ROWS (founder, note 16). Every table stripes its even rows; the root
+ * layout stamps data-stripes="off" on <html> from the "table-stripes" cookie
+ * for anyone who turns them off in My profile (the "Striped tables" toggle),
+ * which is the switch this hook was shipped ahead of.
+ * The tint is mixed from --foreground rather than --ink on purpose:
+ * --ink is the fixed near-black in BOTH palettes, so a few percent of it is a
+ * visible stripe on a white card and nothing at all on a dark one, while
+ * --foreground flips with the palette and keeps the stripe the same whisper
+ * both ways. Both compound selectors sit inside :where() so the stripe stays
+ * below the row-hover rules in interaction.css — a hovered row must always
+ * paint the hover, stripe or no stripe. Screen-only: paper gets hairlines,
+ * never bands.
+ */
+@media screen {
+  :where(html:not([data-stripes="off"])) tbody :where(tr:nth-child(2n)) {
+    background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+  }
+}
+
+/* The bell's single swing as the notification panel opens (founder, note 20).
+   Keyed off the trigger's aria-expanded by workspace/header-bell.tsx; written
+   on `rotate` rather than `transform` so it composes with any translate the
+   glyph might carry. The reduced-motion kill-switch above zeroes it. */
+@keyframes bell-swing {
+  0% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -12deg;
+  }
+  55% {
+    rotate: 9deg;
+  }
+  80% {
+    rotate: -4deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}

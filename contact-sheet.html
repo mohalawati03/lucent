@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucent — Instagram Launch Assets</title>
+  <style>
+    :root {
+      --ground: #f0ece5;
+      --ink: #1c2229;
+      --paper: #faf8f4;
+      --line: #ccd9e2;
+      --muted: #45688a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--ground);
+    }
+
+    .sheet {
+      width: min(1800px, 100%);
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 72px);
+    }
+
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(28px, 4vw, 56px);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 16ch;
+      font-size: clamp(30px, 4vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+    }
+
+    .summary {
+      max-width: 32ch;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    section + section {
+      margin-top: clamp(48px, 7vw, 96px);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.5vw, 36px);
+      align-items: start;
+    }
+
+    .grid--highlights {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    figure {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .artwork {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .artwork--feed {
+      aspect-ratio: 4 / 5;
+    }
+
+    .artwork--highlight {
+      aspect-ratio: 9 / 16;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--paper);
+    }
+
+    figcaption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+    }
+
+    .filename {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .tone {
+      flex: 0 0 auto;
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .masthead {
+        display: block;
+      }
+
+      .summary {
+        margin-top: 16px;
+        text-align: left;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 12px;
+      }
+
+      .grid--highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filename {
+        font-size: 9px;
+      }
+
+      figcaption {
+        display: block;
+      }
+
+      .tone {
+        display: inline-block;
+        margin-top: 6px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <h1>Lucent launch assets</h1>
+      <p class="summary">Instagram review sheet<br>9 feed posts · 4 highlights</p>
+    </header>
+
+    <section aria-labelledby="feed-title">
+      <div class="section-heading">
+        <h2 id="feed-title">Feed</h2>
+        <p class="count">01—09 · 4:5</p>
+      </div>
+      <div class="grid">
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-01-intro.png" alt="Lucent launch feed asset 1"></div>
+          <figcaption><span class="filename">post-01-intro.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-02-cheques-ar.png" alt="Lucent launch feed asset 2"></div>
+          <figcaption><span class="filename">post-02-cheques-ar.png</span><span class="tone">Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-03-cheques-en.png" alt="Lucent launch feed asset 3"></div>
+          <figcaption><span class="filename">post-03-cheques-en.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-04-dashboard.png" alt="Lucent launch feed asset 4"></div>
+          <figcaption><span class="filename">post-04-dashboard.png</span><span class="tone">Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-05-statement.png" alt="Lucent launch feed asset 5"></div>
+          <figcaption><span class="filename">post-05-statement.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-06-tenant-portal.png" alt="Lucent launch feed asset 6"></div>
+          <figcaption><span class="filename">post-06-tenant-portal.png</span><span class="tone">Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-07-founder.png" alt="Lucent launch feed asset 7"></div>
+          <figcaption><span class="filename">post-07-founder.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-08-pricing.png" alt="Lucent launch feed asset 8"></div>
+          <figcaption><span class="filename">post-08-pricing.png</span><span class="tone">Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--feed"><img src="post-09-oman.png" alt="Lucent launch feed asset 9"></div>
+          <figcaption><span class="filename">post-09-oman.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="highlights-title">
+      <div class="section-heading">
+        <h2 id="highlights-title">Highlights</h2>
+        <p class="count">01—04 · 9:16</p>
+      </div>
+      <div class="grid grid--highlights">
+        <figure>
+          <div class="artwork artwork--highlight"><img src="highlight-1-platform.png" alt="Lucent platform highlight asset"></div>
+          <figcaption><span class="filename">highlight-1-platform.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--highlight"><img src="highlight-2-pricing.png" alt="Lucent pricing highlight asset"></div>
+          <figcaption><span class="filename">highlight-2-pricing.png</span><span class="tone">Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--highlight"><img src="highlight-3-start.png" alt="Lucent start highlight asset"></div>
+          <figcaption><span class="filename">highlight-3-start.png</span><span class="tone">Rime · Light</span></figcaption>
+        </figure>
+        <figure>
+          <div class="artwork artwork--highlight"><img src="highlight-4-contact.png" alt="Lucent contact highlight asset"></div>
+          <figcaption><span class="filename">highlight-4-contact.png</span><span class="tone">Dark</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,764 @@
+- generic:
+  - generic:
+    - link:
+      - /url: "#main"
+      - text: Skip to content
+    - generic:
+      - generic:
+        - complementary:
+          - generic:
+            - link:
+              - /url: /
+              - generic:
+                - generic: A
+                - generic: Al Manara Property Management
+          - navigation:
+            - generic:
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /
+                    - generic: Overview
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /buildings
+                    - generic: Buildings
+                - listitem:
+                  - link:
+                    - /url: /units
+                    - generic: Units
+                - listitem:
+                  - link:
+                    - /url: /utilities
+                    - generic: Utilities
+                - listitem:
+                  - link:
+                    - /url: /maintenance
+                    - generic: Maintenance
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /owners
+                    - generic: Owners
+                - listitem:
+                  - link:
+                    - /url: /tenants
+                    - generic: Tenants
+                - listitem:
+                  - link:
+                    - /url: /contracts
+                    - generic: Contracts
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /payments
+                    - generic: Payments
+                - listitem:
+                  - link:
+                    - /url: /cheques
+                    - generic: Cheques
+                - listitem:
+                  - link:
+                    - /url: /expenses
+                    - generic: Expenses
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /reports
+                    - generic: Reports
+                - listitem:
+                  - link:
+                    - /url: /import
+                    - generic: Import and export
+                - listitem:
+                  - link:
+                    - /url: /settings
+                    - generic: Settings
+          - generic:
+            - button
+            - generic:
+              - button
+            - button [expanded]:
+              - generic: NA
+      - generic:
+        - banner:
+          - generic:
+            - generic:
+              - paragraph: Hello, ⁨Nasser⁩!
+              - paragraph: Everything your office manages, in one place.
+          - generic:
+            - generic:
+              - button:
+                - generic: All properties
+            - button:
+              - generic: Search by name, phone, or number
+            - button
+            - generic:
+              - generic:
+                - button:
+                  - generic: "3"
+            - button
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Dashboard
+                - generic:
+                  - paragraph: Today, Thursday 20 August
+                  - paragraph:
+                    - text: 48 things need your attention.
+                    - link:
+                      - /url: /cheques?status=bounced
+                      - text: Start with 3 cheques bounced
+                - link:
+                  - /url: /cheques
+                  - generic:
+                    - generic: OMR 4,675.000
+                    - generic: Due this week, 7 items
+              - generic:
+                - generic: Period
+                - combobox:
+                  - generic: Last 12 months
+                - generic: Building
+                - combobox:
+                  - generic: All buildings
+              - region:
+                - heading [level=2]: Key figures
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - heading [level=3]:
+                          - link:
+                            - /url: /payments?from=2026-08-01&to=2026-08-31
+                            - text: Collected this month
+                    - generic:
+                      - paragraph: OMR 3,935.000
+                      - generic:
+                        - generic:
+                          - generic: 87%
+                          - generic: Down 87% from last month
+                        - paragraph: Same day last month OMR 30,120.000
+                  - generic:
+                    - generic:
+                      - generic:
+                        - heading [level=3]:
+                          - link:
+                            - /url: /contracts
+                            - text: Outstanding now
+                    - generic:
+                      - paragraph: OMR 9,787.000
+                      - generic:
+                        - paragraph: 15% of this month's rent collected
+                  - generic:
+                    - generic:
+                      - generic:
+                        - heading [level=3]:
+                          - link:
+                            - /url: /units
+                            - text: Occupancy rate
+                    - generic:
+                      - paragraph: 90%
+                      - generic:
+                        - paragraph: 128 of 142 units occupied
+              - generic:
+                - region:
+                  - generic:
+                    - heading [level=2]: Collections
+                    - group:
+                      - button: 6 months
+                      - button [pressed]: 12 months
+                  - generic:
+                    - generic:
+                      - generic: Collected
+                      - generic: Expected
+                    - img:
+                      - generic:
+                        - generic: OMR 60K
+                        - generic: OMR 40K
+                        - generic: OMR 20K
+                        - generic: OMR 0
+                      - generic:
+                        - generic:
+                          - generic: Sept
+                          - generic: Oct
+                          - generic: Nov
+                          - generic: Dec
+                          - generic: Jan
+                          - generic: Feb
+                          - generic: Mar
+                          - generic: Apr
+                          - generic: May
+                          - generic: Jun
+                          - generic: Jul
+                          - generic: Aug
+                  - table:
+                    - caption: Expected versus collected rent, by month
+                    - rowgroup:
+                      - row:
+                        - columnheader: Month
+                        - columnheader: Expected
+                        - columnheader: Collected
+                    - rowgroup:
+                      - row:
+                        - rowheader: September 2025
+                        - cell: OMR 12,860.000
+                        - cell: OMR 11,600.000
+                      - row:
+                        - rowheader: October 2025
+                        - cell: OMR 36,790.000
+                        - cell: OMR 28,745.000
+                      - row:
+                        - rowheader: November 2025
+                        - cell: OMR 17,415.000
+                        - cell: OMR 22,640.000
+                      - row:
+                        - rowheader: December 2025
+                        - cell: OMR 14,780.000
+                        - cell: OMR 16,890.000
+                      - row:
+                        - rowheader: January 2026
+                        - cell: OMR 25,675.000
+                        - cell: OMR 25,500.000
+                      - row:
+                        - rowheader: February 2026
+                        - cell: OMR 31,130.000
+                        - cell: OMR 24,175.000
+                      - row:
+                        - rowheader: March 2026
+                        - cell: OMR 31,890.000
+                        - cell: OMR 36,925.000
+                      - row:
+                        - rowheader: April 2026
+                        - cell: OMR 51,370.000
+                        - cell: OMR 47,250.000
+                      - row:
+                        - rowheader: May 2026
+                        - cell: OMR 32,915.000
+                        - cell: OMR 39,250.000
+                      - row:
+                        - rowheader: June 2026
+                        - cell: OMR 30,825.000
+                        - cell: OMR 28,190.000
+                      - row:
+                        - rowheader: July 2026
+                        - cell: OMR 54,580.000
+                        - cell: OMR 52,323.000
+                      - row:
+                        - rowheader: August 2026
+                        - cell: OMR 25,795.000
+                        - cell: OMR 3,935.000
+                - region:
+                  - generic:
+                    - heading [level=2]: Income by building
+                    - link:
+                      - /url: /reports/collections
+                      - text: See details
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph: 337.4K
+                        - paragraph: OMR
+                    - list:
+                      - listitem:
+                        - generic:
+                          - generic: Qurum Gardens
+                          - generic: OMR 75,380.000
+                      - listitem:
+                        - generic:
+                          - generic: Al Noor Tower
+                          - generic: OMR 67,765.000
+                      - listitem:
+                        - generic:
+                          - generic: Al Ghubra Heights
+                          - generic: OMR 57,865.000
+                      - listitem:
+                        - generic:
+                          - generic: 3 other buildings
+                          - generic: OMR 136,413.000
+                      - listitem:
+                        - generic: Total collected
+                        - generic: OMR 337,423.000
+                  - table:
+                    - caption: Collected income, by building
+                    - rowgroup:
+                      - row:
+                        - columnheader: Building
+                        - columnheader: Collected
+                    - rowgroup:
+                      - row:
+                        - rowheader: Qurum Gardens
+                        - cell: OMR 75,380.000
+                      - row:
+                        - rowheader: Al Noor Tower
+                        - cell: OMR 67,765.000
+                      - row:
+                        - rowheader: Al Ghubra Heights
+                        - cell: OMR 57,865.000
+                      - row:
+                        - rowheader: Bausher Plaza
+                        - cell: OMR 52,775.000
+                      - row:
+                        - rowheader: Mawaleh Residences
+                        - cell: OMR 44,760.000
+                      - row:
+                        - rowheader: Bait Al Zahra
+                        - cell: OMR 38,878.000
+              - generic:
+                - region:
+                  - generic:
+                    - heading [level=2]: Next 30 days
+                    - link:
+                      - /url: /cheques/calendar
+                      - text: See all
+                  - paragraph: 92 obligations
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-19&to=2026-08-19
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Wed 19 Aug
+                        - generic: OMR 220.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Wed 19 Aug
+                        - generic: OMR 220.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Fri 21 Aug
+                        - generic: OMR 1,410.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-22&to=2026-08-22
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Sat 22 Aug
+                        - generic: OMR 1,880.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Sat 22 Aug
+                        - generic: OMR 1,880.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-23&to=2026-08-23
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Sun 23 Aug
+                        - generic: OMR 340.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Sun 23 Aug
+                        - generic: OMR 1,240.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-24&to=2026-08-24
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Mon 24 Aug
+                        - generic: OMR 615.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Mon 24 Aug
+                        - generic: OMR 615.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-25&to=2026-08-25
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Tue 25 Aug
+                        - generic: OMR 1,620.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Tue 25 Aug
+                        - generic: OMR 2,255.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-26&to=2026-08-26
+                        - generic:
+                          - generic: 3 cheques due
+                          - generic: Wed 26 Aug
+                        - generic: OMR 2,510.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Wed 26 Aug
+                        - generic: OMR 2,510.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-27&to=2026-08-27
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Thu 27 Aug
+                        - generic: OMR 1,440.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Thu 27 Aug
+                        - generic: OMR 1,440.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-28&to=2026-08-28
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Fri 28 Aug
+                        - generic: OMR 1,725.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Fri 28 Aug
+                        - generic: OMR 1,885.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-29&to=2026-08-29
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Sat 29 Aug
+                        - generic: OMR 1,550.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Sat 29 Aug
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Sat 29 Aug
+                        - generic: OMR 1,550.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-08-31&to=2026-08-31
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Mon 31 Aug
+                        - generic: OMR 280.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Mon 31 Aug
+                        - generic: OMR 695.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Tue 1 Sept
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-02&to=2026-09-02
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Wed 2 Sept
+                        - generic: OMR 155.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×4
+                          - generic: Wed 2 Sept
+                        - generic: OMR 2,540.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Thu 3 Sept
+                        - generic: OMR 310.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-04&to=2026-09-04
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Fri 4 Sept
+                        - generic: OMR 915.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Fri 4 Sept
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Fri 4 Sept
+                        - generic: OMR 2,970.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-05&to=2026-09-05
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Sat 5 Sept
+                        - generic: OMR 320.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Sat 5 Sept
+                        - generic: OMR 320.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Sun 6 Sept
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-07&to=2026-09-07
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Mon 7 Sept
+                        - generic: OMR 1,365.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Mon 7 Sept
+                        - generic: OMR 1,365.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-08&to=2026-09-08
+                        - generic:
+                          - generic: 3 cheques due
+                          - generic: Tue 8 Sept
+                        - generic: OMR 1,805.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Tue 8 Sept
+                        - generic: OMR 1,805.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-09&to=2026-09-09
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Wed 9 Sept
+                        - generic: OMR 985.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×3
+                          - generic: Wed 9 Sept
+                        - generic: OMR 1,160.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-10&to=2026-09-10
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Thu 10 Sept
+                        - generic: OMR 370.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Thu 10 Sept
+                        - generic: OMR 370.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-11&to=2026-09-11
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Fri 11 Sept
+                        - generic: OMR 190.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Fri 11 Sept
+                        - generic: OMR 190.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-12&to=2026-09-12
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Sat 12 Sept
+                        - generic: OMR 375.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Sat 12 Sept
+                        - generic: OMR 2,040.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-13&to=2026-09-13
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Sun 13 Sept
+                        - generic: OMR 1,475.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Sun 13 Sept
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Sun 13 Sept
+                        - generic: OMR 1,475.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-14&to=2026-09-14
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Mon 14 Sept
+                        - generic: OMR 900.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Mon 14 Sept
+                        - generic: OMR 1,845.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-16&to=2026-09-16
+                        - generic:
+                          - generic: 2 cheques due
+                          - generic: Wed 16 Sept
+                        - generic: OMR 380.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Wed 16 Sept
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due ×2
+                          - generic: Wed 16 Sept
+                        - generic: OMR 380.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?status=expiring
+                        - generic:
+                          - generic: 1 contract ends
+                          - generic: Thu 17 Sept
+                    - listitem:
+                      - link:
+                        - /url: /cheques?from=2026-09-18&to=2026-09-18
+                        - generic:
+                          - generic: 1 cheque due
+                          - generic: Fri 18 Sept
+                        - generic: OMR 1,320.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts
+                        - generic:
+                          - generic: rent due
+                          - generic: Fri 18 Sept
+                        - generic: OMR 1,320.000
+                - region:
+                  - generic:
+                    - heading [level=2]: Needs attention
+                    - paragraph: 48 items in total
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /cheques?status=bounced
+                        - generic:
+                          - generic: 3 cheques bounced
+                          - generic: Follow up
+                        - generic: OMR 1,245.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?overdue=1
+                        - generic:
+                          - generic: 6 rent payments overdue
+                          - generic: View
+                        - generic: OMR 3,600.000
+                    - listitem:
+                      - link:
+                        - /url: /cheques?status=pending&ready=1
+                        - generic:
+                          - generic: 16 cheques ready to deposit
+                          - generic: Mark deposited
+                        - generic: OMR 7,325.000
+                    - listitem:
+                      - link:
+                        - /url: /contracts?expiring=soon
+                        - generic:
+                          - generic: 10 contracts expiring within 30 days
+                          - generic: Renew
+                    - listitem:
+                      - link:
+                        - /url: /maintenance?status=active
+                        - generic:
+                          - generic: 8 maintenance requests open
+                          - generic: Assign
+                    - listitem:
+                      - link:
+                        - /url: /units?status=vacant&over30=1
+                        - generic:
+                          - generic: 5 units vacant over 30 days
+                          - generic: View
+        - contentinfo:
+          - link:
+            - /url: http://lvh.me
+            - text: Powered by Lucent
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f2e1117] [cursor=pointer]
+  - alert
+  - menu "Account" [active] [ref=f2e1213]:
+    - generic [ref=f2e1214]:
+      - paragraph [ref=f2e1215]: Nasser Al Amri
+      - paragraph [ref=f2e1216]: Owner
+    - separator [ref=f2e1217]
+    - menuitem "My profile" [ref=f2e1218] [cursor=pointer]
+    - separator [ref=f2e1223]
+    - generic [ref=f2e1224]: Language
+    - group [ref=f2e1225]:
+      - menuitemradio "English" [checked] [ref=f2e1226] [cursor=pointer]
+      - menuitemradio "العربية" [ref=f2e1231] [cursor=pointer]
+    - separator [ref=f2e1233]
+    - generic [ref=f2e1234]: Appearance
+    - group [ref=f2e1235]:
+      - menuitemradio "System" [ref=f2e1236] [cursor=pointer]
+      - menuitemradio "Light" [checked] [ref=f2e1238] [cursor=pointer]
+      - menuitemradio "Dark" [ref=f2e1243] [cursor=pointer]
+    - separator [ref=f2e1245]
+    - menuitem "Sign out" [ref=f2e1246] [cursor=pointer]

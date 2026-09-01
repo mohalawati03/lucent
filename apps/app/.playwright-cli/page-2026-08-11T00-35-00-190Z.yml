@@ -1,0 +1,769 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - link "تخطي إلى المحتوى" [ref=f4e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f4e4]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]:
+          - generic [ref=f4e7]: ش
+          - generic [ref=f4e8]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f4e9]:
+        - generic [ref=f4e10]:
+          - heading "الأنظمة" [level=2] [ref=f4e11]
+          - list [ref=f4e12]:
+            - listitem [ref=f4e13]:
+              - link "العقارات" [ref=f4e14] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f4e15]:
+              - link "أنظمة أخرى" [ref=f4e16] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f4e20]:
+          - heading "العقارات" [level=2] [ref=f4e21]
+          - list [ref=f4e22]:
+            - listitem [ref=f4e23]:
+              - link "نظرة عامة" [ref=f4e24] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f4e25]:
+              - link "المباني" [ref=f4e26] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f4e27]:
+              - link "الوحدات" [ref=f4e28] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f4e29]:
+              - link "الملاك" [ref=f4e30] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f4e31]:
+              - link "المستأجرون" [ref=f4e32] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f4e33]:
+              - link "العقود" [ref=f4e34] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f4e35]:
+              - link "المدفوعات" [ref=f4e36] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f4e37]:
+              - link "الاستيراد والتصدير" [ref=f4e38] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f4e39]:
+              - link "الاعدادات" [ref=f4e40] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f4e41]:
+        - generic [ref=f4e42]:
+          - paragraph [ref=f4e43]: ناصر العامري
+          - paragraph [ref=f4e44]: مالك
+        - generic [ref=f4e45]:
+          - group "المظهر" [ref=f4e47]:
+            - button "فاتح" [ref=f4e48]
+            - button "داكن" [ref=f4e49]
+            - button "تلقائي" [pressed] [ref=f4e50]
+          - group "اللغة" [ref=f4e52]:
+            - button "English" [ref=f4e53]
+            - button "العربية" [pressed] [ref=f4e54]
+        - button "تسجيل الخروج" [ref=f4e56]
+    - generic [ref=f4e57]:
+      - banner [ref=f4e58]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f4e59]
+      - main [ref=f4e64]:
+        - generic [ref=f4e65]:
+          - generic [ref=f4e66]:
+            - generic [ref=f4e67]:
+              - heading "العقود" [level=1] [ref=f4e68]
+              - paragraph [ref=f4e69]: كل عقد إيجار يديره مكتبك، مع جدول إيجاره وشيكاته.
+            - link "إضافة عقد" [ref=f4e71] [cursor=pointer]:
+              - /url: /property/contracts/new
+          - generic [ref=f4e72]:
+            - generic [ref=f4e73]:
+              - generic [ref=f4e74]:
+                - generic [ref=f4e75]: الحالة
+                - combobox "الحالة" [ref=f4e76]:
+                  - option "كل الحالات" [selected]
+                  - option "مسودة"
+                  - option "ساري"
+                  - option "قارب على الانتهاء"
+                  - option "منتهٍ"
+                  - option "مفسوخ"
+                  - option "مجدد"
+              - generic [ref=f4e77]:
+                - generic [ref=f4e78]: المبنى
+                - combobox "المبنى" [ref=f4e79]:
+                  - option "كل المباني" [selected]
+                  - option "مرتفعات الغبرة"
+                  - option "برج النور"
+                  - option "بيت الزهراء"
+                  - option "بلازا بوشر"
+                  - option "مساكن المعبيلة"
+                  - option "حدائق القرم"
+                  - option "Wizard Verify Tower"
+                  - option "Wizard Verify Tower"
+            - link "ترتيب حسب تاريخ الانتهاء" [ref=f4e81] [cursor=pointer]:
+              - /url: /property/contracts?dir=desc
+          - table [ref=f4e83]:
+            - rowgroup [ref=f4e84]:
+              - row [ref=f4e85]:
+                - columnheader "الرقم" [ref=f4e86]
+                - columnheader "الوحدة" [ref=f4e87]
+                - columnheader "المستأجر" [ref=f4e88]
+                - columnheader "المدة" [ref=f4e89]
+                - columnheader "الدفع" [ref=f4e90]
+                - columnheader "الإيجار" [ref=f4e91]
+                - columnheader "الحالة" [ref=f4e92]
+                - columnheader "الرصيد" [ref=f4e93]
+            - rowgroup [ref=f4e94]:
+              - row [ref=f4e95]:
+                - cell [ref=f4e96]:
+                  - link "MNR-C-0003" [ref=f4e97] [cursor=pointer]:
+                    - /url: /property/contracts/93a42c5f-51a3-524b-a358-750cd2b8e953
+                - cell "301 · حدائق القرم" [ref=f4e98]:
+                  - text: "301"
+                  - generic [ref=f4e99]: · حدائق القرم
+                - cell "فاطمة النبهاني" [ref=f4e100]
+                - cell "29 أغسطس 2024 – 28 أغسطس 2025" [ref=f4e101]
+                - cell "شهري" [ref=f4e102]
+                - cell "‏530.000 OMR" [ref=f4e103]
+                - cell [ref=f4e104]
+                - cell "‏0.000 OMR" [ref=f4e106]
+              - row [ref=f4e107]:
+                - cell [ref=f4e108]:
+                  - link "MNR-C-0012" [ref=f4e109] [cursor=pointer]:
+                    - /url: /property/contracts/27eb3dc1-87b5-58aa-9b66-e14a26224aac
+                - cell "502 · برج النور" [ref=f4e110]:
+                  - text: "502"
+                  - generic [ref=f4e111]: · برج النور
+                - cell "يوسف الفارسي" [ref=f4e112]
+                - cell "16 سبتمبر 2024 – 15 سبتمبر 2025" [ref=f4e113]
+                - cell "كل ستة أشهر" [ref=f4e114]
+                - cell "‏275.000 OMR" [ref=f4e115]
+                - cell [ref=f4e116]
+                - cell "‏0.000 OMR" [ref=f4e118]
+              - row [ref=f4e119]:
+                - cell [ref=f4e120]:
+                  - link "MNR-C-0006" [ref=f4e121] [cursor=pointer]:
+                    - /url: /property/contracts/7250c347-2ef9-5cff-951c-6a9283b98a1b
+                - cell "504 · مساكن المعبيلة" [ref=f4e122]:
+                  - text: "504"
+                  - generic [ref=f4e123]: · مساكن المعبيلة
+                - cell "سالم الحبسي" [ref=f4e124]
+                - cell "17 سبتمبر 2024 – 16 سبتمبر 2025" [ref=f4e125]
+                - cell "شهري" [ref=f4e126]
+                - cell "‏165.000 OMR" [ref=f4e127]
+                - cell [ref=f4e128]
+                - cell "‏0.000 OMR" [ref=f4e130]
+              - row [ref=f4e131]:
+                - cell [ref=f4e132]:
+                  - link "MNR-C-0008" [ref=f4e133] [cursor=pointer]:
+                    - /url: /property/contracts/523f5db8-682a-537f-a100-df30f3b46016
+                - cell "401 · برج النور" [ref=f4e134]:
+                  - text: "401"
+                  - generic [ref=f4e135]: · برج النور
+                - cell "هند الهاجري" [ref=f4e136]
+                - cell "21 سبتمبر 2024 – 20 سبتمبر 2025" [ref=f4e137]
+                - cell "كل ستة أشهر" [ref=f4e138]
+                - cell "‏280.000 OMR" [ref=f4e139]
+                - cell [ref=f4e140]
+                - cell "‏0.000 OMR" [ref=f4e142]
+              - row [ref=f4e143]:
+                - cell [ref=f4e144]:
+                  - link "MNR-C-0015" [ref=f4e145] [cursor=pointer]:
+                    - /url: /property/contracts/01d6aff8-9e57-5bb0-80cc-2bcbe077167d
+                - cell "402 · مساكن المعبيلة" [ref=f4e146]:
+                  - text: "402"
+                  - generic [ref=f4e147]: · مساكن المعبيلة
+                - cell "سوريش جوزيف" [ref=f4e148]
+                - cell "30 سبتمبر 2024 – 29 سبتمبر 2025" [ref=f4e149]
+                - cell "سنوي" [ref=f4e150]
+                - cell "‏235.000 OMR" [ref=f4e151]
+                - cell [ref=f4e152]
+                - cell "‏0.000 OMR" [ref=f4e154]
+              - row [ref=f4e155]:
+                - cell [ref=f4e156]:
+                  - link "MNR-C-0010" [ref=f4e157] [cursor=pointer]:
+                    - /url: /property/contracts/57a3f3c5-1550-5b1f-874c-d3227db7ee1e
+                - cell "501 · بيت الزهراء" [ref=f4e158]:
+                  - text: "501"
+                  - generic [ref=f4e159]: · بيت الزهراء
+                - cell "أنيل فارغيز" [ref=f4e160]
+                - cell "2 أكتوبر 2024 – 1 أكتوبر 2025" [ref=f4e161]
+                - cell "سنوي" [ref=f4e162]
+                - cell "‏235.000 OMR" [ref=f4e163]
+                - cell [ref=f4e164]
+                - cell "‏0.000 OMR" [ref=f4e166]
+              - row [ref=f4e167]:
+                - cell [ref=f4e168]:
+                  - link "MNR-C-0055" [ref=f4e169] [cursor=pointer]:
+                    - /url: /property/contracts/b8d9a9dd-37bf-5fac-a466-dbec3843f47e
+                - cell "101 · برج النور" [ref=f4e170]:
+                  - text: "101"
+                  - generic [ref=f4e171]: · برج النور
+                - cell "طارق كامل" [ref=f4e172]
+                - cell "26 أكتوبر 2024 – 25 أكتوبر 2025" [ref=f4e173]
+                - cell "كل ستة أشهر" [ref=f4e174]
+                - cell "‏310.000 OMR" [ref=f4e175]
+                - cell [ref=f4e176]
+                - cell "‏0.000 OMR" [ref=f4e178]
+              - row [ref=f4e179]:
+                - cell [ref=f4e180]:
+                  - link "MNR-C-0063" [ref=f4e181] [cursor=pointer]:
+                    - /url: /property/contracts/747fcb84-0f78-5025-90ba-e7d3b9671784
+                - cell "401 · حدائق القرم" [ref=f4e182]:
+                  - text: "401"
+                  - generic [ref=f4e183]: · حدائق القرم
+                - cell "عثمان مالك" [ref=f4e184]
+                - cell "27 أكتوبر 2024 – 26 أكتوبر 2025" [ref=f4e185]
+                - cell "سنوي" [ref=f4e186]
+                - cell "‏500.000 OMR" [ref=f4e187]
+                - cell [ref=f4e188]
+                - cell "‏0.000 OMR" [ref=f4e190]
+              - row [ref=f4e191]:
+                - cell [ref=f4e192]:
+                  - link "MNR-C-0178" [ref=f4e193] [cursor=pointer]:
+                    - /url: /property/contracts/aadad7eb-7b77-542d-a731-596ed1be1ee3
+                - cell "502 · حدائق القرم" [ref=f4e194]:
+                  - text: "502"
+                  - generic [ref=f4e195]: · حدائق القرم
+                - cell "خالد السعدي" [ref=f4e196]
+                - cell "29 أكتوبر 2024 – 28 أكتوبر 2025" [ref=f4e197]
+                - cell "كل ثلاثة أشهر" [ref=f4e198]
+                - cell "‏355.000 OMR" [ref=f4e199]
+                - cell [ref=f4e200]
+                - cell "‏0.000 OMR" [ref=f4e202]
+              - row [ref=f4e203]:
+                - cell [ref=f4e204]:
+                  - link "MNR-C-0025" [ref=f4e205] [cursor=pointer]:
+                    - /url: /property/contracts/611399e7-ce39-5ae2-9188-1b3682435aae
+                - cell "403 · حدائق القرم" [ref=f4e206]:
+                  - text: "403"
+                  - generic [ref=f4e207]: · حدائق القرم
+                - cell "خوسيه رييس" [ref=f4e208]
+                - cell "9 نوفمبر 2024 – 8 نوفمبر 2025" [ref=f4e209]
+                - cell "شهري" [ref=f4e210]
+                - cell "‏345.000 OMR" [ref=f4e211]
+                - cell [ref=f4e212]
+                - cell "‏0.000 OMR" [ref=f4e214]
+              - row [ref=f4e215]:
+                - cell [ref=f4e216]:
+                  - link "MNR-C-0084" [ref=f4e217] [cursor=pointer]:
+                    - /url: /property/contracts/a9e01a48-4cab-55c9-b406-182e52c44fcd
+                - cell "403 · بلازا بوشر" [ref=f4e218]:
+                  - text: "403"
+                  - generic [ref=f4e219]: · بلازا بوشر
+                - cell "رنا النابلسي" [ref=f4e220]
+                - cell "11 نوفمبر 2024 – 10 نوفمبر 2025" [ref=f4e221]
+                - cell "كل ثلاثة أشهر" [ref=f4e222]
+                - cell "‏275.000 OMR" [ref=f4e223]
+                - cell [ref=f4e224]
+                - cell "‏0.000 OMR" [ref=f4e226]
+              - row [ref=f4e227]:
+                - cell [ref=f4e228]:
+                  - link "MNR-C-0160" [ref=f4e229] [cursor=pointer]:
+                    - /url: /property/contracts/4ae6ed6f-0964-57fa-b0d7-9dc1770ed5f7
+                - cell "403 · بيت الزهراء" [ref=f4e230]:
+                  - text: "403"
+                  - generic [ref=f4e231]: · بيت الزهراء
+                - cell "عبدالله الوهيبي" [ref=f4e232]
+                - cell "1 ديسمبر 2024 – 30 نوفمبر 2025" [ref=f4e233]
+                - cell "كل ستة أشهر" [ref=f4e234]
+                - cell "‏165.000 OMR" [ref=f4e235]
+                - cell [ref=f4e236]
+                - cell "‏0.000 OMR" [ref=f4e238]
+              - row [ref=f4e239]:
+                - cell [ref=f4e240]:
+                  - link "MNR-C-0119" [ref=f4e241] [cursor=pointer]:
+                    - /url: /property/contracts/6f98730d-fd34-5e9e-b72a-9e05e96c0451
+                - cell "603 · بيت الزهراء" [ref=f4e242]:
+                  - text: "603"
+                  - generic [ref=f4e243]: · بيت الزهراء
+                - cell "أحمد كامل" [ref=f4e244]
+                - cell "1 ديسمبر 2024 – 30 نوفمبر 2025" [ref=f4e245]
+                - cell "كل ستة أشهر" [ref=f4e246]
+                - cell "‏150.000 OMR" [ref=f4e247]
+                - cell [ref=f4e248]
+                - cell "‏0.000 OMR" [ref=f4e250]
+              - row [ref=f4e251]:
+                - cell [ref=f4e252]:
+                  - link "MNR-C-0102" [ref=f4e253] [cursor=pointer]:
+                    - /url: /property/contracts/1d960484-4025-5e2b-aff5-91e5f4940f1a
+                - cell "103 · برج النور" [ref=f4e254]:
+                  - text: "103"
+                  - generic [ref=f4e255]: · برج النور
+                - cell "محمد المعمري" [ref=f4e256]
+                - cell "18 ديسمبر 2024 – 17 ديسمبر 2025" [ref=f4e257]
+                - cell "شهري" [ref=f4e258]
+                - cell "‏205.000 OMR" [ref=f4e259]
+                - cell [ref=f4e260]
+                - cell "‏0.000 OMR" [ref=f4e262]
+              - row [ref=f4e263]:
+                - cell [ref=f4e264]:
+                  - link "MNR-C-0078" [ref=f4e265] [cursor=pointer]:
+                    - /url: /property/contracts/00c37ffe-1ebf-5c16-953a-459198dee094
+                - cell "504 · برج النور" [ref=f4e266]:
+                  - text: "504"
+                  - generic [ref=f4e267]: · برج النور
+                - cell "روينا أكينو" [ref=f4e268]
+                - cell "30 ديسمبر 2024 – 29 ديسمبر 2025" [ref=f4e269]
+                - cell "كل ثلاثة أشهر" [ref=f4e270]
+                - cell "‏420.000 OMR" [ref=f4e271]
+                - cell [ref=f4e272]
+                - cell "‏0.000 OMR" [ref=f4e274]
+              - row [ref=f4e275]:
+                - cell [ref=f4e276]:
+                  - link "MNR-C-0169" [ref=f4e277] [cursor=pointer]:
+                    - /url: /property/contracts/ea67bee1-723d-570c-822b-181e6de76bb4
+                - cell "401 · مساكن المعبيلة" [ref=f4e278]:
+                  - text: "401"
+                  - generic [ref=f4e279]: · مساكن المعبيلة
+                - cell "سوريش كومار" [ref=f4e280]
+                - cell "1 يناير 2025 – 31 ديسمبر 2025" [ref=f4e281]
+                - cell "شهري" [ref=f4e282]
+                - cell "‏160.000 OMR" [ref=f4e283]
+                - cell [ref=f4e284]
+                - cell "‏0.000 OMR" [ref=f4e286]
+              - row [ref=f4e287]:
+                - cell [ref=f4e288]:
+                  - link "MNR-C-0095" [ref=f4e289] [cursor=pointer]:
+                    - /url: /property/contracts/4fab8a51-ad54-5aae-b79f-7ba77bfee4b5
+                - cell "202 · بيت الزهراء" [ref=f4e290]:
+                  - text: "202"
+                  - generic [ref=f4e291]: · بيت الزهراء
+                - cell "أنيل نائير" [ref=f4e292]
+                - cell "5 يناير 2025 – 4 يناير 2026" [ref=f4e293]
+                - cell "كل ستة أشهر" [ref=f4e294]
+                - cell "‏155.000 OMR" [ref=f4e295]
+                - cell [ref=f4e296]
+                - cell "‏0.000 OMR" [ref=f4e298]
+              - row [ref=f4e299]:
+                - cell [ref=f4e300]:
+                  - link "MNR-C-0127" [ref=f4e301] [cursor=pointer]:
+                    - /url: /property/contracts/eedd690a-47ce-5a81-872b-647f65c9d328
+                - cell "503 · مرتفعات الغبرة" [ref=f4e302]:
+                  - text: "503"
+                  - generic [ref=f4e303]: · مرتفعات الغبرة
+                - cell "منى الجابري" [ref=f4e304]
+                - cell "9 يناير 2025 – 8 يناير 2026" [ref=f4e305]
+                - cell "كل ثلاثة أشهر" [ref=f4e306]
+                - cell "‏435.000 OMR" [ref=f4e307]
+                - cell [ref=f4e308]
+                - cell "‏0.000 OMR" [ref=f4e310]
+              - row [ref=f4e311]:
+                - cell [ref=f4e312]:
+                  - link "MNR-C-0104" [ref=f4e313] [cursor=pointer]:
+                    - /url: /property/contracts/fe133246-bd8a-5214-869a-0fbb99a969c3
+                - cell "301 · برج النور" [ref=f4e314]:
+                  - text: "301"
+                  - generic [ref=f4e315]: · برج النور
+                - cell "سونيل كومار" [ref=f4e316]
+                - cell "14 يناير 2025 – 13 يناير 2026" [ref=f4e317]
+                - cell "كل ثلاثة أشهر" [ref=f4e318]
+                - cell "‏300.000 OMR" [ref=f4e319]
+                - cell [ref=f4e320]
+                - cell "‏0.000 OMR" [ref=f4e322]
+              - row [ref=f4e323]:
+                - cell [ref=f4e324]:
+                  - link "MNR-C-0132" [ref=f4e325] [cursor=pointer]:
+                    - /url: /property/contracts/abcc5dcc-64c7-52d7-812a-04e03fdeeccb
+                - cell "604 · مساكن المعبيلة" [ref=f4e326]:
+                  - text: "604"
+                  - generic [ref=f4e327]: · مساكن المعبيلة
+                - cell "ماجد البطاشي" [ref=f4e328]
+                - cell "20 يناير 2025 – 19 يناير 2026" [ref=f4e329]
+                - cell "كل ثلاثة أشهر" [ref=f4e330]
+                - cell "‏165.000 OMR" [ref=f4e331]
+                - cell [ref=f4e332]
+                - cell "‏0.000 OMR" [ref=f4e334]
+              - row [ref=f4e335]:
+                - cell [ref=f4e336]:
+                  - link "MNR-C-0093" [ref=f4e337] [cursor=pointer]:
+                    - /url: /property/contracts/b11d9dfc-7a96-5f1c-8a20-a0c24b863807
+                - cell "301 · بلازا بوشر" [ref=f4e338]:
+                  - text: "301"
+                  - generic [ref=f4e339]: · بلازا بوشر
+                - cell "شريفة المعمري" [ref=f4e340]
+                - cell "22 فبراير 2025 – 21 فبراير 2026" [ref=f4e341]
+                - cell "كل ثلاثة أشهر" [ref=f4e342]
+                - cell "‏280.000 OMR" [ref=f4e343]
+                - cell [ref=f4e344]
+                - cell "‏0.000 OMR" [ref=f4e346]
+              - row [ref=f4e347]:
+                - cell [ref=f4e348]:
+                  - link "MNR-C-0072" [ref=f4e349] [cursor=pointer]:
+                    - /url: /property/contracts/da71da5f-9a68-5e60-b92e-39397ad659d0
+                - cell "404 · حدائق القرم" [ref=f4e350]:
+                  - text: "404"
+                  - generic [ref=f4e351]: · حدائق القرم
+                - cell "أنجيلو أكينو" [ref=f4e352]
+                - cell "24 فبراير 2025 – 23 فبراير 2026" [ref=f4e353]
+                - cell "كل ثلاثة أشهر" [ref=f4e354]
+                - cell "‏500.000 OMR" [ref=f4e355]
+                - cell [ref=f4e356]
+                - cell "‏0.000 OMR" [ref=f4e358]
+              - row [ref=f4e359]:
+                - cell [ref=f4e360]:
+                  - link "MNR-C-0121" [ref=f4e361] [cursor=pointer]:
+                    - /url: /property/contracts/0c57fd9f-0e89-505b-9ea5-965e5b5be479
+                - cell "101 · بيت الزهراء" [ref=f4e362]:
+                  - text: "101"
+                  - generic [ref=f4e363]: · بيت الزهراء
+                - cell "رنا حداد" [ref=f4e364]
+                - cell "25 فبراير 2025 – 24 فبراير 2026" [ref=f4e365]
+                - cell "كل ستة أشهر" [ref=f4e366]
+                - cell "‏235.000 OMR" [ref=f4e367]
+                - cell [ref=f4e368]
+                - cell "‏0.000 OMR" [ref=f4e370]
+              - row [ref=f4e371]:
+                - cell [ref=f4e372]:
+                  - link "MNR-C-0070" [ref=f4e373] [cursor=pointer]:
+                    - /url: /property/contracts/7c935c77-8a43-5b64-8e2b-d41b2ccbdf59
+                - cell "102 · مساكن المعبيلة" [ref=f4e374]:
+                  - text: "102"
+                  - generic [ref=f4e375]: · مساكن المعبيلة
+                - cell "فيصل شيخ" [ref=f4e376]
+                - cell "25 فبراير 2025 – 24 فبراير 2026" [ref=f4e377]
+                - cell "شهري" [ref=f4e378]
+                - cell "‏240.000 OMR" [ref=f4e379]
+                - cell [ref=f4e380]
+                - cell "‏0.000 OMR" [ref=f4e382]
+              - row [ref=f4e383]:
+                - cell [ref=f4e384]:
+                  - link "MNR-C-0125" [ref=f4e385] [cursor=pointer]:
+                    - /url: /property/contracts/9eedf620-f4af-5d01-984c-e0a77516002a
+                - cell "402 · مرتفعات الغبرة" [ref=f4e386]:
+                  - text: "402"
+                  - generic [ref=f4e387]: · مرتفعات الغبرة
+                - cell "أنيل توماس" [ref=f4e388]
+                - cell "26 فبراير 2025 – 25 فبراير 2026" [ref=f4e389]
+                - cell "كل ثلاثة أشهر" [ref=f4e390]
+                - cell "‏280.000 OMR" [ref=f4e391]
+                - cell [ref=f4e392]
+                - cell "‏0.000 OMR" [ref=f4e394]
+              - row [ref=f4e395]:
+                - cell [ref=f4e396]:
+                  - link "MNR-C-0080" [ref=f4e397] [cursor=pointer]:
+                    - /url: /property/contracts/f74a20de-c87a-5c8c-be12-8fd3a1abff0a
+                - cell "403 · برج النور" [ref=f4e398]:
+                  - text: "403"
+                  - generic [ref=f4e399]: · برج النور
+                - cell "أرون فارغيز" [ref=f4e400]
+                - cell "8 مارس 2025 – 7 مارس 2026" [ref=f4e401]
+                - cell "كل ثلاثة أشهر" [ref=f4e402]
+                - cell "‏200.000 OMR" [ref=f4e403]
+                - cell [ref=f4e404]
+                - cell "‏0.000 OMR" [ref=f4e406]
+              - row [ref=f4e407]:
+                - cell [ref=f4e408]:
+                  - link "MNR-C-0108" [ref=f4e409] [cursor=pointer]:
+                    - /url: /property/contracts/9788fd06-182b-575c-917e-957e0f541ec7
+                - cell "G1 · بلازا بوشر" [ref=f4e410]:
+                  - text: G1
+                  - generic [ref=f4e411]: · بلازا بوشر
+                - cell "زاهر العبري" [ref=f4e412]
+                - cell "22 مارس 2025 – 21 مارس 2026" [ref=f4e413]
+                - cell "شهري" [ref=f4e414]
+                - cell "‏315.000 OMR" [ref=f4e415]
+                - cell [ref=f4e416]
+                - cell "‏0.000 OMR" [ref=f4e418]
+              - row [ref=f4e419]:
+                - cell [ref=f4e420]:
+                  - link "MNR-C-0165" [ref=f4e421] [cursor=pointer]:
+                    - /url: /property/contracts/0ac66fe2-01aa-5078-a595-354cb60087a1
+                - cell "403 · مساكن المعبيلة" [ref=f4e422]:
+                  - text: "403"
+                  - generic [ref=f4e423]: · مساكن المعبيلة
+                - cell "هلال المعمري" [ref=f4e424]
+                - cell "25 مارس 2025 – 24 مارس 2026" [ref=f4e425]
+                - cell "سنوي" [ref=f4e426]
+                - cell "‏240.000 OMR" [ref=f4e427]
+                - cell [ref=f4e428]
+                - cell "‏0.000 OMR" [ref=f4e430]
+              - row [ref=f4e431]:
+                - cell [ref=f4e432]:
+                  - link "MNR-C-0021" [ref=f4e433] [cursor=pointer]:
+                    - /url: /property/contracts/dc51a01a-e69f-5909-94a2-0110bf0364d6
+                - cell "104 · مساكن المعبيلة" [ref=f4e434]:
+                  - text: "104"
+                  - generic [ref=f4e435]: · مساكن المعبيلة
+                - cell "يارا الخطيب" [ref=f4e436]
+                - cell "26 مارس 2025 – 25 مارس 2026" [ref=f4e437]
+                - cell "كل ثلاثة أشهر" [ref=f4e438]
+                - cell "‏160.000 OMR" [ref=f4e439]
+                - cell [ref=f4e440]
+                - cell "‏0.000 OMR" [ref=f4e442]
+              - row [ref=f4e443]:
+                - cell [ref=f4e444]:
+                  - link "MNR-C-0167" [ref=f4e445] [cursor=pointer]:
+                    - /url: /property/contracts/3c258b76-ac51-5d80-a88d-2cd827d616a1
+                - cell "104 · حدائق القرم" [ref=f4e446]:
+                  - text: "104"
+                  - generic [ref=f4e447]: · حدائق القرم
+                - cell "ميزان الرحمن حسين" [ref=f4e448]
+                - cell "1 أبريل 2025 – 31 مارس 2026" [ref=f4e449]
+                - cell "سنوي" [ref=f4e450]
+                - cell "‏510.000 OMR" [ref=f4e451]
+                - cell [ref=f4e452]
+                - cell "‏0.000 OMR" [ref=f4e454]
+              - row [ref=f4e455]:
+                - cell [ref=f4e456]:
+                  - link "MNR-C-0090" [ref=f4e457] [cursor=pointer]:
+                    - /url: /property/contracts/f2d82516-ccbc-513a-bf30-c7ab9a520a61
+                - cell "404 · بلازا بوشر" [ref=f4e458]:
+                  - text: "404"
+                  - generic [ref=f4e459]: · بلازا بوشر
+                - cell "حمد الريامي" [ref=f4e460]
+                - cell "10 أبريل 2025 – 9 أبريل 2026" [ref=f4e461]
+                - cell "كل ستة أشهر" [ref=f4e462]
+                - cell "‏275.000 OMR" [ref=f4e463]
+                - cell [ref=f4e464]
+                - cell "‏0.000 OMR" [ref=f4e466]
+              - row [ref=f4e467]:
+                - cell [ref=f4e468]:
+                  - link "MNR-C-0149" [ref=f4e469] [cursor=pointer]:
+                    - /url: /property/contracts/66a3043e-552d-55b4-b95e-dfcade8e3857
+                - cell "103 · حدائق القرم" [ref=f4e470]:
+                  - text: "103"
+                  - generic [ref=f4e471]: · حدائق القرم
+                - cell "لاكشمي فارغيز" [ref=f4e472]
+                - cell "11 أبريل 2025 – 10 أبريل 2026" [ref=f4e473]
+                - cell "شهري" [ref=f4e474]
+                - cell "‏350.000 OMR" [ref=f4e475]
+                - cell [ref=f4e476]
+                - cell "‏0.000 OMR" [ref=f4e478]
+              - row [ref=f4e479]:
+                - cell [ref=f4e480]:
+                  - link "MNR-C-0088" [ref=f4e481] [cursor=pointer]:
+                    - /url: /property/contracts/e147a2ec-0ed4-5568-8259-404fa82caff7
+                - cell "102 · بلازا بوشر" [ref=f4e482]:
+                  - text: "102"
+                  - generic [ref=f4e483]: · بلازا بوشر
+                - cell "عائشة السيابي" [ref=f4e484]
+                - cell "11 أبريل 2025 – 10 أبريل 2026" [ref=f4e485]
+                - cell "كل ستة أشهر" [ref=f4e486]
+                - cell "‏265.000 OMR" [ref=f4e487]
+                - cell [ref=f4e488]
+                - cell "‏0.000 OMR" [ref=f4e490]
+              - row [ref=f4e491]:
+                - cell [ref=f4e492]:
+                  - link "MNR-C-0177" [ref=f4e493] [cursor=pointer]:
+                    - /url: /property/contracts/aa6564e1-521b-5cea-9156-2d05c6fc20db
+                - cell "602 · مرتفعات الغبرة" [ref=f4e494]:
+                  - text: "602"
+                  - generic [ref=f4e495]: · مرتفعات الغبرة
+                - cell "سالم الشكيلي" [ref=f4e496]
+                - cell "15 أبريل 2025 – 14 أبريل 2026" [ref=f4e497]
+                - cell "كل ثلاثة أشهر" [ref=f4e498]
+                - cell "‏300.000 OMR" [ref=f4e499]
+                - cell [ref=f4e500]
+                - cell "‏0.000 OMR" [ref=f4e502]
+              - row [ref=f4e503]:
+                - cell [ref=f4e504]:
+                  - link "MNR-C-0142" [ref=f4e505] [cursor=pointer]:
+                    - /url: /property/contracts/42d59141-000d-5d7c-831c-2c323b036f34
+                - cell "502 · بيت الزهراء" [ref=f4e506]:
+                  - text: "502"
+                  - generic [ref=f4e507]: · بيت الزهراء
+                - cell "بريا جوزيف" [ref=f4e508]
+                - cell "16 أبريل 2025 – 15 أبريل 2026" [ref=f4e509]
+                - cell "كل ثلاثة أشهر" [ref=f4e510]
+                - cell "‏155.000 OMR" [ref=f4e511]
+                - cell [ref=f4e512]
+                - cell "‏0.000 OMR" [ref=f4e514]
+              - row [ref=f4e515]:
+                - cell [ref=f4e516]:
+                  - link "MNR-C-0032" [ref=f4e517] [cursor=pointer]:
+                    - /url: /property/contracts/94cdb8af-78c0-5b3b-9c1d-83099a6b7138
+                - cell "G2 · بلازا بوشر" [ref=f4e518]:
+                  - text: G2
+                  - generic [ref=f4e519]: · بلازا بوشر
+                - cell "ديباك آير" [ref=f4e520]
+                - cell "18 أبريل 2025 – 17 أبريل 2026" [ref=f4e521]
+                - cell "كل ثلاثة أشهر" [ref=f4e522]
+                - cell "‏300.000 OMR" [ref=f4e523]
+                - cell [ref=f4e524]
+                - cell "‏0.000 OMR" [ref=f4e526]
+              - row [ref=f4e527]:
+                - cell [ref=f4e528]:
+                  - link "MNR-C-0023" [ref=f4e529] [cursor=pointer]:
+                    - /url: /property/contracts/c888fea2-e7ad-58e4-86aa-e1f84b0097e4
+                - cell "303 · مرتفعات الغبرة" [ref=f4e530]:
+                  - text: "303"
+                  - generic [ref=f4e531]: · مرتفعات الغبرة
+                - cell "بريا كومار" [ref=f4e532]
+                - cell "20 أبريل 2025 – 19 أبريل 2026" [ref=f4e533]
+                - cell "كل ثلاثة أشهر" [ref=f4e534]
+                - cell "‏410.000 OMR" [ref=f4e535]
+                - cell [ref=f4e536]
+                - cell "‏0.000 OMR" [ref=f4e538]
+              - row [ref=f4e539]:
+                - cell [ref=f4e540]:
+                  - link "MNR-C-0139" [ref=f4e541] [cursor=pointer]:
+                    - /url: /property/contracts/4caac81d-ec6a-571b-a315-7f012d343ace
+                - cell "201 · بيت الزهراء" [ref=f4e542]:
+                  - text: "201"
+                  - generic [ref=f4e543]: · بيت الزهراء
+                - cell "راجيش آير" [ref=f4e544]
+                - cell "5 مايو 2025 – 4 مايو 2026" [ref=f4e545]
+                - cell "كل ثلاثة أشهر" [ref=f4e546]
+                - cell "‏245.000 OMR" [ref=f4e547]
+                - cell [ref=f4e548]
+                - cell "‏0.000 OMR" [ref=f4e550]
+              - row [ref=f4e551]:
+                - cell [ref=f4e552]:
+                  - link "MNR-C-0076" [ref=f4e553] [cursor=pointer]:
+                    - /url: /property/contracts/3d26e334-2bec-5d2d-b0e0-c13ca5061719
+                - cell "304 · برج النور" [ref=f4e554]:
+                  - text: "304"
+                  - generic [ref=f4e555]: · برج النور
+                - cell "أسماء الكندي" [ref=f4e556]
+                - cell "7 مايو 2025 – 6 مايو 2026" [ref=f4e557]
+                - cell "شهري" [ref=f4e558]
+                - cell "‏430.000 OMR" [ref=f4e559]
+                - cell [ref=f4e560]
+                - cell "‏0.000 OMR" [ref=f4e562]
+              - row [ref=f4e563]:
+                - cell [ref=f4e564]:
+                  - link "MNR-C-0115" [ref=f4e565] [cursor=pointer]:
+                    - /url: /property/contracts/08b8e472-4c53-5088-917e-c64727b74937
+                - cell "602 · مساكن المعبيلة" [ref=f4e566]:
+                  - text: "602"
+                  - generic [ref=f4e567]: · مساكن المعبيلة
+                - cell "منى السيابي" [ref=f4e568]
+                - cell "9 مايو 2025 – 8 مايو 2026" [ref=f4e569]
+                - cell "كل ستة أشهر" [ref=f4e570]
+                - cell "‏240.000 OMR" [ref=f4e571]
+                - cell [ref=f4e572]
+                - cell "‏0.000 OMR" [ref=f4e574]
+              - row [ref=f4e575]:
+                - cell [ref=f4e576]:
+                  - link "MNR-C-0061" [ref=f4e577] [cursor=pointer]:
+                    - /url: /property/contracts/485db37e-0d61-5f1c-8577-e6347ea98a72
+                - cell "601 · مساكن المعبيلة" [ref=f4e578]:
+                  - text: "601"
+                  - generic [ref=f4e579]: · مساكن المعبيلة
+                - cell "بدر العبري" [ref=f4e580]
+                - cell "12 مايو 2025 – 11 مايو 2026" [ref=f4e581]
+                - cell "كل ثلاثة أشهر" [ref=f4e582]
+                - cell "‏155.000 OMR" [ref=f4e583]
+                - cell [ref=f4e584]
+                - cell "‏0.000 OMR" [ref=f4e586]
+              - row [ref=f4e587]:
+                - cell [ref=f4e588]:
+                  - link "MNR-C-0042" [ref=f4e589] [cursor=pointer]:
+                    - /url: /property/contracts/792cff40-45bf-53b4-a338-d351dcc4a6c2
+                - cell "502 · مساكن المعبيلة" [ref=f4e590]:
+                  - text: "502"
+                  - generic [ref=f4e591]: · مساكن المعبيلة
+                - cell "نادية شيخ" [ref=f4e592]
+                - cell "25 مايو 2025 – 24 مايو 2026" [ref=f4e593]
+                - cell "كل ثلاثة أشهر" [ref=f4e594]
+                - cell "‏235.000 OMR" [ref=f4e595]
+                - cell [ref=f4e596]
+                - cell "‏0.000 OMR" [ref=f4e598]
+              - row [ref=f4e599]:
+                - cell [ref=f4e600]:
+                  - link "MNR-C-0154" [ref=f4e601] [cursor=pointer]:
+                    - /url: /property/contracts/f9294659-5850-5f40-80e5-77c3de964b29
+                - cell "203 · مرتفعات الغبرة" [ref=f4e602]:
+                  - text: "203"
+                  - generic [ref=f4e603]: · مرتفعات الغبرة
+                - cell "ماجد الغافري" [ref=f4e604]
+                - cell "27 مايو 2025 – 26 مايو 2026" [ref=f4e605]
+                - cell "كل ثلاثة أشهر" [ref=f4e606]
+                - cell "‏435.000 OMR" [ref=f4e607]
+                - cell [ref=f4e608]
+                - cell "‏0.000 OMR" [ref=f4e610]
+              - row [ref=f4e611]:
+                - cell [ref=f4e612]:
+                  - link "MNR-C-0111" [ref=f4e613] [cursor=pointer]:
+                    - /url: /property/contracts/fdc5bb0a-8fbc-59ea-956d-89dad87d3af0
+                - cell "102 · برج النور" [ref=f4e614]:
+                  - text: "102"
+                  - generic [ref=f4e615]: · برج النور
+                - cell "سارة هاربر" [ref=f4e616]
+                - cell "27 مايو 2025 – 26 مايو 2026" [ref=f4e617]
+                - cell "شهري" [ref=f4e618]
+                - cell "‏295.000 OMR" [ref=f4e619]
+                - cell [ref=f4e620]
+                - cell "‏0.000 OMR" [ref=f4e622]
+              - row [ref=f4e623]:
+                - cell [ref=f4e624]:
+                  - link "MNR-C-0173" [ref=f4e625] [cursor=pointer]:
+                    - /url: /property/contracts/af2d969a-58b4-5074-83f9-9ca6af8ab17d
+                - cell "201 · برج النور" [ref=f4e626]:
+                  - text: "201"
+                  - generic [ref=f4e627]: · برج النور
+                - cell "أنيل ريدي" [ref=f4e628]
+                - cell "1 يوليو 2025 – 30 يونيو 2026" [ref=f4e629]
+                - cell "شهري" [ref=f4e630]
+                - cell "‏310.000 OMR" [ref=f4e631]
+                - cell [ref=f4e632]
+                - cell "‏0.000 OMR" [ref=f4e634]
+              - row [ref=f4e635]:
+                - cell [ref=f4e636]:
+                  - link "MNR-C-0058" [ref=f4e637] [cursor=pointer]:
+                    - /url: /property/contracts/5d625c55-f4a4-5359-ad55-dbf88192e6cb
+                - cell "204 · بلازا بوشر" [ref=f4e638]:
+                  - text: "204"
+                  - generic [ref=f4e639]: · بلازا بوشر
+                - cell "ديباك توماس" [ref=f4e640]
+                - cell "11 يوليو 2025 – 10 يوليو 2026" [ref=f4e641]
+                - cell "كل ثلاثة أشهر" [ref=f4e642]
+                - cell "‏290.000 OMR" [ref=f4e643]
+                - cell [ref=f4e644]
+                - cell "‏0.000 OMR" [ref=f4e646]
+              - row [ref=f4e647]:
+                - cell [ref=f4e648]:
+                  - link "MNR-C-0176" [ref=f4e649] [cursor=pointer]:
+                    - /url: /property/contracts/d2385177-680f-57c2-a04b-bf81ea08a8cb
+                - cell "204 · بيت الزهراء" [ref=f4e650]:
+                  - text: "204"
+                  - generic [ref=f4e651]: · بيت الزهراء
+                - cell "مانوج كومار" [ref=f4e652]
+                - cell "15 يوليو 2025 – 14 يوليو 2026" [ref=f4e653]
+                - cell "كل ستة أشهر" [ref=f4e654]
+                - cell "‏235.000 OMR" [ref=f4e655]
+                - cell [ref=f4e656]
+                - cell "‏0.000 OMR" [ref=f4e658]
+              - row [ref=f4e659]:
+                - cell [ref=f4e660]:
+                  - link "MNR-C-0097" [ref=f4e661] [cursor=pointer]:
+                    - /url: /property/contracts/5d0a1a0c-93dc-5177-82a3-507de3756495
+                - cell "101 · مرتفعات الغبرة" [ref=f4e662]:
+                  - text: "101"
+                  - generic [ref=f4e663]: · مرتفعات الغبرة
+                - cell "عائشة الهاجري" [ref=f4e664]
+                - cell "16 يوليو 2025 – 15 يوليو 2026" [ref=f4e665]
+                - cell "كل ثلاثة أشهر" [ref=f4e666]
+                - cell "‏295.000 OMR" [ref=f4e667]
+                - cell [ref=f4e668]
+                - cell "‏0.000 OMR" [ref=f4e670]
+              - row [ref=f4e671]:
+                - cell [ref=f4e672]:
+                  - link "MNR-C-0174" [ref=f4e673] [cursor=pointer]:
+                    - /url: /property/contracts/6a39a9a2-5d91-533a-8a53-c29cf7ba9a72
+                - cell "503 · برج النور" [ref=f4e674]:
+                  - text: "503"
+                  - generic [ref=f4e675]: · برج النور
+                - cell "سامي السعدي" [ref=f4e676]
+                - cell "18 يوليو 2025 – 17 يوليو 2026" [ref=f4e677]
+                - cell "كل ثلاثة أشهر" [ref=f4e678]
+                - cell "‏200.000 OMR" [ref=f4e679]
+                - cell [ref=f4e680]
+                - cell "‏0.000 OMR" [ref=f4e682]
+              - row [ref=f4e683]:
+                - cell [ref=f4e684]:
+                  - link "MNR-C-0175" [ref=f4e685] [cursor=pointer]:
+                    - /url: /property/contracts/f2bb706c-d1d2-5ea3-91a0-3209e3662b1a
+                - cell "103 · بيت الزهراء" [ref=f4e686]:
+                  - text: "103"
+                  - generic [ref=f4e687]: · بيت الزهراء
+                - cell "زاهر الريامي" [ref=f4e688]
+                - cell "23 يوليو 2025 – 22 يوليو 2026" [ref=f4e689]
+                - cell "شهري" [ref=f4e690]
+                - cell "‏160.000 OMR" [ref=f4e691]
+                - cell [ref=f4e692]
+                - cell "‏0.000 OMR" [ref=f4e694]
+          - link "عرض المزيد" [ref=f4e696] [cursor=pointer]:
+            - /url: /property/contracts?after=eyJlIjoiMjAyNi0wNy0yMiIsImlkIjoiZjJiYjcwNmMtZDFkMi01ZWEzLTkxYTAtMzIwOWUzNjYyYjFhIn0
+      - contentinfo [ref=f4e697]:
+        - link "مدعوم من لوسنت" [ref=f4e698] [cursor=pointer]:
+          - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f4e704] [cursor=pointer]

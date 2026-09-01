@@ -1,0 +1,198 @@
+- generic [active] [ref=f137e1]:
+  - generic [ref=f137e2]:
+    - link "Skip to content" [ref=f137e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f137e4]:
+      - complementary "Workspace navigation" [ref=f137e6]:
+        - link "Al Manara Property Management" [ref=f137e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f137e9]:
+            - generic [ref=f137e10]: A
+            - generic [ref=f137e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f137e12]:
+          - generic [ref=f137e13]:
+            - list [ref=f137e14]:
+              - listitem [ref=f137e15]:
+                - link "Overview" [ref=f137e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f137e24]:
+              - listitem [ref=f137e25]:
+                - link "Buildings" [ref=f137e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f137e33]:
+                - link "Units" [ref=f137e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f137e40]:
+                - link "Utilities" [ref=f137e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f137e46]:
+                - link "Maintenance" [ref=f137e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f137e52]:
+              - listitem [ref=f137e53]:
+                - link "Owners" [ref=f137e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f137e59]:
+                - link "Tenants" [ref=f137e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f137e68]:
+                - link "Contracts" [ref=f137e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f137e75]:
+              - listitem [ref=f137e76]:
+                - link "Payments" [ref=f137e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f137e83]:
+                - link "Cheques" [ref=f137e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f137e89]:
+                - link "Expenses" [ref=f137e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f137e96]:
+              - listitem [ref=f137e97]:
+                - link "Reports" [ref=f137e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f137e103]:
+                - link "Import and export" [ref=f137e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f137e110]:
+                - link "Settings" [ref=f137e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f137e117]:
+          - button "Show section names" [ref=f137e118] [cursor=pointer]
+          - button "Sign out" [ref=f137e123] [cursor=pointer]
+          - button "Account" [ref=f137e128] [cursor=pointer]:
+            - generic [ref=f137e129]: NA
+      - generic [ref=f137e132]:
+        - banner [ref=f137e133]:
+          - generic [ref=f137e135]:
+            - paragraph [ref=f137e136]: Maintenance
+            - paragraph [ref=f137e137]: Al Manara Property Management
+          - generic [ref=f137e138]:
+            - 'button "Scope: All properties" [ref=f137e140] [cursor=pointer]':
+              - generic [ref=f137e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f137e148] [cursor=pointer]:
+              - generic [ref=f137e149]: Search by name, phone, or number
+            - button "Create new" [ref=f137e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f137e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f137e162] [cursor=pointer]
+        - main [ref=f137e170]:
+          - generic [ref=f137e172]:
+            - generic [ref=f137e174]:
+              - generic [ref=f137e175]:
+                - heading "Maintenance" [level=1] [ref=f137e176]
+                - paragraph [ref=f137e177]: "Every request across your buildings: from reported, through assigned and in progress, to resolved and closed."
+              - link "New request" [ref=f137e179] [cursor=pointer]:
+                - /url: /maintenance/new
+            - region "Filters" [ref=f137e180]:
+              - generic [ref=f137e181]:
+                - combobox "Status" [ref=f137e182] [cursor=pointer]
+                - combobox [ref=f137e185] [cursor=pointer]
+                - combobox "Priority" [ref=f137e186] [cursor=pointer]
+                - combobox [ref=f137e189] [cursor=pointer]
+                - combobox "Building" [ref=f137e190] [cursor=pointer]
+                - combobox [ref=f137e193] [cursor=pointer]
+                - group "View" [ref=f137e195]:
+                  - button "Table" [pressed] [ref=f137e196] [cursor=pointer]
+                  - button "Cards" [ref=f137e198] [cursor=pointer]
+              - generic [ref=f137e200]:
+                - generic [ref=f137e201]:
+                  - generic [ref=f137e202]:
+                    - generic [ref=f137e203]: Priority
+                    - generic [ref=f137e204]: Urgent
+                  - button "Clear Priority" [ref=f137e205] [cursor=pointer]
+                - button "Clear all" [ref=f137e209] [cursor=pointer]
+                - paragraph [ref=f137e213]: Showing 4 of 4
+            - region "Maintenance" [ref=f137e217]:
+              - table [ref=f137e218]:
+                - rowgroup [ref=f137e228]:
+                  - row [ref=f137e229]:
+                    - columnheader "Request" [ref=f137e230]
+                    - columnheader "Unit" [ref=f137e231]
+                    - columnheader "Priority" [ref=f137e232]
+                    - columnheader "Status" [ref=f137e233]
+                    - columnheader "Tenant" [ref=f137e234]
+                    - columnheader "Cost" [ref=f137e235]
+                    - columnheader [ref=f137e236]:
+                      - button "Raised Sort ascending" [ref=f137e237] [cursor=pointer]:
+                        - text: Raised
+                        - generic [ref=f137e240]: Sort ascending
+                    - columnheader "Row actions" [ref=f137e241]
+                - rowgroup [ref=f137e243]:
+                  - row [ref=f137e244]:
+                    - cell [ref=f137e245]:
+                      - link "صنبور المطبخ يسرّب" [ref=f137e246] [cursor=pointer]:
+                        - /url: /maintenance/9ba8d73a-47a3-4d3b-9422-23c39814d668
+                    - cell "504 Mawaleh Residences" [ref=f137e247]:
+                      - text: "504"
+                      - generic [ref=f137e248]: Mawaleh Residences
+                    - cell [ref=f137e249]
+                    - cell [ref=f137e251]
+                    - cell "Abdul Rahman Rahman" [ref=f137e253]
+                    - cell "OMR 45.500" [ref=f137e254]
+                    - cell "11 Aug 2026" [ref=f137e255]
+                    - cell [ref=f137e256]:
+                      - button "Actions for صنبور المطبخ يسرّب" [ref=f137e258] [cursor=pointer]
+                  - row [ref=f137e259]:
+                    - cell [ref=f137e260]:
+                      - link "Lift stopping between floors" [ref=f137e261] [cursor=pointer]:
+                        - /url: /maintenance/b780a9a4-da4d-53f5-bc9e-1edd54a46473
+                    - cell "403 Mawaleh Residences" [ref=f137e262]:
+                      - text: "403"
+                      - generic [ref=f137e263]: Mawaleh Residences
+                    - cell [ref=f137e264]
+                    - cell [ref=f137e266]
+                    - cell "Hilal Al Maamari" [ref=f137e268]
+                    - cell "–" [ref=f137e269]
+                    - cell "10 Aug 2026" [ref=f137e270]
+                    - cell [ref=f137e271]:
+                      - button "Actions for Lift stopping between floors" [ref=f137e273] [cursor=pointer]
+                  - row [ref=f137e274]:
+                    - cell [ref=f137e275]:
+                      - link "Corridor light not working" [ref=f137e276] [cursor=pointer]:
+                        - /url: /maintenance/a9db5154-0b45-58d0-909c-5f1ef2743cdb
+                    - cell "401 Bait Al Zahra" [ref=f137e277]:
+                      - text: "401"
+                      - generic [ref=f137e278]: Bait Al Zahra
+                    - cell [ref=f137e279]
+                    - cell [ref=f137e281]
+                    - cell "Badr Al Rawahi" [ref=f137e283]
+                    - cell "OMR 121.000" [ref=f137e284]
+                    - cell "23 Feb 2026" [ref=f137e285]
+                    - cell [ref=f137e286]:
+                      - button "Actions for Corridor light not working" [ref=f137e288] [cursor=pointer]
+                  - row [ref=f137e289]:
+                    - cell [ref=f137e290]:
+                      - link "Damp patch on bedroom ceiling" [ref=f137e291] [cursor=pointer]:
+                        - /url: /maintenance/0b54d0cf-dea5-5b83-8342-c2e543f6d61b
+                    - cell "G1 Al Noor Tower" [ref=f137e292]:
+                      - text: G1
+                      - generic [ref=f137e293]: Al Noor Tower
+                    - cell [ref=f137e294]
+                    - cell [ref=f137e296]
+                    - cell "Yara Nabulsi" [ref=f137e298]
+                    - cell "OMR 151.000" [ref=f137e299]
+                    - cell "18 Dec 2025" [ref=f137e300]
+                    - cell [ref=f137e301]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f137e303] [cursor=pointer]
+            - navigation "Pagination" [ref=f137e305]:
+              - paragraph [ref=f137e306]: Showing 4 of 4
+              - generic [ref=f137e307]:
+                - group "Rows per page" [ref=f137e308]:
+                  - generic [ref=f137e310]:
+                    - link "25" [ref=f137e311] [cursor=pointer]:
+                      - /url: /maintenance?priority=urgent&size=25
+                    - link "50" [ref=f137e312] [cursor=pointer]:
+                      - /url: /maintenance?priority=urgent
+                    - link "100" [ref=f137e313] [cursor=pointer]:
+                      - /url: /maintenance?priority=urgent&size=100
+                - generic [ref=f137e314]:
+                  - button "Previous" [disabled] [ref=f137e315]
+                  - button "Next" [disabled] [ref=f137e318]
+        - contentinfo [ref=f137e321]:
+          - link "Powered by Lucent" [ref=f137e322] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f137e328] [cursor=pointer]
+  - alert [ref=f137e332]

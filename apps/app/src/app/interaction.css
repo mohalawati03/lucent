@@ -1,0 +1,436 @@
+/*
+ * The interaction layer (Phase 1, §10/§4/§18): cursors, hover feel, and the
+ * open/close motion the primitives share. Everything here is CSS only — no
+ * animation library — and every movement is transform/opacity, fast
+ * (150-220ms), and "breathing" (swell/settle in place) rather than traveling.
+ *
+ * Reduced motion needs no handling per rule: the global kill-switch in
+ * globals.css zeroes every animation- and transition-duration, so each rule
+ * below collapses to an instant state change on its own. The one place that
+ * needs a designed reduced-motion state (the route progress bar, which would
+ * otherwise be an invisible 0.01ms flash) carries its own media query.
+ */
+
+/* ------------------------------------------------------------------ #10 —
+ * Cursor. Tailwind v4's preflight no longer gives buttons cursor:pointer, so
+ * the whole app was showing the arrow on its buttons. Restored once, here, for
+ * every interactive element; anchors keep the UA's own pointer. Base layer, so
+ * a one-off `cursor-*` utility still wins.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* The hover wash on a data row (hover:bg-accent/50 everywhere) arrives and
+     leaves softly instead of flickering on and off. Background only, and only
+     on rows, which never animate for any other reason. */
+  tbody tr {
+    transition: background-color 150ms ease;
+  }
+  /* The start-edge brand accent below fades with the wash. */
+  tbody tr > :first-child {
+    transition: box-shadow 150ms ease;
+  }
+}
+
+/* ------------------------------------------------------------------ Phase 5 —
+ * Row hover, amplified in one place. Every data row already opts in with a
+ * hover:bg-accent/50 (or /40) utility, but a half-alpha accent over a white
+ * card measured ~2% darker — feedback nobody could see. These rules key on the
+ * exact opt-in classes the rows carry, so no static table gains a hover, and
+ * they are deliberately UNLAYERED so they outrank the layered utilities:
+ * the wash becomes the full accent token (a clear step in both palettes) and
+ * the row grows a 3px brand-ink accent on its start edge — the same "you are
+ * here" language the sidebar's active item uses. The cell, not the tr, carries
+ * the edge (row box-shadow is unreliable across engines); :first-child is the
+ * logical start in both directions, with the inset flipped for RTL.
+ * `hover: hover` matches how Tailwind v4 gates the utilities being amplified.
+ */
+@media (hover: hover) {
+  tbody tr:where(.hover\:bg-accent\/50, .hover\:bg-accent\/40):hover {
+    background-color: var(--accent);
+  }
+  tbody
+    tr:where(.hover\:bg-accent\/50, .hover\:bg-accent\/40):hover
+    > :first-child {
+    box-shadow: inset 3px 0 0 var(--brand-ink);
+  }
+  [dir="rtl"]
+    tbody
+    tr:where(.hover\:bg-accent\/50, .hover\:bg-accent\/40):hover
+    > :first-child {
+    box-shadow: inset -3px 0 0 var(--brand-ink);
+  }
+}
+
+/* ------------------------------------------------------------------ #4 —
+ * Enter/exit utilities. The markup already asks for these (`animate-in`,
+ * `fade-in-0`, `zoom-in-95` on the quick-add menu, the help dialog, the
+ * command palette overlay, the notification panel) but nothing defined them,
+ * so every surface popped with zero motion. Defined as composable utilities in
+ * the tw-animate-css style: `animate-in` runs the keyframe, the modifiers set
+ * the custom properties the keyframe reads. Tailwind v4's translate/scale
+ * utilities live on the individual `translate`/`scale` properties, so a
+ * centered dialog's -translate-x-1/2 composes with the keyframe's `transform`
+ * instead of being overwritten by it.
+ */
+@utility animate-in {
+  animation: lucent-enter var(--tw-duration, 180ms)
+    var(--tw-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+@utility animate-out {
+  animation: lucent-exit var(--tw-duration, 150ms) var(--tw-ease, ease-in) both;
+}
+@utility fade-in {
+  --lucent-enter-opacity: 0;
+}
+@utility fade-in-0 {
+  --lucent-enter-opacity: 0;
+}
+@utility zoom-in-95 {
+  --lucent-enter-scale: 0.95;
+}
+@utility zoom-in-97 {
+  --lucent-enter-scale: 0.97;
+}
+@utility fade-out {
+  --lucent-exit-opacity: 0;
+}
+@utility fade-out-0 {
+  --lucent-exit-opacity: 0;
+}
+@utility zoom-out-95 {
+  --lucent-exit-scale: 0.95;
+}
+/* Breathing, not traveling: a 0.25/0.5rem settle, never a journey. */
+@utility slide-in-from-top-1 {
+  --lucent-enter-translate-y: -0.25rem;
+}
+@utility slide-in-from-top-2 {
+  --lucent-enter-translate-y: -0.5rem;
+}
+@utility slide-in-from-bottom-1 {
+  --lucent-enter-translate-y: 0.25rem;
+}
+@utility slide-in-from-bottom-2 {
+  --lucent-enter-translate-y: 0.5rem;
+}
+
+@keyframes lucent-enter {
+  from {
+    opacity: var(--lucent-enter-opacity, 1);
+    transform: translate3d(
+        var(--lucent-enter-translate-x, 0),
+        var(--lucent-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--lucent-enter-scale, 1),
+        var(--lucent-enter-scale, 1),
+        1
+      );
+  }
+}
+@keyframes lucent-exit {
+  to {
+    opacity: var(--lucent-exit-opacity, 1);
+    transform: translate3d(
+        var(--lucent-exit-translate-x, 0),
+        var(--lucent-exit-translate-y, 0),
+        0
+      )
+      scale3d(var(--lucent-exit-scale, 1), var(--lucent-exit-scale, 1), 1);
+  }
+}
+
+/*
+ * The same motion for the Radix surfaces that carry no animation classes (the
+ * bounce/replace dialog, the command palette content). Radix stamps
+ * data-state on triggers and items too, so these rules key on the role only
+ * an open overlay surface carries, and Radix keeps a closing element mounted
+ * until its animation ends, so the exit actually shows. Where a surface also
+ * has `animate-in` utilities, the utilities layer simply wins — same motion
+ * either way. The hand-rolled notification panel has role="dialog" but no
+ * data-state, so it is untouched by these and animated by its own classes.
+ */
+@layer components {
+  [role="menu"][data-state] {
+    transform-origin: var(
+      --radix-dropdown-menu-content-transform-origin,
+      center
+    );
+  }
+  [role="dialog"][data-state="open"],
+  [role="alertdialog"][data-state="open"],
+  [role="menu"][data-state="open"] {
+    animation: lucent-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  [role="dialog"][data-state="closed"],
+  [role="alertdialog"][data-state="closed"],
+  [role="menu"][data-state="closed"] {
+    animation: lucent-pop-out 150ms ease-in both;
+  }
+
+  /* Overlays (Radix Dialog.Overlay is a bare div: fixed inset-0 + data-state
+     is its whole signature here) fade rather than pop. */
+  .fixed.inset-0[data-state="open"] {
+    animation: lucent-fade-in 180ms ease both;
+  }
+  .fixed.inset-0[data-state="closed"] {
+    animation: lucent-fade-out 150ms ease both;
+  }
+}
+
+/* ------------------------------------------------------------------ Phase 5 —
+ * Motion the founder asked for ("expanding smoothly, beautiful animation"),
+ * still breathing-not-traveling and all ≤300ms; the global kill-switch zeroes
+ * every rule here.
+ *
+ * 1. The list-toolbar filter panel popped with no motion (a plain conditional
+ *    render, role="dialog" but no data-state, so the Radix rules above never
+ *    reach it). It settles down 0.25rem as it fades in, like every other
+ *    popover. Screen-only; on paper the toolbar is hidden anyway.
+ * 2. Tables and card grids crossfade in when they (re)appear: a fresh page,
+ *    and above all the table ⇄ cards view flip, which toggled `hidden` with a
+ *    hard cut. `display: none → rendered` restarts a CSS animation, so the
+ *    incoming pane fades over 200ms with zero JS. Opacity only — no transform,
+ *    so sticky headers and the scroller's measurements are untouched.
+ * 3. The KPI sparkline's draw-in used to live here as a stroke-dasharray rule.
+ *    It shipped a visible BREAK mid-line (the dash unit was normalised in user
+ *    space by pathLength=1 but painted in device space by non-scaling-stroke,
+ *    so one dash and one gap covered the card) and it is now a clip-path wipe
+ *    owned by the dashboard itself, in
+ *    components/property/dashboard/kpi/graphics.module.css. Nothing spark-
+ *    related belongs in this shared file any more.
+ */
+@media screen {
+  @layer components {
+    [data-slot="list-filter-panel"] {
+      --lucent-enter-opacity: 0;
+      --lucent-enter-translate-y: -0.25rem;
+      animation: lucent-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    [data-slot="table-scroller"],
+    [data-slot="card-grid"] {
+      animation: lucent-fade-in 200ms ease both;
+    }
+  }
+}
+
+@keyframes lucent-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes lucent-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes lucent-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lucent-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ note 5 —
+ * The search magnifier's nudge. The founder asked the icon to "move a little
+ * bit left and right (same as the notification icon)": the bell answers its
+ * panel opening with one decaying swing (bell-swing, globals.css), and this
+ * is that gesture translated — a ±3px shimmy that settles where it started,
+ * 400ms, run once each time the header field takes focus (header-search.tsx
+ * keys it on group-focus-within). Written on `translate` rather than
+ * `transform` so it composes with anything else the glyph might carry, and
+ * the wiggle visits both sides of its start point, so a mirrored page reads
+ * it identically and no [dir="rtl"] override is owed. The global
+ * reduced-motion kill-switch zeroes it like every rule here, and the class
+ * that applies it carries motion-reduce:animate-none besides.
+ */
+@keyframes search-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -3px 0;
+  }
+  55% {
+    translate: 3px 0;
+  }
+  80% {
+    translate: -1px 0;
+  }
+}
+
+/* ------------------------------------------------------------------ wave —
+ * The icon wiggle, as a loanable gesture: the nudge above generalised for the
+ * sidebar (and anyone after it) to borrow by class rather than respell.
+ * SYMMETRIC where the search nudge decays — an equal ±2px visit to each side
+ * of rest on the inline axis — so a mirrored page reads it identically and no
+ * [dir="rtl"] override is owed. On `translate`, like the nudge, so it
+ * composes with whatever the glyph already carries. The utility is the whole
+ * contract: say `motion-wiggle`, never the timing. The global reduced-motion
+ * kill-switch in globals.css zeroes it anyway; the explicit kill below keeps
+ * the promise even where the class travels beyond this stylesheet's care.
+ */
+@keyframes lucent-wiggle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -2px 0;
+  }
+  75% {
+    translate: 2px 0;
+  }
+}
+
+@utility motion-wiggle {
+  animation: lucent-wiggle 400ms ease-in-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Phase 2 —
+ * The mobile drawer. Below lg the workspace sidebar rides in .workspace-drawer,
+ * a fixed panel on the logical START edge; at lg+ the wrapper dissolves
+ * (display: contents) and the aside inside is the desktop rail, untouched.
+ *
+ * The slide is transform-only. translateX cannot be written logically, so the
+ * one [dir="rtl"] override below is the entire mirroring story: start edge in,
+ * start edge out, in both directions. Reduced motion: the global kill-switch
+ * zeroes every transition-duration (including the visibility delay), so the
+ * drawer snaps open and shut with no journey.
+ */
+@layer components {
+  .workspace-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: oklch(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+  .workspace-scrim[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .workspace-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 50;
+    width: min(18rem, 85vw);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    visibility: hidden;
+    /* visibility flips after the slide-out finishes, so the closing drawer is
+       visible while it travels but unfocusable/untappable once parked. */
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 220ms;
+  }
+  [dir="rtl"] .workspace-drawer {
+    transform: translateX(100%);
+  }
+  .workspace-drawer[data-open="true"] {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 64rem) {
+    .workspace-scrim {
+      display: none;
+    }
+    /* display:contents generates no box, but visibility still inherits, so the
+       closed state's `hidden` must be unset for the rail to paint. */
+    .workspace-drawer {
+      display: contents;
+      visibility: visible;
+    }
+  }
+
+  @media print {
+    .workspace-scrim,
+    .workspace-drawer {
+      display: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ #18 —
+ * The route progress bar. The keyframe carries the trickle (fast start, slow
+ * tail, never reaching the end on its own); RouteProgress switches data-phase
+ * to "done" when the new route has rendered, which hands the transform to the
+ * transition for the final sprint to 100% and fades the bar out. scaleX from
+ * the reading edge, so it grows the way the text runs in both directions.
+ */
+@layer components {
+  .route-progress-bar {
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition:
+      transform 250ms ease-out,
+      opacity 200ms ease 150ms;
+  }
+  [dir="rtl"] .route-progress-bar {
+    transform-origin: 100% 50%;
+  }
+  .route-progress-bar[data-phase="loading"] {
+    animation: lucent-progress 12s cubic-bezier(0.12, 0.65, 0.3, 0.95) forwards;
+  }
+  .route-progress-bar[data-phase="done"] {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+
+  /* Under reduced motion the global kill-switch would leave a 0.01ms flash,
+     which is no feedback at all, so the bar becomes a static, slightly
+     translucent strip for the duration of the load instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .route-progress-bar[data-phase="loading"] {
+      animation: none;
+      transform: scaleX(1);
+      opacity: 0.55;
+    }
+  }
+}
+
+@keyframes lucent-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  18% {
+    transform: scaleX(0.45);
+  }
+  55% {
+    transform: scaleX(0.78);
+  }
+  100% {
+    transform: scaleX(0.95);
+  }
+}

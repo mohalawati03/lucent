@@ -1,0 +1,454 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - link "تخطي إلى المحتوى" [ref=f13e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f13e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f13e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f13e8]:
+          - generic [ref=f13e9]: ش
+          - generic [ref=f13e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f13e11]:
+        - generic [ref=f13e12]:
+          - heading "الأنظمة" [level=2] [ref=f13e13]
+          - list [ref=f13e14]:
+            - listitem [ref=f13e15]:
+              - link "العقارات" [ref=f13e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f13e17]:
+              - link "أنظمة أخرى" [ref=f13e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f13e22]:
+          - heading "العقارات" [level=2] [ref=f13e23]
+          - list [ref=f13e24]:
+            - listitem [ref=f13e25]:
+              - link "نظرة عامة" [ref=f13e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f13e27]:
+              - link "المباني" [ref=f13e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f13e29]:
+              - link "الوحدات" [ref=f13e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f13e31]:
+              - link "المرافق" [ref=f13e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f13e33]:
+              - link "الملاك" [ref=f13e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f13e35]:
+              - link "المستأجرون" [ref=f13e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f13e37]:
+              - link "العقود" [ref=f13e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f13e39]:
+              - link "الشيكات" [ref=f13e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f13e41]:
+              - link "المدفوعات" [ref=f13e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f13e43]:
+              - link "الصيانة" [ref=f13e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f13e45]:
+              - link "المصروفات" [ref=f13e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f13e47]:
+              - link "التقارير" [ref=f13e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f13e49]:
+              - link "الاستيراد والتصدير" [ref=f13e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f13e51]:
+              - link "الإعدادات" [ref=f13e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f13e53]:
+        - generic [ref=f13e54]:
+          - paragraph [ref=f13e55]: سلطان الفارسي
+          - paragraph [ref=f13e56]: مدير
+        - generic [ref=f13e57]:
+          - group "المظهر" [ref=f13e59]:
+            - button "فاتح" [pressed] [ref=f13e60] [cursor=pointer]
+            - button "داكن" [ref=f13e61] [cursor=pointer]
+            - button "تلقائي" [ref=f13e62] [cursor=pointer]
+          - group "اللغة" [ref=f13e64]:
+            - button "English" [ref=f13e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f13e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f13e68] [cursor=pointer]
+    - generic [ref=f13e69]:
+      - banner [ref=f13e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f13e71] [cursor=pointer]
+        - generic [ref=f13e76]:
+          - button "اللغة" [ref=f13e77] [cursor=pointer]:
+            - generic [ref=f13e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f13e79] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f13e81] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f13e85]:
+        - generic [ref=f13e86]:
+          - generic [ref=f13e88]:
+            - heading "عقد جديد" [level=1] [ref=f13e89]
+            - paragraph [ref=f13e90]: حدد المدة والإيجار، ثم راجع الجدول قبل إنشائه.
+          - generic [ref=f13e91]:
+            - generic [ref=f13e92]:
+              - generic [ref=f13e93]:
+                - generic [ref=f13e94] [cursor=pointer]:
+                  - text: الوحدة
+                  - generic [ref=f13e95]: "*"
+                - combobox "الوحدة" [ref=f13e96] [cursor=pointer]:
+                  - option "اختر وحدة" [disabled] [selected]
+                  - option "101 · مرتفعات الغبرة"
+                  - option "101 · بلازا بوشر"
+                  - option "101 · حدائق القرم"
+                  - option "101 · بيت الزهراء"
+                  - option "101 · مساكن المعبيلة"
+                  - option "101 · برج النور"
+                  - option "102 · حدائق القرم"
+                  - option "102 · مساكن المعبيلة"
+                  - option "102 · بلازا بوشر"
+                  - option "102 · برج النور"
+                  - option "102 · بيت الزهراء"
+                  - option "102 · مرتفعات الغبرة"
+                  - option "103 · بيت الزهراء"
+                  - option "103 · حدائق القرم"
+                  - option "103 · برج النور"
+                  - option "103 · بلازا بوشر"
+                  - option "103 · مرتفعات الغبرة"
+                  - option "103 · مساكن المعبيلة"
+                  - option "104 · مساكن المعبيلة"
+                  - option "104 · برج النور"
+                  - option "104 · حدائق القرم"
+                  - option "104 · بيت الزهراء"
+                  - option "104 · بلازا بوشر"
+                  - option "104 · مرتفعات الغبرة"
+                  - option "201 · بيت الزهراء"
+                  - option "201 · بلازا بوشر"
+                  - option "201 · برج النور"
+                  - option "201 · مرتفعات الغبرة"
+                  - option "201 · مساكن المعبيلة"
+                  - option "201 · حدائق القرم"
+                  - option "202 · برج النور"
+                  - option "202 · بيت الزهراء"
+                  - option "202 · مساكن المعبيلة"
+                  - option "202 · حدائق القرم"
+                  - option "202 · بلازا بوشر"
+                  - option "202 · مرتفعات الغبرة"
+                  - option "203 · مرتفعات الغبرة"
+                  - option "203 · مساكن المعبيلة"
+                  - option "203 · حدائق القرم"
+                  - option "203 · برج النور"
+                  - option "203 · بيت الزهراء"
+                  - option "203 · بلازا بوشر"
+                  - option "204 · بيت الزهراء"
+                  - option "204 · مرتفعات الغبرة"
+                  - option "204 · مساكن المعبيلة"
+                  - option "204 · بلازا بوشر"
+                  - option "204 · برج النور"
+                  - option "204 · حدائق القرم"
+                  - option "301 · بلازا بوشر"
+                  - option "301 · بيت الزهراء"
+                  - option "301 · مساكن المعبيلة"
+                  - option "301 · حدائق القرم"
+                  - option "301 · برج النور"
+                  - option "301 · مرتفعات الغبرة"
+                  - option "302 · بلازا بوشر"
+                  - option "302 · برج النور"
+                  - option "302 · بيت الزهراء"
+                  - option "302 · مرتفعات الغبرة"
+                  - option "302 · مساكن المعبيلة"
+                  - option "302 · حدائق القرم"
+                  - option "303 · مرتفعات الغبرة"
+                  - option "303 · مساكن المعبيلة"
+                  - option "303 · حدائق القرم"
+                  - option "303 · بيت الزهراء"
+                  - option "303 · بلازا بوشر"
+                  - option "303 · برج النور"
+                  - option "304 · بيت الزهراء"
+                  - option "304 · مساكن المعبيلة"
+                  - option "304 · برج النور"
+                  - option "304 · مرتفعات الغبرة"
+                  - option "304 · بلازا بوشر"
+                  - option "304 · حدائق القرم"
+                  - option "401 · بلازا بوشر"
+                  - option "401 · مرتفعات الغبرة"
+                  - option "401 · برج النور"
+                  - option "401 · بيت الزهراء"
+                  - option "401 · حدائق القرم"
+                  - option "401 · مساكن المعبيلة"
+                  - option "402 · بلازا بوشر"
+                  - option "402 · حدائق القرم"
+                  - option "402 · بيت الزهراء"
+                  - option "402 · مساكن المعبيلة"
+                  - option "402 · برج النور"
+                  - option "402 · مرتفعات الغبرة"
+                  - option "403 · بلازا بوشر"
+                  - option "403 · مساكن المعبيلة"
+                  - option "403 · حدائق القرم"
+                  - option "403 · بيت الزهراء"
+                  - option "403 · مرتفعات الغبرة"
+                  - option "403 · برج النور"
+                  - option "404 · بلازا بوشر"
+                  - option "404 · برج النور"
+                  - option "404 · بيت الزهراء"
+                  - option "404 · مرتفعات الغبرة"
+                  - option "404 · حدائق القرم"
+                  - option "404 · مساكن المعبيلة"
+                  - option "501 · مرتفعات الغبرة"
+                  - option "501 · برج النور"
+                  - option "501 · مساكن المعبيلة"
+                  - option "501 · بيت الزهراء"
+                  - option "501 · حدائق القرم"
+                  - option "502 · بيت الزهراء"
+                  - option "502 · حدائق القرم"
+                  - option "502 · مرتفعات الغبرة"
+                  - option "502 · برج النور"
+                  - option "502 · مساكن المعبيلة"
+                  - option "503 · حدائق القرم"
+                  - option "503 · برج النور"
+                  - option "503 · مساكن المعبيلة"
+                  - option "503 · مرتفعات الغبرة"
+                  - option "503 · بيت الزهراء"
+                  - option "504 · حدائق القرم"
+                  - option "504 · بيت الزهراء"
+                  - option "504 · مساكن المعبيلة"
+                  - option "504 · برج النور"
+                  - option "504 · مرتفعات الغبرة"
+                  - option "601 · مرتفعات الغبرة"
+                  - option "601 · مساكن المعبيلة"
+                  - option "601 · بيت الزهراء"
+                  - option "601 · برج النور"
+                  - option "602 · بيت الزهراء"
+                  - option "602 · مساكن المعبيلة"
+                  - option "602 · برج النور"
+                  - option "602 · مرتفعات الغبرة"
+                  - option "603 · مرتفعات الغبرة"
+                  - option "603 · بيت الزهراء"
+                  - option "603 · مساكن المعبيلة"
+                  - option "603 · برج النور"
+                  - option "604 · مرتفعات الغبرة"
+                  - option "604 · برج النور"
+                  - option "604 · مساكن المعبيلة"
+                  - option "604 · بيت الزهراء"
+                  - option "701 · مرتفعات الغبرة"
+                  - option "702 · مرتفعات الغبرة"
+                  - option "703 · مرتفعات الغبرة"
+                  - option "704 · مرتفعات الغبرة"
+                  - option "G1 · برج النور"
+                  - option "G1 · بلازا بوشر"
+                  - option "G2 · بلازا بوشر"
+                  - option "G2 · برج النور"
+                  - option "G3 · بلازا بوشر"
+                  - option "G4 · بلازا بوشر"
+              - generic [ref=f13e97]:
+                - generic [ref=f13e98] [cursor=pointer]:
+                  - text: المستأجر
+                  - generic [ref=f13e99]: "*"
+                - combobox "المستأجر" [ref=f13e100] [cursor=pointer]:
+                  - option "اختر مستأجراً" [disabled] [selected]
+                  - option "عبدالرحمن حسين"
+                  - option "عبدالرحمن حسين"
+                  - option "عبدالرحمن إسلام"
+                  - option "عبدالرحمن رحمن"
+                  - option "عبدالرحمن رحمن"
+                  - option "عبدالله الوهيبي"
+                  - option "أحمد كامل"
+                  - option "أحمد زكي"
+                  - option "عائشة الهاجري"
+                  - option "عائشة السعدي"
+                  - option "عائشة السيابي"
+                  - option "علي المحروقي"
+                  - option "علي الرواحي"
+                  - option "أمل الفارسي"
+                  - option "أمل الجابري"
+                  - option "أمل الريامي"
+                  - option "عامر الكندي"
+                  - option "عامر المعمري"
+                  - option "عامر الزدجالي"
+                  - option "أنجيلو أكينو"
+                  - option "أنجيلو كروز"
+                  - option "أنيل نائير"
+                  - option "أنيل ريدي"
+                  - option "أنيل توماس"
+                  - option "أنيل فارغيز"
+                  - option "أرون جوزيف"
+                  - option "أرون كومار"
+                  - option "أرون نائير"
+                  - option "أرون توماس"
+                  - option "أرون فارغيز"
+                  - option "آصف تشودري"
+                  - option "آصف شيخ"
+                  - option "أسماء الهنائي"
+                  - option "أسماء الكندي"
+                  - option "بدر العبري"
+                  - option "بدر الرواحي"
+                  - option "بلال تشودري"
+                  - option "بلال مالك"
+                  - option "بلال قريشي"
+                  - option "بلال شيخ"
+                  - option "بثينة الراشدي"
+                  - option "دانيال إليس"
+                  - option "ديباك آير"
+                  - option "ديباك جوزيف"
+                  - option "ديباك مينون"
+                  - option "ديباك توماس"
+                  - option "فيصل مالك"
+                  - option "فيصل شيخ"
+                  - option "فاطمة العبري"
+                  - option "فاطمة النبهاني"
+                  - option "هالة زكي"
+                  - option "حمد الريامي"
+                  - option "حمد الشكيلي"
+                  - option "هلال الهنائي"
+                  - option "هلال المعمري"
+                  - option "هلال الشكيلي"
+                  - option "هلال السيابي"
+                  - option "هند الهاجري"
+                  - option "إبراهيم الغافري"
+                  - option "عمران إقبال"
+                  - option "جيمس هاربر"
+                  - option "خوسيه دي لا كروز"
+                  - option "خوسيه رييس"
+                  - option "خالد النبهاني"
+                  - option "خالد السعدي"
+                  - option "لاكشمي نائير"
+                  - option "لاكشمي شارما"
+                  - option "لاكشمي فارغيز"
+                  - option "ليلى الفارسي"
+                  - option "ليلى الهاجري"
+                  - option "ليلى الكندي"
+                  - option "محمود بشير"
+                  - option "ماجد البطاشي"
+                  - option "ماجد الفارسي"
+                  - option "ماجد الغافري"
+                  - option "مانوج آير"
+                  - option "مانوج جوزيف"
+                  - option "مانوج كومار"
+                  - option "مانوج مينون"
+                  - option "مانوج بيلاي"
+                  - option "ماريا رييس"
+                  - option "ميزان الرحمن حسين"
+                  - option "ميزان الرحمن حسين"
+                  - option "ميزان الرحمن إسلام"
+                  - option "ميزان الرحمن رحمن"
+                  - option "محمد المعمري"
+                  - option "محمد السيابي"
+                  - option "مصطفى فؤاد"
+                  - option "مصطفى زكي"
+                  - option "منى الجابري"
+                  - option "منى الشكيلي"
+                  - option "منى السيابي"
+                  - option "نادية تشودري"
+                  - option "نادية إقبال"
+                  - option "نادية مالك"
+                  - option "نادية قريشي"
+                  - option "نادية شيخ"
+                  - option "ناصر المحروقي"
+                  - option "ناصر الوهيبي"
+                  - option "بريا آير"
+                  - option "بريا جوزيف"
+                  - option "بريا كومار"
+                  - option "بريا مينون"
+                  - option "بريا نائير"
+                  - option "رحمة العامري"
+                  - option "رحمة الكندي"
+                  - option "راجيش آير"
+                  - option "راجيش جوزيف"
+                  - option "راجيش ريدي"
+                  - option "رنا الخطيب"
+                  - option "رنا حداد"
+                  - option "رنا النابلسي"
+                  - option "روينا أكينو"
+                  - option "سعيد الراشدي"
+                  - option "سالم الحبسي"
+                  - option "سالم الشكيلي"
+                  - option "سالمة الكندي"
+                  - option "سالمة الرواحي"
+                  - option "سامر الخطيب"
+                  - option "سامر حداد"
+                  - option "سامر النابلسي"
+                  - option "سامي البلوشي"
+                  - option "سامي السعدي"
+                  - option "سارة هاربر"
+                  - option "شاهين حسين"
+                  - option "شاهين إسلام"
+                  - option "شاهين رحمن"
+                  - option "شريفة الجابري"
+                  - option "شريفة المعمري"
+                  - option "سلطان الهاجري"
+                  - option "سلطان النبهاني"
+                  - option "سونيل آير"
+                  - option "سونيل جوزيف"
+                  - option "سونيل كومار"
+                  - option "سونيل ريدي"
+                  - option "سونيل شارما"
+                  - option "سوريش جوزيف"
+                  - option "سوريش كومار"
+                  - option "طارق عبدالعزيز"
+                  - option "طارق كامل"
+                  - option "عثمان مالك"
+                  - option "فينود جوزيف"
+                  - option "فينود بيلاي"
+                  - option "فينود شارما"
+                  - option "يارا الخطيب"
+                  - option "يارا حداد"
+                  - option "يارا النابلسي"
+                  - option "يوسف العامري"
+                  - option "يوسف الفارسي"
+                  - option "يوسف السعدي"
+                  - option "يوسف الوهيبي"
+                  - option "زاهر العبري"
+                  - option "زاهر الريامي"
+                  - option "زاهر الزدجالي"
+                  - option "زينب الزدجالي"
+            - generic [ref=f13e101]:
+              - generic [ref=f13e102]:
+                - generic [ref=f13e103] [cursor=pointer]:
+                  - text: تاريخ البداية
+                  - generic [ref=f13e104]: "*"
+                - textbox "تاريخ البداية" [ref=f13e105]: 2026-08-12
+              - generic [ref=f13e106]:
+                - generic [ref=f13e107] [cursor=pointer]:
+                  - text: تاريخ النهاية
+                  - generic [ref=f13e108]: "*"
+                - textbox "تاريخ النهاية" [ref=f13e109]: 2027-08-11
+              - generic [ref=f13e110]:
+                - generic [ref=f13e111] [cursor=pointer]: يدفع كل
+                - combobox "يدفع كل" [ref=f13e112] [cursor=pointer]:
+                  - option "شهري" [selected]
+                  - option "كل ثلاثة أشهر"
+                  - option "كل ستة أشهر"
+                  - option "سنوي"
+                  - option "بالساعة"
+                  - option "يومي"
+                  - option "أسبوعي"
+              - generic [ref=f13e113]:
+                - generic [ref=f13e114] [cursor=pointer]:
+                  - text: الإيجار
+                  - generic [ref=f13e115]: "*"
+                - textbox "الإيجار" [ref=f13e116]
+                - paragraph [ref=f13e117]: بالريال العماني شهرياً، مثال 250.
+              - generic [ref=f13e118]:
+                - generic [ref=f13e119] [cursor=pointer]: التأمين
+                - textbox "التأمين" [ref=f13e120]
+                - paragraph [ref=f13e121]: بالريال العماني. عادة إيجار شهر واحد.
+            - generic [ref=f13e123]:
+              - checkbox "مسجّل لدى البلدية" [ref=f13e124] [cursor=pointer]
+              - text: مسجّل لدى البلدية
+            - generic [ref=f13e126]:
+              - checkbox "المستأجر يدفع بالشيكات" [ref=f13e127] [cursor=pointer]
+              - text: المستأجر يدفع بالشيكات
+            - generic [ref=f13e128]:
+              - generic [ref=f13e129] [cursor=pointer]: ملاحظات
+              - textbox "ملاحظات" [ref=f13e130]
+            - generic [ref=f13e131]:
+              - heading "معاينة الجدول" [level=2] [ref=f13e132]
+              - generic [ref=f13e133]: أدخل المدة والإيجار والتكرار لعرض الجدول.
+            - generic [ref=f13e134]:
+              - button "إنشاء العقد" [ref=f13e135] [cursor=pointer]
+              - button "إلغاء" [ref=f13e136] [cursor=pointer]
+      - contentinfo [ref=f13e137]:
+        - link "مدعوم من لوسنت" [ref=f13e138] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f13e139] [cursor=pointer]
+  - region "Notifications alt+T"

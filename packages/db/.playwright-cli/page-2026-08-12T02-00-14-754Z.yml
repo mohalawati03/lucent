@@ -1,0 +1,618 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e64]:
+    - link "تخطي إلى المحتوى" [ref=e1064] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=e1065]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=e1066] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e70]:
+          - generic [ref=e71]: ش
+          - generic [ref=e72]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=e73]:
+        - generic [ref=e74]:
+          - heading "الأنظمة" [level=2] [ref=e1067]
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link "العقارات" [ref=e1068] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=e79]:
+              - link "أنظمة أخرى" [ref=e1069] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=e84]:
+          - heading "العقارات" [level=2] [ref=e1070]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - link "نظرة عامة" [ref=e1071] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=e89]:
+              - link "المباني" [ref=e1072] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=e91]:
+              - link "الوحدات" [ref=e1073] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=e93]:
+              - link "المرافق" [ref=e1074] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=e95]:
+              - link "الملاك" [ref=e1075] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=e97]:
+              - link "المستأجرون" [ref=e1076] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=e99]:
+              - link "العقود" [ref=e1077] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=e101]:
+              - link "الشيكات" [ref=e1078] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=e103]:
+              - link "المدفوعات" [ref=e1079] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=e105]:
+              - link "الصيانة" [ref=e1080] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=e107]:
+              - link "المصروفات" [ref=e1081] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=e109]:
+              - link "التقارير" [ref=e1082] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=e111]:
+              - link "الاستيراد والتصدير" [ref=e1083] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=e113]:
+              - link "الإعدادات" [ref=e1084] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=e115]:
+        - generic [ref=e116]:
+          - paragraph [ref=e117]: سلطان الفارسي
+          - paragraph [ref=e118]: مدير
+        - generic [ref=e119]:
+          - group "المظهر" [ref=e1085]:
+            - button "فاتح" [ref=e1086] [cursor=pointer]
+            - button "داكن" [pressed] [ref=e1087] [cursor=pointer]
+            - button "تلقائي" [ref=e1088] [cursor=pointer]
+          - group "اللغة" [ref=e1089]:
+            - button "English" [ref=e127] [cursor=pointer]
+            - button "العربية" [pressed] [ref=e128] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=e1090] [cursor=pointer]
+    - generic [ref=e131]:
+      - banner [ref=e132]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=e1091] [cursor=pointer]:
+          - generic [ref=e137]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=e138]:
+            - text: Ctrl
+            - generic [ref=e139]: K
+        - generic [ref=e140]:
+          - button "اللغة" [ref=e1092] [cursor=pointer]:
+            - generic [ref=e142]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=e1093] [cursor=pointer]
+          - button "2 إشعارات غير مقروءة" [ref=e1094] [cursor=pointer]:
+            - generic: "2"
+      - main [ref=e149]:
+        - generic [ref=e150]:
+          - heading "لوحة المعلومات" [level=1] [ref=e1095]
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - generic [ref=e156] [cursor=pointer]: الفترة
+              - combobox "الفترة" [ref=e1096] [cursor=pointer]:
+                - option "هذا الشهر" [selected]
+                - option "الشهر الماضي"
+                - option "آخر 3 أشهر"
+                - option "آخر 12 شهرا"
+                - option "هذا العام"
+            - generic [ref=e158]:
+              - generic [ref=e159] [cursor=pointer]: المبنى
+              - combobox "المبنى" [ref=e1097] [cursor=pointer]:
+                - option "كل المباني" [selected]
+                - option "مرتفعات الغبرة"
+                - option "برج النور"
+                - option "بيت الزهراء"
+                - option "بلازا بوشر"
+                - option "مساكن المعبيلة"
+                - option "حدائق القرم"
+          - region [ref=e1098]:
+            - heading "الأرقام الرئيسية" [level=2] [ref=e1099]
+            - generic [ref=e163]:
+              - link "المحصّل هذا الشهر ‏3,935.000 OMR 80% مقارنة بالشهر الماضي" [ref=e1100] [cursor=pointer]:
+                - /url: /property/payments?from=2026-08-01&to=2026-08-31
+                - generic [ref=e165]: المحصّل هذا الشهر
+                - generic [ref=e171]: ‏3,935.000 OMR
+                - generic [ref=e173]: 80% مقارنة بالشهر الماضي
+              - link "المستحق الآن ‏9,787.000 OMR" [ref=e1101] [cursor=pointer]:
+                - /url: /property/contracts
+                - generic [ref=e180]: المستحق الآن
+                - generic [ref=e186]: ‏9,787.000 OMR
+              - link "نسبة الإشغال 90% 128 من 142" [ref=e1102] [cursor=pointer]:
+                - /url: /property/units
+                - generic [ref=e190]: نسبة الإشغال
+                - generic [ref=e195]:
+                  - generic [ref=e196]: 90%
+                  - generic [ref=e197]: 128 من 142
+              - link "المستحق هذا الأسبوع ‏3,485.000 OMR 8 بنود" [ref=e1103] [cursor=pointer]:
+                - /url: /property/cheques
+                - generic [ref=e200]: المستحق هذا الأسبوع
+                - generic [ref=e207]:
+                  - generic [ref=e208]: ‏3,485.000 OMR
+                  - generic [ref=e209]: 8 بنود
+          - region [ref=e1104]:
+            - heading "بحاجة إلى انتباه" [level=2] [ref=e1105]
+            - list [ref=e213]:
+              - listitem [ref=e214]:
+                - link "3 شيكات مرتجعة ‏1,245.000 OMR المتابعة" [ref=e1106] [cursor=pointer]:
+                  - /url: /property/cheques?status=bounced
+                  - generic [ref=e220]: 3 شيكات مرتجعة
+                  - generic [ref=e221]:
+                    - generic [ref=e222]: ‏1,245.000 OMR
+                    - generic [ref=e223]: المتابعة
+              - listitem [ref=e226]:
+                - link "5 دفعات إيجار متأخرة ‏3,030.000 OMR عرض" [ref=e1107] [cursor=pointer]:
+                  - /url: /property/contracts?overdue=1
+                  - generic [ref=e232]: 5 دفعات إيجار متأخرة
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: ‏3,030.000 OMR
+                    - generic [ref=e235]: عرض
+              - listitem [ref=e238]:
+                - link "9 شيكات جاهزة للإيداع ‏4,880.000 OMR تسجيل الإيداع" [ref=e1108] [cursor=pointer]:
+                  - /url: /property/cheques?status=pending&ready=1
+                  - generic [ref=e243]: 9 شيكات جاهزة للإيداع
+                  - generic [ref=e244]:
+                    - generic [ref=e245]: ‏4,880.000 OMR
+                    - generic [ref=e246]: تسجيل الإيداع
+              - listitem [ref=e249]:
+                - link "10 عقود تنتهي خلال 30 يوما تجديد" [ref=e1109] [cursor=pointer]:
+                  - /url: /property/contracts?expiring=soon
+                  - generic [ref=e257]: 10 عقود تنتهي خلال 30 يوما
+                  - generic [ref=e258]: تجديد
+              - listitem [ref=e262]:
+                - link "8 طلبات صيانة مفتوحة إسناد" [ref=e1110] [cursor=pointer]:
+                  - /url: /property/maintenance?status=active
+                  - generic [ref=e267]: 8 طلبات صيانة مفتوحة
+                  - generic [ref=e268]: إسناد
+              - listitem [ref=e272]:
+                - link "3 وحدات شاغرة منذ أكثر من 30 يوما عرض" [ref=e1111] [cursor=pointer]:
+                  - /url: /property/units?status=vacant&over30=1
+                  - generic [ref=e278]: 3 وحدات شاغرة منذ أكثر من 30 يوما
+                  - generic [ref=e279]: عرض
+          - generic [ref=e283]:
+            - region "التحليلات" [ref=e1112]:
+              - generic [ref=e285]:
+                - generic [ref=e286]: "التحصيل: المتوقع مقابل المحصل"
+                - generic [ref=e288]:
+                  - generic [ref=e289]:
+                    - generic [ref=e290]:
+                      - generic [ref=e291]: المحصل
+                      - generic [ref=e293]: المتوقع
+                    - img "الإيجار المتوقع مقابل المحصل خلال شهر واحد." [ref=e1113]:
+                      - application [ref=e298]:
+                        - generic [ref=e315]:
+                          - generic [ref=e316]: أغسطس
+                          - generic [ref=e319]:
+                            - generic [ref=e320]: "0"
+                            - generic [ref=e322]: 6.5 ألف
+                            - generic [ref=e324]: 13 ألف
+                            - generic [ref=e326]: 19.5 ألف
+                            - generic [ref=e1124]: 26 ألف
+                  - table [ref=e1126]:
+                    - caption [ref=e331]: الإيجار المتوقع مقابل المحصل، حسب الشهر
+                    - rowgroup [ref=e332]:
+                      - row [ref=e1127]:
+                        - columnheader "الشهر" [ref=e1128]
+                        - columnheader "المتوقع" [ref=e1129]
+                        - columnheader "المحصل" [ref=e1130]
+                    - rowgroup [ref=e337]:
+                      - row [ref=e1131]:
+                        - rowheader "أغسطس 2026" [ref=e1132]
+                        - cell "25,795.000 OMR" [ref=e340]
+                        - cell "3,935.000 OMR" [ref=e341]
+              - generic [ref=e342]:
+                - generic [ref=e343]: اتجاه الإشغال
+                - generic [ref=e345]:
+                  - img "نسبة الإشغال خلال شهر واحد." [ref=e1133]:
+                    - application [ref=e349]:
+                      - generic [ref=e356]:
+                        - generic [ref=e357]: أغسطس
+                        - generic [ref=e360]:
+                          - generic [ref=e361]: 0%
+                          - generic [ref=e363]: 25%
+                          - generic [ref=e365]: 50%
+                          - generic [ref=e367]: 75%
+                          - generic [ref=e369]: 100%
+                  - table [ref=e1138]:
+                    - caption [ref=e372]: نسبة الإشغال، حسب الشهر
+                    - rowgroup [ref=e373]:
+                      - row [ref=e1139]:
+                        - columnheader "الشهر" [ref=e1140]
+                        - columnheader "الإشغال" [ref=e1141]
+                    - rowgroup [ref=e377]:
+                      - row [ref=e1142]:
+                        - rowheader "أغسطس 2026" [ref=e1143]
+                        - cell "92%" [ref=e380]
+                  - paragraph [ref=e381]: مقدّر من العقود السارية مقابل عدد الوحدات. يظهر اتجاه أوضح كلما سُجّل مزيد من الأشهر.
+              - generic [ref=e382]:
+                - generic [ref=e383]: الدخل حسب المبنى
+                - generic [ref=e385]:
+                  - img "الدخل المحصل حسب المبنى، 6 مبانٍ." [ref=e1144]:
+                    - application [ref=e389]:
+                      - generic [ref=e425]:
+                        - generic [ref=e426]:
+                          - generic [ref=e1164]: "0"
+                          - generic [ref=e1166]: 20 ألف
+                          - generic [ref=e1168]: 40 ألف
+                          - generic [ref=e1170]: 60 ألف
+                          - generic [ref=e1172]: 80 ألف
+                        - generic [ref=e437]:
+                          - generic [ref=e1174]: حدائق القرم
+                          - generic [ref=e1176]: برج النور
+                          - generic [ref=e1178]: مرتفعات الغبرة
+                          - generic [ref=e1180]: بلازا بوشر
+                          - generic [ref=e1182]: مساكن المعبيلة
+                          - generic [ref=e1184]: بيت الزهراء
+                  - table [ref=e1186]:
+                    - caption [ref=e451]: الدخل المحصل، حسب المبنى
+                    - rowgroup [ref=e452]:
+                      - row [ref=e1187]:
+                        - columnheader "المبنى" [ref=e1188]
+                        - columnheader "المحصل" [ref=e1189]
+                    - rowgroup [ref=e456]:
+                      - row [ref=e1190]:
+                        - rowheader "حدائق القرم" [ref=e1191]
+                        - cell "75,380.000 OMR" [ref=e459]
+                      - row [ref=e1192]:
+                        - rowheader "برج النور" [ref=e1193]
+                        - cell "67,765.000 OMR" [ref=e462]
+                      - row [ref=e1194]:
+                        - rowheader "مرتفعات الغبرة" [ref=e1195]
+                        - cell "57,865.000 OMR" [ref=e465]
+                      - row [ref=e1196]:
+                        - rowheader "بلازا بوشر" [ref=e1197]
+                        - cell "52,775.000 OMR" [ref=e468]
+                      - row [ref=e1198]:
+                        - rowheader "مساكن المعبيلة" [ref=e1199]
+                        - cell "44,760.000 OMR" [ref=e471]
+                      - row [ref=e1200]:
+                        - rowheader "بيت الزهراء" [ref=e1201]
+                        - cell "38,878.000 OMR" [ref=e474]
+            - generic [ref=e476]:
+              - generic [ref=e477]: الأيام الثلاثون القادمة
+              - list [ref=e480]:
+                - listitem [ref=e481]:
+                  - paragraph [ref=e482]: الأربعاء، 12 أغسطس
+                  - list [ref=e483]:
+                    - listitem [ref=e484]:
+                      - link "2 شيكان مستحقان 1,260.000 OMR" [ref=e1202] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-12&to=2026-08-12
+                        - generic [ref=e490]: 2 شيكان مستحقان
+                        - generic [ref=e491]: 1,260.000 OMR
+                    - listitem [ref=e492]:
+                      - link "الإيجار مستحق ×2 1,260.000 OMR" [ref=e1203] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e499]: الإيجار مستحق ×2
+                        - generic [ref=e500]: 1,260.000 OMR
+                - listitem [ref=e501]:
+                  - paragraph [ref=e502]: الخميس، 13 أغسطس
+                  - list [ref=e503]:
+                    - listitem [ref=e504]:
+                      - link "1 شيك مستحق 260.000 OMR" [ref=e1204] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-13&to=2026-08-13
+                        - generic [ref=e510]: 1 شيك مستحق
+                        - generic [ref=e511]: 260.000 OMR
+                    - listitem [ref=e512]:
+                      - link "الإيجار مستحق ×2 755.000 OMR" [ref=e1205] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e519]: الإيجار مستحق ×2
+                        - generic [ref=e520]: 755.000 OMR
+                - listitem [ref=e521]:
+                  - paragraph [ref=e522]: الجمعة، 14 أغسطس
+                  - list [ref=e523]:
+                    - listitem [ref=e524]:
+                      - link "1 شيك مستحق 520.000 OMR" [ref=e1206] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-14&to=2026-08-14
+                        - generic [ref=e530]: 1 شيك مستحق
+                        - generic [ref=e531]: 520.000 OMR
+                    - listitem [ref=e532]:
+                      - link "الإيجار مستحق 520.000 OMR" [ref=e1207] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e539]: الإيجار مستحق
+                        - generic [ref=e540]: 520.000 OMR
+                - listitem [ref=e541]:
+                  - paragraph [ref=e542]: الأحد، 16 أغسطس
+                  - list [ref=e543]:
+                    - listitem [ref=e544]:
+                      - link "2 شيكان مستحقان 380.000 OMR" [ref=e1208] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-16&to=2026-08-16
+                        - generic [ref=e550]: 2 شيكان مستحقان
+                        - generic [ref=e551]: 380.000 OMR
+                    - listitem [ref=e552]:
+                      - link "الإيجار مستحق ×2 380.000 OMR" [ref=e1209] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e559]: الإيجار مستحق ×2
+                        - generic [ref=e560]: 380.000 OMR
+                - listitem [ref=e561]:
+                  - paragraph [ref=e562]: الثلاثاء، 18 أغسطس
+                  - list [ref=e563]:
+                    - listitem [ref=e564]:
+                      - link "2 شيكان مستحقان 1,065.000 OMR" [ref=e1210] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-18&to=2026-08-18
+                        - generic [ref=e570]: 2 شيكان مستحقان
+                        - generic [ref=e571]: 1,065.000 OMR
+                    - listitem [ref=e572]:
+                      - link "الإيجار مستحق ×2 1,065.000 OMR" [ref=e1211] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e579]: الإيجار مستحق ×2
+                        - generic [ref=e580]: 1,065.000 OMR
+                - listitem [ref=e581]:
+                  - paragraph [ref=e582]: الأربعاء، 19 أغسطس
+                  - list [ref=e583]:
+                    - listitem [ref=e584]:
+                      - link "1 شيك مستحق 220.000 OMR" [ref=e1212] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-19&to=2026-08-19
+                        - generic [ref=e590]: 1 شيك مستحق
+                        - generic [ref=e591]: 220.000 OMR
+                    - listitem [ref=e592]:
+                      - link "الإيجار مستحق 220.000 OMR" [ref=e1213] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e599]: الإيجار مستحق
+                        - generic [ref=e600]: 220.000 OMR
+                - listitem [ref=e601]:
+                  - paragraph [ref=e602]: الجمعة، 21 أغسطس
+                  - list [ref=e603]:
+                    - listitem [ref=e604]:
+                      - link "الإيجار مستحق 1,410.000 OMR" [ref=e1214] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e611]: الإيجار مستحق
+                        - generic [ref=e612]: 1,410.000 OMR
+                - listitem [ref=e613]:
+                  - paragraph [ref=e614]: السبت، 22 أغسطس
+                  - list [ref=e615]:
+                    - listitem [ref=e616]:
+                      - link "2 شيكان مستحقان 1,880.000 OMR" [ref=e1215] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-22&to=2026-08-22
+                        - generic [ref=e622]: 2 شيكان مستحقان
+                        - generic [ref=e623]: 1,880.000 OMR
+                    - listitem [ref=e624]:
+                      - link "الإيجار مستحق ×2 1,880.000 OMR" [ref=e1216] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e631]: الإيجار مستحق ×2
+                        - generic [ref=e632]: 1,880.000 OMR
+                - listitem [ref=e633]:
+                  - paragraph [ref=e634]: الأحد، 23 أغسطس
+                  - list [ref=e635]:
+                    - listitem [ref=e636]:
+                      - link "1 شيك مستحق 340.000 OMR" [ref=e1217] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-23&to=2026-08-23
+                        - generic [ref=e642]: 1 شيك مستحق
+                        - generic [ref=e643]: 340.000 OMR
+                    - listitem [ref=e644]:
+                      - link "الإيجار مستحق ×2 1,240.000 OMR" [ref=e1218] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e651]: الإيجار مستحق ×2
+                        - generic [ref=e652]: 1,240.000 OMR
+                - listitem [ref=e653]:
+                  - paragraph [ref=e654]: الاثنين، 24 أغسطس
+                  - list [ref=e655]:
+                    - listitem [ref=e656]:
+                      - link "2 شيكان مستحقان 615.000 OMR" [ref=e1219] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-24&to=2026-08-24
+                        - generic [ref=e662]: 2 شيكان مستحقان
+                        - generic [ref=e663]: 615.000 OMR
+                    - listitem [ref=e664]:
+                      - link "الإيجار مستحق ×2 615.000 OMR" [ref=e1220] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e671]: الإيجار مستحق ×2
+                        - generic [ref=e672]: 615.000 OMR
+                - listitem [ref=e673]:
+                  - paragraph [ref=e674]: الثلاثاء، 25 أغسطس
+                  - list [ref=e675]:
+                    - listitem [ref=e676]:
+                      - link "1 شيك مستحق 1,620.000 OMR" [ref=e1221] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-25&to=2026-08-25
+                        - generic [ref=e682]: 1 شيك مستحق
+                        - generic [ref=e683]: 1,620.000 OMR
+                    - listitem [ref=e684]:
+                      - link "الإيجار مستحق ×3 2,255.000 OMR" [ref=e1222] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e691]: الإيجار مستحق ×3
+                        - generic [ref=e692]: 2,255.000 OMR
+                - listitem [ref=e693]:
+                  - paragraph [ref=e694]: الأربعاء، 26 أغسطس
+                  - list [ref=e695]:
+                    - listitem [ref=e696]:
+                      - link "3 شيكات مستحقة 2,510.000 OMR" [ref=e1223] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-26&to=2026-08-26
+                        - generic [ref=e702]: 3 شيكات مستحقة
+                        - generic [ref=e703]: 2,510.000 OMR
+                    - listitem [ref=e704]:
+                      - link "الإيجار مستحق ×3 2,510.000 OMR" [ref=e1224] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e711]: الإيجار مستحق ×3
+                        - generic [ref=e712]: 2,510.000 OMR
+                - listitem [ref=e713]:
+                  - paragraph [ref=e714]: الخميس، 27 أغسطس
+                  - list [ref=e715]:
+                    - listitem [ref=e716]:
+                      - link "2 شيكان مستحقان 1,440.000 OMR" [ref=e1225] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-27&to=2026-08-27
+                        - generic [ref=e722]: 2 شيكان مستحقان
+                        - generic [ref=e723]: 1,440.000 OMR
+                    - listitem [ref=e724]:
+                      - link "الإيجار مستحق ×2 1,440.000 OMR" [ref=e1226] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e731]: الإيجار مستحق ×2
+                        - generic [ref=e732]: 1,440.000 OMR
+                - listitem [ref=e733]:
+                  - paragraph [ref=e734]: الجمعة، 28 أغسطس
+                  - list [ref=e735]:
+                    - listitem [ref=e736]:
+                      - link "2 شيكان مستحقان 1,725.000 OMR" [ref=e1227] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-28&to=2026-08-28
+                        - generic [ref=e742]: 2 شيكان مستحقان
+                        - generic [ref=e743]: 1,725.000 OMR
+                    - listitem [ref=e744]:
+                      - link "الإيجار مستحق ×3 1,885.000 OMR" [ref=e1228] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e751]: الإيجار مستحق ×3
+                        - generic [ref=e752]: 1,885.000 OMR
+                - listitem [ref=e753]:
+                  - paragraph [ref=e754]: السبت، 29 أغسطس
+                  - list [ref=e755]:
+                    - listitem [ref=e756]:
+                      - link "2 شيكان مستحقان 1,550.000 OMR" [ref=e1229] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-29&to=2026-08-29
+                        - generic [ref=e762]: 2 شيكان مستحقان
+                        - generic [ref=e763]: 1,550.000 OMR
+                    - listitem [ref=e764]:
+                      - link "1 عقد ينتهي" [ref=e1230] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                    - listitem [ref=e772]:
+                      - link "الإيجار مستحق ×2 1,550.000 OMR" [ref=e1231] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e779]: الإيجار مستحق ×2
+                        - generic [ref=e780]: 1,550.000 OMR
+                - listitem [ref=e781]:
+                  - paragraph [ref=e782]: الاثنين، 31 أغسطس
+                  - list [ref=e783]:
+                    - listitem [ref=e784]:
+                      - link "1 شيك مستحق 280.000 OMR" [ref=e1232] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-08-31&to=2026-08-31
+                        - generic [ref=e790]: 1 شيك مستحق
+                        - generic [ref=e791]: 280.000 OMR
+                    - listitem [ref=e792]:
+                      - link "الإيجار مستحق ×2 695.000 OMR" [ref=e1233] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e799]: الإيجار مستحق ×2
+                        - generic [ref=e800]: 695.000 OMR
+                - listitem [ref=e801]:
+                  - paragraph [ref=e802]: الثلاثاء، 1 سبتمبر
+                  - list [ref=e803]:
+                    - listitem [ref=e804]:
+                      - link "1 عقد ينتهي" [ref=e1234] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                - listitem [ref=e812]:
+                  - paragraph [ref=e813]: الأربعاء، 2 سبتمبر
+                  - list [ref=e814]:
+                    - listitem [ref=e815]:
+                      - link "1 شيك مستحق 155.000 OMR" [ref=e1235] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-02&to=2026-09-02
+                        - generic [ref=e821]: 1 شيك مستحق
+                        - generic [ref=e822]: 155.000 OMR
+                    - listitem [ref=e823]:
+                      - link "الإيجار مستحق ×4 2,540.000 OMR" [ref=e1236] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e830]: الإيجار مستحق ×4
+                        - generic [ref=e831]: 2,540.000 OMR
+                - listitem [ref=e832]:
+                  - paragraph [ref=e833]: الخميس، 3 سبتمبر
+                  - list [ref=e834]:
+                    - listitem [ref=e835]:
+                      - link "الإيجار مستحق 310.000 OMR" [ref=e1237] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e842]: الإيجار مستحق
+                        - generic [ref=e843]: 310.000 OMR
+                - listitem [ref=e844]:
+                  - paragraph [ref=e845]: الجمعة، 4 سبتمبر
+                  - list [ref=e846]:
+                    - listitem [ref=e847]:
+                      - link "1 شيك مستحق 915.000 OMR" [ref=e1238] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-04&to=2026-09-04
+                        - generic [ref=e853]: 1 شيك مستحق
+                        - generic [ref=e854]: 915.000 OMR
+                    - listitem [ref=e855]:
+                      - link "1 عقد ينتهي" [ref=e1239] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                    - listitem [ref=e863]:
+                      - link "الإيجار مستحق ×3 2,970.000 OMR" [ref=e1240] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e870]: الإيجار مستحق ×3
+                        - generic [ref=e871]: 2,970.000 OMR
+                - listitem [ref=e872]:
+                  - paragraph [ref=e873]: السبت، 5 سبتمبر
+                  - list [ref=e874]:
+                    - listitem [ref=e875]:
+                      - link "1 شيك مستحق 320.000 OMR" [ref=e1241] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-05&to=2026-09-05
+                        - generic [ref=e881]: 1 شيك مستحق
+                        - generic [ref=e882]: 320.000 OMR
+                    - listitem [ref=e883]:
+                      - link "الإيجار مستحق 320.000 OMR" [ref=e1242] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e890]: الإيجار مستحق
+                        - generic [ref=e891]: 320.000 OMR
+                - listitem [ref=e892]:
+                  - paragraph [ref=e893]: الأحد، 6 سبتمبر
+                  - list [ref=e894]:
+                    - listitem [ref=e895]:
+                      - link "1 عقد ينتهي" [ref=e1243] [cursor=pointer]:
+                        - /url: /property/contracts?status=expiring
+                - listitem [ref=e903]:
+                  - paragraph [ref=e904]: الاثنين، 7 سبتمبر
+                  - list [ref=e905]:
+                    - listitem [ref=e906]:
+                      - link "1 شيك مستحق 1,365.000 OMR" [ref=e1244] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-07&to=2026-09-07
+                        - generic [ref=e912]: 1 شيك مستحق
+                        - generic [ref=e913]: 1,365.000 OMR
+                    - listitem [ref=e914]:
+                      - link "الإيجار مستحق 1,365.000 OMR" [ref=e1245] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e921]: الإيجار مستحق
+                        - generic [ref=e922]: 1,365.000 OMR
+                - listitem [ref=e923]:
+                  - paragraph [ref=e924]: الثلاثاء، 8 سبتمبر
+                  - list [ref=e925]:
+                    - listitem [ref=e926]:
+                      - link "3 شيكات مستحقة 1,805.000 OMR" [ref=e1246] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-08&to=2026-09-08
+                        - generic [ref=e932]: 3 شيكات مستحقة
+                        - generic [ref=e933]: 1,805.000 OMR
+                    - listitem [ref=e934]:
+                      - link "الإيجار مستحق ×3 1,805.000 OMR" [ref=e1247] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e941]: الإيجار مستحق ×3
+                        - generic [ref=e942]: 1,805.000 OMR
+                - listitem [ref=e943]:
+                  - paragraph [ref=e944]: الأربعاء، 9 سبتمبر
+                  - list [ref=e945]:
+                    - listitem [ref=e946]:
+                      - link "2 شيكان مستحقان 985.000 OMR" [ref=e1248] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-09&to=2026-09-09
+                        - generic [ref=e952]: 2 شيكان مستحقان
+                        - generic [ref=e953]: 985.000 OMR
+                    - listitem [ref=e954]:
+                      - link "الإيجار مستحق ×3 1,160.000 OMR" [ref=e1249] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e961]: الإيجار مستحق ×3
+                        - generic [ref=e962]: 1,160.000 OMR
+                - listitem [ref=e963]:
+                  - paragraph [ref=e964]: الخميس، 10 سبتمبر
+                  - list [ref=e965]:
+                    - listitem [ref=e966]:
+                      - link "1 شيك مستحق 370.000 OMR" [ref=e1250] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-10&to=2026-09-10
+                        - generic [ref=e972]: 1 شيك مستحق
+                        - generic [ref=e973]: 370.000 OMR
+                    - listitem [ref=e974]:
+                      - link "الإيجار مستحق 370.000 OMR" [ref=e1251] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e981]: الإيجار مستحق
+                        - generic [ref=e982]: 370.000 OMR
+                - listitem [ref=e983]:
+                  - paragraph [ref=e984]: الجمعة، 11 سبتمبر
+                  - list [ref=e985]:
+                    - listitem [ref=e986]:
+                      - link "1 شيك مستحق 190.000 OMR" [ref=e1252] [cursor=pointer]:
+                        - /url: /property/cheques?from=2026-09-11&to=2026-09-11
+                        - generic [ref=e992]: 1 شيك مستحق
+                        - generic [ref=e993]: 190.000 OMR
+                    - listitem [ref=e994]:
+                      - link "الإيجار مستحق 190.000 OMR" [ref=e1253] [cursor=pointer]:
+                        - /url: /property/contracts
+                        - generic [ref=e1001]: الإيجار مستحق
+                        - generic [ref=e1002]: 190.000 OMR
+      - contentinfo [ref=e1003]:
+        - link "مدعوم من لوسنت" [ref=e1254] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=e1255] [cursor=pointer]
+  - region "Notifications alt+T"
+  - alert [ref=e37]: لوحة المعلومات · شركة المنارة لإدارة الأملاك
+  - generic [ref=e1007]: الزهراء

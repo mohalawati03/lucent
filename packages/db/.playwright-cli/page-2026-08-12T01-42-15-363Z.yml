@@ -1,0 +1,613 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e969]:
+    - link "Skip to content" [ref=f1e970] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f1e972]:
+      - link "Al Manara Property Management" [ref=f1e974] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e975]:
+          - generic [ref=f1e976]: A
+          - generic [ref=f1e977]: Al Manara Property Management
+      - navigation [ref=f1e978]:
+        - generic [ref=f1e979]:
+          - heading "Systems" [level=2] [ref=f1e980]
+          - list [ref=f1e981]:
+            - listitem [ref=f1e982]:
+              - link "Property" [ref=f1e983] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f1e984]:
+              - link "Explore more" [ref=f1e985] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f1e989]:
+          - heading "Property" [level=2] [ref=f1e990]
+          - list [ref=f1e991]:
+            - listitem [ref=f1e992]:
+              - link "Overview" [ref=f1e993] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f1e994]:
+              - link "Buildings" [ref=f1e995] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f1e996]:
+              - link "Units" [ref=f1e997] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f1e998]:
+              - link "Utilities" [ref=f1e999] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f1e1000]:
+              - link "Owners" [ref=f1e1001] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f1e1002]:
+              - link "Tenants" [ref=f1e1003] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f1e1004]:
+              - link "Contracts" [ref=f1e1005] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f1e1006]:
+              - link "Cheques" [ref=f1e1007] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f1e1008]:
+              - link "Payments" [ref=f1e1009] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f1e1010]:
+              - link "Maintenance" [ref=f1e1011] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f1e1012]:
+              - link "Expenses" [ref=f1e1013] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f1e1014]:
+              - link "Reports" [ref=f1e1015] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f1e1016]:
+              - link "Import and export" [ref=f1e1017] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f1e1018]:
+              - link "Settings" [ref=f1e1019] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f1e1020]:
+        - generic [ref=f1e1021]:
+          - paragraph [ref=f1e1022]: سلطان الفارسي
+          - paragraph [ref=f1e1023]: Manager
+        - generic [ref=f1e1024]:
+          - group "Appearance" [ref=f1e1026]:
+            - button "Light" [pressed] [ref=f1e1027] [cursor=pointer]
+            - button "Dark" [ref=f1e1028] [cursor=pointer]
+            - button "System" [ref=f1e1029] [cursor=pointer]
+          - group "Language" [ref=f1e1031]:
+            - button "English" [pressed] [ref=f1e1032] [cursor=pointer]
+            - button "العربية" [ref=f1e1033] [cursor=pointer]
+        - button "Sign out" [ref=f1e1035] [cursor=pointer]
+    - generic [ref=f1e1036]:
+      - banner [ref=f1e1037]:
+        - button "Search by name, phone, or number Ctrl K" [ref=f1e1038] [cursor=pointer]:
+          - generic [ref=f1e1042]: Search by name, phone, or number
+          - generic [ref=f1e1043]:
+            - text: Ctrl
+            - generic [ref=f1e1044]: K
+        - generic [ref=f1e1045]:
+          - button "Language" [ref=f1e1046] [cursor=pointer]:
+            - generic [ref=f1e1047]: English
+          - button "Toggle light or dark theme" [ref=f1e1048] [cursor=pointer]
+          - button "3 unread notifications" [ref=f1e1050] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f1e1054]:
+        - generic [ref=f1e1055]:
+          - generic [ref=f1e1056]:
+            - generic [ref=f1e1057]:
+              - heading "Tenants" [level=1] [ref=f1e1058]
+              - paragraph [ref=f1e1059]: Everyone renting a unit your office manages.
+            - generic [ref=f1e1061]:
+              - button "Export to Excel" [ref=f1e1062] [cursor=pointer]
+              - link "Add tenant" [ref=f1e1063] [cursor=pointer]:
+                - /url: /property/tenants/new
+          - generic [ref=f1e1064]:
+            - button "Name Ascending" [ref=f1e1065] [cursor=pointer]:
+              - text: Name
+              - generic [ref=f1e1066]: Ascending
+            - group "View" [ref=f1e1067]:
+              - button "Table" [pressed] [ref=f1e1068] [cursor=pointer]
+              - button "Cards" [ref=f1e1070] [cursor=pointer]
+          - region "Tenants" [ref=f1e1074]:
+            - table [ref=f1e1075]:
+              - rowgroup [ref=f1e1076]:
+                - row [ref=f1e1077]:
+                  - columnheader [ref=f1e1078]:
+                    - link "Name" [ref=f1e1079] [cursor=pointer]:
+                      - /url: /property/tenants?dir=desc
+                  - columnheader "Phone" [ref=f1e1082]
+                  - columnheader "Unit" [ref=f1e1083]
+                  - columnheader "Nationality" [ref=f1e1084]
+              - rowgroup [ref=f1e1085]:
+                - row [ref=f1e1086]:
+                  - cell [ref=f1e1087]:
+                    - link "Abdul Rahman Hossain" [ref=f1e1088] [cursor=pointer]:
+                      - /url: /property/tenants/740dbebe-e666-5932-9467-6a985724da41
+                  - cell "+968 9635 2059" [ref=f1e1089]
+                  - cell "Not housed" [ref=f1e1090]
+                  - cell "Bangladeshi" [ref=f1e1091]
+                - row [ref=f1e1092]:
+                  - cell [ref=f1e1093]:
+                    - link "Abdul Rahman Hossain" [ref=f1e1094] [cursor=pointer]:
+                      - /url: /property/tenants/a7db1842-364a-5d3b-88b9-b1430b383ca6
+                  - cell "+968 9629 1183" [ref=f1e1095]
+                  - cell "103 · Al Ghubra Heights" [ref=f1e1096]:
+                    - generic [ref=f1e1097]:
+                      - text: "103"
+                      - generic [ref=f1e1098]: · Al Ghubra Heights
+                  - cell "Bangladeshi" [ref=f1e1099]
+                - row [ref=f1e1100]:
+                  - cell [ref=f1e1101]:
+                    - link "Abdul Rahman Islam" [ref=f1e1102] [cursor=pointer]:
+                      - /url: /property/tenants/dad7af65-7a65-551e-bf99-733571100f71
+                  - cell "+968 9647 7591" [ref=f1e1103]
+                  - cell "703 · Al Ghubra Heights" [ref=f1e1104]:
+                    - generic [ref=f1e1105]:
+                      - text: "703"
+                      - generic [ref=f1e1106]: · Al Ghubra Heights
+                  - cell "Bangladeshi" [ref=f1e1107]
+                - row [ref=f1e1108]:
+                  - cell [ref=f1e1109]:
+                    - link "Abdul Rahman Rahman" [ref=f1e1110] [cursor=pointer]:
+                      - /url: /property/tenants/c3270ad4-5691-5a6a-b8e1-5ef04de7d1a5
+                  - cell "+968 7603 7357" [ref=f1e1111]
+                  - cell "504 · Mawaleh Residences" [ref=f1e1112]:
+                    - generic [ref=f1e1113]:
+                      - text: "504"
+                      - generic [ref=f1e1114]: · Mawaleh Residences
+                  - cell "Bangladeshi" [ref=f1e1115]
+                - row [ref=f1e1116]:
+                  - cell [ref=f1e1117]:
+                    - link "Abdul Rahman Rahman" [ref=f1e1118] [cursor=pointer]:
+                      - /url: /property/tenants/e1f438e0-698e-5008-89f1-bf3f8986f4b2
+                  - cell "+968 7244 8623" [ref=f1e1119]
+                  - cell "Not housed" [ref=f1e1120]
+                  - cell "Bangladeshi" [ref=f1e1121]
+                - row [ref=f1e1122]:
+                  - cell [ref=f1e1123]:
+                    - link "Abdullah Al Wahaibi" [ref=f1e1124] [cursor=pointer]:
+                      - /url: /property/tenants/ae0e65bb-4693-5873-be38-ce470d4f0c3c
+                  - cell "+968 9126 6916" [ref=f1e1125]
+                  - cell "403 · Bait Al Zahra" [ref=f1e1126]:
+                    - generic [ref=f1e1127]:
+                      - text: "403"
+                      - generic [ref=f1e1128]: · Bait Al Zahra
+                  - cell "Omani" [ref=f1e1129]
+                - row [ref=f1e1130]:
+                  - cell [ref=f1e1131]:
+                    - link "Ahmed Kamel" [ref=f1e1132] [cursor=pointer]:
+                      - /url: /property/tenants/c4c6f3e6-c3f5-5549-92c6-19adc817eb99
+                  - cell "+968 9930 7485" [ref=f1e1133]
+                  - cell "Not housed" [ref=f1e1134]
+                  - cell "Egyptian" [ref=f1e1135]
+                - row [ref=f1e1136]:
+                  - cell [ref=f1e1137]:
+                    - link "Ahmed Zaki" [ref=f1e1138] [cursor=pointer]:
+                      - /url: /property/tenants/e8a8d60f-7f11-56fc-b735-d3f05fd3355a
+                  - cell "+968 9740 2398" [ref=f1e1139]
+                  - cell "104 · Bausher Plaza" [ref=f1e1140]:
+                    - generic [ref=f1e1141]:
+                      - text: "104"
+                      - generic [ref=f1e1142]: · Bausher Plaza
+                  - cell "Egyptian" [ref=f1e1143]
+                - row [ref=f1e1144]:
+                  - cell [ref=f1e1145]:
+                    - link "Aisha Al Hajri" [ref=f1e1146] [cursor=pointer]:
+                      - /url: /property/tenants/b432a655-5c51-5f5b-9a8b-1842958525ca
+                  - cell "+968 7949 1388" [ref=f1e1147]
+                  - cell "101 · Al Ghubra Heights" [ref=f1e1148]:
+                    - generic [ref=f1e1149]:
+                      - text: "101"
+                      - generic [ref=f1e1150]: · Al Ghubra Heights
+                  - cell "Omani" [ref=f1e1151]
+                - row [ref=f1e1152]:
+                  - cell [ref=f1e1153]:
+                    - link "Aisha Al Saadi" [ref=f1e1154] [cursor=pointer]:
+                      - /url: /property/tenants/6c84a589-4515-5160-886a-2110dda8f8ed
+                  - cell "+968 7902 3904" [ref=f1e1155]
+                  - cell "404 · Al Ghubra Heights" [ref=f1e1156]:
+                    - generic [ref=f1e1157]:
+                      - text: "404"
+                      - generic [ref=f1e1158]: · Al Ghubra Heights
+                  - cell "Omani" [ref=f1e1159]
+                - row [ref=f1e1160]:
+                  - cell [ref=f1e1161]:
+                    - link "Aisha Al Siyabi" [ref=f1e1162] [cursor=pointer]:
+                      - /url: /property/tenants/7fd3a356-3196-568e-984f-6d229dbfd57f
+                  - cell "+968 9837 2816" [ref=f1e1163]
+                  - cell "102 · Bausher Plaza" [ref=f1e1164]:
+                    - generic [ref=f1e1165]:
+                      - text: "102"
+                      - generic [ref=f1e1166]: · Bausher Plaza
+                  - cell "Omani" [ref=f1e1167]
+                - row [ref=f1e1168]:
+                  - cell [ref=f1e1169]:
+                    - link "Ali Al Mahrouqi" [ref=f1e1170] [cursor=pointer]:
+                      - /url: /property/tenants/b0cbeea5-4605-556b-ab88-5d5c14140e94
+                  - cell "+968 9858 1931" [ref=f1e1171]
+                  - cell "101 · Mawaleh Residences" [ref=f1e1172]:
+                    - generic [ref=f1e1173]:
+                      - text: "101"
+                      - generic [ref=f1e1174]: · Mawaleh Residences
+                  - cell "Omani" [ref=f1e1175]
+                - row [ref=f1e1176]:
+                  - cell [ref=f1e1177]:
+                    - link "Ali Al Rawahi" [ref=f1e1178] [cursor=pointer]:
+                      - /url: /property/tenants/37e6d6ee-025b-567b-88d6-9d59aaabd49a
+                  - cell "+968 9315 3161" [ref=f1e1179]
+                  - cell "103 · Mawaleh Residences" [ref=f1e1180]:
+                    - generic [ref=f1e1181]:
+                      - text: "103"
+                      - generic [ref=f1e1182]: · Mawaleh Residences
+                  - cell "Omani" [ref=f1e1183]
+                - row [ref=f1e1184]:
+                  - cell [ref=f1e1185]:
+                    - link "Amal Al Farsi" [ref=f1e1186] [cursor=pointer]:
+                      - /url: /property/tenants/21774252-30f8-552f-ad4d-27f92a73bbb9
+                  - cell "+968 9995 1024" [ref=f1e1187]
+                  - cell "201 · Mawaleh Residences" [ref=f1e1188]:
+                    - generic [ref=f1e1189]:
+                      - text: "201"
+                      - generic [ref=f1e1190]: · Mawaleh Residences
+                  - cell "Omani" [ref=f1e1191]
+                - row [ref=f1e1192]:
+                  - cell [ref=f1e1193]:
+                    - link "Amal Al Jabri" [ref=f1e1194] [cursor=pointer]:
+                      - /url: /property/tenants/b38fcb99-bb23-5b35-bac0-a0e2ab932a7f
+                  - cell "+968 7560 9396" [ref=f1e1195]
+                  - cell "103 · Bausher Plaza" [ref=f1e1196]:
+                    - generic [ref=f1e1197]:
+                      - text: "103"
+                      - generic [ref=f1e1198]: · Bausher Plaza
+                  - cell "Omani" [ref=f1e1199]
+                - row [ref=f1e1200]:
+                  - cell [ref=f1e1201]:
+                    - link "Amal Al Riyami" [ref=f1e1202] [cursor=pointer]:
+                      - /url: /property/tenants/8ffd91c9-3568-560a-ad3f-e6dec15603ee
+                  - cell "+968 7982 1308" [ref=f1e1203]
+                  - cell "304 · Bait Al Zahra" [ref=f1e1204]:
+                    - generic [ref=f1e1205]:
+                      - text: "304"
+                      - generic [ref=f1e1206]: · Bait Al Zahra
+                  - cell "Omani" [ref=f1e1207]
+                - row [ref=f1e1208]:
+                  - cell [ref=f1e1209]:
+                    - link "Amer Al Kindi" [ref=f1e1210] [cursor=pointer]:
+                      - /url: /property/tenants/b4bbcb1c-90a8-5936-9110-71e861d5cd16
+                  - cell "+968 9540 5234" [ref=f1e1211]
+                  - cell "604 · Al Ghubra Heights" [ref=f1e1212]:
+                    - generic [ref=f1e1213]:
+                      - text: "604"
+                      - generic [ref=f1e1214]: · Al Ghubra Heights
+                  - cell "Omani" [ref=f1e1215]
+                - row [ref=f1e1216]:
+                  - cell [ref=f1e1217]:
+                    - link "Amer Al Maamari" [ref=f1e1218] [cursor=pointer]:
+                      - /url: /property/tenants/b891b2b0-c0ff-5d72-a221-b8bb8e9901d5
+                  - cell "+968 7400 1900" [ref=f1e1219]
+                  - cell "601 · Al Ghubra Heights" [ref=f1e1220]:
+                    - generic [ref=f1e1221]:
+                      - text: "601"
+                      - generic [ref=f1e1222]: · Al Ghubra Heights
+                  - cell "Omani" [ref=f1e1223]
+                - row [ref=f1e1224]:
+                  - cell [ref=f1e1225]:
+                    - link "Amer Al Zadjali" [ref=f1e1226] [cursor=pointer]:
+                      - /url: /property/tenants/c5541878-498e-5925-80e1-e1d3a6141a05
+                  - cell "+968 9242 7563" [ref=f1e1227]
+                  - cell "203 · Bait Al Zahra" [ref=f1e1228]:
+                    - generic [ref=f1e1229]:
+                      - text: "203"
+                      - generic [ref=f1e1230]: · Bait Al Zahra
+                  - cell "Omani" [ref=f1e1231]
+                - row [ref=f1e1232]:
+                  - cell [ref=f1e1233]:
+                    - link "Angelo Aquino" [ref=f1e1234] [cursor=pointer]:
+                      - /url: /property/tenants/15c2dda8-40dd-5feb-80ed-716ecd86e0b0
+                  - cell "+968 7395 8252" [ref=f1e1235]
+                  - cell "404 · Qurum Gardens" [ref=f1e1236]:
+                    - generic [ref=f1e1237]:
+                      - text: "404"
+                      - generic [ref=f1e1238]: · Qurum Gardens
+                  - cell "Filipino" [ref=f1e1239]
+                - row [ref=f1e1240]:
+                  - cell [ref=f1e1241]:
+                    - link "Angelo Cruz" [ref=f1e1242] [cursor=pointer]:
+                      - /url: /property/tenants/c0ad558f-da77-551c-a252-038be9794a2f
+                  - cell "+968 7808 1504" [ref=f1e1243]
+                  - cell "301 · Mawaleh Residences" [ref=f1e1244]:
+                    - generic [ref=f1e1245]:
+                      - text: "301"
+                      - generic [ref=f1e1246]: · Mawaleh Residences
+                  - cell "Filipino" [ref=f1e1247]
+                - row [ref=f1e1248]:
+                  - cell [ref=f1e1249]:
+                    - link "Anil Nair" [ref=f1e1250] [cursor=pointer]:
+                      - /url: /property/tenants/d95b3f06-65f2-500d-85e5-9382bfe162ca
+                  - cell "+968 9905 8361" [ref=f1e1251]
+                  - cell "202 · Bait Al Zahra" [ref=f1e1252]:
+                    - generic [ref=f1e1253]:
+                      - text: "202"
+                      - generic [ref=f1e1254]: · Bait Al Zahra
+                  - cell "Indian" [ref=f1e1255]
+                - row [ref=f1e1256]:
+                  - cell [ref=f1e1257]:
+                    - link "Anil Reddy" [ref=f1e1258] [cursor=pointer]:
+                      - /url: /property/tenants/5fe62678-ecc0-5c2b-9f7e-361c4a4cf31b
+                  - cell "+968 7325 2191" [ref=f1e1259]
+                  - cell "Not housed" [ref=f1e1260]
+                  - cell "Indian" [ref=f1e1261]
+                - row [ref=f1e1262]:
+                  - cell [ref=f1e1263]:
+                    - link "Anil Thomas" [ref=f1e1264] [cursor=pointer]:
+                      - /url: /property/tenants/c3831d5f-1071-5731-a50c-4293ed8b46da
+                  - cell "+968 9110 6014" [ref=f1e1265]
+                  - cell "402 · Al Ghubra Heights" [ref=f1e1266]:
+                    - generic [ref=f1e1267]:
+                      - text: "402"
+                      - generic [ref=f1e1268]: · Al Ghubra Heights
+                  - cell "Indian" [ref=f1e1269]
+                - row [ref=f1e1270]:
+                  - cell [ref=f1e1271]:
+                    - link "Anil Varghese" [ref=f1e1272] [cursor=pointer]:
+                      - /url: /property/tenants/a81a644c-85f7-5fa7-8ee1-591fae811ee5
+                  - cell "+968 7832 5564" [ref=f1e1273]
+                  - cell "501 · Bait Al Zahra" [ref=f1e1274]:
+                    - generic [ref=f1e1275]:
+                      - text: "501"
+                      - generic [ref=f1e1276]: · Bait Al Zahra
+                  - cell "Indian" [ref=f1e1277]
+                - row [ref=f1e1278]:
+                  - cell [ref=f1e1279]:
+                    - link "Arun Joseph" [ref=f1e1280] [cursor=pointer]:
+                      - /url: /property/tenants/60953c05-45b0-58e2-bb07-23371d16ef33
+                  - cell "+968 9140 9520" [ref=f1e1281]
+                  - cell "401 · Bausher Plaza" [ref=f1e1282]:
+                    - generic [ref=f1e1283]:
+                      - text: "401"
+                      - generic [ref=f1e1284]: · Bausher Plaza
+                  - cell "Indian" [ref=f1e1285]
+                - row [ref=f1e1286]:
+                  - cell [ref=f1e1287]:
+                    - link "Arun Kumar" [ref=f1e1288] [cursor=pointer]:
+                      - /url: /property/tenants/19ac1742-be1f-5ee1-9771-63a2f1180384
+                  - cell "+968 7661 3775" [ref=f1e1289]
+                  - cell "102 · Al Ghubra Heights" [ref=f1e1290]:
+                    - generic [ref=f1e1291]:
+                      - text: "102"
+                      - generic [ref=f1e1292]: · Al Ghubra Heights
+                  - cell "Indian" [ref=f1e1293]
+                - row [ref=f1e1294]:
+                  - cell [ref=f1e1295]:
+                    - link "Arun Nair" [ref=f1e1296] [cursor=pointer]:
+                      - /url: /property/tenants/4d38ecf0-8653-5806-8e99-ee86ca352eb4
+                  - cell "+968 7992 1189" [ref=f1e1297]
+                  - cell "601 · Al Noor Tower" [ref=f1e1298]:
+                    - generic [ref=f1e1299]:
+                      - text: "601"
+                      - generic [ref=f1e1300]: · Al Noor Tower
+                  - cell "Indian" [ref=f1e1301]
+                - row [ref=f1e1302]:
+                  - cell [ref=f1e1303]:
+                    - link "Arun Thomas" [ref=f1e1304] [cursor=pointer]:
+                      - /url: /property/tenants/1388e8d8-bec3-5a75-9b47-ac5e91b68a91
+                  - cell "+968 7399 7969" [ref=f1e1305]
+                  - cell "302 · Mawaleh Residences" [ref=f1e1306]:
+                    - generic [ref=f1e1307]:
+                      - text: "302"
+                      - generic [ref=f1e1308]: · Mawaleh Residences
+                  - cell "Indian" [ref=f1e1309]
+                - row [ref=f1e1310]:
+                  - cell [ref=f1e1311]:
+                    - link "Arun Varghese" [ref=f1e1312] [cursor=pointer]:
+                      - /url: /property/tenants/0d4c5c31-19d8-5851-9001-a0088066a3d8
+                  - cell "+968 9606 1737" [ref=f1e1313]
+                  - cell "403 · Al Noor Tower" [ref=f1e1314]:
+                    - generic [ref=f1e1315]:
+                      - text: "403"
+                      - generic [ref=f1e1316]: · Al Noor Tower
+                  - cell "Indian" [ref=f1e1317]
+                - row [ref=f1e1318]:
+                  - cell [ref=f1e1319]:
+                    - link "Asif Chaudhry" [ref=f1e1320] [cursor=pointer]:
+                      - /url: /property/tenants/cd7749ba-feae-56e3-8a07-3ae9b89abf53
+                  - cell "+968 7613 6186" [ref=f1e1321]
+                  - cell "203 · Al Noor Tower" [ref=f1e1322]:
+                    - generic [ref=f1e1323]:
+                      - text: "203"
+                      - generic [ref=f1e1324]: · Al Noor Tower
+                  - cell "Pakistani" [ref=f1e1325]
+                - row [ref=f1e1326]:
+                  - cell [ref=f1e1327]:
+                    - link "Asif Sheikh" [ref=f1e1328] [cursor=pointer]:
+                      - /url: /property/tenants/a37c4dde-92ad-52c9-a3db-edb6fbdb4c8f
+                  - cell "+968 9680 7501" [ref=f1e1329]
+                  - cell "104 · Al Noor Tower" [ref=f1e1330]:
+                    - generic [ref=f1e1331]:
+                      - text: "104"
+                      - generic [ref=f1e1332]: · Al Noor Tower
+                  - cell "Pakistani" [ref=f1e1333]
+                - row [ref=f1e1334]:
+                  - cell [ref=f1e1335]:
+                    - link "Asma Al Hinai" [ref=f1e1336] [cursor=pointer]:
+                      - /url: /property/tenants/e98f9cbf-435a-5faa-81c2-3d9260da64db
+                  - cell "+968 9145 4364" [ref=f1e1337]
+                  - cell "204 · Al Ghubra Heights" [ref=f1e1338]:
+                    - generic [ref=f1e1339]:
+                      - text: "204"
+                      - generic [ref=f1e1340]: · Al Ghubra Heights
+                  - cell "Omani" [ref=f1e1341]
+                - row [ref=f1e1342]:
+                  - cell [ref=f1e1343]:
+                    - link "Asma Al Kindi" [ref=f1e1344] [cursor=pointer]:
+                      - /url: /property/tenants/9c49d843-4470-5726-87fc-f7089ec7c2a5
+                  - cell "+968 9755 7154" [ref=f1e1345]
+                  - cell "Not housed" [ref=f1e1346]
+                  - cell "Omani" [ref=f1e1347]
+                - row [ref=f1e1348]:
+                  - cell [ref=f1e1349]:
+                    - link "Badr Al Abri" [ref=f1e1350] [cursor=pointer]:
+                      - /url: /property/tenants/986ddeca-90f8-5b2f-9137-63dcec645190
+                  - cell "+968 9116 9354" [ref=f1e1351]
+                  - cell "601 · Mawaleh Residences" [ref=f1e1352]:
+                    - generic [ref=f1e1353]:
+                      - text: "601"
+                      - generic [ref=f1e1354]: · Mawaleh Residences
+                  - cell "Omani" [ref=f1e1355]
+                - row [ref=f1e1356]:
+                  - cell [ref=f1e1357]:
+                    - link "Badr Al Rawahi" [ref=f1e1358] [cursor=pointer]:
+                      - /url: /property/tenants/73360fcb-ae30-5b3f-8806-3ef1d546007f
+                  - cell "+968 7990 5028" [ref=f1e1359]
+                  - cell "401 · Bait Al Zahra" [ref=f1e1360]:
+                    - generic [ref=f1e1361]:
+                      - text: "401"
+                      - generic [ref=f1e1362]: · Bait Al Zahra
+                  - cell "Omani" [ref=f1e1363]
+                - row [ref=f1e1364]:
+                  - cell [ref=f1e1365]:
+                    - link "Bilal Chaudhry" [ref=f1e1366] [cursor=pointer]:
+                      - /url: /property/tenants/cfed7fb8-9711-5e50-b70f-f17925261152
+                  - cell "+968 7849 4234" [ref=f1e1367]
+                  - cell "201 · Qurum Gardens" [ref=f1e1368]:
+                    - generic [ref=f1e1369]:
+                      - text: "201"
+                      - generic [ref=f1e1370]: · Qurum Gardens
+                  - cell "Pakistani" [ref=f1e1371]
+                - row [ref=f1e1372]:
+                  - cell [ref=f1e1373]:
+                    - link "Bilal Malik" [ref=f1e1374] [cursor=pointer]:
+                      - /url: /property/tenants/2a0d5c62-b314-5a56-90c2-b732828bca02
+                  - cell "+968 7892 2043" [ref=f1e1375]
+                  - cell "204 · Mawaleh Residences" [ref=f1e1376]:
+                    - generic [ref=f1e1377]:
+                      - text: "204"
+                      - generic [ref=f1e1378]: · Mawaleh Residences
+                  - cell "Pakistani" [ref=f1e1379]
+                - row [ref=f1e1380]:
+                  - cell [ref=f1e1381]:
+                    - link "Bilal Qureshi" [ref=f1e1382] [cursor=pointer]:
+                      - /url: /property/tenants/f26bec30-7bfd-5f92-a25b-de8435e7447a
+                  - cell "+968 9524 7377" [ref=f1e1383]
+                  - cell "601 · Bait Al Zahra" [ref=f1e1384]:
+                    - generic [ref=f1e1385]:
+                      - text: "601"
+                      - generic [ref=f1e1386]: · Bait Al Zahra
+                  - cell "Pakistani" [ref=f1e1387]
+                - row [ref=f1e1388]:
+                  - cell [ref=f1e1389]:
+                    - link "Bilal Sheikh" [ref=f1e1390] [cursor=pointer]:
+                      - /url: /property/tenants/79ac94d4-6ea9-536c-b171-ec1314f478bc
+                  - cell "+968 7178 3303" [ref=f1e1391]
+                  - cell "201 · Al Ghubra Heights" [ref=f1e1392]:
+                    - generic [ref=f1e1393]:
+                      - text: "201"
+                      - generic [ref=f1e1394]: · Al Ghubra Heights
+                  - cell "Pakistani" [ref=f1e1395]
+                - row [ref=f1e1396]:
+                  - cell [ref=f1e1397]:
+                    - link "Buthaina Al Rashdi" [ref=f1e1398] [cursor=pointer]:
+                      - /url: /property/tenants/cde573af-dd69-5983-a32e-2f0207ce1705
+                  - cell "+968 9125 9757" [ref=f1e1399]
+                  - cell "203 · Mawaleh Residences" [ref=f1e1400]:
+                    - generic [ref=f1e1401]:
+                      - text: "203"
+                      - generic [ref=f1e1402]: · Mawaleh Residences
+                  - cell "Omani" [ref=f1e1403]
+                - row [ref=f1e1404]:
+                  - cell [ref=f1e1405]:
+                    - link "Daniel Ellis" [ref=f1e1406] [cursor=pointer]:
+                      - /url: /property/tenants/b8ae13ad-4302-59c5-8455-50e981015eb3
+                  - cell "+968 7257 1645" [ref=f1e1407]
+                  - cell "202 · Qurum Gardens" [ref=f1e1408]:
+                    - generic [ref=f1e1409]:
+                      - text: "202"
+                      - generic [ref=f1e1410]: · Qurum Gardens
+                  - cell "British" [ref=f1e1411]
+                - row [ref=f1e1412]:
+                  - cell [ref=f1e1413]:
+                    - link "Deepak Iyer" [ref=f1e1414] [cursor=pointer]:
+                      - /url: /property/tenants/2fa47694-ebd9-5f55-9f51-e95a1ea3597b
+                  - cell "+968 7743 9085" [ref=f1e1415]
+                  - cell "G2 · Bausher Plaza" [ref=f1e1416]:
+                    - generic [ref=f1e1417]:
+                      - text: G2
+                      - generic [ref=f1e1418]: · Bausher Plaza
+                  - cell "Indian" [ref=f1e1419]
+                - row [ref=f1e1420]:
+                  - cell [ref=f1e1421]:
+                    - link "Deepak Joseph" [ref=f1e1422] [cursor=pointer]:
+                      - /url: /property/tenants/b28f680a-48ad-50bc-b9c6-db0944d76a57
+                  - cell "+968 9505 6216" [ref=f1e1423]
+                  - cell "304 · Bausher Plaza" [ref=f1e1424]:
+                    - generic [ref=f1e1425]:
+                      - text: "304"
+                      - generic [ref=f1e1426]: · Bausher Plaza
+                  - cell "Indian" [ref=f1e1427]
+                - row [ref=f1e1428]:
+                  - cell [ref=f1e1429]:
+                    - link "Deepak Menon" [ref=f1e1430] [cursor=pointer]:
+                      - /url: /property/tenants/c421c58e-e430-5fda-a2fa-7a877f9fac9c
+                  - cell "+968 9677 6563" [ref=f1e1431]
+                  - cell "604 · Bait Al Zahra" [ref=f1e1432]:
+                    - generic [ref=f1e1433]:
+                      - text: "604"
+                      - generic [ref=f1e1434]: · Bait Al Zahra
+                  - cell "Indian" [ref=f1e1435]
+                - row [ref=f1e1436]:
+                  - cell [ref=f1e1437]:
+                    - link "Deepak Thomas" [ref=f1e1438] [cursor=pointer]:
+                      - /url: /property/tenants/bfedadef-75d0-5324-88e3-aabbc3b89e6c
+                  - cell "+968 9148 4812" [ref=f1e1439]
+                  - cell "204 · Bausher Plaza" [ref=f1e1440]:
+                    - generic [ref=f1e1441]:
+                      - text: "204"
+                      - generic [ref=f1e1442]: · Bausher Plaza
+                  - cell "Indian" [ref=f1e1443]
+                - row [ref=f1e1444]:
+                  - cell [ref=f1e1445]:
+                    - link "Faisal Malik" [ref=f1e1446] [cursor=pointer]:
+                      - /url: /property/tenants/913553dd-2a94-5724-8c0d-1f071fd57af1
+                  - cell "+968 7325 2868" [ref=f1e1447]
+                  - cell "603 · Mawaleh Residences" [ref=f1e1448]:
+                    - generic [ref=f1e1449]:
+                      - text: "603"
+                      - generic [ref=f1e1450]: · Mawaleh Residences
+                  - cell "Pakistani" [ref=f1e1451]
+                - row [ref=f1e1452]:
+                  - cell [ref=f1e1453]:
+                    - link "Faisal Sheikh" [ref=f1e1454] [cursor=pointer]:
+                      - /url: /property/tenants/1c8476eb-3c52-5a95-86aa-2cee2d86f418
+                  - cell "+968 7688 6154" [ref=f1e1455]
+                  - cell "102 · Mawaleh Residences" [ref=f1e1456]:
+                    - generic [ref=f1e1457]:
+                      - text: "102"
+                      - generic [ref=f1e1458]: · Mawaleh Residences
+                  - cell "Pakistani" [ref=f1e1459]
+                - row [ref=f1e1460]:
+                  - cell [ref=f1e1461]:
+                    - link "Fatma Al Abri" [ref=f1e1462] [cursor=pointer]:
+                      - /url: /property/tenants/5b77c843-1759-5912-8334-e7195ce20b66
+                  - cell "+968 7660 4788" [ref=f1e1463]
+                  - cell "302 · Al Noor Tower" [ref=f1e1464]:
+                    - generic [ref=f1e1465]:
+                      - text: "302"
+                      - generic [ref=f1e1466]: · Al Noor Tower
+                  - cell "Omani" [ref=f1e1467]
+                - row [ref=f1e1468]:
+                  - cell [ref=f1e1469]:
+                    - link "Fatma Al Nabhani" [ref=f1e1470] [cursor=pointer]:
+                      - /url: /property/tenants/1898c0d4-b03c-5239-aeee-89d497544118
+                  - cell "+968 7471 5537" [ref=f1e1471]
+                  - cell "301 · Qurum Gardens" [ref=f1e1472]:
+                    - generic [ref=f1e1473]:
+                      - text: "301"
+                      - generic [ref=f1e1474]: · Qurum Gardens
+                  - cell "Omani" [ref=f1e1475]
+          - link "Load more" [ref=f1e1477] [cursor=pointer]:
+            - /url: /property/tenants?after=eyJuYW1lIjoiRmF0bWEgQWwgTmFiaGFuaSIsImlkIjoiMTg5OGMwZDQtYjAzYy01MjM5LWFlZWUtODlkNDk3NTQ0MTE4In0
+      - contentinfo [ref=f1e1478]:
+        - link "Powered by Lucent" [ref=f1e1479] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f1e1480] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e170] [cursor=pointer]
+  - alert [ref=f1e174]: Tenants · Al Manara Property Management

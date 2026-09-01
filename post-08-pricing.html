@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Lucent — Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wool: #faf8f4;
+      --ink: #1c2229;
+      --muted-ink: #45688a;
+      --lumen: #2c5fae;
+      --border: #ccd9e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    html,
+    body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--wool);
+    }
+
+    body {
+      position: relative;
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      text-rendering: geometricPrecision;
+    }
+
+    .content {
+      position: absolute;
+      top: 105px;
+      right: 110px;
+      left: 110px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--lumen);
+      font-family: "Jost", sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .price-block {
+      margin-top: 119px;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      color: var(--ink);
+      font-family: "Jost", sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      white-space: nowrap;
+    }
+
+    .currency {
+      margin-right: 27px;
+      font-size: 44px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .amount {
+      font-size: 150px;
+      font-weight: 300;
+      line-height: 0.93;
+      letter-spacing: 0.015em;
+    }
+
+    .cadence {
+      margin: 27px 0 0 127px;
+      color: var(--muted-ink);
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      margin-top: 104px;
+      background: var(--border);
+    }
+
+    .features {
+      display: grid;
+      gap: 9px;
+      margin-top: 48px;
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .feature {
+      margin: 0;
+    }
+
+    .feature.numeric {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .arabic-price {
+      margin: 85px 0 0;
+      direction: rtl;
+      color: var(--muted-ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      line-height: 1.9;
+      letter-spacing: 0;
+      text-align: right;
+    }
+
+    .wordmark {
+      position: absolute;
+      bottom: 76px;
+      left: 110px;
+      color: var(--muted-ink);
+      font-family: "Jost", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="content">
+    <p class="eyebrow">PRICING</p>
+
+    <section class="price-block" aria-label="Price per unit per month">
+      <div class="price-line">
+        <span class="currency">OMR</span>
+        <span class="amount">0.650</span>
+      </div>
+      <p class="cadence">per unit / month</p>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="features" aria-label="Pricing details">
+      <p class="feature">Every feature included</p>
+      <p class="feature">No setup fee</p>
+      <p class="feature numeric">Pay for 10 months, use it for 12</p>
+    </section>
+
+    <p class="arabic-price" lang="ar" dir="rtl"><span dir="ltr">OMR 0.650</span> لكل وحدة شهريًا</p>
+  </main>
+
+  <div class="wordmark" aria-label="Lucent">LUCENT</div>
+</body>
+</html>

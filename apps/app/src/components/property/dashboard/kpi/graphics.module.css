@@ -1,0 +1,27 @@
+/*
+ * Motion for the micro-graphic kit in ./graphics.tsx.
+ *
+ * The kit itself is no longer used by the dashboard — the redesign draws its
+ * own bars, donut and rows — but the reports hub's overview band imports
+ * SegmentBar, Meter and LegendItem from it, so both the module and this one
+ * rule stay.
+ *
+ * The spark draw-in that used to live here went with the sparkline it animated.
+ *
+ * House taste is breathing, never traveling: a fade only. A width or scaleX
+ * growth would also need a direction branch under RTL (transform-origin has no
+ * logical keyword). The global reduced-motion kill-switch in globals.css zeroes
+ * this without the rule needing an escape hatch of its own.
+ */
+.fade {
+  animation: lucent-graphic-fade 260ms ease 120ms both;
+}
+
+@keyframes lucent-graphic-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

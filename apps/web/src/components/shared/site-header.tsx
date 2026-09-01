@@ -1,0 +1,68 @@
+import { getTranslations } from "next-intl/server"
+
+import { LucentLogo } from "@/components/brand/logo"
+import { LocaleSwitcher } from "@/components/locale-switcher"
+import { ScrollHeader } from "@/components/motion/scroll-header"
+import { CurrencySwitcher } from "@/components/shared/currency-switcher"
+import { MobileNav } from "@/components/shared/mobile-nav"
+import { NavLinks } from "@/components/shared/nav-links"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
+
+const NAV_ITEMS = [
+  { key: "product", href: "/product" },
+  /* no "Pricing" link here — the founder: pricing is part of the platform
+     page, not a destination of its own. The pricing section's CTA stays the
+     one door to /subscribe (the footer still deep-links the anchor). */
+  { key: "about", href: "/about" },
+  { key: "faq", href: "/faq" },
+] as const
+
+export async function SiteHeader() {
+  const t = await getTranslations("nav")
+  const cta = await getTranslations("common.cta")
+
+  return (
+    <ScrollHeader>
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-2 sm:px-6">
+        {/* ONE inline-start group: the logo with the nav right beside it —
+            the founder's arrangement. justify-between then pushes the whole
+            control set (currency, language, theme, CTA) to the inline-end
+            as the only other child, instead of floating the nav in the
+            middle. gap-6→8: breathing room that scales with the bar. */}
+        <div className="flex items-center gap-6 lg:gap-8">
+          <Link href="/" aria-label="Lucent">
+            <LucentLogo />
+          </Link>
+
+          <NavLinks items={NAV_ITEMS.map(({ key, href }) => ({ label: t(key), href }))} />
+        </div>
+
+        {/* gap-1 below sm: with all four controls beside the logo, gap-1.5 +
+            the switcher chevrons pushed the row to 398px on a 390px phone —
+            the page scrolled sideways under every thumb. At an 18px base that
+            margin went again, so the phone row also loses a little of the
+            bar's own inline padding above. */}
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
+          <CurrencySwitcher />
+          <LocaleSwitcher />
+          <ThemeToggle />
+          {/* FROM lg, WITH THE NAV LINKS. The bar carries a logo, three
+              links, three controls and this pill, and at the site's new size
+              that set stopped fitting a tablet — it ran 63px past a 768px
+              viewport and the whole page scrolled sideways. Everything below
+              lg now goes through the menu, which has carried this same action
+              all along, so nothing is lost at any width and the bar is never
+              a hamburger sitting next to the links it duplicates. */}
+          <span className="cta-pulse ms-2 hidden rounded-full lg:inline-flex">
+            <Button variant="luminous" className="px-4" asChild>
+              <Link href="/contact">{cta("requestAccess")}</Link>
+            </Button>
+          </span>
+          <MobileNav />
+        </div>
+      </div>
+    </ScrollHeader>
+  )
+}

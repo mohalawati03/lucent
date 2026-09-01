@@ -1,0 +1,185 @@
+- generic [active] [ref=f19e1]:
+  - generic [ref=f19e2]:
+    - link "تخطي إلى المحتوى" [ref=f19e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f19e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f19e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f19e8]:
+          - generic [ref=f19e9]: ش
+          - generic [ref=f19e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f19e11]:
+        - generic [ref=f19e12]:
+          - heading "الأنظمة" [level=2] [ref=f19e13]
+          - list [ref=f19e14]:
+            - listitem [ref=f19e15]:
+              - link "العقارات" [ref=f19e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f19e17]:
+              - link "أنظمة أخرى" [ref=f19e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f19e22]:
+          - heading "العقارات" [level=2] [ref=f19e23]
+          - list [ref=f19e24]:
+            - listitem [ref=f19e25]:
+              - link "نظرة عامة" [ref=f19e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f19e27]:
+              - link "المباني" [ref=f19e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f19e29]:
+              - link "الوحدات" [ref=f19e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f19e31]:
+              - link "المرافق" [ref=f19e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f19e33]:
+              - link "الملاك" [ref=f19e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f19e35]:
+              - link "المستأجرون" [ref=f19e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f19e37]:
+              - link "العقود" [ref=f19e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f19e39]:
+              - link "الشيكات" [ref=f19e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f19e41]:
+              - link "المدفوعات" [ref=f19e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f19e43]:
+              - link "الصيانة" [ref=f19e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f19e45]:
+              - link "المصروفات" [ref=f19e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f19e47]:
+              - link "التقارير" [ref=f19e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f19e49]:
+              - link "الاستيراد والتصدير" [ref=f19e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f19e51]:
+              - link "الإعدادات" [ref=f19e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f19e53]:
+        - generic [ref=f19e54]:
+          - paragraph [ref=f19e55]: سلطان الفارسي
+          - paragraph [ref=f19e56]: مدير
+        - generic [ref=f19e57]:
+          - group "المظهر" [ref=f19e59]:
+            - button "فاتح" [ref=f19e60] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f19e61] [cursor=pointer]
+            - button "تلقائي" [ref=f19e62] [cursor=pointer]
+          - group "اللغة" [ref=f19e64]:
+            - button "English" [ref=f19e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f19e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f19e68] [cursor=pointer]
+    - generic [ref=f19e69]:
+      - banner [ref=f19e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f19e71] [cursor=pointer]
+        - generic [ref=f19e76]:
+          - button "اللغة" [ref=f19e77] [cursor=pointer]:
+            - generic [ref=f19e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f19e79] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f19e81] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f19e85]:
+        - generic [ref=f19e86]:
+          - generic [ref=f19e87]:
+            - generic [ref=f19e88]:
+              - heading "المباني" [level=1] [ref=f19e89]
+              - paragraph [ref=f19e90]: كل مبنى يديره مكتبك، مع نسبة الإشغال والملاك.
+            - generic [ref=f19e92]:
+              - button "تصدير إلى إكسل" [ref=f19e93] [cursor=pointer]
+              - link "إضافة مبنى" [ref=f19e94] [cursor=pointer]:
+                - /url: /property/buildings/new
+          - generic [ref=f19e95]:
+            - combobox "الترتيب" [ref=f19e96] [cursor=pointer]:
+              - option "المبنى" [selected]
+              - option "الوحدات"
+              - option "الإشغال"
+            - button "تصاعدي" [ref=f19e97] [cursor=pointer]
+            - group "طريقة العرض" [ref=f19e98]:
+              - button "جدول" [pressed] [ref=f19e99] [cursor=pointer]
+              - button "بطاقات" [ref=f19e101] [cursor=pointer]
+          - region "المباني" [ref=f19e105]:
+            - table [ref=f19e106]:
+              - rowgroup [ref=f19e107]:
+                - row [ref=f19e108]:
+                  - columnheader [ref=f19e109]:
+                    - link "المبنى" [ref=f19e110] [cursor=pointer]:
+                      - /url: /property/buildings?sort=name&dir=desc
+                  - columnheader "الموقع" [ref=f19e113]
+                  - columnheader [ref=f19e114]:
+                    - link "الوحدات" [ref=f19e115] [cursor=pointer]:
+                      - /url: /property/buildings?sort=units&dir=asc
+                  - columnheader [ref=f19e116]:
+                    - link "الإشغال" [ref=f19e117] [cursor=pointer]:
+                      - /url: /property/buildings?sort=occupancy&dir=asc
+                  - columnheader "الملاك" [ref=f19e118]
+              - rowgroup [ref=f19e119]:
+                - row [ref=f19e120]:
+                  - cell [ref=f19e121]:
+                    - link "برج النور" [ref=f19e122] [cursor=pointer]:
+                      - /url: /property/buildings/284f29c8-ff37-5f56-b454-17a1237c463f
+                  - cell "Al Khuwair · مسقط" [ref=f19e123]
+                  - cell "26" [ref=f19e124]
+                  - cell "92%" [ref=f19e125]
+                  - cell "سالم بن خلفان الحبسي" [ref=f19e126]
+                - row [ref=f19e127]:
+                  - cell [ref=f19e128]:
+                    - link "بلازا بوشر" [ref=f19e129] [cursor=pointer]:
+                      - /url: /property/buildings/70e36dad-98b5-51a3-b674-3c6f2852b6b6
+                  - cell "Bausher · مسقط" [ref=f19e130]
+                  - cell "20" [ref=f19e131]
+                  - cell "90%" [ref=f19e132]
+                  - cell "خالد بن سلطان الرواحي" [ref=f19e133]
+                - row [ref=f19e134]:
+                  - cell [ref=f19e135]:
+                    - link "بيت الزهراء" [ref=f19e136] [cursor=pointer]:
+                      - /url: /property/buildings/ba76cc1c-1555-5764-82cf-4ee4b03c42a9
+                  - cell "Ruwi · مسقط" [ref=f19e137]
+                  - cell "24" [ref=f19e138]
+                  - cell "92%" [ref=f19e139]
+                  - cell "عائشة بنت ناصر البلوشي و1 آخرون" [ref=f19e140]:
+                    - generic [ref=f19e141]:
+                      - text: عائشة بنت ناصر البلوشي
+                      - generic [ref=f19e142]: و1 آخرون
+                - row [ref=f19e143]:
+                  - cell [ref=f19e144]:
+                    - link "حدائق القرم" [ref=f19e145] [cursor=pointer]:
+                      - /url: /property/buildings/8ec41f3a-8ce5-5630-b284-169a5f541019
+                  - cell "Qurum · مسقط" [ref=f19e146]
+                  - cell "20" [ref=f19e147]
+                  - cell "95%" [ref=f19e148]
+                  - cell "سالم بن خلفان الحبسي" [ref=f19e149]
+                - row [ref=f19e150]:
+                  - cell [ref=f19e151]:
+                    - link "مرتفعات الغبرة" [ref=f19e152] [cursor=pointer]:
+                      - /url: /property/buildings/4036a4b0-102b-5cd3-a50a-907a1b62bef7
+                  - cell "Al Ghubra North · مسقط" [ref=f19e153]
+                  - cell "28" [ref=f19e154]
+                  - cell "96%" [ref=f19e155]
+                  - cell "فاطمة بنت سعيد الكندي و2 آخرون" [ref=f19e156]:
+                    - generic [ref=f19e157]:
+                      - text: فاطمة بنت سعيد الكندي
+                      - generic [ref=f19e158]: و2 آخرون
+                - row [ref=f19e159]:
+                  - cell [ref=f19e160]:
+                    - link "مساكن المعبيلة" [ref=f19e161] [cursor=pointer]:
+                      - /url: /property/buildings/f030205f-c6f2-58c3-bcc5-d4802f3a6782
+                  - cell "Al Mawaleh South · مسقط" [ref=f19e162]
+                  - cell "24" [ref=f19e163]
+                  - cell "100%" [ref=f19e164]
+                  - cell "طلال بن ناصر السيابي و1 آخرون" [ref=f19e165]:
+                    - generic [ref=f19e166]:
+                      - text: طلال بن ناصر السيابي
+                      - generic [ref=f19e167]: و1 آخرون
+      - contentinfo [ref=f19e168]:
+        - link "مدعوم من لوسنت" [ref=f19e169] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f19e170] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f19e177] [cursor=pointer]

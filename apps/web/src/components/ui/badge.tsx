@@ -19,6 +19,11 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        ice: "border-transparent bg-ice/10 text-ice [a]:hover:bg-ice/15",
+        /* §13: Rime carries tag and pill backgrounds. It is a FILL and never
+           a text colour, so whatever sits on it takes --rime-foreground
+           (Ink in light, the cool white at night) — 12.71:1 and 9.43:1. */
+        rime: "border-transparent bg-rime text-rime-foreground [a]:hover:bg-rime/85",
       },
     },
     defaultVariants: {

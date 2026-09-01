@@ -26,6 +26,9 @@ build/
 supabase/.temp/
 supabase/.branches/
 
+# database dumps (packages/db/src/dump.ts) — data stays out of history
+backups/
+
 # misc
 .DS_Store
 *.pem
@@ -44,3 +47,20 @@ next-env.d.ts
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# stray QA artifacts — a session token must never land in the repo
+qa-auth.json
+**/qa-auth.json
+shots/
+apps/*/src/**/shots/
+
+# Working screenshots and browser-automation logs — never part of the product.
+# These accumulate at the repo root during verification passes; the app's own
+# images live under apps/*/public and are tracked normally.
+/*.png
+/A-shots/
+/.playwright-cli/
+/shots-b/
+/shots-*/
+
+/shots/

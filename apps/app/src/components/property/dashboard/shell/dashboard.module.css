@@ -1,0 +1,46 @@
+/*
+ * Dashboard-scoped presentation. Two rules only — everything else the redesign
+ * needs is a token or a utility in globals.css.
+ *
+ * The previous skin's ambient brand aura is GONE: it was a soft radial wash
+ * breathing behind the top of the page, and the Figma has no such thing. The
+ * warm canvas is the atmosphere now, and a glow underneath a set of floating
+ * white cards only muddies the one shadow the design does draw.
+ */
+
+/*
+ * The "Next 30 days" list. A month can bring forty obligations or four, and the
+ * card shares its row with the needs-attention queue, so the panel holds a
+ * sensible height and a long list scrolls INSIDE it rather than stretching the
+ * row. Below the panel's cap nothing scrolls and none of this is visible.
+ *
+ * The bar itself is NOT styled here. globals.css dresses every scroller in the
+ * workspace from one declaration — a fully transparent track, so the gutter is
+ * whatever surface the thumb is actually riding, and a single --scrollbar-thumb
+ * tone on top of it; a local scrollbar-width / scrollbar-color pair used to sit
+ * on this rule, and it was the one bar in the app that was not the page's. In
+ * Chromium the global reset already overrode it, but Firefox reads the standard
+ * pair straight off this class, where a selector in a CSS module outranks the
+ * layered global rule — so this list, alone, kept the old skin's bar. Deleted:
+ * inheriting the global bar is the whole point of having one.
+ *
+ * The inline-end padding keeps a row's amount off the bar. Logical properties
+ * throughout: this is identical under RTL, where the scrollbar moves to the
+ * left with the direction.
+ */
+.scrollArea {
+  max-block-size: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: 0.25rem;
+}
+
+/*
+ * The bar chart's dashed baseline grid. Drawn here rather than inline so the
+ * whole plot carries ONE rule: the Figma's 0.15px dashed line at 85% opacity,
+ * which no browser can render, arrives as a 1px dash at the measured
+ * --chart-grid instead (identical visual weight, actually visible).
+ */
+.gridline {
+  border-block-start: 1px dashed var(--chart-grid);
+}

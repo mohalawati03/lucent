@@ -1,0 +1,188 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - link "تخطي إلى المحتوى" [ref=f2e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f2e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f2e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e8]:
+          - generic [ref=f2e9]: ش
+          - generic [ref=f2e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f2e11]:
+        - generic [ref=f2e12]:
+          - heading "الأنظمة" [level=2] [ref=f2e13]
+          - list [ref=f2e14]:
+            - listitem [ref=f2e15]:
+              - link "العقارات" [ref=f2e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f2e17]:
+              - link "أنظمة أخرى" [ref=f2e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f2e22]:
+          - heading "العقارات" [level=2] [ref=f2e23]
+          - list [ref=f2e24]:
+            - listitem [ref=f2e25]:
+              - link "نظرة عامة" [ref=f2e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f2e27]:
+              - link "المباني" [ref=f2e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f2e29]:
+              - link "الوحدات" [ref=f2e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f2e31]:
+              - link "المرافق" [ref=f2e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f2e33]:
+              - link "الملاك" [ref=f2e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f2e35]:
+              - link "المستأجرون" [ref=f2e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f2e37]:
+              - link "العقود" [ref=f2e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f2e39]:
+              - link "الشيكات" [ref=f2e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f2e41]:
+              - link "المدفوعات" [ref=f2e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f2e43]:
+              - link "الصيانة" [ref=f2e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f2e45]:
+              - link "المصروفات" [ref=f2e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f2e47]:
+              - link "التقارير" [ref=f2e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f2e49]:
+              - link "الاستيراد والتصدير" [ref=f2e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f2e51]:
+              - link "الإعدادات" [ref=f2e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f2e53]:
+        - generic [ref=f2e54]:
+          - paragraph [ref=f2e55]: سلطان الفارسي
+          - paragraph [ref=f2e56]: مدير
+        - generic [ref=f2e57]:
+          - group "المظهر" [ref=f2e59]:
+            - button "فاتح" [ref=f2e60] [cursor=pointer]
+            - button "داكن" [pressed] [ref=f2e61] [cursor=pointer]
+            - button "تلقائي" [ref=f2e62] [cursor=pointer]
+          - group "اللغة" [ref=f2e64]:
+            - button "English" [ref=f2e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f2e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f2e68] [cursor=pointer]
+    - generic [ref=f2e69]:
+      - banner [ref=f2e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم Ctrl K" [ref=f2e71] [cursor=pointer]:
+          - generic [ref=f2e75]: ابحث بالاسم أو الهاتف أو الرقم
+          - generic [ref=f2e76]:
+            - text: Ctrl
+            - generic [ref=f2e77]: K
+        - generic [ref=f2e78]:
+          - button "اللغة" [ref=f2e79] [cursor=pointer]:
+            - generic [ref=f2e80]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f2e81] [cursor=pointer]
+          - button "3 إشعارات غير مقروءة" [ref=f2e83] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f2e87]:
+        - generic [ref=f2e88]:
+          - generic [ref=f2e89]:
+            - generic [ref=f2e90]:
+              - heading "الشيكات" [level=1] [ref=f2e91]
+              - paragraph [ref=f2e92]: "كل شيك في مبانيك: من قيد الانتظار الى التحصيل، أو عبر الارتجاع واستبداله."
+            - group "طرق عرض الشيكات" [ref=f2e94]:
+              - link "قائمة" [ref=f2e95] [cursor=pointer]:
+                - /url: /property/cheques
+              - link "تقويم" [ref=f2e97] [cursor=pointer]:
+                - /url: /property/cheques/calendar
+          - generic [ref=f2e100]:
+            - generic [ref=f2e101]:
+              - generic [ref=f2e102]: يحتاج انتباهًا
+              - link "12 متأخرًا" [ref=f2e103] [cursor=pointer]:
+                - /url: /property/cheques?due=overdue
+              - link "3 تستحق غدًا" [ref=f2e108] [cursor=pointer]:
+                - /url: /property/cheques?due=tomorrow
+              - link "9 خلال 7 أيام" [ref=f2e112] [cursor=pointer]:
+                - /url: /property/cheques?due=week
+            - paragraph [ref=f2e118]: هذه التنبيهات عرض حي لما هو مستحق. تُرسل تذكيرات البريد الإلكتروني والتنبيهات داخل التطبيق تلقائيا مع اقتراب كل موعد استحقاق.
+          - generic [ref=f2e119]:
+            - button "عوامل التصفية 1" [ref=f2e121] [cursor=pointer]:
+              - text: عوامل التصفية
+              - generic [ref=f2e122]: "1"
+            - button "ترتيب حسب تاريخ الاستحقاق تصاعدي" [ref=f2e123] [cursor=pointer]:
+              - text: ترتيب حسب تاريخ الاستحقاق
+              - generic [ref=f2e124]: تصاعدي
+            - group "طريقة العرض" [ref=f2e125]:
+              - button "جدول" [pressed] [ref=f2e126] [cursor=pointer]
+              - button "بطاقات" [ref=f2e128] [cursor=pointer]
+          - table [ref=f2e133]:
+            - rowgroup [ref=f2e134]:
+              - row [ref=f2e135]:
+                - columnheader [ref=f2e136]:
+                  - checkbox "تحديد كل الشيكات في هذه الصفحة" [ref=f2e137] [cursor=pointer]
+                - columnheader "الرقم" [ref=f2e138]
+                - columnheader "الاستحقاق" [ref=f2e139]
+                - columnheader "المبلغ" [ref=f2e140]
+                - columnheader "الحالة" [ref=f2e141]
+                - columnheader "المستأجر" [ref=f2e142]
+                - columnheader "الوحدة" [ref=f2e143]
+                - columnheader "البنك" [ref=f2e144]
+                - columnheader "الصورة" [ref=f2e145]
+            - rowgroup [ref=f2e147]:
+              - row [ref=f2e148]:
+                - cell [ref=f2e149]:
+                  - checkbox "تحديد الشيك 718694" [ref=f2e150] [cursor=pointer]
+                - cell [ref=f2e151]:
+                  - link "718694" [ref=f2e152] [cursor=pointer]:
+                    - /url: /property/cheques/ab48f997-1d53-53fd-b293-1f1155c2c1dd
+                - cell "24 يوليو 2026" [ref=f2e153]
+                - cell "‏630.000 OMR" [ref=f2e154]
+                - cell [ref=f2e155]
+                - cell "عامر الكندي" [ref=f2e157]
+                - cell "604 · مرتفعات الغبرة" [ref=f2e158]:
+                  - text: "604"
+                  - generic [ref=f2e159]: · مرتفعات الغبرة
+                - cell "Sohar International" [ref=f2e160]
+                - cell [ref=f2e161]
+              - row [ref=f2e167]:
+                - cell [ref=f2e168]:
+                  - checkbox "تحديد الشيك 473126" [ref=f2e169] [cursor=pointer]
+                - cell [ref=f2e170]:
+                  - link "473126" [ref=f2e171] [cursor=pointer]:
+                    - /url: /property/cheques/b9ddaf49-5fa7-54c6-aeff-915b4c488702
+                - cell "24 يوليو 2026" [ref=f2e172]
+                - cell "‏270.000 OMR" [ref=f2e173]
+                - cell [ref=f2e174]
+                - cell "فيصل مالك" [ref=f2e176]
+                - cell "603 · مساكن المعبيلة" [ref=f2e177]:
+                  - text: "603"
+                  - generic [ref=f2e178]: · مساكن المعبيلة
+                - cell "Sohar International" [ref=f2e179]
+                - cell [ref=f2e180]
+              - row [ref=f2e186]:
+                - cell [ref=f2e187]:
+                  - checkbox "تحديد الشيك 145393" [ref=f2e188] [cursor=pointer]
+                - cell [ref=f2e189]:
+                  - link "145393" [ref=f2e190] [cursor=pointer]:
+                    - /url: /property/cheques/e616a01e-ce1f-594f-8e70-6bf5071bcc98
+                - cell "24 يوليو 2026" [ref=f2e191]
+                - cell "‏345.000 OMR" [ref=f2e192]
+                - cell [ref=f2e193]
+                - cell "دانيال إليس" [ref=f2e195]
+                - cell "202 · حدائق القرم" [ref=f2e196]:
+                  - text: "202"
+                  - generic [ref=f2e197]: · حدائق القرم
+                - cell "Sohar International" [ref=f2e198]
+                - cell [ref=f2e199]
+      - contentinfo [ref=f2e205]:
+        - link "مدعوم من لوسنت" [ref=f2e206] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f2e207] [cursor=pointer]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f2e214] [cursor=pointer]
+  - alert [ref=f2e218]

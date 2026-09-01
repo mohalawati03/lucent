@@ -1,0 +1,535 @@
+- generic [active] [ref=f125e1]:
+  - generic [ref=f125e2]:
+    - link "Skip to content" [ref=f125e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f125e4]:
+      - complementary "Workspace navigation" [ref=f125e6]:
+        - link "Al Manara Property Management" [ref=f125e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f125e9]:
+            - generic [ref=f125e10]: A
+            - generic [ref=f125e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f125e12]:
+          - generic [ref=f125e13]:
+            - list [ref=f125e14]:
+              - listitem [ref=f125e15]:
+                - link "Overview" [ref=f125e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f125e24]:
+              - listitem [ref=f125e25]:
+                - link "Buildings" [ref=f125e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f125e33]:
+                - link "Units" [ref=f125e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f125e40]:
+                - link "Utilities" [ref=f125e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f125e46]:
+                - link "Maintenance" [ref=f125e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f125e52]:
+              - listitem [ref=f125e53]:
+                - link "Owners" [ref=f125e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f125e59]:
+                - link "Tenants" [ref=f125e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f125e68]:
+                - link "Contracts" [ref=f125e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f125e75]:
+              - listitem [ref=f125e76]:
+                - link "Payments" [ref=f125e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f125e83]:
+                - link "Cheques" [ref=f125e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f125e89]:
+                - link "Expenses" [ref=f125e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f125e96]:
+              - listitem [ref=f125e97]:
+                - link "Reports" [ref=f125e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f125e103]:
+                - link "Import and export" [ref=f125e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f125e110]:
+                - link "Settings" [ref=f125e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f125e117]:
+          - button "Show section names" [ref=f125e118] [cursor=pointer]
+          - button "Sign out" [ref=f125e123] [cursor=pointer]
+          - button "Account" [ref=f125e128] [cursor=pointer]:
+            - generic [ref=f125e129]: NA
+      - generic [ref=f125e132]:
+        - banner [ref=f125e133]:
+          - generic [ref=f125e135]:
+            - paragraph [ref=f125e136]: Cheques
+            - paragraph [ref=f125e137]: Al Manara Property Management
+          - generic [ref=f125e138]:
+            - 'button "Scope: All properties" [ref=f125e140] [cursor=pointer]':
+              - generic [ref=f125e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f125e148] [cursor=pointer]:
+              - generic [ref=f125e149]: Search by name, phone, or number
+            - button "Create new" [ref=f125e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f125e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f125e162] [cursor=pointer]
+        - main [ref=f125e170]:
+          - generic [ref=f125e172]:
+            - generic [ref=f125e174]:
+              - generic [ref=f125e175]:
+                - heading "Cheques" [level=1] [ref=f125e176]
+                - paragraph [ref=f125e177]: "Every cheque across your buildings: from pending to cleared, or through a bounce and its replacement."
+              - group "Cheque views" [ref=f125e179]:
+                - link "List" [ref=f125e180] [cursor=pointer]:
+                  - /url: /cheques
+                - link "Calendar" [ref=f125e181] [cursor=pointer]:
+                  - /url: /cheques/calendar
+            - region "Needs attention" [ref=f125e182]:
+              - generic [ref=f125e183]:
+                - generic [ref=f125e184]: Needs attention
+                - link "21 overdue" [ref=f125e185] [cursor=pointer]:
+                  - /url: /cheques
+                - link "11 due within 7 days" [ref=f125e187] [cursor=pointer]:
+                  - /url: /cheques?due=week
+              - paragraph [ref=f125e189]: These alerts are a live view of what is due. Email and in-app reminders are sent automatically as each due date approaches.
+            - region "Filters" [ref=f125e190]:
+              - generic [ref=f125e191]:
+                - combobox "Status" [ref=f125e192] [cursor=pointer]
+                - combobox [ref=f125e195] [cursor=pointer]
+                - button "Due date" [ref=f125e196] [cursor=pointer]
+                - combobox "Building" [ref=f125e202] [cursor=pointer]
+                - combobox [ref=f125e205] [cursor=pointer]
+                - combobox "Bank" [ref=f125e206] [cursor=pointer]
+                - combobox [ref=f125e209] [cursor=pointer]
+                - button "Owner" [ref=f125e210] [cursor=pointer]:
+                  - generic [ref=f125e211]: All owners
+                - group "View" [ref=f125e215]:
+                  - button "Table" [pressed] [ref=f125e216] [cursor=pointer]
+                  - button "Cards" [ref=f125e218] [cursor=pointer]
+              - generic [ref=f125e220]:
+                - generic [ref=f125e221]:
+                  - generic [ref=f125e222]: Overdue
+                  - button "Clear Overdue" [ref=f125e224] [cursor=pointer]
+                - button "Clear all" [ref=f125e228] [cursor=pointer]
+                - paragraph [ref=f125e232]: Showing 21 of 21
+            - region "Cheques" [ref=f125e236]:
+              - table [ref=f125e237]:
+                - rowgroup [ref=f125e248]:
+                  - row [ref=f125e249]:
+                    - columnheader [ref=f125e250]:
+                      - checkbox "Select all cheques on this page" [ref=f125e251] [cursor=pointer]
+                      - checkbox
+                    - columnheader "Number" [ref=f125e252]
+                    - columnheader [ref=f125e253]:
+                      - button "Due Sort descending" [ref=f125e254] [cursor=pointer]:
+                        - text: Due
+                        - generic [ref=f125e257]: Sort descending
+                    - columnheader "Amount" [ref=f125e258]
+                    - columnheader "Status" [ref=f125e259]
+                    - columnheader "Tenant" [ref=f125e260]
+                    - columnheader "Unit" [ref=f125e261]
+                    - columnheader "Bank" [ref=f125e262]
+                    - columnheader "Row actions" [ref=f125e263]
+                - rowgroup [ref=f125e265]:
+                  - row [ref=f125e266]:
+                    - cell [ref=f125e267]:
+                      - checkbox "Select cheque 438860" [ref=f125e268] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e269]:
+                      - link "438860" [ref=f125e270] [cursor=pointer]:
+                        - /url: /cheques/30e98af8-37e2-5a2d-a481-2185e78cd8e6
+                    - cell "30 Jul 2026 Overdue" [ref=f125e271]:
+                      - generic [ref=f125e272]:
+                        - text: 30 Jul 2026
+                        - generic [ref=f125e276]: Overdue
+                    - cell "OMR 570.000" [ref=f125e277]
+                    - cell [ref=f125e278]
+                    - cell "Fatma Al Nabhani" [ref=f125e280]
+                    - cell "301" [ref=f125e281]
+                    - cell "Bank Nizwa" [ref=f125e282]
+                    - cell [ref=f125e283]:
+                      - button "Actions for cheque 438860" [ref=f125e285] [cursor=pointer]
+                  - row [ref=f125e286]:
+                    - cell [ref=f125e287]:
+                      - checkbox "Select cheque 786143" [ref=f125e288] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e289]:
+                      - link "786143" [ref=f125e290] [cursor=pointer]:
+                        - /url: /cheques/edd1fc2c-4975-5662-9db2-57dabce8af93
+                    - cell "30 Jul 2026 Overdue" [ref=f125e291]:
+                      - generic [ref=f125e292]:
+                        - text: 30 Jul 2026
+                        - generic [ref=f125e296]: Overdue
+                    - cell "OMR 855.000" [ref=f125e297]
+                    - cell [ref=f125e298]
+                    - cell "Amer Al Maamari" [ref=f125e300]
+                    - cell "601" [ref=f125e301]
+                    - cell "Bank Nizwa" [ref=f125e302]
+                    - cell [ref=f125e303]:
+                      - button "Actions for cheque 786143" [ref=f125e305] [cursor=pointer]
+                  - row [ref=f125e306]:
+                    - cell [ref=f125e307]:
+                      - checkbox "Select cheque 608768" [ref=f125e308] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e309]:
+                      - link "608768" [ref=f125e310] [cursor=pointer]:
+                        - /url: /cheques/1b7ea571-1f37-5ba6-aa2a-17964b4658c2
+                    - cell "31 Jul 2026 Overdue" [ref=f125e311]:
+                      - generic [ref=f125e312]:
+                        - text: 31 Jul 2026
+                        - generic [ref=f125e316]: Overdue
+                    - cell "OMR 280.000" [ref=f125e317]
+                    - cell [ref=f125e318]
+                    - cell "Arun Thomas" [ref=f125e320]
+                    - cell "302" [ref=f125e321]
+                    - cell "Bank Dhofar" [ref=f125e322]
+                    - cell [ref=f125e323]:
+                      - button "Actions for cheque 608768" [ref=f125e325] [cursor=pointer]
+                  - row [ref=f125e326]:
+                    - cell [ref=f125e327]:
+                      - checkbox "Select cheque 907014" [ref=f125e328] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e329]:
+                      - link "907014" [ref=f125e330] [cursor=pointer]:
+                        - /url: /cheques/aa0e5d40-3787-5aab-a167-909744efa8ba
+                    - cell "2 Aug 2026 Overdue" [ref=f125e331]:
+                      - generic [ref=f125e332]:
+                        - text: 2 Aug 2026
+                        - generic [ref=f125e336]: Overdue
+                    - cell "OMR 155.000" [ref=f125e337]
+                    - cell [ref=f125e338]
+                    - cell "Imran Iqbal" [ref=f125e340]
+                    - cell "602" [ref=f125e341]
+                    - cell "National Bank of Oman" [ref=f125e342]
+                    - cell [ref=f125e343]:
+                      - button "Actions for cheque 907014" [ref=f125e345] [cursor=pointer]
+                  - row [ref=f125e346]:
+                    - cell [ref=f125e347]:
+                      - checkbox "Select cheque 501068" [ref=f125e348] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e349]:
+                      - link "501068" [ref=f125e350] [cursor=pointer]:
+                        - /url: /cheques/c24856df-ae75-5abf-a546-20614ba23178
+                    - cell "5 Aug 2026 Overdue" [ref=f125e351]:
+                      - generic [ref=f125e352]:
+                        - text: 5 Aug 2026
+                        - generic [ref=f125e356]: Overdue
+                    - cell "OMR 320.000" [ref=f125e357]
+                    - cell [ref=f125e358]
+                    - cell "Arun Joseph" [ref=f125e360]
+                    - cell "401" [ref=f125e361]
+                    - cell "National Bank of Oman" [ref=f125e362]
+                    - cell [ref=f125e363]:
+                      - button "Actions for cheque 501068" [ref=f125e365] [cursor=pointer]
+                  - row [ref=f125e366]:
+                    - cell [ref=f125e367]:
+                      - checkbox "Select cheque 106111" [ref=f125e368] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e369]:
+                      - link "106111" [ref=f125e370] [cursor=pointer]:
+                        - /url: /cheques/130065f0-69b3-5741-a508-e86650812253
+                    - cell "6 Aug 2026 Overdue" [ref=f125e371]:
+                      - generic [ref=f125e372]:
+                        - text: 6 Aug 2026
+                        - generic [ref=f125e376]: Overdue
+                    - cell "OMR 600.000" [ref=f125e377]
+                    - cell [ref=f125e378]
+                    - cell "Aisha Al Saadi" [ref=f125e380]
+                    - cell "404" [ref=f125e381]
+                    - cell "Bank Muscat" [ref=f125e382]
+                    - cell [ref=f125e383]:
+                      - button "Actions for cheque 106111" [ref=f125e385] [cursor=pointer]
+                  - row [ref=f125e386]:
+                    - cell [ref=f125e387]:
+                      - checkbox "Select cheque 435111" [ref=f125e388] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e389]:
+                      - link "435111" [ref=f125e390] [cursor=pointer]:
+                        - /url: /cheques/5e1e54b4-8853-52ac-b393-ca3dd036ebf7
+                    - cell "8 Aug 2026 Overdue" [ref=f125e391]:
+                      - generic [ref=f125e392]:
+                        - text: 8 Aug 2026
+                        - generic [ref=f125e396]: Overdue
+                    - cell "OMR 465.000" [ref=f125e397]
+                    - cell [ref=f125e398]
+                    - cell "Shahin Islam" [ref=f125e400]
+                    - cell "304" [ref=f125e401]
+                    - cell "Sohar International" [ref=f125e402]
+                    - cell [ref=f125e403]:
+                      - button "Actions for cheque 435111" [ref=f125e405] [cursor=pointer]
+                  - row [ref=f125e406]:
+                    - cell [ref=f125e407]:
+                      - checkbox "Select cheque 270064" [ref=f125e408] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e409]:
+                      - link "270064" [ref=f125e410] [cursor=pointer]:
+                        - /url: /cheques/7a05cd42-fd57-5aec-b006-cbe04f0b2e8d
+                    - cell "8 Aug 2026 Overdue" [ref=f125e411]:
+                      - generic [ref=f125e412]:
+                        - text: 8 Aug 2026
+                        - generic [ref=f125e416]: Overdue
+                    - cell "OMR 485.000" [ref=f125e417]
+                    - cell [ref=f125e418]
+                    - cell "Mizanur Hossain" [ref=f125e420]
+                    - cell "501" [ref=f125e421]
+                    - cell "Ahli Bank" [ref=f125e422]
+                    - cell [ref=f125e423]:
+                      - button "Actions for cheque 270064" [ref=f125e425] [cursor=pointer]
+                  - row [ref=f125e426]:
+                    - cell [ref=f125e427]:
+                      - checkbox "Select cheque 705759" [ref=f125e428] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e429]:
+                      - link "705759" [ref=f125e430] [cursor=pointer]:
+                        - /url: /cheques/4d490e28-9732-5326-a501-7956f6c648ae
+                    - cell "9 Aug 2026 Overdue" [ref=f125e431]:
+                      - generic [ref=f125e432]:
+                        - text: 9 Aug 2026
+                        - generic [ref=f125e436]: Overdue
+                    - cell "OMR 340.000" [ref=f125e437]
+                    - cell [ref=f125e438]
+                    - cell "Mostafa Fouad" [ref=f125e440]
+                    - cell "503" [ref=f125e441]
+                    - cell "Bank Muscat" [ref=f125e442]
+                    - cell [ref=f125e443]:
+                      - button "Actions for cheque 705759" [ref=f125e445] [cursor=pointer]
+                  - row [ref=f125e446]:
+                    - cell [ref=f125e447]:
+                      - checkbox "Select cheque 111062" [ref=f125e448] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e449]:
+                      - link "111062" [ref=f125e450] [cursor=pointer]:
+                        - /url: /cheques/3333d287-d905-5e55-a060-4d6a99b1baf8
+                    - cell "10 Aug 2026 Overdue" [ref=f125e451]:
+                      - generic [ref=f125e452]:
+                        - text: 10 Aug 2026
+                        - generic [ref=f125e456]: Overdue
+                    - cell "OMR 1,170.000" [ref=f125e457]
+                    - cell [ref=f125e458]
+                    - cell "Lakshmi Nair" [ref=f125e460]
+                    - cell "504" [ref=f125e461]
+                    - cell "Bank Dhofar" [ref=f125e462]
+                    - cell [ref=f125e463]:
+                      - button "Actions for cheque 111062" [ref=f125e465] [cursor=pointer]
+                  - row [ref=f125e466]:
+                    - cell [ref=f125e467]:
+                      - checkbox "Select cheque 528911" [ref=f125e468] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e469]:
+                      - link "528911" [ref=f125e470] [cursor=pointer]:
+                        - /url: /cheques/f3e8eb63-04c6-51f0-9953-c2797e0fed00
+                    - cell "10 Aug 2026 Overdue" [ref=f125e471]:
+                      - generic [ref=f125e472]:
+                        - text: 10 Aug 2026
+                        - generic [ref=f125e476]: Overdue
+                    - cell "OMR 370.000" [ref=f125e477]
+                    - cell [ref=f125e478]
+                    - cell "Jose Reyes" [ref=f125e480]
+                    - cell "403" [ref=f125e481]
+                    - cell "Bank Muscat" [ref=f125e482]
+                    - cell [ref=f125e483]:
+                      - button "Actions for cheque 528911" [ref=f125e485] [cursor=pointer]
+                  - row [ref=f125e486]:
+                    - cell [ref=f125e487]:
+                      - checkbox "Select cheque 859090" [ref=f125e488] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e489]:
+                      - link "859090" [ref=f125e490] [cursor=pointer]:
+                        - /url: /cheques/7876141c-834b-5c5e-a15d-c606044e5c9a
+                    - cell "11 Aug 2026 Overdue" [ref=f125e491]:
+                      - generic [ref=f125e492]:
+                        - text: 11 Aug 2026
+                        - generic [ref=f125e496]: Overdue
+                    - cell "OMR 190.000" [ref=f125e497]
+                    - cell [ref=f125e498]
+                    - cell "Shahin Rahman" [ref=f125e500]
+                    - cell "104" [ref=f125e501]
+                    - cell "Sohar International" [ref=f125e502]
+                    - cell [ref=f125e503]:
+                      - button "Actions for cheque 859090" [ref=f125e505] [cursor=pointer]
+                  - row [ref=f125e506]:
+                    - cell [ref=f125e507]:
+                      - checkbox "Select cheque 770740" [ref=f125e508] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e509]:
+                      - link "770740" [ref=f125e510] [cursor=pointer]:
+                        - /url: /cheques/eca86b0f-4ca0-5e75-93c0-1369629095f0
+                    - cell "12 Aug 2026 Overdue" [ref=f125e511]:
+                      - generic [ref=f125e512]:
+                        - text: 12 Aug 2026
+                        - generic [ref=f125e516]: Overdue
+                    - cell "OMR 885.000" [ref=f125e517]
+                    - cell [ref=f125e518]
+                    - cell "Rana Nabulsi" [ref=f125e520]
+                    - cell "403" [ref=f125e521]
+                    - cell "Bank Muscat" [ref=f125e522]
+                    - cell [ref=f125e523]:
+                      - button "Actions for cheque 770740" [ref=f125e525] [cursor=pointer]
+                  - row [ref=f125e526]:
+                    - cell [ref=f125e527]:
+                      - checkbox "Select cheque 774877" [ref=f125e528] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e529]:
+                      - link "774877" [ref=f125e530] [cursor=pointer]:
+                        - /url: /cheques/fda2fec1-c031-55fd-a227-08fd0cd6b15e
+                    - cell "12 Aug 2026 Overdue" [ref=f125e531]:
+                      - generic [ref=f125e532]:
+                        - text: 12 Aug 2026
+                        - generic [ref=f125e536]: Overdue
+                    - cell "OMR 375.000" [ref=f125e537]
+                    - cell [ref=f125e538]
+                    - cell "Lakshmi Varghese" [ref=f125e540]
+                    - cell "103" [ref=f125e541]
+                    - cell "National Bank of Oman" [ref=f125e542]
+                    - cell [ref=f125e543]:
+                      - button "Actions for cheque 774877" [ref=f125e545] [cursor=pointer]
+                  - row [ref=f125e546]:
+                    - cell [ref=f125e547]:
+                      - checkbox "Select cheque 370973" [ref=f125e548] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e549]:
+                      - link "370973" [ref=f125e550] [cursor=pointer]:
+                        - /url: /cheques/8902aa22-754a-55db-8595-eb19376fd36e
+                    - cell "13 Aug 2026 Overdue" [ref=f125e551]:
+                      - generic [ref=f125e552]:
+                        - text: 13 Aug 2026
+                        - generic [ref=f125e556]: Overdue
+                    - cell "OMR 260.000" [ref=f125e557]
+                    - cell [ref=f125e558]
+                    - cell "Buthaina Al Rashdi" [ref=f125e560]
+                    - cell "203" [ref=f125e561]
+                    - cell "Bank Dhofar" [ref=f125e562]
+                    - cell [ref=f125e563]:
+                      - button "Actions for cheque 370973" [ref=f125e565] [cursor=pointer]
+                  - row [ref=f125e566]:
+                    - cell [ref=f125e567]:
+                      - checkbox "Select cheque 338805" [ref=f125e568] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e569]:
+                      - link "338805" [ref=f125e570] [cursor=pointer]:
+                        - /url: /cheques/cb645adf-9419-52a0-a626-0439f3f3f734
+                    - cell "14 Aug 2026 Overdue" [ref=f125e571]:
+                      - generic [ref=f125e572]:
+                        - text: 14 Aug 2026
+                        - generic [ref=f125e576]: Overdue
+                    - cell "OMR 520.000" [ref=f125e577]
+                    - cell [ref=f125e578]
+                    - cell "Sharifa Al Jabri" [ref=f125e580]
+                    - cell "101" [ref=f125e581]
+                    - cell "Oman Arab Bank" [ref=f125e582]
+                    - cell [ref=f125e583]:
+                      - button "Actions for cheque 338805" [ref=f125e585] [cursor=pointer]
+                  - row [ref=f125e586]:
+                    - cell [ref=f125e587]:
+                      - checkbox "Select cheque 237069" [ref=f125e588] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e589]:
+                      - link "237069" [ref=f125e590] [cursor=pointer]:
+                        - /url: /cheques/6b4ddd10-cca8-565d-a4ab-990d22358cfb
+                    - cell "16 Aug 2026 Overdue" [ref=f125e591]:
+                      - generic [ref=f125e592]:
+                        - text: 16 Aug 2026
+                        - generic [ref=f125e596]: Overdue
+                    - cell "OMR 180.000" [ref=f125e597]
+                    - cell [ref=f125e598]
+                    - cell "Manoj Menon" [ref=f125e600]
+                    - cell "304" [ref=f125e601]
+                    - cell "Ahli Bank" [ref=f125e602]
+                    - cell [ref=f125e603]:
+                      - button "Actions for cheque 237069" [ref=f125e605] [cursor=pointer]
+                  - row [ref=f125e606]:
+                    - cell [ref=f125e607]:
+                      - checkbox "Select cheque 590050" [ref=f125e608] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e609]:
+                      - link "590050" [ref=f125e610] [cursor=pointer]:
+                        - /url: /cheques/89566bbb-f159-5055-9c66-5e1b32ed456a
+                    - cell "16 Aug 2026 Overdue" [ref=f125e611]:
+                      - generic [ref=f125e612]:
+                        - text: 16 Aug 2026
+                        - generic [ref=f125e616]: Overdue
+                    - cell "OMR 200.000" [ref=f125e617]
+                    - cell [ref=f125e618]
+                    - cell "Nadia Qureshi" [ref=f125e620]
+                    - cell "704" [ref=f125e621]
+                    - cell "Bank Muscat" [ref=f125e622]
+                    - cell [ref=f125e623]:
+                      - button "Actions for cheque 590050" [ref=f125e625] [cursor=pointer]
+                  - row [ref=f125e626]:
+                    - cell [ref=f125e627]:
+                      - checkbox "Select cheque 701409" [ref=f125e628] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e629]:
+                      - link "701409" [ref=f125e630] [cursor=pointer]:
+                        - /url: /cheques/6de592ee-1f9e-5c4f-880e-cbfaa498bf14
+                    - cell "18 Aug 2026 Overdue" [ref=f125e631]:
+                      - generic [ref=f125e632]:
+                        - text: 18 Aug 2026
+                        - generic [ref=f125e636]: Overdue
+                    - cell "OMR 180.000" [ref=f125e637]
+                    - cell [ref=f125e638]
+                    - cell "Abdul Rahman Rahman" [ref=f125e640]
+                    - cell "504" [ref=f125e641]
+                    - cell "Bank Muscat" [ref=f125e642]
+                    - cell [ref=f125e643]:
+                      - button "Actions for cheque 701409" [ref=f125e645] [cursor=pointer]
+                  - row [ref=f125e646]:
+                    - cell [ref=f125e647]:
+                      - checkbox "Select cheque 671994" [ref=f125e648] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e649]:
+                      - link "671994" [ref=f125e650] [cursor=pointer]:
+                        - /url: /cheques/727bce10-ab6c-5f43-84ba-6654973c51f2
+                    - cell "18 Aug 2026 Overdue" [ref=f125e651]:
+                      - generic [ref=f125e652]:
+                        - text: 18 Aug 2026
+                        - generic [ref=f125e656]: Overdue
+                    - cell "OMR 885.000" [ref=f125e657]
+                    - cell [ref=f125e658]
+                    - cell "Vinod Pillai" [ref=f125e660]
+                    - cell "303" [ref=f125e661]
+                    - cell "Bank Muscat" [ref=f125e662]
+                    - cell [ref=f125e663]:
+                      - button "Actions for cheque 671994" [ref=f125e665] [cursor=pointer]
+                  - row [ref=f125e666]:
+                    - cell [ref=f125e667]:
+                      - checkbox "Select cheque 417907" [ref=f125e668] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f125e669]:
+                      - link "417907" [ref=f125e670] [cursor=pointer]:
+                        - /url: /cheques/4d9cf3f2-865c-50ef-9fa8-3760892b5ef4
+                    - cell "19 Aug 2026 Overdue" [ref=f125e671]:
+                      - generic [ref=f125e672]:
+                        - text: 19 Aug 2026
+                        - generic [ref=f125e676]: Overdue
+                    - cell "OMR 220.000" [ref=f125e677]
+                    - cell [ref=f125e678]
+                    - cell "Nasser Al Mahrouqi" [ref=f125e680]
+                    - cell "103" [ref=f125e681]
+                    - cell "Sohar International" [ref=f125e682]
+                    - cell [ref=f125e683]:
+                      - button "Actions for cheque 417907" [ref=f125e685] [cursor=pointer]
+            - navigation "Pagination" [ref=f125e687]:
+              - paragraph [ref=f125e688]: Showing 21 of 21
+              - generic [ref=f125e689]:
+                - group "Rows per page" [ref=f125e690]:
+                  - generic [ref=f125e692]:
+                    - link "25" [ref=f125e693] [cursor=pointer]:
+                      - /url: /cheques?due=overdue&size=25
+                    - link "50" [ref=f125e694] [cursor=pointer]:
+                      - /url: /cheques?due=overdue
+                    - link "100" [ref=f125e695] [cursor=pointer]:
+                      - /url: /cheques?due=overdue&size=100
+                - generic [ref=f125e696]:
+                  - button "Previous" [disabled] [ref=f125e697]
+                  - button "Next" [disabled] [ref=f125e700]
+        - contentinfo [ref=f125e703]:
+          - link "Powered by Lucent" [ref=f125e704] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f125e710] [cursor=pointer]
+  - alert [ref=f125e714]

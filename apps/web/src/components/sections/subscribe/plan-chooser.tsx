@@ -1,0 +1,206 @@
+"use client"
+
+import * as React from "react"
+
+import { useTranslations } from "next-intl"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Slider } from "@/components/ui/slider"
+import { Link } from "@/i18n/navigation"
+import {
+  UNITS_MAX,
+  UNITS_MIN,
+  baisaToOmr,
+  clampUnits,
+  totalBaisa,
+  type PlanCycle,
+} from "@/lib/checkout/plan"
+import { cn } from "@/lib/utils"
+
+const UNITS_DEFAULT = 100
+const SLIDER_STEP = 10
+
+/** Eastern Arabic (٠-٩) and Extended Arabic-Indic (۰-۹) digits → ASCII. */
+const normalizeDigits = (value: string) =>
+  value
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+
+/* the contact form's field spotlight, worn by the units input */
+const inputClass =
+  "h-11 bg-background/60 text-center transition-[color,box-shadow] focus-visible:border-ice focus-visible:ring-ice/25 focus-visible:shadow-[0_0_0_1px_var(--ice),0_0_18px_-4px_var(--glow-1)] dark:bg-input/20"
+
+/**
+ * Step one of the subscribe flow: the two cycles side by side as glass
+ * cards (native radios underneath, so the keyboard gets grouping and arrow
+ * keys for free), a portfolio-size control, and totals that follow the
+ * count live. Every figure is derived from integer baisa — the PRICING
+ * TRUTH lives in lib/checkout/plan.ts — and rendered as a literal
+ * Western-digit string in both locales, dir="ltr" so "487.500" never
+ * reorders under RTL.
+ */
+export function PlanChooser({
+  initialPlan = "monthly",
+  initialUnits = UNITS_DEFAULT,
+}: {
+  initialPlan?: PlanCycle
+  initialUnits?: number
+}) {
+  const t = useTranslations("subscribe.plan")
+
+  const [cycle, setCycle] = React.useState<PlanCycle>(initialPlan)
+  const [units, setUnits] = React.useState(() => clampUnits(initialUnits))
+  // the input's draft while typing — committed (and clamped) on blur, so a
+  // half-typed "1" is never snapped to 10 mid-thought
+  const [draft, setDraft] = React.useState<string | null>(null)
+
+  const monthly = baisaToOmr(totalBaisa("monthly", units))
+  const annual = baisaToOmr(totalBaisa("annual", units))
+
+  const commitDraft = () => {
+    if (draft === null) return
+    const parsed = Number.parseInt(normalizeDigits(draft), 10)
+    setUnits(Number.isFinite(parsed) ? clampUnits(parsed) : units)
+    setDraft(null)
+  }
+
+  const setCount = (value: number) => {
+    setUnits(clampUnits(value))
+    setDraft(null)
+  }
+
+  /* one big figure inside a translated sentence: the message decides where
+     the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles it */
+  const figure = (chunks: React.ReactNode) => (
+    <span dir="ltr" className="font-heading text-foreground text-3xl font-light">
+      {chunks}
+    </span>
+  )
+
+  const card = (value: PlanCycle) => {
+    const selected = cycle === value
+    return (
+      <label
+        className={cn(
+          "glass relative flex cursor-pointer flex-col rounded-2xl p-6 transition-all sm:p-8",
+          "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+          selected
+            ? "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+            : "hover:[--glass-edge:var(--ice-line)]"
+        )}
+      >
+        <input
+          type="radio"
+          name="plan-cycle"
+          value={value}
+          checked={selected}
+          onChange={() => setCycle(value)}
+          className="sr-only"
+        />
+        <span className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-h3">{t(`${value}.title`)}</span>
+          {value === "annual" ? (
+            <span className="bg-ice-veil text-foreground/90 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap">
+              {t("annual.free")}
+            </span>
+          ) : (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "size-2 rounded-full transition-colors",
+                selected ? "bg-ice" : "bg-border"
+              )}
+            />
+          )}
+        </span>
+        <span className="text-muted-foreground mt-1.5 block text-sm">
+          {t(`${value}.perUnit`)}
+        </span>
+        <span className="text-muted-foreground mt-6 block text-sm">
+          {t.rich(`${value}.total`, {
+            amount: value === "monthly" ? monthly : annual,
+            f: figure,
+          })}
+        </span>
+        <span className="text-muted-foreground/80 mt-2 block text-xs leading-relaxed">
+          {t(`${value}.note`)}
+        </span>
+      </label>
+    )
+  }
+
+  return (
+    <div>
+      <fieldset>
+        <legend className="sr-only">{t("cycleLabel")}</legend>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          {card("monthly")}
+          {card("annual")}
+        </div>
+      </fieldset>
+
+      {/* the portfolio-size control — the number the whole page turns on */}
+      <div className="glass mt-5 rounded-2xl p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <label htmlFor="subscribe-units" className="text-sm font-medium">
+            {t("units.label")}
+          </label>
+          <Input
+            id="subscribe-units"
+            dir="ltr"
+            inputMode="numeric"
+            autoComplete="off"
+            value={draft ?? String(units)}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={commitDraft}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") commitDraft()
+            }}
+            aria-describedby="subscribe-units-hint"
+            className={cn(inputClass, "w-24")}
+          />
+        </div>
+        <Slider
+          value={[units]}
+          min={UNITS_MIN}
+          max={UNITS_MAX}
+          step={SLIDER_STEP}
+          onValueChange={(value) => setCount(value[0] ?? UNITS_DEFAULT)}
+          aria-label={t("units.label")}
+          className="mt-5 [&_[data-slot=slider-range]]:bg-ice [&_[data-slot=slider-thumb]]:border-ice"
+        />
+        <div className="text-muted-foreground/70 mt-2 flex justify-between text-xs">
+          <span dir="ltr">{UNITS_MIN}</span>
+          <span dir="ltr">{UNITS_MAX}</span>
+        </div>
+        <p id="subscribe-units-hint" className="text-muted-foreground mt-4 text-xs">
+          {t("units.hint")}
+        </p>
+        {/* the honest quiet line: counts are re-checked on the 1st */}
+        <p className="text-muted-foreground/80 mt-1.5 text-xs">{t("recheck")}</p>
+      </div>
+
+      {/* one live region for both totals, so a screen reader hears the
+          arithmetic without either card shouting on every slider tick */}
+      <p aria-live="polite" className="sr-only">
+        {t("srTotals", { count: String(units), monthly, annual })}
+      </p>
+
+      <div className="mt-10 text-center">
+        {/* phones: the funnel's one action goes full width, like the submit
+            buttons on the two steps after it; sm restores the pill */}
+        <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
+          <Link
+            href={{
+              pathname: "/subscribe/details",
+              query: { plan: cycle, units: String(units) },
+            }}
+          >
+            {t("continue")}
+          </Link>
+        </Button>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,473 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - link "Skip to content" [ref=f6e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f6e4]:
+      - complementary "Workspace navigation" [ref=f6e6]:
+        - link "Al Manara Property Management" [ref=f6e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f6e9]:
+            - generic [ref=f6e10]: A
+            - generic [ref=f6e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f6e12]:
+          - generic [ref=f6e13]:
+            - list [ref=f6e14]:
+              - listitem [ref=f6e15]:
+                - link "Overview" [ref=f6e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f6e24]:
+              - listitem [ref=f6e25]:
+                - link "Buildings" [ref=f6e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f6e33]:
+                - link "Units" [ref=f6e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f6e40]:
+                - link "Utilities" [ref=f6e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f6e46]:
+                - link "Maintenance" [ref=f6e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f6e52]:
+              - listitem [ref=f6e53]:
+                - link "Owners" [ref=f6e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f6e59]:
+                - link "Tenants" [ref=f6e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f6e68]:
+                - link "Contracts" [ref=f6e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f6e75]:
+              - listitem [ref=f6e76]:
+                - link "Payments" [ref=f6e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f6e83]:
+                - link "Cheques" [ref=f6e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f6e89]:
+                - link "Expenses" [ref=f6e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f6e96]:
+              - listitem [ref=f6e97]:
+                - link "Reports" [ref=f6e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f6e103]:
+                - link "Import and export" [ref=f6e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f6e110]:
+                - link "Settings" [ref=f6e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f6e117]:
+          - button "Show section names" [ref=f6e118] [cursor=pointer]
+          - button "Sign out" [ref=f6e123] [cursor=pointer]
+          - button "Account" [ref=f6e128] [cursor=pointer]:
+            - generic [ref=f6e129]: NA
+      - generic [ref=f6e132]:
+        - banner [ref=f6e133]:
+          - generic [ref=f6e135]:
+            - paragraph [ref=f6e136]: Maintenance
+            - paragraph [ref=f6e137]: Al Manara Property Management
+          - generic [ref=f6e138]:
+            - 'button "Scope: All properties" [ref=f6e140] [cursor=pointer]':
+              - generic [ref=f6e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f6e148] [cursor=pointer]:
+              - generic [ref=f6e149]: Search by name, phone, or number
+            - button "Create new" [ref=f6e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f6e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f6e162] [cursor=pointer]
+        - main [ref=f6e170]:
+          - generic [ref=f6e172]:
+            - generic [ref=f6e173]:
+              - generic [ref=f6e174]:
+                - generic [ref=f6e175]:
+                  - heading "Maintenance" [level=1] [ref=f6e176]
+                  - paragraph [ref=f6e177]: "Every request across your buildings: from reported, through assigned and in progress, to resolved and closed."
+                - link "New request" [ref=f6e179] [cursor=pointer]:
+                  - /url: /maintenance/new
+              - separator [ref=f6e180]
+            - region "Filters" [ref=f6e181]:
+              - generic [ref=f6e182]:
+                - combobox "Status" [ref=f6e183] [cursor=pointer]
+                - combobox [ref=f6e186] [cursor=pointer]
+                - combobox "Priority" [ref=f6e187] [cursor=pointer]
+                - combobox [ref=f6e190] [cursor=pointer]
+                - combobox "Building" [ref=f6e191] [cursor=pointer]
+                - combobox [ref=f6e194] [cursor=pointer]
+                - group "View" [ref=f6e196]:
+                  - button "Table" [pressed] [ref=f6e197] [cursor=pointer]
+                  - button "Cards" [ref=f6e199] [cursor=pointer]
+              - paragraph [ref=f6e202]: Showing 24 of 24
+            - region "Maintenance" [ref=f6e206]:
+              - table [ref=f6e207]:
+                - rowgroup [ref=f6e217]:
+                  - row [ref=f6e218]:
+                    - columnheader "Request" [ref=f6e219]
+                    - columnheader "Unit" [ref=f6e220]
+                    - columnheader "Priority" [ref=f6e221]
+                    - columnheader "Status" [ref=f6e222]
+                    - columnheader "Tenant" [ref=f6e223]
+                    - columnheader "Cost" [ref=f6e224]
+                    - columnheader [ref=f6e225]:
+                      - button "Raised Sort ascending" [ref=f6e226] [cursor=pointer]:
+                        - text: Raised
+                        - generic [ref=f6e229]: Sort ascending
+                    - columnheader "Row actions" [ref=f6e230]
+                - rowgroup [ref=f6e232]:
+                  - row [ref=f6e233]:
+                    - cell [ref=f6e234]:
+                      - link "اختبار الصورة النهائي" [ref=f6e235] [cursor=pointer]:
+                        - /url: /maintenance/4f4ff8d1-2550-470a-96cf-9f8de017cbfb
+                    - cell "504 Mawaleh Residences" [ref=f6e236]:
+                      - text: "504"
+                      - generic [ref=f6e237]: Mawaleh Residences
+                    - cell [ref=f6e238]
+                    - cell [ref=f6e240]
+                    - cell "Abdul Rahman Rahman" [ref=f6e242]
+                    - cell "–" [ref=f6e243]
+                    - cell "11 Aug 2026" [ref=f6e244]
+                    - cell [ref=f6e245]:
+                      - button "Actions for اختبار الصورة النهائي" [ref=f6e247] [cursor=pointer]
+                  - row [ref=f6e248]:
+                    - cell [ref=f6e249]:
+                      - link "صنبور المطبخ يسرّب" [ref=f6e250] [cursor=pointer]:
+                        - /url: /maintenance/9ba8d73a-47a3-4d3b-9422-23c39814d668
+                    - cell "504 Mawaleh Residences" [ref=f6e251]:
+                      - text: "504"
+                      - generic [ref=f6e252]: Mawaleh Residences
+                    - cell [ref=f6e253]
+                    - cell [ref=f6e255]
+                    - cell "Abdul Rahman Rahman" [ref=f6e257]
+                    - cell "OMR 45.500" [ref=f6e258]
+                    - cell "11 Aug 2026" [ref=f6e259]
+                    - cell [ref=f6e260]:
+                      - button "Actions for صنبور المطبخ يسرّب" [ref=f6e262] [cursor=pointer]
+                  - row [ref=f6e263]:
+                    - cell [ref=f6e264]:
+                      - link "Lift stopping between floors" [ref=f6e265] [cursor=pointer]:
+                        - /url: /maintenance/b780a9a4-da4d-53f5-bc9e-1edd54a46473
+                    - cell "403 Mawaleh Residences" [ref=f6e266]:
+                      - text: "403"
+                      - generic [ref=f6e267]: Mawaleh Residences
+                    - cell [ref=f6e268]
+                    - cell [ref=f6e270]
+                    - cell "Hilal Al Maamari" [ref=f6e272]
+                    - cell "–" [ref=f6e273]
+                    - cell "10 Aug 2026" [ref=f6e274]
+                    - cell [ref=f6e275]:
+                      - button "Actions for Lift stopping between floors" [ref=f6e277] [cursor=pointer]
+                  - row [ref=f6e278]:
+                    - cell [ref=f6e279]:
+                      - link "Balcony railing loose" [ref=f6e280] [cursor=pointer]:
+                        - /url: /maintenance/766d27b9-d09b-5a8a-9a5d-6c98a813c57c
+                    - cell "202 Bait Al Zahra" [ref=f6e281]:
+                      - text: "202"
+                      - generic [ref=f6e282]: Bait Al Zahra
+                    - cell [ref=f6e283]
+                    - cell [ref=f6e285]
+                    - cell "Anil Nair" [ref=f6e287]
+                    - cell "–" [ref=f6e288]
+                    - cell "7 Aug 2026" [ref=f6e289]
+                    - cell [ref=f6e290]:
+                      - button "Actions for Balcony railing loose" [ref=f6e292] [cursor=pointer]
+                  - row [ref=f6e293]:
+                    - cell [ref=f6e294]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e295] [cursor=pointer]:
+                        - /url: /maintenance/24b0dbf5-3ce4-534f-ab51-f16ea84e4fba
+                    - cell "G2 Bausher Plaza" [ref=f6e296]:
+                      - text: G2
+                      - generic [ref=f6e297]: Bausher Plaza
+                    - cell [ref=f6e298]
+                    - cell [ref=f6e300]
+                    - cell "Deepak Iyer" [ref=f6e302]
+                    - cell "–" [ref=f6e303]
+                    - cell "4 Aug 2026" [ref=f6e304]
+                    - cell [ref=f6e305]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e307] [cursor=pointer]
+                  - row [ref=f6e308]:
+                    - cell [ref=f6e309]:
+                      - link "Bathroom water heater failed" [ref=f6e310] [cursor=pointer]:
+                        - /url: /maintenance/a3c2495d-38e6-5a47-9147-b271da10d681
+                    - cell "402 Al Noor Tower" [ref=f6e311]:
+                      - text: "402"
+                      - generic [ref=f6e312]: Al Noor Tower
+                    - cell [ref=f6e313]
+                    - cell [ref=f6e315]
+                    - cell "Samer Haddad" [ref=f6e317]
+                    - cell "–" [ref=f6e318]
+                    - cell "31 Jul 2026" [ref=f6e319]
+                    - cell [ref=f6e320]:
+                      - button "Actions for Bathroom water heater failed" [ref=f6e322] [cursor=pointer]
+                  - row [ref=f6e323]:
+                    - cell [ref=f6e324]:
+                      - link "Kitchen sink leaking" [ref=f6e325] [cursor=pointer]:
+                        - /url: /maintenance/bb45a547-0024-5c1d-818c-adbb5fe0c21d
+                    - cell "103 Al Ghubra Heights" [ref=f6e326]:
+                      - text: "103"
+                      - generic [ref=f6e327]: Al Ghubra Heights
+                    - cell [ref=f6e328]
+                    - cell [ref=f6e330]
+                    - cell "Abdul Rahman Hossain" [ref=f6e332]
+                    - cell "–" [ref=f6e333]
+                    - cell "28 Jul 2026" [ref=f6e334]
+                    - cell [ref=f6e335]:
+                      - button "Actions for Kitchen sink leaking" [ref=f6e337] [cursor=pointer]
+                  - row [ref=f6e338]:
+                    - cell [ref=f6e339]:
+                      - link "Balcony railing loose" [ref=f6e340] [cursor=pointer]:
+                        - /url: /maintenance/94beaa74-ca59-5530-ad40-c17dae177f33
+                    - cell "103 Qurum Gardens" [ref=f6e341]:
+                      - text: "103"
+                      - generic [ref=f6e342]: Qurum Gardens
+                    - cell [ref=f6e343]
+                    - cell [ref=f6e345]
+                    - cell "Lakshmi Varghese" [ref=f6e347]
+                    - cell "–" [ref=f6e348]
+                    - cell "28 Jul 2026" [ref=f6e349]
+                    - cell [ref=f6e350]:
+                      - button "Actions for Balcony railing loose" [ref=f6e352] [cursor=pointer]
+                  - row [ref=f6e353]:
+                    - cell [ref=f6e354]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e355] [cursor=pointer]:
+                        - /url: /maintenance/10d5ba76-9d99-5543-98b5-f593b0bec3ac
+                    - cell "202 Bausher Plaza" [ref=f6e356]:
+                      - text: "202"
+                      - generic [ref=f6e357]: Bausher Plaza
+                    - cell [ref=f6e358]
+                    - cell [ref=f6e360]
+                    - cell "Samer Nabulsi" [ref=f6e362]
+                    - cell "–" [ref=f6e363]
+                    - cell "25 Jul 2026" [ref=f6e364]
+                    - cell [ref=f6e365]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e367] [cursor=pointer]
+                  - row [ref=f6e368]:
+                    - cell [ref=f6e369]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e370] [cursor=pointer]:
+                        - /url: /maintenance/0d1e2101-7c1a-5869-ac63-ef05bfb8d478
+                    - cell "303 Al Ghubra Heights" [ref=f6e371]:
+                      - text: "303"
+                      - generic [ref=f6e372]: Al Ghubra Heights
+                    - cell [ref=f6e373]
+                    - cell [ref=f6e375]
+                    - cell "Priya Kumar" [ref=f6e377]
+                    - cell "OMR 98.000" [ref=f6e378]
+                    - cell "7 Jul 2026" [ref=f6e379]
+                    - cell [ref=f6e380]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e382] [cursor=pointer]
+                  - row [ref=f6e383]:
+                    - cell [ref=f6e384]:
+                      - link "Main door lock jammed" [ref=f6e385] [cursor=pointer]:
+                        - /url: /maintenance/92212343-4589-56f7-9b01-9cf1c97a9b6e
+                    - cell "601 Mawaleh Residences" [ref=f6e386]:
+                      - text: "601"
+                      - generic [ref=f6e387]: Mawaleh Residences
+                    - cell [ref=f6e388]
+                    - cell [ref=f6e390]
+                    - cell "Badr Al Abri" [ref=f6e392]
+                    - cell "OMR 53.000" [ref=f6e393]
+                    - cell "3 Jul 2026" [ref=f6e394]
+                    - cell [ref=f6e395]:
+                      - button "Actions for Main door lock jammed" [ref=f6e397] [cursor=pointer]
+                  - row [ref=f6e398]:
+                    - cell [ref=f6e399]:
+                      - link "Main door lock jammed" [ref=f6e400] [cursor=pointer]:
+                        - /url: /maintenance/3f1f9af8-480c-57ae-b698-a786b662c4f1
+                    - cell "404 Al Ghubra Heights" [ref=f6e401]:
+                      - text: "404"
+                      - generic [ref=f6e402]: Al Ghubra Heights
+                    - cell [ref=f6e403]
+                    - cell [ref=f6e405]
+                    - cell "Aisha Al Saadi" [ref=f6e407]
+                    - cell "OMR 110.000" [ref=f6e408]
+                    - cell "3 Jul 2026" [ref=f6e409]
+                    - cell [ref=f6e410]:
+                      - button "Actions for Main door lock jammed" [ref=f6e412] [cursor=pointer]
+                  - row [ref=f6e413]:
+                    - cell [ref=f6e414]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e415] [cursor=pointer]:
+                        - /url: /maintenance/215f3a76-d54b-5415-979f-a2ae52c7e1a0
+                    - cell "104 Al Ghubra Heights" [ref=f6e416]:
+                      - text: "104"
+                      - generic [ref=f6e417]: Al Ghubra Heights
+                    - cell [ref=f6e418]
+                    - cell [ref=f6e420]
+                    - cell "Shahin Rahman" [ref=f6e422]
+                    - cell "OMR 203.000" [ref=f6e423]
+                    - cell "13 May 2026" [ref=f6e424]
+                    - cell [ref=f6e425]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e427] [cursor=pointer]
+                  - row [ref=f6e428]:
+                    - cell [ref=f6e429]:
+                      - link "Bathroom water heater failed" [ref=f6e430] [cursor=pointer]:
+                        - /url: /maintenance/c54cbade-938a-597f-becc-880f1affb1a6
+                    - cell "502 Al Noor Tower" [ref=f6e431]:
+                      - text: "502"
+                      - generic [ref=f6e432]: Al Noor Tower
+                    - cell [ref=f6e433]
+                    - cell [ref=f6e435]
+                    - cell "Yousuf Al Farsi" [ref=f6e437]
+                    - cell "OMR 43.000" [ref=f6e438]
+                    - cell "8 May 2026" [ref=f6e439]
+                    - cell [ref=f6e440]:
+                      - button "Actions for Bathroom water heater failed" [ref=f6e442] [cursor=pointer]
+                  - row [ref=f6e443]:
+                    - cell [ref=f6e444]:
+                      - link "Lift stopping between floors" [ref=f6e445] [cursor=pointer]:
+                        - /url: /maintenance/cae05f0e-5808-57a2-8f34-b9e557a028a4
+                    - cell "302 Bait Al Zahra" [ref=f6e446]:
+                      - text: "302"
+                      - generic [ref=f6e447]: Bait Al Zahra
+                    - cell [ref=f6e448]
+                    - cell [ref=f6e450]
+                    - cell "Sunil Sharma" [ref=f6e452]
+                    - cell "OMR 71.000" [ref=f6e453]
+                    - cell "28 Mar 2026" [ref=f6e454]
+                    - cell [ref=f6e455]:
+                      - button "Actions for Lift stopping between floors" [ref=f6e457] [cursor=pointer]
+                  - row [ref=f6e458]:
+                    - cell [ref=f6e459]:
+                      - link "Window seal letting in dust" [ref=f6e460] [cursor=pointer]:
+                        - /url: /maintenance/a1fac0ba-e0cb-5763-888c-552d7dc51fe4
+                    - cell "402 Al Ghubra Heights" [ref=f6e461]:
+                      - text: "402"
+                      - generic [ref=f6e462]: Al Ghubra Heights
+                    - cell [ref=f6e463]
+                    - cell [ref=f6e465]
+                    - cell "Anil Thomas" [ref=f6e467]
+                    - cell "OMR 136.000" [ref=f6e468]
+                    - cell "10 Mar 2026" [ref=f6e469]
+                    - cell [ref=f6e470]:
+                      - button "Actions for Window seal letting in dust" [ref=f6e472] [cursor=pointer]
+                  - row [ref=f6e473]:
+                    - cell [ref=f6e474]:
+                      - link "Corridor light not working" [ref=f6e475] [cursor=pointer]:
+                        - /url: /maintenance/a9db5154-0b45-58d0-909c-5f1ef2743cdb
+                    - cell "401 Bait Al Zahra" [ref=f6e476]:
+                      - text: "401"
+                      - generic [ref=f6e477]: Bait Al Zahra
+                    - cell [ref=f6e478]
+                    - cell [ref=f6e480]
+                    - cell "Badr Al Rawahi" [ref=f6e482]
+                    - cell "OMR 121.000" [ref=f6e483]
+                    - cell "23 Feb 2026" [ref=f6e484]
+                    - cell [ref=f6e485]:
+                      - button "Actions for Corridor light not working" [ref=f6e487] [cursor=pointer]
+                  - row [ref=f6e488]:
+                    - cell [ref=f6e489]:
+                      - link "Corridor light not working" [ref=f6e490] [cursor=pointer]:
+                        - /url: /maintenance/b386490b-718f-5727-a67a-4a3da2f3c400
+                    - cell "204 Al Ghubra Heights" [ref=f6e491]:
+                      - text: "204"
+                      - generic [ref=f6e492]: Al Ghubra Heights
+                    - cell [ref=f6e493]
+                    - cell [ref=f6e495]
+                    - cell "Asma Al Hinai" [ref=f6e497]
+                    - cell "OMR 87.000" [ref=f6e498]
+                    - cell "18 Feb 2026" [ref=f6e499]
+                    - cell [ref=f6e500]:
+                      - button "Actions for Corridor light not working" [ref=f6e502] [cursor=pointer]
+                  - row [ref=f6e503]:
+                    - cell [ref=f6e504]:
+                      - link "Main door lock jammed" [ref=f6e505] [cursor=pointer]:
+                        - /url: /maintenance/03992828-ec9e-5793-9abf-de104e655996
+                    - cell "401 Qurum Gardens" [ref=f6e506]:
+                      - text: "401"
+                      - generic [ref=f6e507]: Qurum Gardens
+                    - cell [ref=f6e508]
+                    - cell [ref=f6e510]
+                    - cell "Usman Malik" [ref=f6e512]
+                    - cell "OMR 205.000" [ref=f6e513]
+                    - cell "15 Feb 2026" [ref=f6e514]
+                    - cell [ref=f6e515]:
+                      - button "Actions for Main door lock jammed" [ref=f6e517] [cursor=pointer]
+                  - row [ref=f6e518]:
+                    - cell [ref=f6e519]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e520] [cursor=pointer]:
+                        - /url: /maintenance/8f414f09-fc20-550c-ade1-7ef7781c2571
+                    - cell "203 Bait Al Zahra" [ref=f6e521]:
+                      - text: "203"
+                      - generic [ref=f6e522]: Bait Al Zahra
+                    - cell [ref=f6e523]
+                    - cell [ref=f6e525]
+                    - cell "Amer Al Zadjali" [ref=f6e527]
+                    - cell "OMR 204.000" [ref=f6e528]
+                    - cell "13 Feb 2026" [ref=f6e529]
+                    - cell [ref=f6e530]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e532] [cursor=pointer]
+                  - row [ref=f6e533]:
+                    - cell [ref=f6e534]:
+                      - link "Water pump making noise" [ref=f6e535] [cursor=pointer]:
+                        - /url: /maintenance/631fff0f-281e-5252-b302-0a8e62bab4a5
+                    - cell "G1 Bausher Plaza" [ref=f6e536]:
+                      - text: G1
+                      - generic [ref=f6e537]: Bausher Plaza
+                    - cell [ref=f6e538]
+                    - cell [ref=f6e540]
+                    - cell "Zahir Al Abri" [ref=f6e542]
+                    - cell "OMR 61.000" [ref=f6e543]
+                    - cell "20 Dec 2025" [ref=f6e544]
+                    - cell [ref=f6e545]:
+                      - button "Actions for Water pump making noise" [ref=f6e547] [cursor=pointer]
+                  - row [ref=f6e548]:
+                    - cell [ref=f6e549]:
+                      - link "Damp patch on bedroom ceiling" [ref=f6e550] [cursor=pointer]:
+                        - /url: /maintenance/0b54d0cf-dea5-5b83-8342-c2e543f6d61b
+                    - cell "G1 Al Noor Tower" [ref=f6e551]:
+                      - text: G1
+                      - generic [ref=f6e552]: Al Noor Tower
+                    - cell [ref=f6e553]
+                    - cell [ref=f6e555]
+                    - cell "Yara Nabulsi" [ref=f6e557]
+                    - cell "OMR 151.000" [ref=f6e558]
+                    - cell "18 Dec 2025" [ref=f6e559]
+                    - cell [ref=f6e560]:
+                      - button "Actions for Damp patch on bedroom ceiling" [ref=f6e562] [cursor=pointer]
+                  - row [ref=f6e563]:
+                    - cell [ref=f6e564]:
+                      - link "Window seal letting in dust" [ref=f6e565] [cursor=pointer]:
+                        - /url: /maintenance/143b1f68-20d9-5b63-bbcd-074924e56a87
+                    - cell "101 Bait Al Zahra" [ref=f6e566]:
+                      - text: "101"
+                      - generic [ref=f6e567]: Bait Al Zahra
+                    - cell [ref=f6e568]
+                    - cell [ref=f6e570]
+                    - cell "Rana Haddad" [ref=f6e572]
+                    - cell "OMR 131.000" [ref=f6e573]
+                    - cell "7 Dec 2025" [ref=f6e574]
+                    - cell [ref=f6e575]:
+                      - button "Actions for Window seal letting in dust" [ref=f6e577] [cursor=pointer]
+                  - row [ref=f6e578]:
+                    - cell [ref=f6e579]:
+                      - link "Water pump making noise" [ref=f6e580] [cursor=pointer]:
+                        - /url: /maintenance/9d57a6d2-a61e-59d8-9a7e-eac35dbbe4ba
+                    - cell "103 Bausher Plaza" [ref=f6e581]:
+                      - text: "103"
+                      - generic [ref=f6e582]: Bausher Plaza
+                    - cell [ref=f6e583]
+                    - cell [ref=f6e585]
+                    - cell "Amal Al Jabri" [ref=f6e587]
+                    - cell "OMR 189.000" [ref=f6e588]
+                    - cell "7 Nov 2025" [ref=f6e589]
+                    - cell [ref=f6e590]:
+                      - button "Actions for Water pump making noise" [ref=f6e592] [cursor=pointer]
+            - navigation "Pagination" [ref=f6e594]:
+              - paragraph [ref=f6e595]: Showing 24 of 24
+              - generic [ref=f6e596]:
+                - group "Rows per page" [ref=f6e597]:
+                  - generic [ref=f6e599]:
+                    - link "25" [ref=f6e600] [cursor=pointer]:
+                      - /url: /maintenance?size=25
+                    - link "50" [ref=f6e601] [cursor=pointer]:
+                      - /url: /maintenance
+                    - link "100" [ref=f6e602] [cursor=pointer]:
+                      - /url: /maintenance?size=100
+                - generic [ref=f6e603]:
+                  - button "Previous" [disabled] [ref=f6e604]
+                  - button "Next" [disabled] [ref=f6e607]
+        - contentinfo [ref=f6e610]:
+          - link "Powered by Lucent" [ref=f6e611] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f6e617] [cursor=pointer]
+  - alert [ref=f6e621]

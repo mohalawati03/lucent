@@ -1,0 +1,184 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - link "Skip to content" [ref=f21e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "Workspace navigation" [ref=f21e5]:
+      - link "Al Manara Property Management" [ref=f21e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f21e8]:
+          - generic [ref=f21e9]: A
+          - generic [ref=f21e10]: Al Manara Property Management
+      - navigation [ref=f21e11]:
+        - generic [ref=f21e12]:
+          - heading "Systems" [level=2] [ref=f21e13]
+          - list [ref=f21e14]:
+            - listitem [ref=f21e15]:
+              - link "Property" [ref=f21e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f21e17]:
+              - link "Explore more" [ref=f21e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f21e22]:
+          - heading "Property" [level=2] [ref=f21e23]
+          - list [ref=f21e24]:
+            - listitem [ref=f21e25]:
+              - link "Overview" [ref=f21e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f21e27]:
+              - link "Buildings" [ref=f21e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f21e29]:
+              - link "Units" [ref=f21e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f21e31]:
+              - link "Utilities" [ref=f21e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f21e33]:
+              - link "Owners" [ref=f21e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f21e35]:
+              - link "Tenants" [ref=f21e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f21e37]:
+              - link "Contracts" [ref=f21e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f21e39]:
+              - link "Cheques" [ref=f21e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f21e41]:
+              - link "Payments" [ref=f21e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f21e43]:
+              - link "Maintenance" [ref=f21e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f21e45]:
+              - link "Expenses" [ref=f21e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f21e47]:
+              - link "Reports" [ref=f21e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f21e49]:
+              - link "Import and export" [ref=f21e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f21e51]:
+              - link "Settings" [ref=f21e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f21e53]:
+        - generic [ref=f21e54]:
+          - paragraph [ref=f21e55]: سلطان الفارسي
+          - paragraph [ref=f21e56]: Manager
+        - generic [ref=f21e57]:
+          - group "Appearance" [ref=f21e59]:
+            - button "Light" [pressed] [ref=f21e60] [cursor=pointer]
+            - button "Dark" [ref=f21e61] [cursor=pointer]
+            - button "System" [ref=f21e62] [cursor=pointer]
+          - group "Language" [ref=f21e64]:
+            - button "English" [pressed] [ref=f21e65] [cursor=pointer]
+            - button "العربية" [ref=f21e66] [cursor=pointer]
+        - button "Sign out" [ref=f21e68] [cursor=pointer]
+    - generic [ref=f21e69]:
+      - banner [ref=f21e70]:
+        - button "Search by name, phone, or number" [ref=f21e71] [cursor=pointer]
+        - generic [ref=f21e76]:
+          - button "Language" [ref=f21e77] [cursor=pointer]:
+            - generic [ref=f21e78]: English
+          - button "Toggle light or dark theme" [ref=f21e79] [cursor=pointer]
+          - button "3 unread notifications" [ref=f21e81] [cursor=pointer]:
+            - generic: "3"
+      - main [ref=f21e85]:
+        - generic [ref=f21e86]:
+          - generic [ref=f21e87]:
+            - generic [ref=f21e88]:
+              - heading "Buildings" [level=1] [ref=f21e89]
+              - paragraph [ref=f21e90]: Every building your office manages, with occupancy and owners.
+            - generic [ref=f21e92]:
+              - button "Export to Excel" [ref=f21e93] [cursor=pointer]
+              - link "Add building" [ref=f21e94] [cursor=pointer]:
+                - /url: /property/buildings/new
+          - generic [ref=f21e95]:
+            - combobox "Sort" [ref=f21e96] [cursor=pointer]:
+              - option "Building" [selected]
+              - option "Units"
+              - option "Occupancy"
+            - button "Ascending" [ref=f21e97] [cursor=pointer]
+            - group "View" [ref=f21e98]:
+              - button "Table" [pressed] [ref=f21e99] [cursor=pointer]
+              - button "Cards" [ref=f21e101] [cursor=pointer]
+          - region "Buildings" [ref=f21e105]:
+            - table [ref=f21e106]:
+              - rowgroup [ref=f21e107]:
+                - row [ref=f21e108]:
+                  - columnheader [ref=f21e109]:
+                    - link "Building" [ref=f21e110] [cursor=pointer]:
+                      - /url: /property/buildings?sort=name&dir=desc
+                  - columnheader "Location" [ref=f21e113]
+                  - columnheader [ref=f21e114]:
+                    - link "Units" [ref=f21e115] [cursor=pointer]:
+                      - /url: /property/buildings?sort=units&dir=asc
+                  - columnheader [ref=f21e116]:
+                    - link "Occupancy" [ref=f21e117] [cursor=pointer]:
+                      - /url: /property/buildings?sort=occupancy&dir=asc
+                  - columnheader "Owners" [ref=f21e118]
+              - rowgroup [ref=f21e119]:
+                - row [ref=f21e120]:
+                  - cell [ref=f21e121]:
+                    - link "Al Ghubra Heights" [ref=f21e122] [cursor=pointer]:
+                      - /url: /property/buildings/4036a4b0-102b-5cd3-a50a-907a1b62bef7
+                  - cell "Al Ghubra North · Muscat" [ref=f21e123]
+                  - cell "28" [ref=f21e124]
+                  - cell "96%" [ref=f21e125]
+                  - cell "Fatma bint Said Al Kindi +2 more" [ref=f21e126]:
+                    - generic [ref=f21e127]:
+                      - text: Fatma bint Said Al Kindi
+                      - generic [ref=f21e128]: +2 more
+                - row [ref=f21e129]:
+                  - cell [ref=f21e130]:
+                    - link "Al Noor Tower" [ref=f21e131] [cursor=pointer]:
+                      - /url: /property/buildings/284f29c8-ff37-5f56-b454-17a1237c463f
+                  - cell "Al Khuwair · Muscat" [ref=f21e132]
+                  - cell "26" [ref=f21e133]
+                  - cell "92%" [ref=f21e134]
+                  - cell "Salim bin Khalfan Al Habsi" [ref=f21e135]
+                - row [ref=f21e136]:
+                  - cell [ref=f21e137]:
+                    - link "Bait Al Zahra" [ref=f21e138] [cursor=pointer]:
+                      - /url: /property/buildings/ba76cc1c-1555-5764-82cf-4ee4b03c42a9
+                  - cell "Ruwi · Muscat" [ref=f21e139]
+                  - cell "24" [ref=f21e140]
+                  - cell "92%" [ref=f21e141]
+                  - cell "Aisha bint Nasser Al Balushi +1 more" [ref=f21e142]:
+                    - generic [ref=f21e143]:
+                      - text: Aisha bint Nasser Al Balushi
+                      - generic [ref=f21e144]: +1 more
+                - row [ref=f21e145]:
+                  - cell [ref=f21e146]:
+                    - link "Bausher Plaza" [ref=f21e147] [cursor=pointer]:
+                      - /url: /property/buildings/70e36dad-98b5-51a3-b674-3c6f2852b6b6
+                  - cell "Bausher · Muscat" [ref=f21e148]
+                  - cell "20" [ref=f21e149]
+                  - cell "90%" [ref=f21e150]
+                  - cell "Khalid bin Sultan Al Rawahi" [ref=f21e151]
+                - row [ref=f21e152]:
+                  - cell [ref=f21e153]:
+                    - link "Mawaleh Residences" [ref=f21e154] [cursor=pointer]:
+                      - /url: /property/buildings/f030205f-c6f2-58c3-bcc5-d4802f3a6782
+                  - cell "Al Mawaleh South · Muscat" [ref=f21e155]
+                  - cell "24" [ref=f21e156]
+                  - cell "100%" [ref=f21e157]
+                  - cell "Talal bin Nasser Al Siyabi +1 more" [ref=f21e158]:
+                    - generic [ref=f21e159]:
+                      - text: Talal bin Nasser Al Siyabi
+                      - generic [ref=f21e160]: +1 more
+                - row [ref=f21e161]:
+                  - cell [ref=f21e162]:
+                    - link "Qurum Gardens" [ref=f21e163] [cursor=pointer]:
+                      - /url: /property/buildings/8ec41f3a-8ce5-5630-b284-169a5f541019
+                  - cell "Qurum · Muscat" [ref=f21e164]
+                  - cell "20" [ref=f21e165]
+                  - cell "95%" [ref=f21e166]
+                  - cell "Salim bin Khalfan Al Habsi" [ref=f21e167]
+      - contentinfo [ref=f21e168]:
+        - link "Powered by Lucent" [ref=f21e169] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "Quick add" [ref=f21e170] [cursor=pointer]
+  - region "Notifications alt+T"

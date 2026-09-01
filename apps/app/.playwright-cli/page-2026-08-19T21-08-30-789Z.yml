@@ -1,0 +1,1001 @@
+- generic [active] [ref=f86e1]:
+  - generic [ref=f86e2]:
+    - link "Skip to content" [ref=f86e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f86e4]:
+      - complementary "Workspace navigation" [ref=f86e6]:
+        - link "Al Manara Property Management" [ref=f86e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f86e9]:
+            - generic [ref=f86e10]: A
+            - generic [ref=f86e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f86e12]:
+          - generic [ref=f86e13]:
+            - list [ref=f86e14]:
+              - listitem [ref=f86e15]:
+                - link "Overview" [ref=f86e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f86e24]:
+              - listitem [ref=f86e25]:
+                - link "Buildings" [ref=f86e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f86e33]:
+                - link "Units" [ref=f86e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f86e40]:
+                - link "Utilities" [ref=f86e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f86e46]:
+                - link "Maintenance" [ref=f86e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f86e52]:
+              - listitem [ref=f86e53]:
+                - link "Owners" [ref=f86e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f86e59]:
+                - link "Tenants" [ref=f86e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f86e68]:
+                - link "Contracts" [ref=f86e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f86e75]:
+              - listitem [ref=f86e76]:
+                - link "Payments" [ref=f86e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f86e83]:
+                - link "Cheques" [ref=f86e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f86e89]:
+                - link "Expenses" [ref=f86e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f86e96]:
+              - listitem [ref=f86e97]:
+                - link "Reports" [ref=f86e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f86e103]:
+                - link "Import and export" [ref=f86e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f86e110]:
+                - link "Settings" [ref=f86e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f86e117]:
+          - button "Show section names" [ref=f86e118] [cursor=pointer]
+          - button "Sign out" [ref=f86e123] [cursor=pointer]
+          - button "Account" [ref=f86e128] [cursor=pointer]:
+            - generic [ref=f86e129]: NA
+      - generic [ref=f86e132]:
+        - banner [ref=f86e133]:
+          - generic [ref=f86e135]:
+            - paragraph [ref=f86e136]: Units
+            - paragraph [ref=f86e137]: Al Manara Property Management
+          - generic [ref=f86e138]:
+            - 'button "Scope: All properties" [ref=f86e140] [cursor=pointer]':
+              - generic [ref=f86e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f86e148] [cursor=pointer]:
+              - generic [ref=f86e149]: Search by name, phone, or number
+            - button "Create new" [ref=f86e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f86e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f86e162] [cursor=pointer]
+        - main [ref=f86e170]:
+          - generic [ref=f86e172]:
+            - generic [ref=f86e174]:
+              - generic [ref=f86e175]:
+                - heading "Units" [level=1] [ref=f86e176]
+                - paragraph [ref=f86e177]: Every unit across your buildings, with status, rent and tenant.
+              - generic [ref=f86e178]:
+                - button "Export to Excel" [ref=f86e179] [cursor=pointer]
+                - link "Add unit" [ref=f86e180] [cursor=pointer]:
+                  - /url: /units/new
+            - region "Filters" [ref=f86e181]:
+              - generic [ref=f86e182]:
+                - searchbox "Search units" [ref=f86e184]
+                - combobox "Building" [ref=f86e185] [cursor=pointer]
+                - combobox [ref=f86e188] [cursor=pointer]
+                - combobox "Status" [ref=f86e189] [cursor=pointer]
+                - combobox [ref=f86e192] [cursor=pointer]
+                - combobox "Type" [ref=f86e193] [cursor=pointer]
+                - combobox [ref=f86e196] [cursor=pointer]
+                - generic [ref=f86e197]:
+                  - button "Views" [ref=f86e198] [cursor=pointer]
+                  - group "View" [ref=f86e200]:
+                    - button "Table" [pressed] [ref=f86e201] [cursor=pointer]
+                    - button "Cards" [ref=f86e203] [cursor=pointer]
+              - paragraph [ref=f86e206]: Showing 50 of 142
+            - region "Units" [ref=f86e210]:
+              - table [ref=f86e211]:
+                - rowgroup [ref=f86e223]:
+                  - row [ref=f86e224]:
+                    - columnheader [ref=f86e225]:
+                      - checkbox "Select all units on this page" [ref=f86e226] [cursor=pointer]
+                      - checkbox
+                    - columnheader [ref=f86e227]:
+                      - button "Unit Sort descending" [ref=f86e228] [cursor=pointer]:
+                        - text: Unit
+                        - generic [ref=f86e231]: Sort descending
+                    - columnheader "Building" [ref=f86e232]
+                    - columnheader "Status" [ref=f86e233]
+                    - columnheader "Tenant" [ref=f86e234]
+                    - columnheader [ref=f86e235]:
+                      - button "Market rent Sort ascending" [ref=f86e236] [cursor=pointer]:
+                        - text: Market rent
+                        - generic [ref=f86e240]: Sort ascending
+                    - columnheader "Floor" [ref=f86e241]
+                    - columnheader "Type" [ref=f86e242]
+                    - columnheader [ref=f86e243]:
+                      - button "Area Sort ascending" [ref=f86e244] [cursor=pointer]:
+                        - text: Area
+                        - generic [ref=f86e248]: Sort ascending
+                    - columnheader "Row actions" [ref=f86e249]
+                - rowgroup [ref=f86e251]:
+                  - row [ref=f86e252]:
+                    - cell [ref=f86e253]:
+                      - checkbox "Select unit G1" [ref=f86e254] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e255]:
+                      - link "G1" [ref=f86e256] [cursor=pointer]:
+                        - /url: /units/079acb45-fd68-5838-be8d-e11cfe230f05
+                    - cell "Al Noor Tower" [ref=f86e257]
+                    - cell [ref=f86e258]
+                    - cell "Yara Nabulsi" [ref=f86e260]
+                    - cell [ref=f86e261]:
+                      - button "OMR 405.000" [ref=f86e262] [cursor=pointer]
+                    - cell "Ground" [ref=f86e263]
+                    - cell "Shop" [ref=f86e264]
+                    - cell "64 m²" [ref=f86e265]
+                    - cell [ref=f86e266]:
+                      - button "Actions for unit G1" [ref=f86e268] [cursor=pointer]
+                  - row [ref=f86e269]:
+                    - cell [ref=f86e270]:
+                      - checkbox "Select unit G2" [ref=f86e271] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e272]:
+                      - link "G2" [ref=f86e273] [cursor=pointer]:
+                        - /url: /units/be28fa50-899f-590b-b920-4d578f8ff5e9
+                    - cell "Al Noor Tower" [ref=f86e274]
+                    - cell [ref=f86e275]
+                    - cell "Lakshmi Sharma" [ref=f86e277]
+                    - cell [ref=f86e278]:
+                      - button "OMR 385.000" [ref=f86e279] [cursor=pointer]
+                    - cell "Ground" [ref=f86e280]
+                    - cell "Shop" [ref=f86e281]
+                    - cell "58 m²" [ref=f86e282]
+                    - cell [ref=f86e283]:
+                      - button "Actions for unit G2" [ref=f86e285] [cursor=pointer]
+                  - row [ref=f86e286]:
+                    - cell [ref=f86e287]:
+                      - checkbox "Select unit 101" [ref=f86e288] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e289]:
+                      - link "101" [ref=f86e290] [cursor=pointer]:
+                        - /url: /units/cbab111f-03cf-5042-95a1-cbf1b03f5640
+                    - cell "Al Noor Tower" [ref=f86e291]
+                    - cell [ref=f86e292]
+                    - cell "Tarek Kamel" [ref=f86e294]
+                    - cell [ref=f86e295]:
+                      - button "OMR 335.000" [ref=f86e296] [cursor=pointer]
+                    - cell "1" [ref=f86e297]
+                    - cell "Apartment" [ref=f86e298]
+                    - cell "106 m²" [ref=f86e299]
+                    - cell [ref=f86e300]:
+                      - button "Actions for unit 101" [ref=f86e302] [cursor=pointer]
+                  - row [ref=f86e303]:
+                    - cell [ref=f86e304]:
+                      - checkbox "Select unit 102" [ref=f86e305] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e306]:
+                      - link "102" [ref=f86e307] [cursor=pointer]:
+                        - /url: /units/2c621ef5-1426-5ec3-b096-ba370bf2ff84
+                    - cell "Al Noor Tower" [ref=f86e308]
+                    - cell [ref=f86e309]
+                    - cell "Nasser Al Wahaibi" [ref=f86e311]
+                    - cell [ref=f86e312]:
+                      - button "OMR 315.000" [ref=f86e313] [cursor=pointer]
+                    - cell "1" [ref=f86e314]
+                    - cell "Apartment" [ref=f86e315]
+                    - cell "133 m²" [ref=f86e316]
+                    - cell [ref=f86e317]:
+                      - button "Actions for unit 102" [ref=f86e319] [cursor=pointer]
+                  - row [ref=f86e320]:
+                    - cell [ref=f86e321]:
+                      - checkbox "Select unit 103" [ref=f86e322] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e323]:
+                      - link "103" [ref=f86e324] [cursor=pointer]:
+                        - /url: /units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                    - cell "Al Noor Tower" [ref=f86e325]
+                    - cell [ref=f86e326]
+                    - cell "Nasser Al Mahrouqi" [ref=f86e328]
+                    - cell [ref=f86e329]:
+                      - button "OMR 220.000" [ref=f86e330] [cursor=pointer]
+                    - cell "1" [ref=f86e331]
+                    - cell "Apartment" [ref=f86e332]
+                    - cell "72 m²" [ref=f86e333]
+                    - cell [ref=f86e334]:
+                      - button "Actions for unit 103" [ref=f86e336] [cursor=pointer]
+                  - row [ref=f86e337]:
+                    - cell [ref=f86e338]:
+                      - checkbox "Select unit 104" [ref=f86e339] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e340]:
+                      - link "104" [ref=f86e341] [cursor=pointer]:
+                        - /url: /units/22acc0f9-17e0-52c6-97cb-eeb75b3a431d
+                    - cell "Al Noor Tower" [ref=f86e342]
+                    - cell [ref=f86e343]
+                    - cell "Asif Sheikh" [ref=f86e345]
+                    - cell [ref=f86e346]:
+                      - button "OMR 490.000" [ref=f86e347] [cursor=pointer]
+                    - cell "1" [ref=f86e348]
+                    - cell "Apartment" [ref=f86e349]
+                    - cell "173 m²" [ref=f86e350]
+                    - cell [ref=f86e351]:
+                      - button "Actions for unit 104" [ref=f86e353] [cursor=pointer]
+                  - row [ref=f86e354]:
+                    - cell [ref=f86e355]:
+                      - checkbox "Select unit 201" [ref=f86e356] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e357]:
+                      - link "201" [ref=f86e358] [cursor=pointer]:
+                        - /url: /units/5048a342-dbbd-5896-9127-f9e03c4b572c
+                    - cell "Al Noor Tower" [ref=f86e359]
+                    - cell [ref=f86e360]
+                    - cell "–" [ref=f86e362]
+                    - cell [ref=f86e363]:
+                      - button "OMR 335.000" [ref=f86e364] [cursor=pointer]
+                    - cell "2" [ref=f86e365]
+                    - cell "Apartment" [ref=f86e366]
+                    - cell "133 m²" [ref=f86e367]
+                    - cell [ref=f86e368]:
+                      - button "Actions for unit 201" [ref=f86e370] [cursor=pointer]
+                  - row [ref=f86e371]:
+                    - cell [ref=f86e372]:
+                      - checkbox "Select unit 202" [ref=f86e373] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e374]:
+                      - link "202" [ref=f86e375] [cursor=pointer]:
+                        - /url: /units/65b05037-0bc6-5ccb-98e9-b45a7aef099f
+                    - cell "Al Noor Tower" [ref=f86e376]
+                    - cell [ref=f86e377]
+                    - cell "Hala Zaki" [ref=f86e379]
+                    - cell [ref=f86e380]:
+                      - button "OMR 335.000" [ref=f86e381] [cursor=pointer]
+                    - cell "2" [ref=f86e382]
+                    - cell "Apartment" [ref=f86e383]
+                    - cell "110 m²" [ref=f86e384]
+                    - cell [ref=f86e385]:
+                      - button "Actions for unit 202" [ref=f86e387] [cursor=pointer]
+                  - row [ref=f86e388]:
+                    - cell [ref=f86e389]:
+                      - checkbox "Select unit 203" [ref=f86e390] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e391]:
+                      - link "203" [ref=f86e392] [cursor=pointer]:
+                        - /url: /units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                    - cell "Al Noor Tower" [ref=f86e393]
+                    - cell [ref=f86e394]
+                    - cell "Asif Chaudhry" [ref=f86e396]
+                    - cell [ref=f86e397]:
+                      - button "OMR 220.000" [ref=f86e398] [cursor=pointer]
+                    - cell "2" [ref=f86e399]
+                    - cell "Apartment" [ref=f86e400]
+                    - cell "82 m²" [ref=f86e401]
+                    - cell [ref=f86e402]:
+                      - button "Actions for unit 203" [ref=f86e404] [cursor=pointer]
+                  - row [ref=f86e405]:
+                    - cell [ref=f86e406]:
+                      - checkbox "Select unit 204" [ref=f86e407] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e408]:
+                      - link "204" [ref=f86e409] [cursor=pointer]:
+                        - /url: /units/303eff9d-b508-5fd5-a446-5df9572930d6
+                    - cell "Al Noor Tower" [ref=f86e410]
+                    - cell [ref=f86e411]
+                    - cell "Nadia Malik" [ref=f86e413]
+                    - cell [ref=f86e414]:
+                      - button "OMR 470.000" [ref=f86e415] [cursor=pointer]
+                    - cell "2" [ref=f86e416]
+                    - cell "Apartment" [ref=f86e417]
+                    - cell "200 m²" [ref=f86e418]
+                    - cell [ref=f86e419]:
+                      - button "Actions for unit 204" [ref=f86e421] [cursor=pointer]
+                  - row [ref=f86e422]:
+                    - cell [ref=f86e423]:
+                      - checkbox "Select unit 301" [ref=f86e424] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e425]:
+                      - link "301" [ref=f86e426] [cursor=pointer]:
+                        - /url: /units/b9aad2d0-fc47-5860-b2a9-9f2eaa1eea0b
+                    - cell "Al Noor Tower" [ref=f86e427]
+                    - cell [ref=f86e428]
+                    - cell "Sunil Kumar" [ref=f86e430]
+                    - cell [ref=f86e431]:
+                      - button "OMR 325.000" [ref=f86e432] [cursor=pointer]
+                    - cell "3" [ref=f86e433]
+                    - cell "Apartment" [ref=f86e434]
+                    - cell "116 m²" [ref=f86e435]
+                    - cell [ref=f86e436]:
+                      - button "Actions for unit 301" [ref=f86e438] [cursor=pointer]
+                  - row [ref=f86e439]:
+                    - cell [ref=f86e440]:
+                      - checkbox "Select unit 302" [ref=f86e441] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e442]:
+                      - link "302" [ref=f86e443] [cursor=pointer]:
+                        - /url: /units/af8958aa-0826-50c7-8df5-48b00aef6d70
+                    - cell "Al Noor Tower" [ref=f86e444]
+                    - cell [ref=f86e445]
+                    - cell "Fatma Al Abri" [ref=f86e447]
+                    - cell [ref=f86e448]:
+                      - button "OMR 305.000" [ref=f86e449] [cursor=pointer]
+                    - cell "3" [ref=f86e450]
+                    - cell "Apartment" [ref=f86e451]
+                    - cell "139 m²" [ref=f86e452]
+                    - cell [ref=f86e453]:
+                      - button "Actions for unit 302" [ref=f86e455] [cursor=pointer]
+                  - row [ref=f86e456]:
+                    - cell [ref=f86e457]:
+                      - checkbox "Select unit 303" [ref=f86e458] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e459]:
+                      - link "303" [ref=f86e460] [cursor=pointer]:
+                        - /url: /units/2959c9ca-1abf-5bcb-b72c-d28b60c21a59
+                    - cell "Al Noor Tower" [ref=f86e461]
+                    - cell [ref=f86e462]
+                    - cell "Sami Al Balushi" [ref=f86e464]
+                    - cell [ref=f86e465]:
+                      - button "OMR 210.000" [ref=f86e466] [cursor=pointer]
+                    - cell "3" [ref=f86e467]
+                    - cell "Apartment" [ref=f86e468]
+                    - cell "78 m²" [ref=f86e469]
+                    - cell [ref=f86e470]:
+                      - button "Actions for unit 303" [ref=f86e472] [cursor=pointer]
+                  - row [ref=f86e473]:
+                    - cell [ref=f86e474]:
+                      - checkbox "Select unit 304" [ref=f86e475] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e476]:
+                      - link "304" [ref=f86e477] [cursor=pointer]:
+                        - /url: /units/41f71984-81ea-5e65-b030-497ad64d22b3
+                    - cell "Al Noor Tower" [ref=f86e478]
+                    - cell [ref=f86e479]
+                    - cell "Shahin Islam" [ref=f86e481]
+                    - cell [ref=f86e482]:
+                      - button "OMR 465.000" [ref=f86e483] [cursor=pointer]
+                    - cell "3" [ref=f86e484]
+                    - cell "Apartment" [ref=f86e485]
+                    - cell "183 m²" [ref=f86e486]
+                    - cell [ref=f86e487]:
+                      - button "Actions for unit 304" [ref=f86e489] [cursor=pointer]
+                  - row [ref=f86e490]:
+                    - cell [ref=f86e491]:
+                      - checkbox "Select unit 401" [ref=f86e492] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e493]:
+                      - link "401" [ref=f86e494] [cursor=pointer]:
+                        - /url: /units/2a372454-4d7f-5c01-a9b9-d3e992a3425a
+                    - cell "Al Noor Tower" [ref=f86e495]
+                    - cell [ref=f86e496]
+                    - cell "–" [ref=f86e498]
+                    - cell [ref=f86e499]:
+                      - button "OMR 300.000" [ref=f86e500] [cursor=pointer]
+                    - cell "4" [ref=f86e501]
+                    - cell "Apartment" [ref=f86e502]
+                    - cell "126 m²" [ref=f86e503]
+                    - cell [ref=f86e504]:
+                      - button "Actions for unit 401" [ref=f86e506] [cursor=pointer]
+                  - row [ref=f86e507]:
+                    - cell [ref=f86e508]:
+                      - checkbox "Select unit 402" [ref=f86e509] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e510]:
+                      - link "402" [ref=f86e511] [cursor=pointer]:
+                        - /url: /units/7048c594-e576-528c-907c-1b0e87389e06
+                    - cell "Al Noor Tower" [ref=f86e512]
+                    - cell [ref=f86e513]
+                    - cell "Samer Haddad" [ref=f86e515]
+                    - cell [ref=f86e516]:
+                      - button "OMR 330.000" [ref=f86e517] [cursor=pointer]
+                    - cell "4" [ref=f86e518]
+                    - cell "Apartment" [ref=f86e519]
+                    - cell "126 m²" [ref=f86e520]
+                    - cell [ref=f86e521]:
+                      - button "Actions for unit 402" [ref=f86e523] [cursor=pointer]
+                  - row [ref=f86e524]:
+                    - cell [ref=f86e525]:
+                      - checkbox "Select unit 403" [ref=f86e526] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e527]:
+                      - link "403" [ref=f86e528] [cursor=pointer]:
+                        - /url: /units/a9cedcbe-9ee2-583c-8c15-82ddca04f71b
+                    - cell "Al Noor Tower" [ref=f86e529]
+                    - cell [ref=f86e530]
+                    - cell "Arun Varghese" [ref=f86e532]
+                    - cell [ref=f86e533]:
+                      - button "OMR 215.000" [ref=f86e534] [cursor=pointer]
+                    - cell "4" [ref=f86e535]
+                    - cell "Apartment" [ref=f86e536]
+                    - cell "82 m²" [ref=f86e537]
+                    - cell [ref=f86e538]:
+                      - button "Actions for unit 403" [ref=f86e540] [cursor=pointer]
+                  - row [ref=f86e541]:
+                    - cell [ref=f86e542]:
+                      - checkbox "Select unit 404" [ref=f86e543] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e544]:
+                      - link "404" [ref=f86e545] [cursor=pointer]:
+                        - /url: /units/a985ee95-0992-5758-8c0d-c71c759d90a8
+                    - cell "Al Noor Tower" [ref=f86e546]
+                    - cell [ref=f86e547]
+                    - cell "Zahir Al Zadjali" [ref=f86e549]
+                    - cell [ref=f86e550]:
+                      - button "OMR 465.000" [ref=f86e551] [cursor=pointer]
+                    - cell "4" [ref=f86e552]
+                    - cell "Apartment" [ref=f86e553]
+                    - cell "189 m²" [ref=f86e554]
+                    - cell [ref=f86e555]:
+                      - button "Actions for unit 404" [ref=f86e557] [cursor=pointer]
+                  - row [ref=f86e558]:
+                    - cell [ref=f86e559]:
+                      - checkbox "Select unit 501" [ref=f86e560] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e561]:
+                      - link "501" [ref=f86e562] [cursor=pointer]:
+                        - /url: /units/4a74d576-b145-5fbc-a86b-068725e697e2
+                    - cell "Al Noor Tower" [ref=f86e563]
+                    - cell [ref=f86e564]
+                    - cell "–" [ref=f86e566]
+                    - cell [ref=f86e567]:
+                      - button "OMR 325.000" [ref=f86e568] [cursor=pointer]
+                    - cell "5" [ref=f86e569]
+                    - cell "Apartment" [ref=f86e570]
+                    - cell "124 m²" [ref=f86e571]
+                    - cell [ref=f86e572]:
+                      - button "Actions for unit 501" [ref=f86e574] [cursor=pointer]
+                  - row [ref=f86e575]:
+                    - cell [ref=f86e576]:
+                      - checkbox "Select unit 502" [ref=f86e577] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e578]:
+                      - link "502" [ref=f86e579] [cursor=pointer]:
+                        - /url: /units/f7d068fd-745e-5f63-8bec-d92ea472c064
+                    - cell "Al Noor Tower" [ref=f86e580]
+                    - cell [ref=f86e581]
+                    - cell "–" [ref=f86e583]
+                    - cell [ref=f86e584]:
+                      - button "OMR 295.000" [ref=f86e585] [cursor=pointer]
+                    - cell "5" [ref=f86e586]
+                    - cell "Apartment" [ref=f86e587]
+                    - cell "133 m²" [ref=f86e588]
+                    - cell [ref=f86e589]:
+                      - button "Actions for unit 502" [ref=f86e591] [cursor=pointer]
+                  - row [ref=f86e592]:
+                    - cell [ref=f86e593]:
+                      - checkbox "Select unit 503" [ref=f86e594] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e595]:
+                      - link "503" [ref=f86e596] [cursor=pointer]:
+                        - /url: /units/0c08c05c-6b26-5e3b-b2a8-e149d48e7e70
+                    - cell "Al Noor Tower" [ref=f86e597]
+                    - cell [ref=f86e598]
+                    - cell "–" [ref=f86e600]
+                    - cell [ref=f86e601]:
+                      - button "OMR 215.000" [ref=f86e602] [cursor=pointer]
+                    - cell "5" [ref=f86e603]
+                    - cell "Apartment" [ref=f86e604]
+                    - cell "86 m²" [ref=f86e605]
+                    - cell [ref=f86e606]:
+                      - button "Actions for unit 503" [ref=f86e608] [cursor=pointer]
+                  - row [ref=f86e609]:
+                    - cell [ref=f86e610]:
+                      - checkbox "Select unit 504" [ref=f86e611] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e612]:
+                      - link "504" [ref=f86e613] [cursor=pointer]:
+                        - /url: /units/fd94b8c8-a6ec-5cce-bfd5-ee81ef819eb9
+                    - cell "Al Noor Tower" [ref=f86e614]
+                    - cell [ref=f86e615]
+                    - cell "Rowena Aquino" [ref=f86e617]
+                    - cell [ref=f86e618]:
+                      - button "OMR 450.000" [ref=f86e619] [cursor=pointer]
+                    - cell "5" [ref=f86e620]
+                    - cell "Apartment" [ref=f86e621]
+                    - cell "174 m²" [ref=f86e622]
+                    - cell [ref=f86e623]:
+                      - button "Actions for unit 504" [ref=f86e625] [cursor=pointer]
+                  - row [ref=f86e626]:
+                    - cell [ref=f86e627]:
+                      - checkbox "Select unit 601" [ref=f86e628] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e629]:
+                      - link "601" [ref=f86e630] [cursor=pointer]:
+                        - /url: /units/fad61db4-a5f2-5f37-b405-c4e97af8d60c
+                    - cell "Al Noor Tower" [ref=f86e631]
+                    - cell [ref=f86e632]
+                    - cell "Arun Nair" [ref=f86e634]
+                    - cell [ref=f86e635]:
+                      - button "OMR 305.000" [ref=f86e636] [cursor=pointer]
+                    - cell "6" [ref=f86e637]
+                    - cell "Apartment" [ref=f86e638]
+                    - cell "113 m²" [ref=f86e639]
+                    - cell [ref=f86e640]:
+                      - button "Actions for unit 601" [ref=f86e642] [cursor=pointer]
+                  - row [ref=f86e643]:
+                    - cell [ref=f86e644]:
+                      - checkbox "Select unit 602" [ref=f86e645] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e646]:
+                      - link "602" [ref=f86e647] [cursor=pointer]:
+                        - /url: /units/c07fa2da-7e58-5c77-8dd1-bdf67dc16629
+                    - cell "Al Noor Tower" [ref=f86e648]
+                    - cell [ref=f86e649]
+                    - cell "Yousuf Al Amri" [ref=f86e651]
+                    - cell [ref=f86e652]:
+                      - button "OMR 315.000" [ref=f86e653] [cursor=pointer]
+                    - cell "6" [ref=f86e654]
+                    - cell "Apartment" [ref=f86e655]
+                    - cell "128 m²" [ref=f86e656]
+                    - cell [ref=f86e657]:
+                      - button "Actions for unit 602" [ref=f86e659] [cursor=pointer]
+                  - row [ref=f86e660]:
+                    - cell [ref=f86e661]:
+                      - checkbox "Select unit 603" [ref=f86e662] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e663]:
+                      - link "603" [ref=f86e664] [cursor=pointer]:
+                        - /url: /units/518eedd8-8683-568a-b01a-1e883b023ae3
+                    - cell "Al Noor Tower" [ref=f86e665]
+                    - cell [ref=f86e666]
+                    - cell "Zainab Al Zadjali" [ref=f86e668]
+                    - cell [ref=f86e669]:
+                      - button "OMR 220.000" [ref=f86e670] [cursor=pointer]
+                    - cell "6" [ref=f86e671]
+                    - cell "Apartment" [ref=f86e672]
+                    - cell "73 m²" [ref=f86e673]
+                    - cell [ref=f86e674]:
+                      - button "Actions for unit 603" [ref=f86e676] [cursor=pointer]
+                  - row [ref=f86e677]:
+                    - cell [ref=f86e678]:
+                      - checkbox "Select unit 604" [ref=f86e679] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e680]:
+                      - link "604" [ref=f86e681] [cursor=pointer]:
+                        - /url: /units/d86bcd85-a2a3-5526-966f-ceefdc175841
+                    - cell "Al Noor Tower" [ref=f86e682]
+                    - cell [ref=f86e683]
+                    - cell "Yara Haddad" [ref=f86e685]
+                    - cell [ref=f86e686]:
+                      - button "OMR 440.000" [ref=f86e687] [cursor=pointer]
+                    - cell "6" [ref=f86e688]
+                    - cell "Apartment" [ref=f86e689]
+                    - cell "161 m²" [ref=f86e690]
+                    - cell [ref=f86e691]:
+                      - button "Actions for unit 604" [ref=f86e693] [cursor=pointer]
+                  - row [ref=f86e694]:
+                    - cell [ref=f86e695]:
+                      - checkbox "Select unit 101" [ref=f86e696] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e697]:
+                      - link "101" [ref=f86e698] [cursor=pointer]:
+                        - /url: /units/a6559458-4146-5083-82e6-f4deed101061
+                    - cell "Al Ghubra Heights" [ref=f86e699]
+                    - cell [ref=f86e700]
+                    - cell "Aisha Al Hajri" [ref=f86e702]
+                    - cell [ref=f86e703]:
+                      - button "OMR 315.000" [ref=f86e704] [cursor=pointer]
+                    - cell "1" [ref=f86e705]
+                    - cell "Apartment" [ref=f86e706]
+                    - cell "131 m²" [ref=f86e707]
+                    - cell [ref=f86e708]:
+                      - button "Actions for unit 101" [ref=f86e710] [cursor=pointer]
+                  - row [ref=f86e711]:
+                    - cell [ref=f86e712]:
+                      - checkbox "Select unit 102" [ref=f86e713] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e714]:
+                      - link "102" [ref=f86e715] [cursor=pointer]:
+                        - /url: /units/434c8284-1bfd-584d-b938-1e83a01dcd98
+                    - cell "Al Ghubra Heights" [ref=f86e716]
+                    - cell [ref=f86e717]
+                    - cell "–" [ref=f86e719]
+                    - cell [ref=f86e720]:
+                      - button "OMR 320.000" [ref=f86e721] [cursor=pointer]
+                    - cell "1" [ref=f86e722]
+                    - cell "Apartment" [ref=f86e723]
+                    - cell "119 m²" [ref=f86e724]
+                    - cell [ref=f86e725]:
+                      - button "Actions for unit 102" [ref=f86e727] [cursor=pointer]
+                  - row [ref=f86e728]:
+                    - cell [ref=f86e729]:
+                      - checkbox "Select unit 103" [ref=f86e730] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e731]:
+                      - link "103" [ref=f86e732] [cursor=pointer]:
+                        - /url: /units/43d275a0-b7e1-5f9f-9e34-d9c710fce6f8
+                    - cell "Al Ghubra Heights" [ref=f86e733]
+                    - cell [ref=f86e734]
+                    - cell "Abdul Rahman Hossain" [ref=f86e736]
+                    - cell [ref=f86e737]:
+                      - button "OMR 415.000" [ref=f86e738] [cursor=pointer]
+                    - cell "1" [ref=f86e739]
+                    - cell "Apartment" [ref=f86e740]
+                    - cell "194 m²" [ref=f86e741]
+                    - cell [ref=f86e742]:
+                      - button "Actions for unit 103" [ref=f86e744] [cursor=pointer]
+                  - row [ref=f86e745]:
+                    - cell [ref=f86e746]:
+                      - checkbox "Select unit 104" [ref=f86e747] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e748]:
+                      - link "104" [ref=f86e749] [cursor=pointer]:
+                        - /url: /units/7214e39a-f701-536c-80b5-2cf98631e5e4
+                    - cell "Al Ghubra Heights" [ref=f86e750]
+                    - cell [ref=f86e751]
+                    - cell "Shahin Rahman" [ref=f86e753]
+                    - cell [ref=f86e754]:
+                      - button "OMR 190.000" [ref=f86e755] [cursor=pointer]
+                    - cell "1" [ref=f86e756]
+                    - cell "Apartment" [ref=f86e757]
+                    - cell "75 m²" [ref=f86e758]
+                    - cell [ref=f86e759]:
+                      - button "Actions for unit 104" [ref=f86e761] [cursor=pointer]
+                  - row [ref=f86e762]:
+                    - cell [ref=f86e763]:
+                      - checkbox "Select unit 201" [ref=f86e764] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e765]:
+                      - link "201" [ref=f86e766] [cursor=pointer]:
+                        - /url: /units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                    - cell "Al Ghubra Heights" [ref=f86e767]
+                    - cell [ref=f86e768]
+                    - cell "Bilal Sheikh" [ref=f86e770]
+                    - cell [ref=f86e771]:
+                      - button "OMR 300.000" [ref=f86e772] [cursor=pointer]
+                    - cell "2" [ref=f86e773]
+                    - cell "Apartment" [ref=f86e774]
+                    - cell "131 m²" [ref=f86e775]
+                    - cell [ref=f86e776]:
+                      - button "Actions for unit 201" [ref=f86e778] [cursor=pointer]
+                  - row [ref=f86e779]:
+                    - cell [ref=f86e780]:
+                      - checkbox "Select unit 202" [ref=f86e781] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e782]:
+                      - link "202" [ref=f86e783] [cursor=pointer]:
+                        - /url: /units/07211b93-9000-5abe-b24c-a23fc5337763
+                    - cell "Al Ghubra Heights" [ref=f86e784]
+                    - cell [ref=f86e785]
+                    - cell "Sultan Al Hajri" [ref=f86e787]
+                    - cell [ref=f86e788]:
+                      - button "OMR 310.000" [ref=f86e789] [cursor=pointer]
+                    - cell "2" [ref=f86e790]
+                    - cell "Apartment" [ref=f86e791]
+                    - cell "115 m²" [ref=f86e792]
+                    - cell [ref=f86e793]:
+                      - button "Actions for unit 202" [ref=f86e795] [cursor=pointer]
+                  - row [ref=f86e796]:
+                    - cell [ref=f86e797]:
+                      - checkbox "Select unit 203" [ref=f86e798] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e799]:
+                      - link "203" [ref=f86e800] [cursor=pointer]:
+                        - /url: /units/16d60571-172e-5992-bc6e-00751a22db07
+                    - cell "Al Ghubra Heights" [ref=f86e801]
+                    - cell [ref=f86e802]
+                    - cell "Majid Al Ghafri" [ref=f86e804]
+                    - cell [ref=f86e805]:
+                      - button "OMR 470.000" [ref=f86e806] [cursor=pointer]
+                    - cell "2" [ref=f86e807]
+                    - cell "Apartment" [ref=f86e808]
+                    - cell "171 m²" [ref=f86e809]
+                    - cell [ref=f86e810]:
+                      - button "Actions for unit 203" [ref=f86e812] [cursor=pointer]
+                  - row [ref=f86e813]:
+                    - cell [ref=f86e814]:
+                      - checkbox "Select unit 204" [ref=f86e815] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e816]:
+                      - link "204" [ref=f86e817] [cursor=pointer]:
+                        - /url: /units/700f05bb-c52f-52e1-ae57-6a6d3936c235
+                    - cell "Al Ghubra Heights" [ref=f86e818]
+                    - cell [ref=f86e819]
+                    - cell "Asma Al Hinai" [ref=f86e821]
+                    - cell [ref=f86e822]:
+                      - button "OMR 210.000" [ref=f86e823] [cursor=pointer]
+                    - cell "2" [ref=f86e824]
+                    - cell "Apartment" [ref=f86e825]
+                    - cell "76 m²" [ref=f86e826]
+                    - cell [ref=f86e827]:
+                      - button "Actions for unit 204" [ref=f86e829] [cursor=pointer]
+                  - row [ref=f86e830]:
+                    - cell [ref=f86e831]:
+                      - checkbox "Select unit 301" [ref=f86e832] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e833]:
+                      - link "301" [ref=f86e834] [cursor=pointer]:
+                        - /url: /units/1dab5ac9-6a95-5b0e-b6c2-33d245f27e42
+                    - cell "Al Ghubra Heights" [ref=f86e835]
+                    - cell [ref=f86e836]
+                    - cell "Nadia Iqbal" [ref=f86e838]
+                    - cell [ref=f86e839]:
+                      - button "OMR 285.000" [ref=f86e840] [cursor=pointer]
+                    - cell "3" [ref=f86e841]
+                    - cell "Apartment" [ref=f86e842]
+                    - cell "125 m²" [ref=f86e843]
+                    - cell [ref=f86e844]:
+                      - button "Actions for unit 301" [ref=f86e846] [cursor=pointer]
+                  - row [ref=f86e847]:
+                    - cell [ref=f86e848]:
+                      - checkbox "Select unit 302" [ref=f86e849] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e850]:
+                      - link "302" [ref=f86e851] [cursor=pointer]:
+                        - /url: /units/6f8cccb0-3ff7-5626-9c01-c9088b14cfab
+                    - cell "Al Ghubra Heights" [ref=f86e852]
+                    - cell [ref=f86e853]
+                    - cell "–" [ref=f86e855]
+                    - cell [ref=f86e856]:
+                      - button "OMR 290.000" [ref=f86e857] [cursor=pointer]
+                    - cell "3" [ref=f86e858]
+                    - cell "Apartment" [ref=f86e859]
+                    - cell "118 m²" [ref=f86e860]
+                    - cell [ref=f86e861]:
+                      - button "Actions for unit 302" [ref=f86e863] [cursor=pointer]
+                  - row [ref=f86e864]:
+                    - cell [ref=f86e865]:
+                      - checkbox "Select unit 303" [ref=f86e866] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e867]:
+                      - link "303" [ref=f86e868] [cursor=pointer]:
+                        - /url: /units/e078ce41-3c20-50ee-ad7c-d5617ffddcee
+                    - cell "Al Ghubra Heights" [ref=f86e869]
+                    - cell [ref=f86e870]
+                    - cell "Priya Kumar" [ref=f86e872]
+                    - cell [ref=f86e873]:
+                      - button "OMR 440.000" [ref=f86e874] [cursor=pointer]
+                    - cell "3" [ref=f86e875]
+                    - cell "Apartment" [ref=f86e876]
+                    - cell "174 m²" [ref=f86e877]
+                    - cell [ref=f86e878]:
+                      - button "Actions for unit 303" [ref=f86e880] [cursor=pointer]
+                  - row [ref=f86e881]:
+                    - cell [ref=f86e882]:
+                      - checkbox "Select unit 304" [ref=f86e883] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e884]:
+                      - link "304" [ref=f86e885] [cursor=pointer]:
+                        - /url: /units/59373c82-4e36-5e0d-9320-0493189aeff2
+                    - cell "Al Ghubra Heights" [ref=f86e886]
+                    - cell [ref=f86e887]
+                    - cell "–" [ref=f86e889]
+                    - cell [ref=f86e890]:
+                      - button "OMR 185.000" [ref=f86e891] [cursor=pointer]
+                    - cell "3" [ref=f86e892]
+                    - cell "Apartment" [ref=f86e893]
+                    - cell "74 m²" [ref=f86e894]
+                    - cell [ref=f86e895]:
+                      - button "Actions for unit 304" [ref=f86e897] [cursor=pointer]
+                  - row [ref=f86e898]:
+                    - cell [ref=f86e899]:
+                      - checkbox "Select unit 401" [ref=f86e900] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e901]:
+                      - link "401" [ref=f86e902] [cursor=pointer]:
+                        - /url: /units/28aba820-13ef-54e9-bd9f-ee9337ab9053
+                    - cell "Al Ghubra Heights" [ref=f86e903]
+                    - cell [ref=f86e904]
+                    - cell "–" [ref=f86e906]
+                    - cell [ref=f86e907]:
+                      - button "OMR 325.000" [ref=f86e908] [cursor=pointer]
+                    - cell "4" [ref=f86e909]
+                    - cell "Apartment" [ref=f86e910]
+                    - cell "117 m²" [ref=f86e911]
+                    - cell [ref=f86e912]:
+                      - button "Actions for unit 401" [ref=f86e914] [cursor=pointer]
+                  - row [ref=f86e915]:
+                    - cell [ref=f86e916]:
+                      - checkbox "Select unit 402" [ref=f86e917] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e918]:
+                      - link "402" [ref=f86e919] [cursor=pointer]:
+                        - /url: /units/b6bedcb0-84ae-573b-84c8-15f61f9c81cd
+                    - cell "Al Ghubra Heights" [ref=f86e920]
+                    - cell [ref=f86e921]
+                    - cell "Anil Thomas" [ref=f86e923]
+                    - cell [ref=f86e924]:
+                      - button "OMR 300.000" [ref=f86e925] [cursor=pointer]
+                    - cell "4" [ref=f86e926]
+                    - cell "Apartment" [ref=f86e927]
+                    - cell "130 m²" [ref=f86e928]
+                    - cell [ref=f86e929]:
+                      - button "Actions for unit 402" [ref=f86e931] [cursor=pointer]
+                  - row [ref=f86e932]:
+                    - cell [ref=f86e933]:
+                      - checkbox "Select unit 403" [ref=f86e934] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e935]:
+                      - link "403" [ref=f86e936] [cursor=pointer]:
+                        - /url: /units/0b24679b-ea3c-5cb6-9ddf-a2de6e48f38b
+                    - cell "Al Ghubra Heights" [ref=f86e937]
+                    - cell [ref=f86e938]
+                    - cell "Manoj Iyer" [ref=f86e940]
+                    - cell [ref=f86e941]:
+                      - button "OMR 470.000" [ref=f86e942] [cursor=pointer]
+                    - cell "4" [ref=f86e943]
+                    - cell "Apartment" [ref=f86e944]
+                    - cell "196 m²" [ref=f86e945]
+                    - cell [ref=f86e946]:
+                      - button "Actions for unit 403" [ref=f86e948] [cursor=pointer]
+                  - row [ref=f86e949]:
+                    - cell [ref=f86e950]:
+                      - checkbox "Select unit 404" [ref=f86e951] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e952]:
+                      - link "404" [ref=f86e953] [cursor=pointer]:
+                        - /url: /units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                    - cell "Al Ghubra Heights" [ref=f86e954]
+                    - cell [ref=f86e955]
+                    - cell "Aisha Al Saadi" [ref=f86e957]
+                    - cell [ref=f86e958]:
+                      - button "OMR 200.000" [ref=f86e959] [cursor=pointer]
+                    - cell "4" [ref=f86e960]
+                    - cell "Apartment" [ref=f86e961]
+                    - cell "82 m²" [ref=f86e962]
+                    - cell [ref=f86e963]:
+                      - button "Actions for unit 404" [ref=f86e965] [cursor=pointer]
+                  - row [ref=f86e966]:
+                    - cell [ref=f86e967]:
+                      - checkbox "Select unit 501" [ref=f86e968] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e969]:
+                      - link "501" [ref=f86e970] [cursor=pointer]:
+                        - /url: /units/ea5cb3fe-70a9-5fd2-8d21-d705cb758371
+                    - cell "Al Ghubra Heights" [ref=f86e971]
+                    - cell [ref=f86e972]
+                    - cell "Vinod Sharma" [ref=f86e974]
+                    - cell [ref=f86e975]:
+                      - button "OMR 310.000" [ref=f86e976] [cursor=pointer]
+                    - cell "5" [ref=f86e977]
+                    - cell "Apartment" [ref=f86e978]
+                    - cell "106 m²" [ref=f86e979]
+                    - cell [ref=f86e980]:
+                      - button "Actions for unit 501" [ref=f86e982] [cursor=pointer]
+                  - row [ref=f86e983]:
+                    - cell [ref=f86e984]:
+                      - checkbox "Select unit 502" [ref=f86e985] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e986]:
+                      - link "502" [ref=f86e987] [cursor=pointer]:
+                        - /url: /units/a867e818-807f-5c11-8094-8411a76cab24
+                    - cell "Al Ghubra Heights" [ref=f86e988]
+                    - cell [ref=f86e989]
+                    - cell "Mahmoud Bashir" [ref=f86e991]
+                    - cell [ref=f86e992]:
+                      - button "OMR 305.000" [ref=f86e993] [cursor=pointer]
+                    - cell "5" [ref=f86e994]
+                    - cell "Apartment" [ref=f86e995]
+                    - cell "128 m²" [ref=f86e996]
+                    - cell [ref=f86e997]:
+                      - button "Actions for unit 502" [ref=f86e999] [cursor=pointer]
+                  - row [ref=f86e1000]:
+                    - cell [ref=f86e1001]:
+                      - checkbox "Select unit 503" [ref=f86e1002] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1003]:
+                      - link "503" [ref=f86e1004] [cursor=pointer]:
+                        - /url: /units/4145170e-b56f-55c3-b87a-0bd8ccf95ddb
+                    - cell "Al Ghubra Heights" [ref=f86e1005]
+                    - cell [ref=f86e1006]
+                    - cell "Muna Al Jabri" [ref=f86e1008]
+                    - cell [ref=f86e1009]:
+                      - button "OMR 470.000" [ref=f86e1010] [cursor=pointer]
+                    - cell "5" [ref=f86e1011]
+                    - cell "Apartment" [ref=f86e1012]
+                    - cell "199 m²" [ref=f86e1013]
+                    - cell [ref=f86e1014]:
+                      - button "Actions for unit 503" [ref=f86e1016] [cursor=pointer]
+                  - row [ref=f86e1017]:
+                    - cell [ref=f86e1018]:
+                      - checkbox "Select unit 504" [ref=f86e1019] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1020]:
+                      - link "504" [ref=f86e1021] [cursor=pointer]:
+                        - /url: /units/cfb73396-0fc9-56cf-b78f-a74c76165c46
+                    - cell "Al Ghubra Heights" [ref=f86e1022]
+                    - cell [ref=f86e1023]
+                    - cell "Lakshmi Nair" [ref=f86e1025]
+                    - cell [ref=f86e1026]:
+                      - button "OMR 195.000" [ref=f86e1027] [cursor=pointer]
+                    - cell "5" [ref=f86e1028]
+                    - cell "Apartment" [ref=f86e1029]
+                    - cell "88 m²" [ref=f86e1030]
+                    - cell [ref=f86e1031]:
+                      - button "Actions for unit 504" [ref=f86e1033] [cursor=pointer]
+                  - row [ref=f86e1034]:
+                    - cell [ref=f86e1035]:
+                      - checkbox "Select unit 601" [ref=f86e1036] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1037]:
+                      - link "601" [ref=f86e1038] [cursor=pointer]:
+                        - /url: /units/5880b7d1-5d4d-51d9-98da-56b7e70bd677
+                    - cell "Al Ghubra Heights" [ref=f86e1039]
+                    - cell [ref=f86e1040]
+                    - cell "Amer Al Maamari" [ref=f86e1042]
+                    - cell [ref=f86e1043]:
+                      - button "OMR 285.000" [ref=f86e1044] [cursor=pointer]
+                    - cell "6" [ref=f86e1045]
+                    - cell "Apartment" [ref=f86e1046]
+                    - cell "105 m²" [ref=f86e1047]
+                    - cell [ref=f86e1048]:
+                      - button "Actions for unit 601" [ref=f86e1050] [cursor=pointer]
+                  - row [ref=f86e1051]:
+                    - cell [ref=f86e1052]:
+                      - checkbox "Select unit 602" [ref=f86e1053] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1054]:
+                      - link "602" [ref=f86e1055] [cursor=pointer]:
+                        - /url: /units/33e60db6-f49e-57e4-9c9b-c51de1d3510b
+                    - cell "Al Ghubra Heights" [ref=f86e1056]
+                    - cell [ref=f86e1057]
+                    - cell "–" [ref=f86e1059]
+                    - cell [ref=f86e1060]:
+                      - button "OMR 325.000" [ref=f86e1061] [cursor=pointer]
+                    - cell "6" [ref=f86e1062]
+                    - cell "Apartment" [ref=f86e1063]
+                    - cell "118 m²" [ref=f86e1064]
+                    - cell [ref=f86e1065]:
+                      - button "Actions for unit 602" [ref=f86e1067] [cursor=pointer]
+                  - row [ref=f86e1068]:
+                    - cell [ref=f86e1069]:
+                      - checkbox "Select unit 603" [ref=f86e1070] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1071]:
+                      - link "603" [ref=f86e1072] [cursor=pointer]:
+                        - /url: /units/08f42b81-52d9-5367-8f6b-75681002adc8
+                    - cell "Al Ghubra Heights" [ref=f86e1073]
+                    - cell [ref=f86e1074]
+                    - cell "Ibrahim Al Ghafri" [ref=f86e1076]
+                    - cell [ref=f86e1077]:
+                      - button "OMR 410.000" [ref=f86e1078] [cursor=pointer]
+                    - cell "6" [ref=f86e1079]
+                    - cell "Apartment" [ref=f86e1080]
+                    - cell "195 m²" [ref=f86e1081]
+                    - cell [ref=f86e1082]:
+                      - button "Actions for unit 603" [ref=f86e1084] [cursor=pointer]
+                  - row [ref=f86e1085]:
+                    - cell [ref=f86e1086]:
+                      - checkbox "Select unit 604" [ref=f86e1087] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f86e1088]:
+                      - link "604" [ref=f86e1089] [cursor=pointer]:
+                        - /url: /units/8ba6c608-f417-5f85-9dba-5d9b3df98207
+                    - cell "Al Ghubra Heights" [ref=f86e1090]
+                    - cell [ref=f86e1091]
+                    - cell "Amer Al Kindi" [ref=f86e1093]
+                    - cell [ref=f86e1094]:
+                      - button "OMR 210.000" [ref=f86e1095] [cursor=pointer]
+                    - cell "6" [ref=f86e1096]
+                    - cell "Apartment" [ref=f86e1097]
+                    - cell "75 m²" [ref=f86e1098]
+                    - cell [ref=f86e1099]:
+                      - button "Actions for unit 604" [ref=f86e1101] [cursor=pointer]
+            - navigation "Pagination" [ref=f86e1103]:
+              - paragraph [ref=f86e1104]: Showing 50 of 142
+              - generic [ref=f86e1105]:
+                - group "Rows per page" [ref=f86e1106]:
+                  - generic [ref=f86e1108]:
+                    - link "25" [ref=f86e1109] [cursor=pointer]:
+                      - /url: /units?size=25
+                    - link "50" [ref=f86e1110] [cursor=pointer]:
+                      - /url: /units
+                    - link "100" [ref=f86e1111] [cursor=pointer]:
+                      - /url: /units?size=100
+                - generic [ref=f86e1112]:
+                  - button "Previous" [disabled] [ref=f86e1113]
+                  - link "Next" [ref=f86e1116] [cursor=pointer]:
+                    - /url: /units?after=eyJiIjoiNDAzNmE0YjAtMTAyYi01Y2QzLWE1MGEtOTA3YTFiNjJiZWY3IiwiZiI6NiwidSI6IjYwNCIsImlkIjoiOGJhNmM2MDgtZjQxNy01Zjg1LTlkYmEtNWQ5YjNkZjk4MjA3In0
+        - contentinfo [ref=f86e1119]:
+          - link "Powered by Lucent" [ref=f86e1120] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f86e1126] [cursor=pointer]
+  - alert [ref=f86e1130]

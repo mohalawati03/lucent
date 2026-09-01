@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>لوسنت — سجل الشيكات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wool: #faf8f4;
+      --ink: #1c2229;
+      --muted-ink: #45688a;
+      --canvas: #f5f1ea;
+      --paper: #ffffff;
+      --product-ink: #182633;
+      --stellar: #70889e;
+      --hairline: #e7e3da;
+      --snow: #fefdfb;
+      --cleared-ink: #5f5a50;
+      --cleared-wash: #efeeed;
+      --pending-ink: #2f6f6b;
+      --pending-wash: #e2efee;
+      --overdue-ink: #8a5a12;
+      --overdue-wash: #f5ebda;
+      --bounced-ink: #a63b30;
+      --bounced-wash: #f7e3e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    html,
+    body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      background: var(--wool);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    .marketing-copy {
+      position: absolute;
+      z-index: 3;
+      top: 94px;
+      right: 108px;
+      width: 864px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .support {
+      margin: 8px 0 0;
+      color: var(--muted-ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0;
+    }
+
+    .register-stage {
+      position: absolute;
+      z-index: 1;
+      top: 545px;
+      right: 22px;
+      width: 1036px;
+      height: 850px;
+      overflow: hidden;
+      border-radius: 27px 27px 0 0;
+      background: var(--canvas);
+      color: var(--product-ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .app-heading {
+      position: absolute;
+      top: 34px;
+      right: 28px;
+      left: 28px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      letter-spacing: 0;
+    }
+
+    .app-heading strong {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .app-heading span {
+      color: var(--stellar);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .toolbar {
+      position: absolute;
+      top: 88px;
+      right: 28px;
+      left: 28px;
+      display: flex;
+      height: 44px;
+      align-items: center;
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .segmented,
+    .search-pill,
+    .icon-button {
+      height: 44px;
+      border: 0;
+      background: var(--paper);
+      color: var(--product-ink);
+    }
+
+    .segmented {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 180px;
+    }
+
+    .segment {
+      display: grid;
+      height: 36px;
+      min-width: 82px;
+      padding: 0 20px;
+      place-items: center;
+      border-radius: 180px;
+      color: var(--stellar);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .segment.selected {
+      background: var(--product-ink);
+      color: var(--snow);
+    }
+
+    .search-pill {
+      display: flex;
+      min-width: 260px;
+      flex: 1 1 auto;
+      align-items: center;
+      gap: 11px;
+      padding: 0 18px;
+      border-radius: 180px;
+      color: var(--stellar);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 44px;
+      flex: 0 0 44px;
+      place-items: center;
+      border-radius: 180px;
+      color: var(--stellar);
+    }
+
+    .toolbar svg {
+      width: 20px;
+      height: 20px;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .register-card {
+      position: absolute;
+      top: 150px;
+      right: 26px;
+      left: 26px;
+      overflow: hidden;
+      padding: 12px;
+      border-radius: 27px;
+      background: var(--paper);
+    }
+
+    .table-header,
+    .table-row {
+      display: grid;
+      grid-template-columns: 110px 174px 80px minmax(185px, 1fr) 145px 155px 105px;
+      align-items: center;
+      direction: rtl;
+    }
+
+    .table-header {
+      height: 58px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--stellar);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .table-row {
+      height: 60px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--product-ink);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .table-row:last-child {
+      border-bottom: 0;
+      border-radius: 0 0 15px 15px;
+    }
+
+    .cell {
+      min-width: 0;
+      padding: 0 7px;
+      overflow: hidden;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .unit {
+      text-align: center;
+      direction: ltr;
+    }
+
+    .cheque {
+      text-align: right;
+      direction: ltr;
+    }
+
+    .date {
+      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .amount {
+      text-align: left;
+      direction: ltr;
+      font-family: "Inter", sans-serif;
+      font-size: 16.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .figure {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .status-cell {
+      padding-right: 3px;
+      padding-left: 3px;
+      overflow: visible;
+      text-align: center;
+    }
+
+    .status {
+      display: inline-flex;
+      min-height: 32px;
+      max-width: 104px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .cleared { background: var(--cleared-wash); color: var(--cleared-ink); }
+    .pending { background: var(--pending-wash); color: var(--pending-ink); }
+    .overdue { background: var(--overdue-wash); color: var(--overdue-ink); }
+    .bounced { background: var(--bounced-wash); color: var(--bounced-ink); }
+
+    .wordmark {
+      position: absolute;
+      z-index: 4;
+      right: 96px;
+      bottom: 54px;
+      color: var(--muted-ink);
+      font-family: "Jost", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.32em;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <header class="marketing-copy">
+    <h1>كل شيك، في مكانه</h1>
+    <p class="support">تتبّع الشيكات من الإيداع حتى التحصيل</p>
+  </header>
+
+  <section class="register-stage" aria-label="سجل الشيكات">
+    <div class="app-heading">
+      <strong>سجل الشيكات</strong>
+      <span class="figure">142 وحدة · 6 مبانٍ</span>
+    </div>
+
+    <div class="toolbar" aria-label="أدوات السجل">
+      <div class="segmented" aria-label="طريقة العرض">
+        <span class="segment selected">قائمة</span>
+        <span class="segment">تقويم</span>
+      </div>
+      <div class="search-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        <span>ابحث عن شيك</span>
+      </div>
+      <div class="icon-button" aria-label="تصفية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16L14 13v5l-4 2v-7L4 6Z"></path></svg>
+      </div>
+      <div class="icon-button" aria-label="ترتيب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3"></path></svg>
+      </div>
+    </div>
+
+    <div class="register-card">
+      <div class="table-header" role="row">
+        <div class="cell cheque">رقم الشيك</div>
+        <div class="cell">البنك</div>
+        <div class="cell unit">الوحدة</div>
+        <div class="cell">المستأجر</div>
+        <div class="cell date">تاريخ الاستحقاق</div>
+        <div class="cell amount">المبلغ</div>
+        <div class="cell status-cell">الحالة</div>
+      </div>
+
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900218</div><div class="cell">بنك مسقط</div><div class="cell unit figure">504</div><div class="cell">سلطان الفارسي</div><div class="cell date">14 أغسطس 2026</div><div class="cell amount">OMR 490.000</div><div class="cell status-cell"><span class="status cleared">محصّل</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900219</div><div class="cell">البنك الوطني العماني</div><div class="cell unit figure">204</div><div class="cell">ليلى الريامي</div><div class="cell date">17 أغسطس 2026</div><div class="cell amount">OMR 305.000</div><div class="cell status-cell"><span class="status pending">قيد الانتظار</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900220</div><div class="cell">صحار الدولي</div><div class="cell unit figure">101</div><div class="cell">خالد بن سلطان الرواحي</div><div class="cell date">21 أغسطس 2026</div><div class="cell amount">OMR 220.000</div><div class="cell status-cell"><span class="status cleared">محصّل</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900221</div><div class="cell">بنك مسقط</div><div class="cell unit figure">603</div><div class="cell">يوسف بن عبدالله الزدجالي</div><div class="cell date">24 أغسطس 2026</div><div class="cell amount">OMR 405.000</div><div class="cell status-cell"><span class="status overdue">متأخر</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900222</div><div class="cell">بنك مسقط</div><div class="cell unit figure">G1</div><div class="cell">سلطان الفارسي</div><div class="cell date">28 أغسطس 2026</div><div class="cell amount">OMR 180.000</div><div class="cell status-cell"><span class="status cleared">محصّل</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900223</div><div class="cell">صحار الدولي</div><div class="cell unit figure">504</div><div class="cell">ليلى الريامي</div><div class="cell date">31 أغسطس 2026</div><div class="cell amount">OMR 1,250.000</div><div class="cell status-cell"><span class="status bounced">مرتجع</span></div>
+      </div>
+      <div class="table-row" role="row">
+        <div class="cell cheque figure">900224</div><div class="cell">البنك الوطني العماني</div><div class="cell unit figure">204</div><div class="cell">خالد بن سلطان الرواحي</div><div class="cell date">3 سبتمبر 2026</div><div class="cell amount">OMR 305.000</div><div class="cell status-cell"><span class="status cleared">محصّل</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wordmark" dir="ltr">LUCENT</div>
+</body>
+</html>

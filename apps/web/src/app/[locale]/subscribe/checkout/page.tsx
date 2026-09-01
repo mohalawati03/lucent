@@ -1,0 +1,154 @@
+import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+
+import { OrderSummary } from "@/components/sections/subscribe/order-summary"
+import { PayForm } from "@/components/sections/subscribe/pay-form"
+import { SubscribeSteps } from "@/components/sections/subscribe/steps"
+import { Section } from "@/components/shared/section"
+import { SectionHeading } from "@/components/shared/section-heading"
+import { Button } from "@/components/ui/button"
+import { Link, redirect } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { gatewayMode } from "@/lib/checkout/gateway"
+import { recordCheckoutRequest } from "@/lib/checkout/record-request"
+import {
+  checkoutRequestSchema,
+  firstParam,
+  planSelectionSchema,
+} from "@/lib/checkout/schema"
+import { pageMetadata } from "@/lib/metadata"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    ...(await pageMetadata(locale as Locale, "subscribe.checkout", "/subscribe/checkout")),
+    robots: { index: false, follow: false },
+  }
+}
+
+/**
+ * Step three — the payment step. The whole request arrives in the URL and
+ * is re-validated here; then the page asks the gateway module which world
+ * it lives in:
+ *
+ * - STUB (TAP_SECRET_KEY absent): the honest card. The request is recorded
+ *   into checkout_requests right here during render, and the visitor is
+ *   told plainly that payments open soon and a person follows up within one
+ *   business day. A refresh may record the request twice — accepted: rows
+ *   are cheap, a founder reads them by hand, and no visitor is ever blocked
+ *   on a dedupe.
+ * - LIVE (the key exists): the summary stands beside the PayForm, whose
+ *   action opens a Tap charge and hands the visitor to Tap's hosted page.
+ *   No code changes on the day the key lands — this branch is already the
+ *   seam.
+ */
+export default async function SubscribeCheckoutPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const sp = await searchParams
+  const raw = {
+    plan: firstParam(sp.plan),
+    units: firstParam(sp.units),
+    officeName: firstParam(sp.officeName),
+    contactName: firstParam(sp.contactName),
+    email: firstParam(sp.email),
+    phone: firstParam(sp.phone),
+  }
+
+  const parsed = checkoutRequestSchema.safeParse(raw)
+  if (!parsed.success) {
+    // Send a broken link back to the deepest step its params still support.
+    const planOnly = planSelectionSchema.safeParse({ plan: raw.plan, units: raw.units })
+    redirect({
+      href: planOnly.success
+        ? {
+            pathname: "/subscribe/details",
+            query: { plan: planOnly.data.plan, units: String(planOnly.data.units) },
+          }
+        : "/subscribe",
+      locale,
+    })
+  }
+  const request = parsed.data!
+  const { plan, units } = request
+
+  const stubbed = gatewayMode() === "stub"
+  if (stubbed) {
+    // Never throws — degrades to a server log line if the table (another
+    // agent's migration) hasn't landed yet. The visitor's path is identical
+    // either way.
+    await recordCheckoutRequest(request, locale)
+  }
+
+  const payFailed = firstParam(sp.error) === "payment"
+
+  const t = await getTranslations("subscribe")
+
+  return (
+    <main id="main" className="flex-1">
+      <Section
+        drift={false}
+        className="bg-aurora-hero -mt-16 overflow-hidden pt-16"
+        innerClassName="pt-14 pb-10 sm:pt-16 sm:pb-12"
+      >
+        <div className="animate-hero-enter">
+          <SubscribeSteps
+            current={3}
+            labels={[t("steps.plan"), t("steps.details"), t("steps.payment")]}
+          />
+          <SectionHeading
+            as="h1"
+            eyebrow={t("checkout.eyebrow")}
+            title={t("checkout.title")}
+            ledger={false}
+            className="mt-10"
+          />
+        </div>
+      </Section>
+
+      <Section innerClassName="pt-2 pb-24 sm:pt-4 sm:pb-32">
+        <div className="mx-auto grid max-w-4xl items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-10">
+          <OrderSummary plan={plan} units={units} details={request} />
+
+          {stubbed ? (
+            /* the honest card: no imitation checkout, no dead form — the
+               truth of where payments stand, and what happens instead */
+            <div className="glass halo-breathe rounded-2xl p-6 text-center sm:p-8">
+              <p className="text-eyebrow text-ice">{t("checkout.stub.eyebrow")}</p>
+              <hr className="rule-shimmer rule-shimmer-once mx-auto mt-3 w-16" aria-hidden="true" />
+              <h2 className="text-h3 mt-6">{t("checkout.stub.title")}</h2>
+              <p className="text-muted-foreground mt-3 text-sm leading-relaxed text-balance">
+                {t("checkout.stub.body")}
+              </p>
+              <div className="mt-8">
+                <Button variant="luminous" size="xl" asChild>
+                  <Link href="/subscribe/success">{t("checkout.stub.cta")}</Link>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="glass rounded-2xl p-6 sm:p-8">
+              {payFailed ? (
+                <p role="alert" className="text-destructive mb-5 text-sm leading-relaxed">
+                  {t("checkout.payError")}
+                </p>
+              ) : null}
+              <PayForm request={request} />
+            </div>
+          )}
+        </div>
+      </Section>
+    </main>
+  )
+}

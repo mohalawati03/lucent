@@ -1,0 +1,213 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - link "تخطي إلى المحتوى" [ref=f21e3] [cursor=pointer]:
+      - /url: "#main"
+    - complementary "قائمة مساحة العمل" [ref=f21e5]:
+      - link "شركة المنارة لإدارة الأملاك" [ref=f21e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f21e8]:
+          - generic [ref=f21e9]: ش
+          - generic [ref=f21e10]: شركة المنارة لإدارة الأملاك
+      - navigation [ref=f21e11]:
+        - generic [ref=f21e12]:
+          - heading "الأنظمة" [level=2] [ref=f21e13]
+          - list [ref=f21e14]:
+            - listitem [ref=f21e15]:
+              - link "العقارات" [ref=f21e16] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f21e17]:
+              - link "أنظمة أخرى" [ref=f21e18] [cursor=pointer]:
+                - /url: http://lvh.me
+        - generic [ref=f21e22]:
+          - heading "العقارات" [level=2] [ref=f21e23]
+          - list [ref=f21e24]:
+            - listitem [ref=f21e25]:
+              - link "نظرة عامة" [ref=f21e26] [cursor=pointer]:
+                - /url: /property
+            - listitem [ref=f21e27]:
+              - link "المباني" [ref=f21e28] [cursor=pointer]:
+                - /url: /property/buildings
+            - listitem [ref=f21e29]:
+              - link "الوحدات" [ref=f21e30] [cursor=pointer]:
+                - /url: /property/units
+            - listitem [ref=f21e31]:
+              - link "المرافق" [ref=f21e32] [cursor=pointer]:
+                - /url: /property/utilities
+            - listitem [ref=f21e33]:
+              - link "الملاك" [ref=f21e34] [cursor=pointer]:
+                - /url: /property/owners
+            - listitem [ref=f21e35]:
+              - link "المستأجرون" [ref=f21e36] [cursor=pointer]:
+                - /url: /property/tenants
+            - listitem [ref=f21e37]:
+              - link "العقود" [ref=f21e38] [cursor=pointer]:
+                - /url: /property/contracts
+            - listitem [ref=f21e39]:
+              - link "الشيكات" [ref=f21e40] [cursor=pointer]:
+                - /url: /property/cheques
+            - listitem [ref=f21e41]:
+              - link "المدفوعات" [ref=f21e42] [cursor=pointer]:
+                - /url: /property/payments
+            - listitem [ref=f21e43]:
+              - link "الصيانة" [ref=f21e44] [cursor=pointer]:
+                - /url: /property/maintenance
+            - listitem [ref=f21e45]:
+              - link "المصروفات" [ref=f21e46] [cursor=pointer]:
+                - /url: /property/expenses
+            - listitem [ref=f21e47]:
+              - link "التقارير" [ref=f21e48] [cursor=pointer]:
+                - /url: /property/reports
+            - listitem [ref=f21e49]:
+              - link "الاستيراد والتصدير" [ref=f21e50] [cursor=pointer]:
+                - /url: /property/import
+            - listitem [ref=f21e51]:
+              - link "الإعدادات" [ref=f21e52] [cursor=pointer]:
+                - /url: /property/settings
+      - generic [ref=f21e53]:
+        - generic [ref=f21e54]:
+          - paragraph [ref=f21e55]: سلطان الفارسي
+          - paragraph [ref=f21e56]: مدير
+        - generic [ref=f21e57]:
+          - group "المظهر" [ref=f21e59]:
+            - button "فاتح" [pressed] [ref=f21e60] [cursor=pointer]
+            - button "داكن" [ref=f21e61] [cursor=pointer]
+            - button "تلقائي" [ref=f21e62] [cursor=pointer]
+          - group "اللغة" [ref=f21e64]:
+            - button "English" [ref=f21e65] [cursor=pointer]
+            - button "العربية" [pressed] [ref=f21e66] [cursor=pointer]
+        - button "تسجيل الخروج" [ref=f21e68] [cursor=pointer]
+    - generic [ref=f21e69]:
+      - banner [ref=f21e70]:
+        - button "ابحث بالاسم أو الهاتف أو الرقم" [ref=f21e71] [cursor=pointer]
+        - generic [ref=f21e76]:
+          - button "اللغة" [ref=f21e77] [cursor=pointer]:
+            - generic [ref=f21e78]: العربية
+          - button "التبديل بين المظهر الفاتح والداكن" [ref=f21e79] [cursor=pointer]
+          - button "لا إشعارات غير مقروءة" [ref=f21e81] [cursor=pointer]
+      - main [ref=f21e85]:
+        - generic [ref=f21e86]:
+          - generic [ref=f21e87]:
+            - generic [ref=f21e88]:
+              - heading "التحصيلات" [level=1] [ref=f21e89]
+              - paragraph [ref=f21e90]: الإيجار المتوقع مقابل الإيجار المُحصّل، حسب الشهر وحسب المبنى.
+            - generic [ref=f21e92]:
+              - button "Excel" [ref=f21e93] [cursor=pointer]
+              - link "PDF" [ref=f21e94] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=collections&lang=ar
+              - link "PDF بالإنجليزية" [ref=f21e95] [cursor=pointer]:
+                - /url: /property/reports/pdf?report=collections&lang=en
+          - generic [ref=f21e96]:
+            - generic [ref=f21e97]:
+              - generic [ref=f21e98]:
+                - generic [ref=f21e99] [cursor=pointer]: المبنى
+                - combobox "المبنى" [ref=f21e100] [cursor=pointer]:
+                  - option "كل المباني" [selected]
+                  - option "برج النور"
+                  - option "بلازا بوشر"
+                  - option "بيت الزهراء"
+                  - option "حدائق القرم"
+                  - option "مرتفعات الغبرة"
+                  - option "مساكن المعبيلة"
+              - generic [ref=f21e101]:
+                - generic [ref=f21e102] [cursor=pointer]: من
+                - textbox "من" [ref=f21e103]
+              - generic [ref=f21e104]:
+                - generic [ref=f21e105] [cursor=pointer]: إلى
+                - textbox "إلى" [ref=f21e106]
+            - generic [ref=f21e107]:
+              - generic [ref=f21e108]:
+                - term [ref=f21e109]: "الفترة:"
+                - definition [ref=f21e110]: 1 أغسطس 2026 – 31 أغسطس 2026
+              - generic [ref=f21e111]:
+                - term [ref=f21e112]: "النطاق:"
+                - definition [ref=f21e113]: كل المباني
+              - generic [ref=f21e114]:
+                - term [ref=f21e115]: "أُعد في:"
+                - definition [ref=f21e116]: 12 أغسطس 2026
+            - generic [ref=f21e117]:
+              - generic [ref=f21e118]:
+                - generic [ref=f21e119]:
+                  - term [ref=f21e120]: المتوقع
+                  - definition [ref=f21e121]: ‏25,795.000 OMR
+                - generic [ref=f21e122]:
+                  - term [ref=f21e123]: المُحصّل
+                  - definition [ref=f21e124]: ‏3,935.000 OMR
+                - generic [ref=f21e125]:
+                  - term [ref=f21e126]: نسبة التحصيل
+                  - definition [ref=f21e127]: 15%
+                - generic [ref=f21e128]:
+                  - term [ref=f21e129]: المتبقي
+                  - definition [ref=f21e130]: ‏21,860.000 OMR
+              - generic [ref=f21e131]:
+                - heading "حسب الشهر" [level=2] [ref=f21e132]
+                - table [ref=f21e135]:
+                  - rowgroup [ref=f21e136]:
+                    - row [ref=f21e137]:
+                      - columnheader "الشهر" [ref=f21e138]
+                      - columnheader "المتوقع (OMR)" [ref=f21e139]
+                      - columnheader "المُحصّل (OMR)" [ref=f21e140]
+                      - columnheader "النسبة" [ref=f21e141]
+                  - rowgroup [ref=f21e142]:
+                    - row [ref=f21e143]:
+                      - cell "أغسطس 2026" [ref=f21e144]
+                      - cell "25,795.000" [ref=f21e145]
+                      - cell "3,935.000" [ref=f21e146]
+                      - cell "15%" [ref=f21e147]
+                  - rowgroup [ref=f21e148]:
+                    - row [ref=f21e149]:
+                      - cell "الإجمالي" [ref=f21e150]
+                      - cell "25,795.000" [ref=f21e151]
+                      - cell "3,935.000" [ref=f21e152]
+                      - cell "15%" [ref=f21e153]
+              - generic [ref=f21e154]:
+                - heading "حسب المبنى" [level=2] [ref=f21e155]
+                - table [ref=f21e158]:
+                  - rowgroup [ref=f21e159]:
+                    - row [ref=f21e160]:
+                      - columnheader "المبنى" [ref=f21e161]
+                      - columnheader "المتوقع (OMR)" [ref=f21e162]
+                      - columnheader "المُحصّل (OMR)" [ref=f21e163]
+                      - columnheader "النسبة" [ref=f21e164]
+                  - rowgroup [ref=f21e165]:
+                    - row [ref=f21e166]:
+                      - cell "بيت الزهراء" [ref=f21e167]
+                      - cell "4,745.000" [ref=f21e168]
+                      - cell "1,450.000" [ref=f21e169]
+                      - cell "31%" [ref=f21e170]
+                    - row [ref=f21e171]:
+                      - cell "مساكن المعبيلة" [ref=f21e172]
+                      - cell "3,195.000" [ref=f21e173]
+                      - cell "1,050.000" [ref=f21e174]
+                      - cell "33%" [ref=f21e175]
+                    - row [ref=f21e176]:
+                      - cell "مرتفعات الغبرة" [ref=f21e177]
+                      - cell "6,605.000" [ref=f21e178]
+                      - cell "725.000" [ref=f21e179]
+                      - cell "11%" [ref=f21e180]
+                    - row [ref=f21e181]:
+                      - cell "حدائق القرم" [ref=f21e182]
+                      - cell "4,450.000" [ref=f21e183]
+                      - cell "395.000" [ref=f21e184]
+                      - cell "9%" [ref=f21e185]
+                    - row [ref=f21e186]:
+                      - cell "برج النور" [ref=f21e187]
+                      - cell "3,150.000" [ref=f21e188]
+                      - cell "315.000" [ref=f21e189]
+                      - cell "10%" [ref=f21e190]
+                    - row [ref=f21e191]:
+                      - cell "بلازا بوشر" [ref=f21e192]
+                      - cell "3,650.000" [ref=f21e193]
+                      - cell "0.000" [ref=f21e194]
+                      - cell "0%" [ref=f21e195]
+                  - rowgroup [ref=f21e196]:
+                    - row [ref=f21e197]:
+                      - cell "الإجمالي" [ref=f21e198]
+                      - cell "25,795.000" [ref=f21e199]
+                      - cell "3,935.000" [ref=f21e200]
+                      - cell "15%" [ref=f21e201]
+              - paragraph [ref=f21e202]: المتوقع هو الإيجار المستحق في الفترة، والمُحصّل هو المدفوعات المستلمة في الفترة. قد يحصّل الشهر أكثر أو أقل من المتوقع مع سداد المتأخرات أو استحقاقها.
+      - contentinfo [ref=f21e203]:
+        - link "مدعوم من لوسنت" [ref=f21e204] [cursor=pointer]:
+          - /url: http://lvh.me
+    - button "إضافة سريعة" [ref=f21e205] [cursor=pointer]
+  - region "Notifications alt+T"

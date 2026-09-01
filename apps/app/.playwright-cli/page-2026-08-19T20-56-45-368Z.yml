@@ -1,0 +1,351 @@
+- generic [active] [ref=f56e1]:
+  - generic [ref=f56e2]:
+    - link "Skip to content" [ref=f56e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f56e4]:
+      - complementary "Workspace navigation" [ref=f56e6]:
+        - link "Al Manara Property Management" [ref=f56e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f56e9]:
+            - generic [ref=f56e10]: A
+            - generic [ref=f56e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f56e12]:
+          - generic [ref=f56e13]:
+            - list [ref=f56e14]:
+              - listitem [ref=f56e15]:
+                - link "Overview" [ref=f56e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f56e24]:
+              - listitem [ref=f56e25]:
+                - link "Buildings" [ref=f56e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f56e33]:
+                - link "Units" [ref=f56e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f56e40]:
+                - link "Utilities" [ref=f56e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f56e46]:
+                - link "Maintenance" [ref=f56e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f56e52]:
+              - listitem [ref=f56e53]:
+                - link "Owners" [ref=f56e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f56e59]:
+                - link "Tenants" [ref=f56e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f56e68]:
+                - link "Contracts" [ref=f56e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f56e75]:
+              - listitem [ref=f56e76]:
+                - link "Payments" [ref=f56e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f56e83]:
+                - link "Cheques" [ref=f56e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f56e89]:
+                - link "Expenses" [ref=f56e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f56e96]:
+              - listitem [ref=f56e97]:
+                - link "Reports" [ref=f56e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f56e103]:
+                - link "Import and export" [ref=f56e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f56e110]:
+                - link "Settings" [ref=f56e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f56e117]:
+          - button "Show section names" [ref=f56e118] [cursor=pointer]
+          - button "Sign out" [ref=f56e123] [cursor=pointer]
+          - button "Account" [ref=f56e128] [cursor=pointer]:
+            - generic [ref=f56e129]: NA
+      - generic [ref=f56e132]:
+        - banner [ref=f56e133]:
+          - generic [ref=f56e135]:
+            - paragraph [ref=f56e136]: Utilities
+            - paragraph [ref=f56e137]: Al Manara Property Management
+          - generic [ref=f56e138]:
+            - 'button "Scope: All properties" [ref=f56e140] [cursor=pointer]':
+              - generic [ref=f56e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f56e148] [cursor=pointer]:
+              - generic [ref=f56e149]: Search by name, phone, or number
+            - button "Create new" [ref=f56e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f56e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f56e162] [cursor=pointer]
+        - main [ref=f56e170]:
+          - generic [ref=f56e172]:
+            - generic [ref=f56e174]:
+              - generic [ref=f56e175]:
+                - heading "Utility bills" [level=1] [ref=f56e176]
+                - paragraph [ref=f56e177]: Electricity, water and other bills entered for your units.
+              - link "Add bill" [ref=f56e179] [cursor=pointer]:
+                - /url: /utilities/new
+            - region "Filters" [ref=f56e180]:
+              - generic [ref=f56e181]:
+                - combobox "Building" [ref=f56e182] [cursor=pointer]
+                - combobox [ref=f56e185] [cursor=pointer]
+                - combobox "Status" [ref=f56e186] [cursor=pointer]
+                - combobox [ref=f56e189] [cursor=pointer]
+                - combobox "Type" [ref=f56e190] [cursor=pointer]
+                - combobox [ref=f56e193] [cursor=pointer]
+                - combobox "Paid by" [ref=f56e194] [cursor=pointer]
+                - combobox [ref=f56e197] [cursor=pointer]
+              - generic [ref=f56e198]:
+                - generic [ref=f56e199]:
+                  - generic [ref=f56e200]:
+                    - generic [ref=f56e201]: Status
+                    - generic [ref=f56e202]: Unpaid
+                  - button "Clear Status" [ref=f56e203] [cursor=pointer]
+                - button "Clear all" [ref=f56e207] [cursor=pointer]
+                - paragraph [ref=f56e211]: Showing 15 of 15
+            - region "Utility bills" [ref=f56e214]:
+              - table [ref=f56e215]:
+                - rowgroup [ref=f56e225]:
+                  - row [ref=f56e226]:
+                    - columnheader "Type" [ref=f56e227]
+                    - columnheader "Unit" [ref=f56e228]
+                    - columnheader [ref=f56e229]:
+                      - button "Period Sort ascending" [ref=f56e230] [cursor=pointer]:
+                        - text: Period
+                        - generic [ref=f56e233]: Sort ascending
+                    - columnheader "Consumption" [ref=f56e234]
+                    - columnheader "Amount" [ref=f56e235]
+                    - columnheader "Status" [ref=f56e236]
+                    - columnheader "Due" [ref=f56e237]
+                    - columnheader "Row actions" [ref=f56e238]
+                - rowgroup [ref=f56e240]:
+                  - row [ref=f56e241]:
+                    - cell "Water" [ref=f56e242]
+                    - cell "504 Mawaleh Residences" [ref=f56e243]:
+                      - generic [ref=f56e244]:
+                        - link "504" [ref=f56e245] [cursor=pointer]:
+                          - /url: /units/573039d1-d2fb-5d28-835d-3bf17fca0ca2
+                        - generic [ref=f56e246]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e247]
+                    - cell "13" [ref=f56e248]
+                    - cell "OMR 6.000" [ref=f56e249]
+                    - cell [ref=f56e250]
+                    - cell "21 Aug 2026" [ref=f56e252]
+                    - cell [ref=f56e253]:
+                      - button "Actions for the bill for Mawaleh Residences · 504" [ref=f56e255] [cursor=pointer]
+                  - row [ref=f56e256]:
+                    - cell "Electricity" [ref=f56e257]
+                    - cell "102 Mawaleh Residences" [ref=f56e258]:
+                      - generic [ref=f56e259]:
+                        - link "102" [ref=f56e260] [cursor=pointer]:
+                          - /url: /units/e1af68f3-a3b5-508a-b7bb-560402b01128
+                        - generic [ref=f56e261]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e262]
+                    - cell "228" [ref=f56e263]
+                    - cell "OMR 23.000" [ref=f56e264]
+                    - cell [ref=f56e265]
+                    - cell "21 Aug 2026" [ref=f56e267]
+                    - cell [ref=f56e268]:
+                      - button "Actions for the bill for Mawaleh Residences · 102" [ref=f56e270] [cursor=pointer]
+                  - row [ref=f56e271]:
+                    - cell "Water" [ref=f56e272]
+                    - cell "404 Al Ghubra Heights" [ref=f56e273]:
+                      - generic [ref=f56e274]:
+                        - link "404" [ref=f56e275] [cursor=pointer]:
+                          - /url: /units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                        - generic [ref=f56e276]: Al Ghubra Heights
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e277]
+                    - cell "32" [ref=f56e278]
+                    - cell "OMR 4.000" [ref=f56e279]
+                    - cell [ref=f56e280]
+                    - cell "21 Aug 2026" [ref=f56e282]
+                    - cell [ref=f56e283]:
+                      - button "Actions for the bill for Al Ghubra Heights · 404" [ref=f56e285] [cursor=pointer]
+                  - row [ref=f56e286]:
+                    - cell "Electricity" [ref=f56e287]
+                    - cell "103 Qurum Gardens" [ref=f56e288]:
+                      - generic [ref=f56e289]:
+                        - link "103" [ref=f56e290] [cursor=pointer]:
+                          - /url: /units/bf92d100-3ddf-59f3-816d-89809a2ee9b1
+                        - generic [ref=f56e291]: Qurum Gardens
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e292]
+                    - cell "651" [ref=f56e293]
+                    - cell "OMR 30.000" [ref=f56e294]
+                    - cell [ref=f56e295]
+                    - cell "21 Aug 2026" [ref=f56e297]
+                    - cell [ref=f56e298]:
+                      - button "Actions for the bill for Qurum Gardens · 103" [ref=f56e300] [cursor=pointer]
+                  - row [ref=f56e301]:
+                    - cell "Electricity" [ref=f56e302]
+                    - cell "101 Mawaleh Residences" [ref=f56e303]:
+                      - generic [ref=f56e304]:
+                        - link "101" [ref=f56e305] [cursor=pointer]:
+                          - /url: /units/84dd6227-ccfb-58ca-aec8-03b7c9014039
+                        - generic [ref=f56e306]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e307]
+                    - cell "701" [ref=f56e308]
+                    - cell "OMR 27.000" [ref=f56e309]
+                    - cell [ref=f56e310]
+                    - cell "21 Aug 2026" [ref=f56e312]
+                    - cell [ref=f56e313]:
+                      - button "Actions for the bill for Mawaleh Residences · 101" [ref=f56e315] [cursor=pointer]
+                  - row [ref=f56e316]:
+                    - cell "Electricity" [ref=f56e317]
+                    - cell "201 Al Ghubra Heights" [ref=f56e318]:
+                      - generic [ref=f56e319]:
+                        - link "201" [ref=f56e320] [cursor=pointer]:
+                          - /url: /units/eb868954-bdc2-5171-8d2d-e5c285ccc9d2
+                        - generic [ref=f56e321]: Al Ghubra Heights
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e322]
+                    - cell "356" [ref=f56e323]
+                    - cell "OMR 32.000" [ref=f56e324]
+                    - cell [ref=f56e325]
+                    - cell "21 Aug 2026" [ref=f56e327]
+                    - cell [ref=f56e328]:
+                      - button "Actions for the bill for Al Ghubra Heights · 201" [ref=f56e330] [cursor=pointer]
+                  - row [ref=f56e331]:
+                    - cell "Electricity" [ref=f56e332]
+                    - cell "401 Bausher Plaza" [ref=f56e333]:
+                      - generic [ref=f56e334]:
+                        - link "401" [ref=f56e335] [cursor=pointer]:
+                          - /url: /units/6d36e7d6-b0c8-55ae-aedb-79bfa6ddc47f
+                        - generic [ref=f56e336]: Bausher Plaza
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e337]
+                    - cell "610" [ref=f56e338]
+                    - cell "OMR 29.000" [ref=f56e339]
+                    - cell [ref=f56e340]
+                    - cell "21 Aug 2026" [ref=f56e342]
+                    - cell [ref=f56e343]:
+                      - button "Actions for the bill for Bausher Plaza · 401" [ref=f56e345] [cursor=pointer]
+                  - row [ref=f56e346]:
+                    - cell "Electricity" [ref=f56e347]
+                    - cell "101 Qurum Gardens" [ref=f56e348]:
+                      - generic [ref=f56e349]:
+                        - link "101" [ref=f56e350] [cursor=pointer]:
+                          - /url: /units/cf651545-0978-5733-a68f-7fcc65e4d870
+                        - generic [ref=f56e351]: Qurum Gardens
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e352]
+                    - cell "236" [ref=f56e353]
+                    - cell "OMR 23.000" [ref=f56e354]
+                    - cell [ref=f56e355]
+                    - cell "21 Aug 2026" [ref=f56e357]
+                    - cell [ref=f56e358]:
+                      - button "Actions for the bill for Qurum Gardens · 101" [ref=f56e360] [cursor=pointer]
+                  - row [ref=f56e361]:
+                    - cell "Water" [ref=f56e362]
+                    - cell "201 Mawaleh Residences" [ref=f56e363]:
+                      - generic [ref=f56e364]:
+                        - link "201" [ref=f56e365] [cursor=pointer]:
+                          - /url: /units/ef367f5e-277b-5f58-ac19-bae35717b173
+                        - generic [ref=f56e366]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e367]
+                    - cell "36" [ref=f56e368]
+                    - cell "OMR 5.000" [ref=f56e369]
+                    - cell [ref=f56e370]
+                    - cell "21 Aug 2026" [ref=f56e372]
+                    - cell [ref=f56e373]:
+                      - button "Actions for the bill for Mawaleh Residences · 201" [ref=f56e375] [cursor=pointer]
+                  - row [ref=f56e376]:
+                    - cell "Electricity" [ref=f56e377]
+                    - cell "203 Al Noor Tower" [ref=f56e378]:
+                      - generic [ref=f56e379]:
+                        - link "203" [ref=f56e380] [cursor=pointer]:
+                          - /url: /units/4652bf83-7efb-5182-abcd-bdf470d8fe12
+                        - generic [ref=f56e381]: Al Noor Tower
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e382]
+                    - cell "523" [ref=f56e383]
+                    - cell "OMR 38.000" [ref=f56e384]
+                    - cell [ref=f56e385]
+                    - cell "21 Aug 2026" [ref=f56e387]
+                    - cell [ref=f56e388]:
+                      - button "Actions for the bill for Al Noor Tower · 203" [ref=f56e390] [cursor=pointer]
+                  - row [ref=f56e391]:
+                    - cell "Electricity" [ref=f56e392]
+                    - cell "G4 Bausher Plaza" [ref=f56e393]:
+                      - generic [ref=f56e394]:
+                        - link "G4" [ref=f56e395] [cursor=pointer]:
+                          - /url: /units/a8a6f59a-ad7c-5b13-a5a7-76695d09fdc6
+                        - generic [ref=f56e396]: Bausher Plaza
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e397]
+                    - cell "576" [ref=f56e398]
+                    - cell "OMR 30.000" [ref=f56e399]
+                    - cell [ref=f56e400]
+                    - cell "21 Aug 2026" [ref=f56e402]
+                    - cell [ref=f56e403]:
+                      - button "Actions for the bill for Bausher Plaza · G4" [ref=f56e405] [cursor=pointer]
+                  - row [ref=f56e406]:
+                    - cell "Electricity" [ref=f56e407]
+                    - cell "402 Mawaleh Residences" [ref=f56e408]:
+                      - generic [ref=f56e409]:
+                        - link "402" [ref=f56e410] [cursor=pointer]:
+                          - /url: /units/ec77d6ce-cf13-5eb1-bb73-42c117029c23
+                        - generic [ref=f56e411]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e412]
+                    - cell "499" [ref=f56e413]
+                    - cell "OMR 37.000" [ref=f56e414]
+                    - cell [ref=f56e415]
+                    - cell "21 Aug 2026" [ref=f56e417]
+                    - cell [ref=f56e418]:
+                      - button "Actions for the bill for Mawaleh Residences · 402" [ref=f56e420] [cursor=pointer]
+                  - row [ref=f56e421]:
+                    - cell "Electricity" [ref=f56e422]
+                    - cell "602 Mawaleh Residences" [ref=f56e423]:
+                      - generic [ref=f56e424]:
+                        - link "602" [ref=f56e425] [cursor=pointer]:
+                          - /url: /units/7dd7de96-7bf8-52ca-8a9e-2d066160388c
+                        - generic [ref=f56e426]: Mawaleh Residences
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e427]
+                    - cell "424" [ref=f56e428]
+                    - cell "OMR 42.000" [ref=f56e429]
+                    - cell [ref=f56e430]
+                    - cell "21 Aug 2026" [ref=f56e432]
+                    - cell [ref=f56e433]:
+                      - button "Actions for the bill for Mawaleh Residences · 602" [ref=f56e435] [cursor=pointer]
+                  - row [ref=f56e436]:
+                    - cell "Water" [ref=f56e437]
+                    - cell "103 Al Noor Tower" [ref=f56e438]:
+                      - generic [ref=f56e439]:
+                        - link "103" [ref=f56e440] [cursor=pointer]:
+                          - /url: /units/1366076c-1526-5729-8f95-6bdb39f4cc51
+                        - generic [ref=f56e441]: Al Noor Tower
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e442]
+                    - cell "35" [ref=f56e443]
+                    - cell "OMR 3.000" [ref=f56e444]
+                    - cell [ref=f56e445]
+                    - cell "21 Aug 2026" [ref=f56e447]
+                    - cell [ref=f56e448]:
+                      - button "Actions for the bill for Al Noor Tower · 103" [ref=f56e450] [cursor=pointer]
+                  - row [ref=f56e451]:
+                    - cell "Water" [ref=f56e452]
+                    - cell "703 Al Ghubra Heights" [ref=f56e453]:
+                      - generic [ref=f56e454]:
+                        - link "703" [ref=f56e455] [cursor=pointer]:
+                          - /url: /units/7bec794c-c689-516e-a76b-b3b87769ed8f
+                        - generic [ref=f56e456]: Al Ghubra Heights
+                    - cell "1 Jul 2026 – 31 Jul 2026" [ref=f56e457]
+                    - cell "28" [ref=f56e458]
+                    - cell "OMR 14.000" [ref=f56e459]
+                    - cell [ref=f56e460]
+                    - cell "21 Aug 2026" [ref=f56e462]
+                    - cell [ref=f56e463]:
+                      - button "Actions for the bill for Al Ghubra Heights · 703" [ref=f56e465] [cursor=pointer]
+            - navigation "Pagination" [ref=f56e467]:
+              - paragraph [ref=f56e468]: Showing 15 of 15
+              - generic [ref=f56e469]:
+                - group "Rows per page" [ref=f56e470]:
+                  - generic [ref=f56e472]:
+                    - link "25" [ref=f56e473] [cursor=pointer]:
+                      - /url: /utilities?status=unpaid&size=25
+                    - link "50" [ref=f56e474] [cursor=pointer]:
+                      - /url: /utilities?status=unpaid&size=50
+                    - link "100" [ref=f56e475] [cursor=pointer]:
+                      - /url: /utilities?status=unpaid
+                - generic [ref=f56e476]:
+                  - button "Previous" [disabled] [ref=f56e477]
+                  - button "Next" [disabled] [ref=f56e480]
+        - contentinfo [ref=f56e483]:
+          - link "Powered by Lucent" [ref=f56e484] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f56e490] [cursor=pointer]
+  - alert [ref=f56e494]

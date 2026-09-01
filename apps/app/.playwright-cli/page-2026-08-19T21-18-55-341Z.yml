@@ -1,0 +1,171 @@
+- generic [active] [ref=f117e1]:
+  - generic [ref=f117e2]:
+    - link "تخطي إلى المحتوى" [ref=f117e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f117e4]:
+      - complementary "قائمة مساحة العمل" [ref=f117e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f117e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f117e9]:
+            - generic [ref=f117e10]: ش
+            - generic [ref=f117e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f117e12]:
+          - generic [ref=f117e13]:
+            - list [ref=f117e14]:
+              - listitem [ref=f117e15]:
+                - link "نظرة عامة" [ref=f117e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f117e24]:
+              - listitem [ref=f117e25]:
+                - link "المباني" [ref=f117e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f117e33]:
+                - link "الوحدات" [ref=f117e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f117e40]:
+                - link "المرافق" [ref=f117e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f117e46]:
+                - link "الصيانة" [ref=f117e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f117e52]:
+              - listitem [ref=f117e53]:
+                - link "الملاك" [ref=f117e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f117e59]:
+                - link "المستأجرون" [ref=f117e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f117e68]:
+                - link "العقود" [ref=f117e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f117e75]:
+              - listitem [ref=f117e76]:
+                - link "المدفوعات" [ref=f117e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f117e83]:
+                - link "الشيكات" [ref=f117e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f117e89]:
+                - link "المصروفات" [ref=f117e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f117e96]:
+              - listitem [ref=f117e97]:
+                - link "التقارير" [ref=f117e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f117e103]:
+                - link "الاستيراد والتصدير" [ref=f117e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f117e110]:
+                - link "الإعدادات" [ref=f117e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f117e117]:
+          - button "إظهار أسماء الأقسام" [ref=f117e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f117e123] [cursor=pointer]
+          - button "الحساب" [ref=f117e128] [cursor=pointer]:
+            - generic [ref=f117e129]: نا
+      - generic [ref=f117e132]:
+        - banner [ref=f117e133]:
+          - generic [ref=f117e135]:
+            - paragraph [ref=f117e136]: الملاك
+            - paragraph [ref=f117e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f117e138]:
+            - 'button "النطاق: كل العقارات" [ref=f117e140] [cursor=pointer]':
+              - generic [ref=f117e145]: كل العقارات
+            - button "البحث في مساحة العمل" [ref=f117e148] [cursor=pointer]:
+              - generic [ref=f117e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f117e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f117e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f117e162] [cursor=pointer]
+        - main [ref=f117e170]:
+          - generic [ref=f117e172]:
+            - generic [ref=f117e174]:
+              - generic [ref=f117e175]:
+                - heading "الملاك" [level=1] [ref=f117e176]
+                - paragraph [ref=f117e177]: ملاك العقارات الذين يدير مكتبك مبانيهم.
+              - generic [ref=f117e178]:
+                - button "تصدير إلى إكسل" [ref=f117e179] [cursor=pointer]
+                - link "إضافة مالك" [ref=f117e180] [cursor=pointer]:
+                  - /url: /owners/new
+            - region "عوامل التصفية" [ref=f117e181]:
+              - generic [ref=f117e182]:
+                - combobox "المبنى" [ref=f117e183] [cursor=pointer]
+                - combobox [ref=f117e186] [cursor=pointer]
+                - combobox "الملكيات" [ref=f117e187] [cursor=pointer]
+                - combobox [ref=f117e190] [cursor=pointer]
+                - group "العرض" [ref=f117e192]:
+                  - button "جدول" [pressed] [ref=f117e193] [cursor=pointer]
+                  - button "بطاقات" [ref=f117e195] [cursor=pointer]
+              - generic [ref=f117e197]:
+                - generic [ref=f117e198]:
+                  - generic [ref=f117e199]:
+                    - generic [ref=f117e200]: الملكيات
+                    - generic [ref=f117e201]: عدة مبان
+                  - button "مسح الملكيات" [ref=f117e202] [cursor=pointer]
+                - button "مسح الكل" [ref=f117e206] [cursor=pointer]
+                - paragraph [ref=f117e210]: عرض 2 من 2
+            - region "الملاك" [ref=f117e214]:
+              - table [ref=f117e215]:
+                - rowgroup [ref=f117e223]:
+                  - row [ref=f117e224]:
+                    - columnheader [ref=f117e225]:
+                      - button "الاسم ترتيب تنازلي" [ref=f117e226] [cursor=pointer]:
+                        - text: الاسم
+                        - generic [ref=f117e229]: ترتيب تنازلي
+                    - columnheader "البوابة" [ref=f117e230]
+                    - columnheader [ref=f117e231]:
+                      - button "المباني المملوكة ترتيب تصاعدي" [ref=f117e232] [cursor=pointer]:
+                        - text: المباني المملوكة
+                        - generic [ref=f117e236]: ترتيب تصاعدي
+                    - columnheader "الهاتف" [ref=f117e237]
+                    - columnheader [ref=f117e238]:
+                      - button "رسوم الإدارة ترتيب تصاعدي" [ref=f117e239] [cursor=pointer]:
+                        - text: رسوم الإدارة
+                        - generic [ref=f117e243]: ترتيب تصاعدي
+                    - columnheader "إجراءات الصف" [ref=f117e244]
+                - rowgroup [ref=f117e246]:
+                  - row [ref=f117e247]:
+                    - cell [ref=f117e248]:
+                      - link "خالد بن سلطان الرواحي" [ref=f117e249] [cursor=pointer]:
+                        - /url: /owners/91fb4123-76e0-5a7f-866f-0d86f7bbcf15
+                    - cell [ref=f117e250]
+                    - cell "2 بلازا بوشر 100% · بيت الزهراء 40%" [ref=f117e252]:
+                      - generic [ref=f117e253]:
+                        - generic [ref=f117e254]: "2"
+                        - generic "بلازا بوشر 100% · بيت الزهراء 40%" [ref=f117e255]
+                    - cell "+968 9905 5995" [ref=f117e256]
+                    - cell "6%" [ref=f117e257]
+                    - cell [ref=f117e258]:
+                      - button "إجراءات خالد بن سلطان الرواحي" [ref=f117e260] [cursor=pointer]
+                  - row [ref=f117e261]:
+                    - cell [ref=f117e262]:
+                      - link "سالم بن خلفان الحبسي" [ref=f117e263] [cursor=pointer]:
+                        - /url: /owners/a7db439e-9f2d-5a62-8bd7-4dbca3c1ee15
+                    - cell [ref=f117e264]
+                    - cell "2 برج النور 100% · حدائق القرم 100%" [ref=f117e266]:
+                      - generic [ref=f117e267]:
+                        - generic [ref=f117e268]: "2"
+                        - generic "برج النور 100% · حدائق القرم 100%" [ref=f117e269]
+                    - cell "+968 7408 9870" [ref=f117e270]
+                    - cell "5%" [ref=f117e271]
+                    - cell [ref=f117e272]:
+                      - button "إجراءات سالم بن خلفان الحبسي" [ref=f117e274] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f117e276]:
+              - paragraph [ref=f117e277]: عرض 2 من 2
+              - generic [ref=f117e278]:
+                - group "صفوف في الصفحة" [ref=f117e279]:
+                  - generic [ref=f117e281]:
+                    - link "25" [ref=f117e282] [cursor=pointer]:
+                      - /url: /owners?holdings=many
+                    - link "50" [ref=f117e283] [cursor=pointer]:
+                      - /url: /owners?holdings=many&size=50
+                    - link "100" [ref=f117e284] [cursor=pointer]:
+                      - /url: /owners?holdings=many&size=100
+                - generic [ref=f117e285]:
+                  - button "السابق" [disabled] [ref=f117e286]
+                  - button "التالي" [disabled] [ref=f117e289]
+        - contentinfo [ref=f117e292]:
+          - link "مدعوم من لوسنت" [ref=f117e293] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f117e299] [cursor=pointer]

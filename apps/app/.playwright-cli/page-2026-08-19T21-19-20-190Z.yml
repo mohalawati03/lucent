@@ -1,0 +1,784 @@
+- generic [active] [ref=f118e1]:
+  - generic [ref=f118e2]:
+    - link "تخطي إلى المحتوى" [ref=f118e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f118e4]:
+      - complementary "قائمة مساحة العمل" [ref=f118e6]:
+        - link "شركة المنارة لإدارة الأملاك" [ref=f118e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f118e9]:
+            - generic [ref=f118e10]: ش
+            - generic [ref=f118e11]: شركة المنارة لإدارة الأملاك
+        - navigation "الأقسام" [ref=f118e12]:
+          - generic [ref=f118e13]:
+            - list [ref=f118e14]:
+              - listitem [ref=f118e15]:
+                - link "نظرة عامة" [ref=f118e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f118e24]:
+              - listitem [ref=f118e25]:
+                - link "المباني" [ref=f118e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f118e33]:
+                - link "الوحدات" [ref=f118e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f118e40]:
+                - link "المرافق" [ref=f118e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f118e46]:
+                - link "الصيانة" [ref=f118e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f118e52]:
+              - listitem [ref=f118e53]:
+                - link "الملاك" [ref=f118e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f118e59]:
+                - link "المستأجرون" [ref=f118e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f118e68]:
+                - link "العقود" [ref=f118e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f118e75]:
+              - listitem [ref=f118e76]:
+                - link "المدفوعات" [ref=f118e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f118e83]:
+                - link "الشيكات" [ref=f118e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f118e89]:
+                - link "المصروفات" [ref=f118e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f118e96]:
+              - listitem [ref=f118e97]:
+                - link "التقارير" [ref=f118e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f118e103]:
+                - link "الاستيراد والتصدير" [ref=f118e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f118e110]:
+                - link "الإعدادات" [ref=f118e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f118e117]:
+          - button "إظهار أسماء الأقسام" [ref=f118e118] [cursor=pointer]
+          - button "تسجيل الخروج" [ref=f118e123] [cursor=pointer]
+          - button "الحساب" [ref=f118e128] [cursor=pointer]:
+            - generic [ref=f118e129]: نا
+      - generic [ref=f118e132]:
+        - banner [ref=f118e133]:
+          - generic [ref=f118e135]:
+            - paragraph [ref=f118e136]: المصروفات
+            - paragraph [ref=f118e137]: شركة المنارة لإدارة الأملاك
+          - generic [ref=f118e138]:
+            - 'button "النطاق: كل العقارات" [ref=f118e140] [cursor=pointer]':
+              - generic [ref=f118e145]: كل العقارات
+            - button "البحث في مساحة العمل (Ctrl+K)" [ref=f118e148] [cursor=pointer]:
+              - generic [ref=f118e149]: ابحث بالاسم أو الهاتف أو الرقم
+            - button "إنشاء جديد" [ref=f118e154] [cursor=pointer]
+            - button "3 إشعارات غير مقروءة" [ref=f118e158] [cursor=pointer]:
+              - generic: "3"
+            - button "التبديل بين المظهر الفاتح والداكن" [ref=f118e162] [cursor=pointer]
+        - main [ref=f118e170]:
+          - generic [ref=f118e172]:
+            - generic [ref=f118e174]:
+              - generic [ref=f118e175]:
+                - heading "المصروفات" [level=1] [ref=f118e176]
+                - paragraph [ref=f118e177]: التكاليف المحملة على المباني والوحدات. ما هو قابل للتحميل على المالك يظهر في كشف حسابه.
+              - link "تسجيل مصروف" [ref=f118e179] [cursor=pointer]:
+                - /url: /expenses/new
+            - generic [ref=f118e180]:
+              - generic [ref=f118e181]:
+                - generic [ref=f118e182]: "49"
+                - generic [ref=f118e183]: المصروفات
+              - generic [ref=f118e184]:
+                - generic [ref=f118e185]: ‏9,176.500 OMR
+                - generic [ref=f118e186]: الإجمالي
+              - generic [ref=f118e187]:
+                - generic [ref=f118e188]: ‏9,033.500 OMR
+                - generic [ref=f118e189]: قابل للتحميل على المالك
+            - region "عوامل التصفية" [ref=f118e190]:
+              - generic [ref=f118e191]:
+                - combobox "الفئة" [ref=f118e192] [cursor=pointer]
+                - combobox [ref=f118e195] [cursor=pointer]
+                - combobox "المبنى" [ref=f118e196] [cursor=pointer]
+                - combobox [ref=f118e199] [cursor=pointer]
+                - button "التاريخ" [ref=f118e200] [cursor=pointer]
+                - combobox "قابل للتحميل" [ref=f118e206] [cursor=pointer]
+                - combobox [ref=f118e209] [cursor=pointer]
+                - group "العرض" [ref=f118e211]:
+                  - button "جدول" [pressed] [ref=f118e212] [cursor=pointer]
+                  - button "بطاقات" [ref=f118e214] [cursor=pointer]
+              - paragraph [ref=f118e217]: عرض 49 من 49
+            - region "المصروفات" [ref=f118e221]:
+              - table [ref=f118e222]:
+                - rowgroup [ref=f118e233]:
+                  - row [ref=f118e234]:
+                    - columnheader [ref=f118e235]:
+                      - button "التاريخ ترتيب تصاعدي" [ref=f118e236] [cursor=pointer]:
+                        - text: التاريخ
+                        - generic [ref=f118e239]: ترتيب تصاعدي
+                    - columnheader "الفئة" [ref=f118e240]
+                    - columnheader "المبلغ" [ref=f118e241]
+                    - columnheader "المبنى" [ref=f118e242]
+                    - columnheader "الوحدة" [ref=f118e243]
+                    - columnheader "المورد" [ref=f118e244]
+                    - columnheader "قابل للتحميل" [ref=f118e245]
+                    - columnheader "الفاتورة" [ref=f118e246]
+                    - columnheader "إجراءات الصف" [ref=f118e247]
+                - rowgroup [ref=f118e249]:
+                  - row [ref=f118e250]:
+                    - cell [ref=f118e251]:
+                      - link "11 أغسطس 2026" [ref=f118e252] [cursor=pointer]:
+                        - /url: /expenses/ea21bca7-c1c1-4f6a-bbea-9a865cbd4644
+                    - cell [ref=f118e253]
+                    - cell "‏45.500 OMR" [ref=f118e255]
+                    - cell "مساكن المعبيلة" [ref=f118e256]
+                    - cell "504" [ref=f118e257]
+                    - cell "Gulf Plumbing LLC" [ref=f118e258]
+                    - cell "قابل للتحميل على المالك" [ref=f118e259]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e263]: –
+                    - cell [ref=f118e265]:
+                      - button "إجراءات مصروف 11 أغسطس 2026" [ref=f118e267] [cursor=pointer]
+                  - row [ref=f118e268]:
+                    - cell [ref=f118e269]:
+                      - link "30 يوليو 2026" [ref=f118e270] [cursor=pointer]:
+                        - /url: /expenses/6cd53273-681b-5823-acdb-e452f8769da5
+                    - cell [ref=f118e271]
+                    - cell "‏410.000 OMR" [ref=f118e273]
+                    - cell "برج النور" [ref=f118e274]
+                    - cell "على مستوى المبنى" [ref=f118e275]
+                    - cell "Al Manara Property Management" [ref=f118e276]
+                    - cell "قابل للتحميل على المالك" [ref=f118e277]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e281]: –
+                    - cell [ref=f118e283]:
+                      - button "إجراءات مصروف 30 يوليو 2026" [ref=f118e285] [cursor=pointer]
+                  - row [ref=f118e286]:
+                    - cell [ref=f118e287]:
+                      - link "24 يوليو 2026" [ref=f118e288] [cursor=pointer]:
+                        - /url: /expenses/c5238a4d-dfa9-527d-b38a-193dacf2a821
+                    - cell [ref=f118e289]
+                    - cell "‏130.000 OMR" [ref=f118e291]
+                    - cell "برج النور" [ref=f118e292]
+                    - cell "201" [ref=f118e293]
+                    - cell "Al Madina Pest Control" [ref=f118e294]
+                    - cell "قابل للتحميل على المالك" [ref=f118e295]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e299]: –
+                    - cell [ref=f118e301]:
+                      - button "إجراءات مصروف 24 يوليو 2026" [ref=f118e303] [cursor=pointer]
+                  - row [ref=f118e304]:
+                    - cell [ref=f118e305]:
+                      - link "19 يوليو 2026" [ref=f118e306] [cursor=pointer]:
+                        - /url: /expenses/30a052c8-c489-566b-95dd-e0ed19e8df41
+                    - cell [ref=f118e307]
+                    - cell "‏114.000 OMR" [ref=f118e309]
+                    - cell "بلازا بوشر" [ref=f118e310]
+                    - cell "على مستوى المبنى" [ref=f118e311]
+                    - cell "Al Bahja Electrical Services" [ref=f118e312]
+                    - cell "قابل للتحميل على المالك" [ref=f118e313]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e317]: –
+                    - cell [ref=f118e319]:
+                      - button "إجراءات مصروف 19 يوليو 2026" [ref=f118e321] [cursor=pointer]
+                  - row [ref=f118e322]:
+                    - cell [ref=f118e323]:
+                      - link "8 يوليو 2026" [ref=f118e324] [cursor=pointer]:
+                        - /url: /expenses/069f9c4b-0aae-560c-8758-b6ba8f4a5f84
+                    - cell [ref=f118e325]
+                    - cell "‏280.000 OMR" [ref=f118e327]
+                    - cell "مساكن المعبيلة" [ref=f118e328]
+                    - cell "على مستوى المبنى" [ref=f118e329]
+                    - cell "Nasser Trading & Contracting" [ref=f118e330]
+                    - cell "قابل للتحميل على المالك" [ref=f118e331]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e335]: –
+                    - cell [ref=f118e337]:
+                      - button "إجراءات مصروف 8 يوليو 2026" [ref=f118e339] [cursor=pointer]
+                  - row [ref=f118e340]:
+                    - cell [ref=f118e341]:
+                      - link "6 يوليو 2026" [ref=f118e342] [cursor=pointer]:
+                        - /url: /expenses/eff948da-5985-5641-b6f1-057e57328e5b
+                    - cell [ref=f118e343]
+                    - cell "‏98.000 OMR" [ref=f118e345]
+                    - cell "برج النور" [ref=f118e346]
+                    - cell "202" [ref=f118e347]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e348]
+                    - cell "قابل للتحميل على المالك" [ref=f118e349]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e353]: –
+                    - cell [ref=f118e355]:
+                      - button "إجراءات مصروف 6 يوليو 2026" [ref=f118e357] [cursor=pointer]
+                  - row [ref=f118e358]:
+                    - cell [ref=f118e359]:
+                      - link "5 يوليو 2026" [ref=f118e360] [cursor=pointer]:
+                        - /url: /expenses/12a58361-801c-5ab6-bc58-19cc92a1edb2
+                    - cell [ref=f118e361]
+                    - cell "‏285.000 OMR" [ref=f118e363]
+                    - cell "مرتفعات الغبرة" [ref=f118e364]
+                    - cell "على مستوى المبنى" [ref=f118e365]
+                    - cell "Nasser Trading & Contracting" [ref=f118e366]
+                    - cell "قابل للتحميل على المالك" [ref=f118e367]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e371]: –
+                    - cell [ref=f118e373]:
+                      - button "إجراءات مصروف 5 يوليو 2026" [ref=f118e375] [cursor=pointer]
+                  - row [ref=f118e376]:
+                    - cell [ref=f118e377]:
+                      - link "30 يونيو 2026" [ref=f118e378] [cursor=pointer]:
+                        - /url: /expenses/8e6d0cad-a74b-5aa1-9ed3-55f198e0e0d4
+                    - cell [ref=f118e379]
+                    - cell "‏350.000 OMR" [ref=f118e381]
+                    - cell "بيت الزهراء" [ref=f118e382]
+                    - cell "601" [ref=f118e383]
+                    - cell "Al Riyami Cleaning Services" [ref=f118e384]
+                    - cell "قابل للتحميل على المالك" [ref=f118e385]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e389]: –
+                    - cell [ref=f118e391]:
+                      - button "إجراءات مصروف 30 يونيو 2026" [ref=f118e393] [cursor=pointer]
+                  - row [ref=f118e394]:
+                    - cell [ref=f118e395]:
+                      - link "25 يونيو 2026" [ref=f118e396] [cursor=pointer]:
+                        - /url: /expenses/15459882-52e9-51fa-a6a3-c9ec63bd7019
+                    - cell [ref=f118e397]
+                    - cell "‏369.000 OMR" [ref=f118e399]
+                    - cell "برج النور" [ref=f118e400]
+                    - cell "على مستوى المبنى" [ref=f118e401]
+                    - cell "Nasser Trading & Contracting" [ref=f118e402]
+                    - cell "قابل للتحميل على المالك" [ref=f118e403]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e407]: –
+                    - cell [ref=f118e409]:
+                      - button "إجراءات مصروف 25 يونيو 2026" [ref=f118e411] [cursor=pointer]
+                  - row [ref=f118e412]:
+                    - cell [ref=f118e413]:
+                      - link "21 يونيو 2026" [ref=f118e414] [cursor=pointer]:
+                        - /url: /expenses/52e26a9c-b57c-59bc-a848-b2b1cd9d792e
+                    - cell [ref=f118e415]
+                    - cell "‏120.000 OMR" [ref=f118e417]
+                    - cell "بلازا بوشر" [ref=f118e418]
+                    - cell "على مستوى المبنى" [ref=f118e419]
+                    - cell "Sohar Elevator Services" [ref=f118e420]
+                    - cell "قابل للتحميل على المالك" [ref=f118e421]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e425]: –
+                    - cell [ref=f118e427]:
+                      - button "إجراءات مصروف 21 يونيو 2026" [ref=f118e429] [cursor=pointer]
+                  - row [ref=f118e430]:
+                    - cell [ref=f118e431]:
+                      - link "14 يونيو 2026" [ref=f118e432] [cursor=pointer]:
+                        - /url: /expenses/f9c17e05-5068-5729-8e63-5443ddd0dca4
+                    - cell [ref=f118e433]
+                    - cell "‏74.000 OMR" [ref=f118e435]
+                    - cell "بلازا بوشر" [ref=f118e436]
+                    - cell "على مستوى المبنى" [ref=f118e437]
+                    - cell "Sohar Elevator Services" [ref=f118e438]
+                    - cell "قابل للتحميل على المالك" [ref=f118e439]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e443]: –
+                    - cell [ref=f118e445]:
+                      - button "إجراءات مصروف 14 يونيو 2026" [ref=f118e447] [cursor=pointer]
+                  - row [ref=f118e448]:
+                    - cell [ref=f118e449]:
+                      - link "12 يونيو 2026" [ref=f118e450] [cursor=pointer]:
+                        - /url: /expenses/618da7c0-20f2-565c-a37f-c6ddeb1b9198
+                    - cell [ref=f118e451]
+                    - cell "‏142.000 OMR" [ref=f118e453]
+                    - cell "مساكن المعبيلة" [ref=f118e454]
+                    - cell "على مستوى المبنى" [ref=f118e455]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e456]
+                    - cell "قابل للتحميل على المالك" [ref=f118e457]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e461]: –
+                    - cell [ref=f118e463]:
+                      - button "إجراءات مصروف 12 يونيو 2026" [ref=f118e465] [cursor=pointer]
+                  - row [ref=f118e466]:
+                    - cell [ref=f118e467]:
+                      - link "11 يونيو 2026" [ref=f118e468] [cursor=pointer]:
+                        - /url: /expenses/4ab9d38e-a3e0-58cd-9ddd-e1036a6a2601
+                    - cell [ref=f118e469]
+                    - cell "‏78.000 OMR" [ref=f118e471]
+                    - cell "بلازا بوشر" [ref=f118e472]
+                    - cell "على مستوى المبنى" [ref=f118e473]
+                    - cell "Gulf Plumbing Works" [ref=f118e474]
+                    - cell "قابل للتحميل على المالك" [ref=f118e475]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e479]: –
+                    - cell [ref=f118e481]:
+                      - button "إجراءات مصروف 11 يونيو 2026" [ref=f118e483] [cursor=pointer]
+                  - row [ref=f118e484]:
+                    - cell [ref=f118e485]:
+                      - link "21 مايو 2026" [ref=f118e486] [cursor=pointer]:
+                        - /url: /expenses/5a345940-27c7-5ecd-9ae1-f7b9fec69082
+                    - cell [ref=f118e487]
+                    - cell "‏36.000 OMR" [ref=f118e489]
+                    - cell "بلازا بوشر" [ref=f118e490]
+                    - cell "على مستوى المبنى" [ref=f118e491]
+                    - cell "Gulf Plumbing Works" [ref=f118e492]
+                    - cell "غير قابل للتحميل" [ref=f118e493]: –
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e495]: –
+                    - cell [ref=f118e497]:
+                      - button "إجراءات مصروف 21 مايو 2026" [ref=f118e499] [cursor=pointer]
+                  - row [ref=f118e500]:
+                    - cell [ref=f118e501]:
+                      - link "9 مايو 2026" [ref=f118e502] [cursor=pointer]:
+                        - /url: /expenses/3235c68a-ce57-5dc4-923e-58efbd7623b3
+                    - cell [ref=f118e503]
+                    - cell "‏182.000 OMR" [ref=f118e505]
+                    - cell "مرتفعات الغبرة" [ref=f118e506]
+                    - cell "على مستوى المبنى" [ref=f118e507]
+                    - cell "Al Manara Property Management" [ref=f118e508]
+                    - cell "قابل للتحميل على المالك" [ref=f118e509]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e513]: –
+                    - cell [ref=f118e515]:
+                      - button "إجراءات مصروف 9 مايو 2026" [ref=f118e517] [cursor=pointer]
+                  - row [ref=f118e518]:
+                    - cell [ref=f118e519]:
+                      - link "6 مايو 2026" [ref=f118e520] [cursor=pointer]:
+                        - /url: /expenses/c85f5931-0237-5643-9581-13de5419310d
+                    - cell [ref=f118e521]
+                    - cell "‏316.000 OMR" [ref=f118e523]
+                    - cell "برج النور" [ref=f118e524]
+                    - cell "403" [ref=f118e525]
+                    - cell "Nasser Trading & Contracting" [ref=f118e526]
+                    - cell "قابل للتحميل على المالك" [ref=f118e527]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e531]: –
+                    - cell [ref=f118e533]:
+                      - button "إجراءات مصروف 6 مايو 2026" [ref=f118e535] [cursor=pointer]
+                  - row [ref=f118e536]:
+                    - cell [ref=f118e537]:
+                      - link "5 مايو 2026" [ref=f118e538] [cursor=pointer]:
+                        - /url: /expenses/357111de-c821-556d-8dc3-ba913a7ab4a2
+                    - cell [ref=f118e539]
+                    - cell "‏205.000 OMR" [ref=f118e541]
+                    - cell "مرتفعات الغبرة" [ref=f118e542]
+                    - cell "على مستوى المبنى" [ref=f118e543]
+                    - cell "Al Bahja Electrical Services" [ref=f118e544]
+                    - cell "قابل للتحميل على المالك" [ref=f118e545]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e549]: –
+                    - cell [ref=f118e551]:
+                      - button "إجراءات مصروف 5 مايو 2026" [ref=f118e553] [cursor=pointer]
+                  - row [ref=f118e554]:
+                    - cell [ref=f118e555]:
+                      - link "4 مايو 2026" [ref=f118e556] [cursor=pointer]:
+                        - /url: /expenses/6e4197f7-25bf-52e6-a4c0-db71a7785a1d
+                    - cell [ref=f118e557]
+                    - cell "‏194.000 OMR" [ref=f118e559]
+                    - cell "بيت الزهراء" [ref=f118e560]
+                    - cell "على مستوى المبنى" [ref=f118e561]
+                    - cell "Nasser Trading & Contracting" [ref=f118e562]
+                    - cell "قابل للتحميل على المالك" [ref=f118e563]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e567]: –
+                    - cell [ref=f118e569]:
+                      - button "إجراءات مصروف 4 مايو 2026" [ref=f118e571] [cursor=pointer]
+                  - row [ref=f118e572]:
+                    - cell [ref=f118e573]:
+                      - link "25 أبريل 2026" [ref=f118e574] [cursor=pointer]:
+                        - /url: /expenses/9d3adef6-6d0b-52d1-81d1-df2f37b4e922
+                    - cell [ref=f118e575]
+                    - cell "‏197.000 OMR" [ref=f118e577]
+                    - cell "مرتفعات الغبرة" [ref=f118e578]
+                    - cell "على مستوى المبنى" [ref=f118e579]
+                    - cell "Al Riyami Cleaning Services" [ref=f118e580]
+                    - cell "قابل للتحميل على المالك" [ref=f118e581]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e585]: –
+                    - cell [ref=f118e587]:
+                      - button "إجراءات مصروف 25 أبريل 2026" [ref=f118e589] [cursor=pointer]
+                  - row [ref=f118e590]:
+                    - cell [ref=f118e591]:
+                      - link "21 أبريل 2026" [ref=f118e592] [cursor=pointer]:
+                        - /url: /expenses/80ed42fa-e1ae-5ee9-8746-8ff8565b2ab2
+                    - cell [ref=f118e593]
+                    - cell "‏648.000 OMR" [ref=f118e595]
+                    - cell "بيت الزهراء" [ref=f118e596]
+                    - cell "على مستوى المبنى" [ref=f118e597]
+                    - cell "Muscat Cool AC Maintenance" [ref=f118e598]
+                    - cell "قابل للتحميل على المالك" [ref=f118e599]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e603]: –
+                    - cell [ref=f118e605]:
+                      - button "إجراءات مصروف 21 أبريل 2026" [ref=f118e607] [cursor=pointer]
+                  - row [ref=f118e608]:
+                    - cell [ref=f118e609]:
+                      - link "17 أبريل 2026" [ref=f118e610] [cursor=pointer]:
+                        - /url: /expenses/869a0a94-b95a-521c-aabf-a8eb73663595
+                    - cell [ref=f118e611]
+                    - cell "‏222.000 OMR" [ref=f118e613]
+                    - cell "مرتفعات الغبرة" [ref=f118e614]
+                    - cell "على مستوى المبنى" [ref=f118e615]
+                    - cell "Nasser Trading & Contracting" [ref=f118e616]
+                    - cell "قابل للتحميل على المالك" [ref=f118e617]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e621]: –
+                    - cell [ref=f118e623]:
+                      - button "إجراءات مصروف 17 أبريل 2026" [ref=f118e625] [cursor=pointer]
+                  - row [ref=f118e626]:
+                    - cell [ref=f118e627]:
+                      - link "18 مارس 2026" [ref=f118e628] [cursor=pointer]:
+                        - /url: /expenses/db129e30-f2f6-5523-a0e5-713cdbced422
+                    - cell [ref=f118e629]
+                    - cell "‏108.000 OMR" [ref=f118e631]
+                    - cell "مساكن المعبيلة" [ref=f118e632]
+                    - cell "على مستوى المبنى" [ref=f118e633]
+                    - cell "Sohar Elevator Services" [ref=f118e634]
+                    - cell "قابل للتحميل على المالك" [ref=f118e635]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e639]: –
+                    - cell [ref=f118e641]:
+                      - button "إجراءات مصروف 18 مارس 2026" [ref=f118e643] [cursor=pointer]
+                  - row [ref=f118e644]:
+                    - cell [ref=f118e645]:
+                      - link "14 مارس 2026" [ref=f118e646] [cursor=pointer]:
+                        - /url: /expenses/99eab228-1c01-59db-b831-4516a9981cfd
+                    - cell [ref=f118e647]
+                    - cell "‏99.000 OMR" [ref=f118e649]
+                    - cell "بيت الزهراء" [ref=f118e650]
+                    - cell "على مستوى المبنى" [ref=f118e651]
+                    - cell "Sohar Elevator Services" [ref=f118e652]
+                    - cell "قابل للتحميل على المالك" [ref=f118e653]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e657]: –
+                    - cell [ref=f118e659]:
+                      - button "إجراءات مصروف 14 مارس 2026" [ref=f118e661] [cursor=pointer]
+                  - row [ref=f118e662]:
+                    - cell [ref=f118e663]:
+                      - link "12 مارس 2026" [ref=f118e664] [cursor=pointer]:
+                        - /url: /expenses/2c146b28-89ce-5d14-9070-de7be2fe32dd
+                    - cell [ref=f118e665]
+                    - cell "‏328.000 OMR" [ref=f118e667]
+                    - cell "مرتفعات الغبرة" [ref=f118e668]
+                    - cell "على مستوى المبنى" [ref=f118e669]
+                    - cell "Al Manara Property Management" [ref=f118e670]
+                    - cell "قابل للتحميل على المالك" [ref=f118e671]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e675]: –
+                    - cell [ref=f118e677]:
+                      - button "إجراءات مصروف 12 مارس 2026" [ref=f118e679] [cursor=pointer]
+                  - row [ref=f118e680]:
+                    - cell [ref=f118e681]:
+                      - link "8 مارس 2026" [ref=f118e682] [cursor=pointer]:
+                        - /url: /expenses/92d54228-7e5e-51f6-a844-2b75ad3a1be5
+                    - cell [ref=f118e683]
+                    - cell "‏206.000 OMR" [ref=f118e685]
+                    - cell "حدائق القرم" [ref=f118e686]
+                    - cell "على مستوى المبنى" [ref=f118e687]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e688]
+                    - cell "قابل للتحميل على المالك" [ref=f118e689]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e693]: –
+                    - cell [ref=f118e695]:
+                      - button "إجراءات مصروف 8 مارس 2026" [ref=f118e697] [cursor=pointer]
+                  - row [ref=f118e698]:
+                    - cell [ref=f118e699]:
+                      - link "8 مارس 2026" [ref=f118e700] [cursor=pointer]:
+                        - /url: /expenses/526e78fb-5930-5ca8-adca-4fa4c3149810
+                    - cell [ref=f118e701]
+                    - cell "‏47.000 OMR" [ref=f118e703]
+                    - cell "بلازا بوشر" [ref=f118e704]
+                    - cell "على مستوى المبنى" [ref=f118e705]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e706]
+                    - cell "قابل للتحميل على المالك" [ref=f118e707]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e711]: –
+                    - cell [ref=f118e713]:
+                      - button "إجراءات مصروف 8 مارس 2026" [ref=f118e715] [cursor=pointer]
+                  - row [ref=f118e716]:
+                    - cell [ref=f118e717]:
+                      - link "25 فبراير 2026" [ref=f118e718] [cursor=pointer]:
+                        - /url: /expenses/9bea0fcb-1c84-5647-ad0f-a134c22d4047
+                    - cell [ref=f118e719]
+                    - cell "‏80.000 OMR" [ref=f118e721]
+                    - cell "حدائق القرم" [ref=f118e722]
+                    - cell "على مستوى المبنى" [ref=f118e723]
+                    - cell "Nasser Trading & Contracting" [ref=f118e724]
+                    - cell "قابل للتحميل على المالك" [ref=f118e725]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e729]: –
+                    - cell [ref=f118e731]:
+                      - button "إجراءات مصروف 25 فبراير 2026" [ref=f118e733] [cursor=pointer]
+                  - row [ref=f118e734]:
+                    - cell [ref=f118e735]:
+                      - link "16 فبراير 2026" [ref=f118e736] [cursor=pointer]:
+                        - /url: /expenses/1a600e6b-6171-581f-8297-1a67d7a7bd5d
+                    - cell [ref=f118e737]
+                    - cell "‏161.000 OMR" [ref=f118e739]
+                    - cell "حدائق القرم" [ref=f118e740]
+                    - cell "على مستوى المبنى" [ref=f118e741]
+                    - cell "Muscat Cool AC Maintenance" [ref=f118e742]
+                    - cell "قابل للتحميل على المالك" [ref=f118e743]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e747]: –
+                    - cell [ref=f118e749]:
+                      - button "إجراءات مصروف 16 فبراير 2026" [ref=f118e751] [cursor=pointer]
+                  - row [ref=f118e752]:
+                    - cell [ref=f118e753]:
+                      - link "14 فبراير 2026" [ref=f118e754] [cursor=pointer]:
+                        - /url: /expenses/ab098b27-9f64-555f-a31e-6d51ecff8ff9
+                    - cell [ref=f118e755]
+                    - cell "‏11.000 OMR" [ref=f118e757]
+                    - cell "مساكن المعبيلة" [ref=f118e758]
+                    - cell "على مستوى المبنى" [ref=f118e759]
+                    - cell "Sohar Elevator Services" [ref=f118e760]
+                    - cell "غير قابل للتحميل" [ref=f118e761]: –
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e763]: –
+                    - cell [ref=f118e765]:
+                      - button "إجراءات مصروف 14 فبراير 2026" [ref=f118e767] [cursor=pointer]
+                  - row [ref=f118e768]:
+                    - cell [ref=f118e769]:
+                      - link "26 يناير 2026" [ref=f118e770] [cursor=pointer]:
+                        - /url: /expenses/125b72f2-2acc-5dfd-96b9-485019025503
+                    - cell [ref=f118e771]
+                    - cell "‏54.000 OMR" [ref=f118e773]
+                    - cell "بلازا بوشر" [ref=f118e774]
+                    - cell "على مستوى المبنى" [ref=f118e775]
+                    - cell "Sohar Elevator Services" [ref=f118e776]
+                    - cell "قابل للتحميل على المالك" [ref=f118e777]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e781]: –
+                    - cell [ref=f118e783]:
+                      - button "إجراءات مصروف 26 يناير 2026" [ref=f118e785] [cursor=pointer]
+                  - row [ref=f118e786]:
+                    - cell [ref=f118e787]:
+                      - link "25 يناير 2026" [ref=f118e788] [cursor=pointer]:
+                        - /url: /expenses/16e4608a-5ff7-5ac5-ac08-668eea292605
+                    - cell [ref=f118e789]
+                    - cell "‏163.000 OMR" [ref=f118e791]
+                    - cell "مساكن المعبيلة" [ref=f118e792]
+                    - cell "على مستوى المبنى" [ref=f118e793]
+                    - cell "Al Manara Property Management" [ref=f118e794]
+                    - cell "قابل للتحميل على المالك" [ref=f118e795]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e799]: –
+                    - cell [ref=f118e801]:
+                      - button "إجراءات مصروف 25 يناير 2026" [ref=f118e803] [cursor=pointer]
+                  - row [ref=f118e804]:
+                    - cell [ref=f118e805]:
+                      - link "24 يناير 2026" [ref=f118e806] [cursor=pointer]:
+                        - /url: /expenses/bb1b8031-cc38-5e27-a91f-27370a1adf34
+                    - cell [ref=f118e807]
+                    - cell "‏23.000 OMR" [ref=f118e809]
+                    - cell "مساكن المعبيلة" [ref=f118e810]
+                    - cell "401" [ref=f118e811]
+                    - cell "Gulf Plumbing Works" [ref=f118e812]
+                    - cell "قابل للتحميل على المالك" [ref=f118e813]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e817]: –
+                    - cell [ref=f118e819]:
+                      - button "إجراءات مصروف 24 يناير 2026" [ref=f118e821] [cursor=pointer]
+                  - row [ref=f118e822]:
+                    - cell [ref=f118e823]:
+                      - link "14 يناير 2026" [ref=f118e824] [cursor=pointer]:
+                        - /url: /expenses/a0bd745e-0166-5549-a49d-911c5bfb5d0c
+                    - cell [ref=f118e825]
+                    - cell "‏90.000 OMR" [ref=f118e827]
+                    - cell "مرتفعات الغبرة" [ref=f118e828]
+                    - cell "على مستوى المبنى" [ref=f118e829]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e830]
+                    - cell "قابل للتحميل على المالك" [ref=f118e831]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e835]: –
+                    - cell [ref=f118e837]:
+                      - button "إجراءات مصروف 14 يناير 2026" [ref=f118e839] [cursor=pointer]
+                  - row [ref=f118e840]:
+                    - cell [ref=f118e841]:
+                      - link "11 يناير 2026" [ref=f118e842] [cursor=pointer]:
+                        - /url: /expenses/46f98dfa-996f-5272-b930-1aa8e65aa06a
+                    - cell [ref=f118e843]
+                    - cell "‏56.000 OMR" [ref=f118e845]
+                    - cell "برج النور" [ref=f118e846]
+                    - cell "على مستوى المبنى" [ref=f118e847]
+                    - cell "Al Riyami Cleaning Services" [ref=f118e848]
+                    - cell "قابل للتحميل على المالك" [ref=f118e849]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e853]: –
+                    - cell [ref=f118e855]:
+                      - button "إجراءات مصروف 11 يناير 2026" [ref=f118e857] [cursor=pointer]
+                  - row [ref=f118e858]:
+                    - cell [ref=f118e859]:
+                      - link "1 يناير 2026" [ref=f118e860] [cursor=pointer]:
+                        - /url: /expenses/51e88729-4a31-52eb-a065-3ceb9693d8c4
+                    - cell [ref=f118e861]
+                    - cell "‏219.000 OMR" [ref=f118e863]
+                    - cell "بيت الزهراء" [ref=f118e864]
+                    - cell "على مستوى المبنى" [ref=f118e865]
+                    - cell "Al Bahja Electrical Services" [ref=f118e866]
+                    - cell "قابل للتحميل على المالك" [ref=f118e867]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e871]: –
+                    - cell [ref=f118e873]:
+                      - button "إجراءات مصروف 1 يناير 2026" [ref=f118e875] [cursor=pointer]
+                  - row [ref=f118e876]:
+                    - cell [ref=f118e877]:
+                      - link "20 ديسمبر 2025" [ref=f118e878] [cursor=pointer]:
+                        - /url: /expenses/0cf08bc0-161b-5cf8-8d1b-702a2899b1b5
+                    - cell [ref=f118e879]
+                    - cell "‏194.000 OMR" [ref=f118e881]
+                    - cell "بلازا بوشر" [ref=f118e882]
+                    - cell "على مستوى المبنى" [ref=f118e883]
+                    - cell "Sohar Elevator Services" [ref=f118e884]
+                    - cell "قابل للتحميل على المالك" [ref=f118e885]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e889]: –
+                    - cell [ref=f118e891]:
+                      - button "إجراءات مصروف 20 ديسمبر 2025" [ref=f118e893] [cursor=pointer]
+                  - row [ref=f118e894]:
+                    - cell [ref=f118e895]:
+                      - link "12 ديسمبر 2025" [ref=f118e896] [cursor=pointer]:
+                        - /url: /expenses/fa242f29-a5c0-528b-9ec6-ab9517f89fba
+                    - cell [ref=f118e897]
+                    - cell "‏137.000 OMR" [ref=f118e899]
+                    - cell "مرتفعات الغبرة" [ref=f118e900]
+                    - cell "401" [ref=f118e901]
+                    - cell "Muscat Cool AC Maintenance" [ref=f118e902]
+                    - cell "قابل للتحميل على المالك" [ref=f118e903]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e907]: –
+                    - cell [ref=f118e909]:
+                      - button "إجراءات مصروف 12 ديسمبر 2025" [ref=f118e911] [cursor=pointer]
+                  - row [ref=f118e912]:
+                    - cell [ref=f118e913]:
+                      - link "29 نوفمبر 2025" [ref=f118e914] [cursor=pointer]:
+                        - /url: /expenses/c8dbb17e-b7d1-5b98-91e2-2fdc490886d5
+                    - cell [ref=f118e915]
+                    - cell "‏107.000 OMR" [ref=f118e917]
+                    - cell "حدائق القرم" [ref=f118e918]
+                    - cell "على مستوى المبنى" [ref=f118e919]
+                    - cell "Muscat Cool AC Maintenance" [ref=f118e920]
+                    - cell "قابل للتحميل على المالك" [ref=f118e921]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e925]: –
+                    - cell [ref=f118e927]:
+                      - button "إجراءات مصروف 29 نوفمبر 2025" [ref=f118e929] [cursor=pointer]
+                  - row [ref=f118e930]:
+                    - cell [ref=f118e931]:
+                      - link "28 نوفمبر 2025" [ref=f118e932] [cursor=pointer]:
+                        - /url: /expenses/6af04ef9-53a5-5d67-8fb1-fef47becfe73
+                    - cell [ref=f118e933]
+                    - cell "‏72.000 OMR" [ref=f118e935]
+                    - cell "بيت الزهراء" [ref=f118e936]
+                    - cell "على مستوى المبنى" [ref=f118e937]
+                    - cell "Al Riyami Cleaning Services" [ref=f118e938]
+                    - cell "قابل للتحميل على المالك" [ref=f118e939]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e943]: –
+                    - cell [ref=f118e945]:
+                      - button "إجراءات مصروف 28 نوفمبر 2025" [ref=f118e947] [cursor=pointer]
+                  - row [ref=f118e948]:
+                    - cell [ref=f118e949]:
+                      - link "16 نوفمبر 2025" [ref=f118e950] [cursor=pointer]:
+                        - /url: /expenses/5a1d97d6-15b2-5531-869e-32fef068fa3c
+                    - cell [ref=f118e951]
+                    - cell "‏348.000 OMR" [ref=f118e953]
+                    - cell "حدائق القرم" [ref=f118e954]
+                    - cell "على مستوى المبنى" [ref=f118e955]
+                    - cell "Al Bahja Electrical Services" [ref=f118e956]
+                    - cell "قابل للتحميل على المالك" [ref=f118e957]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e961]: –
+                    - cell [ref=f118e963]:
+                      - button "إجراءات مصروف 16 نوفمبر 2025" [ref=f118e965] [cursor=pointer]
+                  - row [ref=f118e966]:
+                    - cell [ref=f118e967]:
+                      - link "16 نوفمبر 2025" [ref=f118e968] [cursor=pointer]:
+                        - /url: /expenses/58e4dc68-634c-56ef-a961-0afd340e4ddc
+                    - cell [ref=f118e969]
+                    - cell "‏87.000 OMR" [ref=f118e971]
+                    - cell "مساكن المعبيلة" [ref=f118e972]
+                    - cell "على مستوى المبنى" [ref=f118e973]
+                    - cell "Al Madina Pest Control" [ref=f118e974]
+                    - cell "قابل للتحميل على المالك" [ref=f118e975]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e979]: –
+                    - cell [ref=f118e981]:
+                      - button "إجراءات مصروف 16 نوفمبر 2025" [ref=f118e983] [cursor=pointer]
+                  - row [ref=f118e984]:
+                    - cell [ref=f118e985]:
+                      - link "9 نوفمبر 2025" [ref=f118e986] [cursor=pointer]:
+                        - /url: /expenses/77061d30-bc9d-5206-b7e7-7670fed3474a
+                    - cell [ref=f118e987]
+                    - cell "‏265.000 OMR" [ref=f118e989]
+                    - cell "برج النور" [ref=f118e990]
+                    - cell "على مستوى المبنى" [ref=f118e991]
+                    - cell "Al Riyami Cleaning Services" [ref=f118e992]
+                    - cell "قابل للتحميل على المالك" [ref=f118e993]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e997]: –
+                    - cell [ref=f118e999]:
+                      - button "إجراءات مصروف 9 نوفمبر 2025" [ref=f118e1001] [cursor=pointer]
+                  - row [ref=f118e1002]:
+                    - cell [ref=f118e1003]:
+                      - link "4 نوفمبر 2025" [ref=f118e1004] [cursor=pointer]:
+                        - /url: /expenses/b20482da-e7ef-57df-b32e-7c025e67d8c1
+                    - cell [ref=f118e1005]
+                    - cell "‏221.000 OMR" [ref=f118e1007]
+                    - cell "حدائق القرم" [ref=f118e1008]
+                    - cell "على مستوى المبنى" [ref=f118e1009]
+                    - cell "Al Madina Pest Control" [ref=f118e1010]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1011]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1015]: –
+                    - cell [ref=f118e1017]:
+                      - button "إجراءات مصروف 4 نوفمبر 2025" [ref=f118e1019] [cursor=pointer]
+                  - row [ref=f118e1020]:
+                    - cell [ref=f118e1021]:
+                      - link "26 أكتوبر 2025" [ref=f118e1022] [cursor=pointer]:
+                        - /url: /expenses/bcf74e0f-de04-5354-bee6-4849abbb5acf
+                    - cell [ref=f118e1023]
+                    - cell "‏784.000 OMR" [ref=f118e1025]
+                    - cell "مساكن المعبيلة" [ref=f118e1026]
+                    - cell "على مستوى المبنى" [ref=f118e1027]
+                    - cell "Gulf Plumbing Works" [ref=f118e1028]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1029]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1033]: –
+                    - cell [ref=f118e1035]:
+                      - button "إجراءات مصروف 26 أكتوبر 2025" [ref=f118e1037] [cursor=pointer]
+                  - row [ref=f118e1038]:
+                    - cell [ref=f118e1039]:
+                      - link "11 أكتوبر 2025" [ref=f118e1040] [cursor=pointer]:
+                        - /url: /expenses/39f1276f-1d5c-5e55-abdc-f4377773f8cb
+                    - cell [ref=f118e1041]
+                    - cell "‏96.000 OMR" [ref=f118e1043]
+                    - cell "حدائق القرم" [ref=f118e1044]
+                    - cell "على مستوى المبنى" [ref=f118e1045]
+                    - cell "Al Bahja Electrical Services" [ref=f118e1046]
+                    - cell "غير قابل للتحميل" [ref=f118e1047]: –
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1049]: –
+                    - cell [ref=f118e1051]:
+                      - button "إجراءات مصروف 11 أكتوبر 2025" [ref=f118e1053] [cursor=pointer]
+                  - row [ref=f118e1054]:
+                    - cell [ref=f118e1055]:
+                      - link "3 أكتوبر 2025" [ref=f118e1056] [cursor=pointer]:
+                        - /url: /expenses/c295d88c-4911-516e-9d35-9f47f7ae5862
+                    - cell [ref=f118e1057]
+                    - cell "‏44.000 OMR" [ref=f118e1059]
+                    - cell "حدائق القرم" [ref=f118e1060]
+                    - cell "على مستوى المبنى" [ref=f118e1061]
+                    - cell "Al Madina Pest Control" [ref=f118e1062]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1063]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1067]: –
+                    - cell [ref=f118e1069]:
+                      - button "إجراءات مصروف 3 أكتوبر 2025" [ref=f118e1071] [cursor=pointer]
+                  - row [ref=f118e1072]:
+                    - cell [ref=f118e1073]:
+                      - link "25 سبتمبر 2025" [ref=f118e1074] [cursor=pointer]:
+                        - /url: /expenses/e5befba9-6c05-5634-81ab-784bc2e86c91
+                    - cell [ref=f118e1075]
+                    - cell "‏313.000 OMR" [ref=f118e1077]
+                    - cell "بيت الزهراء" [ref=f118e1078]
+                    - cell "على مستوى المبنى" [ref=f118e1079]
+                    - cell "Gulf Plumbing Works" [ref=f118e1080]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1081]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1085]: –
+                    - cell [ref=f118e1087]:
+                      - button "إجراءات مصروف 25 سبتمبر 2025" [ref=f118e1089] [cursor=pointer]
+                  - row [ref=f118e1090]:
+                    - cell [ref=f118e1091]:
+                      - link "23 سبتمبر 2025" [ref=f118e1092] [cursor=pointer]:
+                        - /url: /expenses/4aa13720-2172-59f3-a792-966d1d46e9bc
+                    - cell [ref=f118e1093]
+                    - cell "‏131.000 OMR" [ref=f118e1095]
+                    - cell "بيت الزهراء" [ref=f118e1096]
+                    - cell "على مستوى المبنى" [ref=f118e1097]
+                    - cell "Al Madina Pest Control" [ref=f118e1098]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1099]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1103]: –
+                    - cell [ref=f118e1105]:
+                      - button "إجراءات مصروف 23 سبتمبر 2025" [ref=f118e1107] [cursor=pointer]
+                  - row [ref=f118e1108]:
+                    - cell [ref=f118e1109]:
+                      - link "22 سبتمبر 2025" [ref=f118e1110] [cursor=pointer]:
+                        - /url: /expenses/c50b8dd2-b028-5784-b135-fae7d39a2342
+                    - cell [ref=f118e1111]
+                    - cell "‏237.000 OMR" [ref=f118e1113]
+                    - cell "برج النور" [ref=f118e1114]
+                    - cell "G1" [ref=f118e1115]
+                    - cell "Seeb Glass & Aluminium" [ref=f118e1116]
+                    - cell "قابل للتحميل على المالك" [ref=f118e1117]
+                    - cell "لا توجد فاتورة مرفقة" [ref=f118e1121]: –
+                    - cell [ref=f118e1123]:
+                      - button "إجراءات مصروف 22 سبتمبر 2025" [ref=f118e1125] [cursor=pointer]
+            - navigation "تصفح الصفحات" [ref=f118e1127]:
+              - paragraph [ref=f118e1128]: عرض 49 من 49
+              - generic [ref=f118e1129]:
+                - group "صفوف في الصفحة" [ref=f118e1130]:
+                  - generic [ref=f118e1132]:
+                    - link "25" [ref=f118e1133] [cursor=pointer]:
+                      - /url: /expenses?size=25
+                    - link "50" [ref=f118e1134] [cursor=pointer]:
+                      - /url: /expenses
+                    - link "100" [ref=f118e1135] [cursor=pointer]:
+                      - /url: /expenses?size=100
+                - generic [ref=f118e1136]:
+                  - button "السابق" [disabled] [ref=f118e1137]
+                  - button "التالي" [disabled] [ref=f118e1140]
+        - contentinfo [ref=f118e1143]:
+          - link "مدعوم من لوسنت" [ref=f118e1144] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f118e1150] [cursor=pointer]
+  - alert [ref=f118e1154]

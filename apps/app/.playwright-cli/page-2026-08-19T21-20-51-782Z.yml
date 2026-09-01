@@ -1,0 +1,910 @@
+- generic [active] [ref=f127e1]:
+  - generic [ref=f127e2]:
+    - link "Skip to content" [ref=f127e3] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f127e4]:
+      - complementary "Workspace navigation" [ref=f127e6]:
+        - link "Al Manara Property Management" [ref=f127e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f127e9]:
+            - generic [ref=f127e10]: A
+            - generic [ref=f127e11]: Al Manara Property Management
+        - navigation "Sections" [ref=f127e12]:
+          - generic [ref=f127e13]:
+            - list [ref=f127e14]:
+              - listitem [ref=f127e15]:
+                - link "Overview" [ref=f127e16] [cursor=pointer]:
+                  - /url: /
+            - list [ref=f127e24]:
+              - listitem [ref=f127e25]:
+                - link "Buildings" [ref=f127e26] [cursor=pointer]:
+                  - /url: /buildings
+              - listitem [ref=f127e33]:
+                - link "Units" [ref=f127e34] [cursor=pointer]:
+                  - /url: /units
+              - listitem [ref=f127e40]:
+                - link "Utilities" [ref=f127e41] [cursor=pointer]:
+                  - /url: /utilities
+              - listitem [ref=f127e46]:
+                - link "Maintenance" [ref=f127e47] [cursor=pointer]:
+                  - /url: /maintenance
+            - list [ref=f127e52]:
+              - listitem [ref=f127e53]:
+                - link "Owners" [ref=f127e54] [cursor=pointer]:
+                  - /url: /owners
+              - listitem [ref=f127e59]:
+                - link "Tenants" [ref=f127e60] [cursor=pointer]:
+                  - /url: /tenants
+              - listitem [ref=f127e68]:
+                - link "Contracts" [ref=f127e69] [cursor=pointer]:
+                  - /url: /contracts
+            - list [ref=f127e75]:
+              - listitem [ref=f127e76]:
+                - link "Payments" [ref=f127e77] [cursor=pointer]:
+                  - /url: /payments
+              - listitem [ref=f127e83]:
+                - link "Cheques" [ref=f127e84] [cursor=pointer]:
+                  - /url: /cheques
+              - listitem [ref=f127e89]:
+                - link "Expenses" [ref=f127e90] [cursor=pointer]:
+                  - /url: /expenses
+            - list [ref=f127e96]:
+              - listitem [ref=f127e97]:
+                - link "Reports" [ref=f127e98] [cursor=pointer]:
+                  - /url: /reports
+              - listitem [ref=f127e103]:
+                - link "Import and export" [ref=f127e104] [cursor=pointer]:
+                  - /url: /import
+              - listitem [ref=f127e110]:
+                - link "Settings" [ref=f127e111] [cursor=pointer]:
+                  - /url: /settings
+        - generic [ref=f127e117]:
+          - button "Show section names" [ref=f127e118] [cursor=pointer]
+          - button "Sign out" [ref=f127e123] [cursor=pointer]
+          - button "Account" [ref=f127e128] [cursor=pointer]:
+            - generic [ref=f127e129]: NA
+      - generic [ref=f127e132]:
+        - banner [ref=f127e133]:
+          - generic [ref=f127e135]:
+            - paragraph [ref=f127e136]: Cheques
+            - paragraph [ref=f127e137]: Al Manara Property Management
+          - generic [ref=f127e138]:
+            - 'button "Scope: All properties" [ref=f127e140] [cursor=pointer]':
+              - generic [ref=f127e145]: All properties
+            - button "Search the workspace (Ctrl+K)" [ref=f127e148] [cursor=pointer]:
+              - generic [ref=f127e149]: Search by name, phone, or number
+            - button "Create new" [ref=f127e154] [cursor=pointer]
+            - button "3 unread notifications" [ref=f127e158] [cursor=pointer]:
+              - generic: "3"
+            - button "Toggle light or dark theme" [ref=f127e162] [cursor=pointer]
+        - main [ref=f127e170]:
+          - generic [ref=f127e172]:
+            - generic [ref=f127e174]:
+              - generic [ref=f127e175]:
+                - heading "Cheques" [level=1] [ref=f127e176]
+                - paragraph [ref=f127e177]: "Every cheque across your buildings: from pending to cleared, or through a bounce and its replacement."
+              - group "Cheque views" [ref=f127e179]:
+                - link "List" [ref=f127e180] [cursor=pointer]:
+                  - /url: /cheques
+                - link "Calendar" [ref=f127e181] [cursor=pointer]:
+                  - /url: /cheques/calendar
+            - region "Needs attention" [ref=f127e182]:
+              - generic [ref=f127e183]:
+                - generic [ref=f127e184]: Needs attention
+                - link "21 overdue" [ref=f127e185] [cursor=pointer]:
+                  - /url: /cheques?dir=desc&due=overdue
+                - link "11 due within 7 days" [ref=f127e187] [cursor=pointer]:
+                  - /url: /cheques?dir=desc&due=week
+              - paragraph [ref=f127e189]: These alerts are a live view of what is due. Email and in-app reminders are sent automatically as each due date approaches.
+            - region "Filters" [ref=f127e190]:
+              - generic [ref=f127e191]:
+                - combobox "Status" [ref=f127e192] [cursor=pointer]
+                - combobox [ref=f127e195] [cursor=pointer]
+                - button "Due date" [ref=f127e196] [cursor=pointer]
+                - combobox "Building" [ref=f127e202] [cursor=pointer]
+                - combobox [ref=f127e205] [cursor=pointer]
+                - combobox "Bank" [ref=f127e206] [cursor=pointer]
+                - combobox [ref=f127e209] [cursor=pointer]
+                - button "Owner" [ref=f127e210] [cursor=pointer]:
+                  - generic [ref=f127e211]: All owners
+                - group "View" [ref=f127e215]:
+                  - button "Table" [pressed] [ref=f127e216] [cursor=pointer]
+                  - button "Cards" [ref=f127e218] [cursor=pointer]
+              - generic [ref=f127e220]:
+                - generic [ref=f127e221]:
+                  - generic [ref=f127e222]:
+                    - generic [ref=f127e223]: Status
+                    - generic [ref=f127e224]: Cleared
+                  - button "Clear Status" [ref=f127e225] [cursor=pointer]
+                - button "Clear all" [ref=f127e229] [cursor=pointer]
+                - paragraph [ref=f127e233]: Showing 50 of 481
+            - region "Cheques" [ref=f127e237]:
+              - table [ref=f127e238]:
+                - rowgroup [ref=f127e249]:
+                  - row [ref=f127e250]:
+                    - columnheader [ref=f127e251]:
+                      - checkbox "Select all cheques on this page" [ref=f127e252] [cursor=pointer]
+                      - checkbox
+                    - columnheader "Number" [ref=f127e253]
+                    - columnheader [ref=f127e254]:
+                      - button "Due Sort ascending" [ref=f127e255] [cursor=pointer]:
+                        - text: Due
+                        - generic [ref=f127e258]: Sort ascending
+                    - columnheader "Amount" [ref=f127e259]
+                    - columnheader "Status" [ref=f127e260]
+                    - columnheader "Tenant" [ref=f127e261]
+                    - columnheader "Unit" [ref=f127e262]
+                    - columnheader "Bank" [ref=f127e263]
+                    - columnheader "Row actions" [ref=f127e264]
+                - rowgroup [ref=f127e266]:
+                  - row [ref=f127e267]:
+                    - cell [ref=f127e268]:
+                      - checkbox "Select cheque 950004" [ref=f127e269] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e270]:
+                      - link "950004" [ref=f127e271] [cursor=pointer]:
+                        - /url: /cheques/3e499db9-7984-5ce3-b447-f9c5eb868b2e
+                    - cell "5 Aug 2026" [ref=f127e272]
+                    - cell "OMR 270.000" [ref=f127e274]
+                    - cell [ref=f127e275]
+                    - cell "Faisal Malik" [ref=f127e277]
+                    - cell "603" [ref=f127e278]
+                    - cell "Sohar International" [ref=f127e279]
+                    - cell [ref=f127e280]:
+                      - button "Actions for cheque 950004" [ref=f127e282] [cursor=pointer]
+                  - row [ref=f127e283]:
+                    - cell [ref=f127e284]:
+                      - checkbox "Select cheque 616076" [ref=f127e285] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e286]:
+                      - link "616076" [ref=f127e287] [cursor=pointer]:
+                        - /url: /cheques/3eb35e60-69a5-5af0-8175-bf6664b862a8
+                    - cell "28 Jul 2026" [ref=f127e288]
+                    - cell "OMR 315.000" [ref=f127e290]
+                    - cell [ref=f127e291]
+                    - cell "Nasser Al Wahaibi" [ref=f127e293]
+                    - cell "102" [ref=f127e294]
+                    - cell "Oman Arab Bank" [ref=f127e295]
+                    - cell [ref=f127e296]:
+                      - button "Actions for cheque 616076" [ref=f127e298] [cursor=pointer]
+                  - row [ref=f127e299]:
+                    - cell [ref=f127e300]:
+                      - checkbox "Select cheque 877576" [ref=f127e301] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e302]:
+                      - link "877576" [ref=f127e303] [cursor=pointer]:
+                        - /url: /cheques/cf864101-3cb5-5559-a676-6dcfd78a0461
+                    - cell "26 Jul 2026" [ref=f127e304]
+                    - cell "OMR 3,600.000" [ref=f127e306]
+                    - cell [ref=f127e307]
+                    - cell "Deepak Joseph" [ref=f127e309]
+                    - cell "304" [ref=f127e310]
+                    - cell "Ahli Bank" [ref=f127e311]
+                    - cell [ref=f127e312]:
+                      - button "Actions for cheque 877576" [ref=f127e314] [cursor=pointer]
+                  - row [ref=f127e315]:
+                    - cell [ref=f127e316]:
+                      - checkbox "Select cheque 564573" [ref=f127e317] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e318]:
+                      - link "564573" [ref=f127e319] [cursor=pointer]:
+                        - /url: /cheques/36c19f21-cfa0-54de-bbc6-1ccbc263844b
+                    - cell "26 Jul 2026" [ref=f127e320]
+                    - cell "OMR 260.000" [ref=f127e322]
+                    - cell [ref=f127e323]
+                    - cell "Faisal Sheikh" [ref=f127e325]
+                    - cell "102" [ref=f127e326]
+                    - cell "Oman Arab Bank" [ref=f127e327]
+                    - cell [ref=f127e328]:
+                      - button "Actions for cheque 564573" [ref=f127e330] [cursor=pointer]
+                  - row [ref=f127e331]:
+                    - cell [ref=f127e332]:
+                      - checkbox "Select cheque 185076" [ref=f127e333] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e334]:
+                      - link "185076" [ref=f127e335] [cursor=pointer]:
+                        - /url: /cheques/03f2e67c-50fd-5f6a-812b-19d69d5960a5
+                    - cell "25 Jul 2026" [ref=f127e336]
+                    - cell "OMR 1,410.000" [ref=f127e338]
+                    - cell [ref=f127e339]
+                    - cell "Nadia Malik" [ref=f127e341]
+                    - cell "204" [ref=f127e342]
+                    - cell "Bank Muscat" [ref=f127e343]
+                    - cell [ref=f127e344]:
+                      - button "Actions for cheque 185076" [ref=f127e346] [cursor=pointer]
+                  - row [ref=f127e347]:
+                    - cell [ref=f127e348]:
+                      - checkbox "Select cheque 209723" [ref=f127e349] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e350]:
+                      - link "209723" [ref=f127e351] [cursor=pointer]:
+                        - /url: /cheques/ffaa9d58-7be5-528d-bba4-d373ba7179f9
+                    - cell "23 Jul 2026" [ref=f127e352]
+                    - cell "OMR 1,560.000" [ref=f127e354]
+                    - cell [ref=f127e355]
+                    - cell "Rahma Al Kindi" [ref=f127e357]
+                    - cell "504" [ref=f127e358]
+                    - cell "Ahli Bank" [ref=f127e359]
+                    - cell [ref=f127e360]:
+                      - button "Actions for cheque 209723" [ref=f127e362] [cursor=pointer]
+                  - row [ref=f127e363]:
+                    - cell [ref=f127e364]:
+                      - checkbox "Select cheque 228665" [ref=f127e365] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e366]:
+                      - link "228665" [ref=f127e367] [cursor=pointer]:
+                        - /url: /cheques/c14735e9-d4e3-5f2a-8347-075f1af8d4c5
+                    - cell "23 Jul 2026" [ref=f127e368]
+                    - cell "OMR 480.000" [ref=f127e370]
+                    - cell [ref=f127e371]
+                    - cell "Amer Al Zadjali" [ref=f127e373]
+                    - cell "203" [ref=f127e374]
+                    - cell "Sohar International" [ref=f127e375]
+                    - cell [ref=f127e376]:
+                      - button "Actions for cheque 228665" [ref=f127e378] [cursor=pointer]
+                  - row [ref=f127e379]:
+                    - cell [ref=f127e380]:
+                      - checkbox "Select cheque 192220" [ref=f127e381] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e382]:
+                      - link "192220" [ref=f127e383] [cursor=pointer]:
+                        - /url: /cheques/3cde8bbb-13d2-5004-822f-82f96bec7df5
+                    - cell "23 Jul 2026" [ref=f127e384]
+                    - cell "OMR 340.000" [ref=f127e386]
+                    - cell [ref=f127e387]
+                    - cell "Zahir Al Abri" [ref=f127e389]
+                    - cell "G1" [ref=f127e390]
+                    - cell "Bank Muscat" [ref=f127e391]
+                    - cell [ref=f127e392]:
+                      - button "Actions for cheque 192220" [ref=f127e394] [cursor=pointer]
+                  - row [ref=f127e395]:
+                    - cell [ref=f127e396]:
+                      - checkbox "Select cheque 861597" [ref=f127e397] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e398]:
+                      - link "861597" [ref=f127e399] [cursor=pointer]:
+                        - /url: /cheques/02336266-87a3-5f02-8edc-58a3413aded2
+                    - cell "23 Jul 2026" [ref=f127e400]
+                    - cell "OMR 1,005.000" [ref=f127e402]
+                    - cell [ref=f127e403]
+                    - cell "Hala Zaki" [ref=f127e405]
+                    - cell "202" [ref=f127e406]
+                    - cell "Bank Nizwa" [ref=f127e407]
+                    - cell [ref=f127e408]:
+                      - button "Actions for cheque 861597" [ref=f127e410] [cursor=pointer]
+                  - row [ref=f127e411]:
+                    - cell [ref=f127e412]:
+                      - checkbox "Select cheque 713831" [ref=f127e413] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e414]:
+                      - link "713831" [ref=f127e415] [cursor=pointer]:
+                        - /url: /cheques/712ca706-6f9e-5025-b936-ae878e012f68
+                    - cell "22 Jul 2026" [ref=f127e416]
+                    - cell "OMR 440.000" [ref=f127e418]
+                    - cell [ref=f127e419]
+                    - cell "Yara Haddad" [ref=f127e421]
+                    - cell "604" [ref=f127e422]
+                    - cell "Bank Nizwa" [ref=f127e423]
+                    - cell [ref=f127e424]:
+                      - button "Actions for cheque 713831" [ref=f127e426] [cursor=pointer]
+                  - row [ref=f127e427]:
+                    - cell [ref=f127e428]:
+                      - checkbox "Select cheque 932582" [ref=f127e429] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e430]:
+                      - link "932582" [ref=f127e431] [cursor=pointer]:
+                        - /url: /cheques/1a88e862-4aad-5270-8ce1-bda2e4a8d876
+                    - cell "21 Jul 2026" [ref=f127e432]
+                    - cell "OMR 1,320.000" [ref=f127e434]
+                    - cell [ref=f127e435]
+                    - cell "Priya Kumar" [ref=f127e437]
+                    - cell "303" [ref=f127e438]
+                    - cell "Bank Muscat" [ref=f127e439]
+                    - cell [ref=f127e440]:
+                      - button "Actions for cheque 932582" [ref=f127e442] [cursor=pointer]
+                  - row [ref=f127e443]:
+                    - cell [ref=f127e444]:
+                      - checkbox "Select cheque 660278" [ref=f127e445] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e446]:
+                      - link "660278" [ref=f127e447] [cursor=pointer]:
+                        - /url: /cheques/2b62efa4-08f4-545e-949f-6c3734ed83b7
+                    - cell "20 Jul 2026" [ref=f127e448]
+                    - cell "OMR 780.000" [ref=f127e450]
+                    - cell [ref=f127e451]
+                    - cell "Deepak Menon" [ref=f127e453]
+                    - cell "604" [ref=f127e454]
+                    - cell "Oman Arab Bank" [ref=f127e455]
+                    - cell [ref=f127e456]:
+                      - button "Actions for cheque 660278" [ref=f127e458] [cursor=pointer]
+                  - row [ref=f127e459]:
+                    - cell [ref=f127e460]:
+                      - checkbox "Select cheque 662423" [ref=f127e461] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e462]:
+                      - link "662423" [ref=f127e463] [cursor=pointer]:
+                        - /url: /cheques/f262037a-4c88-55cb-87f0-75172f7e6a95
+                    - cell "19 Jul 2026" [ref=f127e464]
+                    - cell "OMR 960.000" [ref=f127e466]
+                    - cell [ref=f127e467]
+                    - cell "Deepak Iyer" [ref=f127e469]
+                    - cell "G2" [ref=f127e470]
+                    - cell "Bank Muscat" [ref=f127e471]
+                    - cell [ref=f127e472]:
+                      - button "Actions for cheque 662423" [ref=f127e474] [cursor=pointer]
+                  - row [ref=f127e475]:
+                    - cell [ref=f127e476]:
+                      - checkbox "Select cheque 417906" [ref=f127e477] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e478]:
+                      - link "417906" [ref=f127e479] [cursor=pointer]:
+                        - /url: /cheques/33008c17-4a13-53b1-8a6b-cb90a6bd85a3
+                    - cell "19 Jul 2026" [ref=f127e480]
+                    - cell "OMR 220.000" [ref=f127e482]
+                    - cell [ref=f127e483]
+                    - cell "Nasser Al Mahrouqi" [ref=f127e485]
+                    - cell "103" [ref=f127e486]
+                    - cell "Sohar International" [ref=f127e487]
+                    - cell [ref=f127e488]:
+                      - button "Actions for cheque 417906" [ref=f127e490] [cursor=pointer]
+                  - row [ref=f127e491]:
+                    - cell [ref=f127e492]:
+                      - checkbox "Select cheque 498316" [ref=f127e493] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e494]:
+                      - link "498316" [ref=f127e495] [cursor=pointer]:
+                        - /url: /cheques/f6a67cf5-c069-5f84-9137-2c88d66b8cdb
+                    - cell "18 Jul 2026" [ref=f127e496]
+                    - cell "OMR 1,470.000" [ref=f127e498]
+                    - cell [ref=f127e499]
+                    - cell "Asif Sheikh" [ref=f127e501]
+                    - cell "104" [ref=f127e502]
+                    - cell "National Bank of Oman" [ref=f127e503]
+                    - cell [ref=f127e504]:
+                      - button "Actions for cheque 498316" [ref=f127e506] [cursor=pointer]
+                  - row [ref=f127e507]:
+                    - cell [ref=f127e508]:
+                      - checkbox "Select cheque 701408" [ref=f127e509] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e510]:
+                      - link "701408" [ref=f127e511] [cursor=pointer]:
+                        - /url: /cheques/329da553-adf0-57d8-bcfa-d42d874c1078
+                    - cell "18 Jul 2026" [ref=f127e512]
+                    - cell "OMR 180.000" [ref=f127e514]
+                    - cell [ref=f127e515]
+                    - cell "Abdul Rahman Rahman" [ref=f127e517]
+                    - cell "504" [ref=f127e518]
+                    - cell "Bank Muscat" [ref=f127e519]
+                    - cell [ref=f127e520]:
+                      - button "Actions for cheque 701408" [ref=f127e522] [cursor=pointer]
+                  - row [ref=f127e523]:
+                    - cell [ref=f127e524]:
+                      - checkbox "Select cheque 101616" [ref=f127e525] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e526]:
+                      - link "101616" [ref=f127e527] [cursor=pointer]:
+                        - /url: /cheques/a3840b06-3de8-54c8-b134-044888f597f9
+                    - cell "17 Jul 2026" [ref=f127e528]
+                    - cell "OMR 495.000" [ref=f127e530]
+                    - cell [ref=f127e531]
+                    - cell "Priya Joseph" [ref=f127e533]
+                    - cell "502" [ref=f127e534]
+                    - cell "Sohar International" [ref=f127e535]
+                    - cell [ref=f127e536]:
+                      - button "Actions for cheque 101616" [ref=f127e538] [cursor=pointer]
+                  - row [ref=f127e539]:
+                    - cell [ref=f127e540]:
+                      - checkbox "Select cheque 908862" [ref=f127e541] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e542]:
+                      - link "908862" [ref=f127e543] [cursor=pointer]:
+                        - /url: /cheques/8639628a-b585-57c6-8a7e-30e62d34fea0
+                    - cell "17 Jul 2026" [ref=f127e544]
+                    - cell "OMR 945.000" [ref=f127e546]
+                    - cell [ref=f127e547]
+                    - cell "Aisha Al Hajri" [ref=f127e549]
+                    - cell "101" [ref=f127e550]
+                    - cell "Sohar International" [ref=f127e551]
+                    - cell [ref=f127e552]:
+                      - button "Actions for cheque 908862" [ref=f127e554] [cursor=pointer]
+                  - row [ref=f127e555]:
+                    - cell [ref=f127e556]:
+                      - checkbox "Select cheque 950001" [ref=f127e557] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e558]:
+                      - link "950001" [ref=f127e559] [cursor=pointer]:
+                        - /url: /cheques/1a00cfd5-e12d-57f5-96e5-61f566e4541c
+                    - cell "17 Jul 2026" [ref=f127e560]
+                    - cell "OMR 260.000" [ref=f127e562]
+                    - cell [ref=f127e563]
+                    - cell "Faisal Sheikh" [ref=f127e565]
+                    - cell "102" [ref=f127e566]
+                    - cell "Oman Arab Bank" [ref=f127e567]
+                    - cell [ref=f127e568]:
+                      - button "Actions for cheque 950001" [ref=f127e570] [cursor=pointer]
+                  - row [ref=f127e571]:
+                    - cell [ref=f127e572]:
+                      - checkbox "Select cheque 829977" [ref=f127e573] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e574]:
+                      - link "829977" [ref=f127e575] [cursor=pointer]:
+                        - /url: /cheques/702e2b9d-c247-5872-bfef-42ec470ac7d8
+                    - cell "16 Jul 2026" [ref=f127e576]
+                    - cell "OMR 930.000" [ref=f127e578]
+                    - cell [ref=f127e579]
+                    - cell "Samer Nabulsi" [ref=f127e581]
+                    - cell "202" [ref=f127e582]
+                    - cell "National Bank of Oman" [ref=f127e583]
+                    - cell [ref=f127e584]:
+                      - button "Actions for cheque 829977" [ref=f127e586] [cursor=pointer]
+                  - row [ref=f127e587]:
+                    - cell [ref=f127e588]:
+                      - checkbox "Select cheque 237068" [ref=f127e589] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e590]:
+                      - link "237068" [ref=f127e591] [cursor=pointer]:
+                        - /url: /cheques/35630ef0-c9d6-53b7-82af-624684300f90
+                    - cell "16 Jul 2026" [ref=f127e592]
+                    - cell "OMR 180.000" [ref=f127e594]
+                    - cell [ref=f127e595]
+                    - cell "Manoj Menon" [ref=f127e597]
+                    - cell "304" [ref=f127e598]
+                    - cell "Ahli Bank" [ref=f127e599]
+                    - cell [ref=f127e600]:
+                      - button "Actions for cheque 237068" [ref=f127e602] [cursor=pointer]
+                  - row [ref=f127e603]:
+                    - cell [ref=f127e604]:
+                      - checkbox "Select cheque 590049" [ref=f127e605] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e606]:
+                      - link "590049" [ref=f127e607] [cursor=pointer]:
+                        - /url: /cheques/1d6404f4-9134-532d-8986-81a6f2df09b2
+                    - cell "16 Jul 2026" [ref=f127e608]
+                    - cell "OMR 200.000" [ref=f127e610]
+                    - cell [ref=f127e611]
+                    - cell "Nadia Qureshi" [ref=f127e613]
+                    - cell "704" [ref=f127e614]
+                    - cell "Bank Muscat" [ref=f127e615]
+                    - cell [ref=f127e616]:
+                      - button "Actions for cheque 590049" [ref=f127e618] [cursor=pointer]
+                  - row [ref=f127e619]:
+                    - cell [ref=f127e620]:
+                      - checkbox "Select cheque 950002" [ref=f127e621] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e622]:
+                      - link "950002" [ref=f127e623] [cursor=pointer]:
+                        - /url: /cheques/642ebb76-194f-5fb8-bd31-253af2159dd6
+                    - cell "15 Jul 2026" [ref=f127e624]
+                    - cell "OMR 345.000" [ref=f127e626]
+                    - cell [ref=f127e627]
+                    - cell "Daniel Ellis" [ref=f127e629]
+                    - cell "202" [ref=f127e630]
+                    - cell "Sohar International" [ref=f127e631]
+                    - cell [ref=f127e632]:
+                      - button "Actions for cheque 950002" [ref=f127e634] [cursor=pointer]
+                  - row [ref=f127e635]:
+                    - cell [ref=f127e636]:
+                      - checkbox "Select cheque 650080" [ref=f127e637] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e638]:
+                      - link "650080" [ref=f127e639] [cursor=pointer]:
+                        - /url: /cheques/4d4c2884-b052-55c0-8822-b561967a4aae
+                    - cell "15 Jul 2026" [ref=f127e640]
+                    - cell "OMR 975.000" [ref=f127e642]
+                    - cell [ref=f127e643]
+                    - cell "Sunil Kumar" [ref=f127e645]
+                    - cell "301" [ref=f127e646]
+                    - cell "Bank Muscat" [ref=f127e647]
+                    - cell [ref=f127e648]:
+                      - button "Actions for cheque 650080" [ref=f127e650] [cursor=pointer]
+                  - row [ref=f127e651]:
+                    - cell [ref=f127e652]:
+                      - checkbox "Select cheque 101258" [ref=f127e653] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e654]:
+                      - link "101258" [ref=f127e655] [cursor=pointer]:
+                        - /url: /cheques/3c36d183-8aac-51d1-893f-3eb91680a409
+                    - cell "15 Jul 2026" [ref=f127e656]
+                    - cell "OMR 870.000" [ref=f127e658]
+                    - cell [ref=f127e659]
+                    - cell "Ahmed Zaki" [ref=f127e661]
+                    - cell "104" [ref=f127e662]
+                    - cell "Bank Nizwa" [ref=f127e663]
+                    - cell [ref=f127e664]:
+                      - button "Actions for cheque 101258" [ref=f127e666] [cursor=pointer]
+                  - row [ref=f127e667]:
+                    - cell [ref=f127e668]:
+                      - checkbox "Select cheque 338804" [ref=f127e669] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e670]:
+                      - link "338804" [ref=f127e671] [cursor=pointer]:
+                        - /url: /cheques/43a0e6dd-266a-58df-b223-842e51705f3a
+                    - cell "14 Jul 2026" [ref=f127e672]
+                    - cell "OMR 520.000" [ref=f127e674]
+                    - cell [ref=f127e675]
+                    - cell "Sharifa Al Jabri" [ref=f127e677]
+                    - cell "101" [ref=f127e678]
+                    - cell "Oman Arab Bank" [ref=f127e679]
+                    - cell [ref=f127e680]:
+                      - button "Actions for cheque 338804" [ref=f127e682] [cursor=pointer]
+                  - row [ref=f127e683]:
+                    - cell [ref=f127e684]:
+                      - checkbox "Select cheque 370972" [ref=f127e685] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e686]:
+                      - link "370972" [ref=f127e687] [cursor=pointer]:
+                        - /url: /cheques/ef8705de-bdf6-5711-aaa9-1f245c404df7
+                    - cell "13 Jul 2026" [ref=f127e688]
+                    - cell "OMR 260.000" [ref=f127e690]
+                    - cell [ref=f127e691]
+                    - cell "Buthaina Al Rashdi" [ref=f127e693]
+                    - cell "203" [ref=f127e694]
+                    - cell "Bank Dhofar" [ref=f127e695]
+                    - cell [ref=f127e696]:
+                      - button "Actions for cheque 370972" [ref=f127e698] [cursor=pointer]
+                  - row [ref=f127e699]:
+                    - cell [ref=f127e700]:
+                      - checkbox "Select cheque 564019" [ref=f127e701] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e702]:
+                      - link "564019" [ref=f127e703] [cursor=pointer]:
+                        - /url: /cheques/cc241490-2ada-5d0f-a061-85e7defe85f1
+                    - cell "13 Jul 2026" [ref=f127e704]
+                    - cell "OMR 915.000" [ref=f127e706]
+                    - cell [ref=f127e707]
+                    - cell "Rajesh Reddy" [ref=f127e709]
+                    - cell "302" [ref=f127e710]
+                    - cell "Oman Arab Bank" [ref=f127e711]
+                    - cell [ref=f127e712]:
+                      - button "Actions for cheque 564019" [ref=f127e714] [cursor=pointer]
+                  - row [ref=f127e715]:
+                    - cell [ref=f127e716]:
+                      - checkbox "Select cheque 371539" [ref=f127e717] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e718]:
+                      - link "371539" [ref=f127e719] [cursor=pointer]:
+                        - /url: /cheques/cde1877a-c81a-53b6-a07b-356d2051f717
+                    - cell "12 Jul 2026" [ref=f127e720]
+                    - cell "OMR 930.000" [ref=f127e722]
+                    - cell [ref=f127e723]
+                    - cell "Deepak Thomas" [ref=f127e725]
+                    - cell "204" [ref=f127e726]
+                    - cell "Oman Arab Bank" [ref=f127e727]
+                    - cell [ref=f127e728]:
+                      - button "Actions for cheque 371539" [ref=f127e730] [cursor=pointer]
+                  - row [ref=f127e731]:
+                    - cell [ref=f127e732]:
+                      - checkbox "Select cheque 599473" [ref=f127e733] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e734]:
+                      - link "599473" [ref=f127e735] [cursor=pointer]:
+                        - /url: /cheques/c06fffd7-2692-5d45-b30a-e7463355a06d
+                    - cell "12 Jul 2026" [ref=f127e736]
+                    - cell "OMR 765.000" [ref=f127e738]
+                    - cell [ref=f127e739]
+                    - cell "Amal Al Riyami" [ref=f127e741]
+                    - cell "304" [ref=f127e742]
+                    - cell "National Bank of Oman" [ref=f127e743]
+                    - cell [ref=f127e744]:
+                      - button "Actions for cheque 599473" [ref=f127e746] [cursor=pointer]
+                  - row [ref=f127e747]:
+                    - cell [ref=f127e748]:
+                      - checkbox "Select cheque 774876" [ref=f127e749] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e750]:
+                      - link "774876" [ref=f127e751] [cursor=pointer]:
+                        - /url: /cheques/879c7913-9f78-56fa-8abe-f0cb18aea757
+                    - cell "12 Jul 2026" [ref=f127e752]
+                    - cell "OMR 375.000" [ref=f127e754]
+                    - cell [ref=f127e755]
+                    - cell "Lakshmi Varghese" [ref=f127e757]
+                    - cell "103" [ref=f127e758]
+                    - cell "National Bank of Oman" [ref=f127e759]
+                    - cell [ref=f127e760]:
+                      - button "Actions for cheque 774876" [ref=f127e762] [cursor=pointer]
+                  - row [ref=f127e763]:
+                    - cell [ref=f127e764]:
+                      - checkbox "Select cheque 415455" [ref=f127e765] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e766]:
+                      - link "415455" [ref=f127e767] [cursor=pointer]:
+                        - /url: /cheques/3fce3b35-0a18-5279-b516-39118b5eed43
+                    - cell "12 Jul 2026" [ref=f127e768]
+                    - cell "OMR 930.000" [ref=f127e770]
+                    - cell [ref=f127e771]
+                    - cell "Vinod Sharma" [ref=f127e773]
+                    - cell "501" [ref=f127e774]
+                    - cell "National Bank of Oman" [ref=f127e775]
+                    - cell [ref=f127e776]:
+                      - button "Actions for cheque 415455" [ref=f127e778] [cursor=pointer]
+                  - row [ref=f127e779]:
+                    - cell [ref=f127e780]:
+                      - checkbox "Select cheque 859089" [ref=f127e781] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e782]:
+                      - link "859089" [ref=f127e783] [cursor=pointer]:
+                        - /url: /cheques/ff6d1b59-2906-52f5-b7d6-69f2ff6c7f0d
+                    - cell "11 Jul 2026" [ref=f127e784]
+                    - cell "OMR 190.000" [ref=f127e786]
+                    - cell [ref=f127e787]
+                    - cell "Shahin Rahman" [ref=f127e789]
+                    - cell "104" [ref=f127e790]
+                    - cell "Sohar International" [ref=f127e791]
+                    - cell [ref=f127e792]:
+                      - button "Actions for cheque 859089" [ref=f127e794] [cursor=pointer]
+                  - row [ref=f127e795]:
+                    - cell [ref=f127e796]:
+                      - checkbox "Select cheque 892240" [ref=f127e797] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e798]:
+                      - link "892240" [ref=f127e799] [cursor=pointer]:
+                        - /url: /cheques/fe1b3fe9-edc6-5554-92f2-6ae6aef45669
+                    - cell "11 Jul 2026" [ref=f127e800]
+                    - cell "OMR 840.000" [ref=f127e802]
+                    - cell [ref=f127e803]
+                    - cell "Layla Al Farsi" [ref=f127e805]
+                    - cell "503" [ref=f127e806]
+                    - cell "Oman Arab Bank" [ref=f127e807]
+                    - cell [ref=f127e808]:
+                      - button "Actions for cheque 892240" [ref=f127e810] [cursor=pointer]
+                  - row [ref=f127e811]:
+                    - cell [ref=f127e812]:
+                      - checkbox "Select cheque 528910" [ref=f127e813] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e814]:
+                      - link "528910" [ref=f127e815] [cursor=pointer]:
+                        - /url: /cheques/fff988ba-b51b-5356-9993-66b1bf5abc2e
+                    - cell "10 Jul 2026" [ref=f127e816]
+                    - cell "OMR 370.000" [ref=f127e818]
+                    - cell [ref=f127e819]
+                    - cell "Jose Reyes" [ref=f127e821]
+                    - cell "403" [ref=f127e822]
+                    - cell "Bank Muscat" [ref=f127e823]
+                    - cell [ref=f127e824]:
+                      - button "Actions for cheque 528910" [ref=f127e826] [cursor=pointer]
+                  - row [ref=f127e827]:
+                    - cell [ref=f127e828]:
+                      - checkbox "Select cheque 423148" [ref=f127e829] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e830]:
+                      - link "423148" [ref=f127e831] [cursor=pointer]:
+                        - /url: /cheques/34ead68e-fae2-59a3-8bce-c785f485d8a0
+                    - cell "10 Jul 2026" [ref=f127e832]
+                    - cell "OMR 1,410.000" [ref=f127e834]
+                    - cell [ref=f127e835]
+                    - cell "Muna Al Jabri" [ref=f127e837]
+                    - cell "503" [ref=f127e838]
+                    - cell "National Bank of Oman" [ref=f127e839]
+                    - cell [ref=f127e840]:
+                      - button "Actions for cheque 423148" [ref=f127e842] [cursor=pointer]
+                  - row [ref=f127e843]:
+                    - cell [ref=f127e844]:
+                      - checkbox "Select cheque 705758" [ref=f127e845] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e846]:
+                      - link "705758" [ref=f127e847] [cursor=pointer]:
+                        - /url: /cheques/17e826f9-06a2-5999-b3b2-505060f7ab9e
+                    - cell "9 Jul 2026" [ref=f127e848]
+                    - cell "OMR 340.000" [ref=f127e850]
+                    - cell [ref=f127e851]
+                    - cell "Mostafa Fouad" [ref=f127e853]
+                    - cell "503" [ref=f127e854]
+                    - cell "Bank Muscat" [ref=f127e855]
+                    - cell [ref=f127e856]:
+                      - button "Actions for cheque 705758" [ref=f127e858] [cursor=pointer]
+                  - row [ref=f127e859]:
+                    - cell [ref=f127e860]:
+                      - checkbox "Select cheque 435110" [ref=f127e861] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e862]:
+                      - link "435110" [ref=f127e863] [cursor=pointer]:
+                        - /url: /cheques/eaa722af-e405-5466-9be5-5b240f8fcccf
+                    - cell "8 Jul 2026" [ref=f127e864]
+                    - cell "OMR 465.000" [ref=f127e866]
+                    - cell [ref=f127e867]
+                    - cell "Shahin Islam" [ref=f127e869]
+                    - cell "304" [ref=f127e870]
+                    - cell "Sohar International" [ref=f127e871]
+                    - cell [ref=f127e872]:
+                      - button "Actions for cheque 435110" [ref=f127e874] [cursor=pointer]
+                  - row [ref=f127e875]:
+                    - cell [ref=f127e876]:
+                      - checkbox "Select cheque 343104" [ref=f127e877] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e878]:
+                      - link "343104" [ref=f127e879] [cursor=pointer]:
+                        - /url: /cheques/4592ca97-78ae-544b-ad0d-e90e4bd61c3f
+                    - cell "8 Jul 2026" [ref=f127e880]
+                    - cell "OMR 750.000" [ref=f127e882]
+                    - cell [ref=f127e883]
+                    - cell "Bilal Qureshi" [ref=f127e885]
+                    - cell "601" [ref=f127e886]
+                    - cell "National Bank of Oman" [ref=f127e887]
+                    - cell [ref=f127e888]:
+                      - button "Actions for cheque 343104" [ref=f127e890] [cursor=pointer]
+                  - row [ref=f127e891]:
+                    - cell [ref=f127e892]:
+                      - checkbox "Select cheque 270063" [ref=f127e893] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e894]:
+                      - link "270063" [ref=f127e895] [cursor=pointer]:
+                        - /url: /cheques/2e444453-db2a-58bf-a3bb-dfdd749a2fa7
+                    - cell "8 Jul 2026" [ref=f127e896]
+                    - cell "OMR 485.000" [ref=f127e898]
+                    - cell [ref=f127e899]
+                    - cell "Mizanur Hossain" [ref=f127e901]
+                    - cell "501" [ref=f127e902]
+                    - cell "Ahli Bank" [ref=f127e903]
+                    - cell [ref=f127e904]:
+                      - button "Actions for cheque 270063" [ref=f127e906] [cursor=pointer]
+                  - row [ref=f127e907]:
+                    - cell [ref=f127e908]:
+                      - checkbox "Select cheque 507318" [ref=f127e909] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e910]:
+                      - link "507318" [ref=f127e911] [cursor=pointer]:
+                        - /url: /cheques/6c209dc9-dcf2-5cad-8924-a2c8f9fd5107
+                    - cell "7 Jul 2026" [ref=f127e912]
+                    - cell "OMR 6,780.000" [ref=f127e914]
+                    - cell [ref=f127e915]
+                    - cell "Sultan Al Nabhani" [ref=f127e917]
+                    - cell "204" [ref=f127e918]
+                    - cell "Bank Muscat" [ref=f127e919]
+                    - cell [ref=f127e920]:
+                      - button "Actions for cheque 507318" [ref=f127e922] [cursor=pointer]
+                  - row [ref=f127e923]:
+                    - cell [ref=f127e924]:
+                      - checkbox "Select cheque 119779" [ref=f127e925] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e926]:
+                      - link "119779" [ref=f127e927] [cursor=pointer]:
+                        - /url: /cheques/97f96001-e8f7-599b-a984-1ebe42bdf9a0
+                    - cell "6 Jul 2026" [ref=f127e928]
+                    - cell "OMR 990.000" [ref=f127e930]
+                    - cell [ref=f127e931]
+                    - cell "Anil Nair" [ref=f127e933]
+                    - cell "202" [ref=f127e934]
+                    - cell "Bank Muscat" [ref=f127e935]
+                    - cell [ref=f127e936]:
+                      - button "Actions for cheque 119779" [ref=f127e938] [cursor=pointer]
+                  - row [ref=f127e939]:
+                    - cell [ref=f127e940]:
+                      - checkbox "Select cheque 501067" [ref=f127e941] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e942]:
+                      - link "501067" [ref=f127e943] [cursor=pointer]:
+                        - /url: /cheques/302f231e-f38d-51ef-af72-4fe288be6434
+                    - cell "5 Jul 2026" [ref=f127e944]
+                    - cell "OMR 320.000" [ref=f127e946]
+                    - cell [ref=f127e947]
+                    - cell "Arun Joseph" [ref=f127e949]
+                    - cell "401" [ref=f127e950]
+                    - cell "National Bank of Oman" [ref=f127e951]
+                    - cell [ref=f127e952]:
+                      - button "Actions for cheque 501067" [ref=f127e954] [cursor=pointer]
+                  - row [ref=f127e955]:
+                    - cell [ref=f127e956]:
+                      - checkbox "Select cheque 602752" [ref=f127e957] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e958]:
+                      - link "602752" [ref=f127e959] [cursor=pointer]:
+                        - /url: /cheques/13fbcd37-8800-56a9-bcc6-281d2a5f3e37
+                    - cell "3 Jul 2026" [ref=f127e960]
+                    - cell "OMR 855.000" [ref=f127e962]
+                    - cell [ref=f127e963]
+                    - cell "Nadia Iqbal" [ref=f127e965]
+                    - cell "301" [ref=f127e966]
+                    - cell "Bank Nizwa" [ref=f127e967]
+                    - cell [ref=f127e968]:
+                      - button "Actions for cheque 602752" [ref=f127e970] [cursor=pointer]
+                  - row [ref=f127e971]:
+                    - cell [ref=f127e972]:
+                      - checkbox "Select cheque 907013" [ref=f127e973] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e974]:
+                      - link "907013" [ref=f127e975] [cursor=pointer]:
+                        - /url: /cheques/f58b345d-bbf2-5147-8e91-805c48dfcd41
+                    - cell "2 Jul 2026" [ref=f127e976]
+                    - cell "OMR 155.000" [ref=f127e978]
+                    - cell [ref=f127e979]
+                    - cell "Imran Iqbal" [ref=f127e981]
+                    - cell "602" [ref=f127e982]
+                    - cell "National Bank of Oman" [ref=f127e983]
+                    - cell [ref=f127e984]:
+                      - button "Actions for cheque 907013" [ref=f127e986] [cursor=pointer]
+                  - row [ref=f127e987]:
+                    - cell [ref=f127e988]:
+                      - checkbox "Select cheque 584493" [ref=f127e989] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e990]:
+                      - link "584493" [ref=f127e991] [cursor=pointer]:
+                        - /url: /cheques/b02b171b-559e-5ae1-8160-f52b4870fc90
+                    - cell "1 Jul 2026" [ref=f127e992]
+                    - cell "OMR 960.000" [ref=f127e994]
+                    - cell [ref=f127e995]
+                    - cell "Rajesh Joseph" [ref=f127e997]
+                    - cell "402" [ref=f127e998]
+                    - cell "Bank Nizwa" [ref=f127e999]
+                    - cell [ref=f127e1000]:
+                      - button "Actions for cheque 584493" [ref=f127e1002] [cursor=pointer]
+                  - row [ref=f127e1003]:
+                    - cell [ref=f127e1004]:
+                      - checkbox "Select cheque 438859" [ref=f127e1005] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e1006]:
+                      - link "438859" [ref=f127e1007] [cursor=pointer]:
+                        - /url: /cheques/f24dfad1-824f-50a5-aa72-5331be974f5b
+                    - cell "30 Jun 2026" [ref=f127e1008]
+                    - cell "OMR 570.000" [ref=f127e1010]
+                    - cell [ref=f127e1011]
+                    - cell "Fatma Al Nabhani" [ref=f127e1013]
+                    - cell "301" [ref=f127e1014]
+                    - cell "Bank Nizwa" [ref=f127e1015]
+                    - cell [ref=f127e1016]:
+                      - button "Actions for cheque 438859" [ref=f127e1018] [cursor=pointer]
+                  - row [ref=f127e1019]:
+                    - cell [ref=f127e1020]:
+                      - checkbox "Select cheque 608767" [ref=f127e1021] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e1022]:
+                      - link "608767" [ref=f127e1023] [cursor=pointer]:
+                        - /url: /cheques/a7bd26ae-13fd-5194-8768-9a2b12e9ce6f
+                    - cell "30 Jun 2026" [ref=f127e1024]
+                    - cell "OMR 280.000" [ref=f127e1026]
+                    - cell [ref=f127e1027]
+                    - cell "Arun Thomas" [ref=f127e1029]
+                    - cell "302" [ref=f127e1030]
+                    - cell "Bank Dhofar" [ref=f127e1031]
+                    - cell [ref=f127e1032]:
+                      - button "Actions for cheque 608767" [ref=f127e1034] [cursor=pointer]
+                  - row [ref=f127e1035]:
+                    - cell [ref=f127e1036]:
+                      - checkbox "Select cheque 252779" [ref=f127e1037] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e1038]:
+                      - link "252779" [ref=f127e1039] [cursor=pointer]:
+                        - /url: /cheques/91140f06-5d6c-5134-b32c-6591f1b61b4e
+                    - cell "30 Jun 2026" [ref=f127e1040]
+                    - cell "OMR 1,350.000" [ref=f127e1042]
+                    - cell [ref=f127e1043]
+                    - cell "Rowena Aquino" [ref=f127e1045]
+                    - cell "504" [ref=f127e1046]
+                    - cell "Ahli Bank" [ref=f127e1047]
+                    - cell [ref=f127e1048]:
+                      - button "Actions for cheque 252779" [ref=f127e1050] [cursor=pointer]
+                  - row [ref=f127e1051]:
+                    - cell [ref=f127e1052]:
+                      - checkbox "Select cheque 118797" [ref=f127e1053] [cursor=pointer]
+                      - checkbox
+                    - cell [ref=f127e1054]:
+                      - link "118797" [ref=f127e1055] [cursor=pointer]:
+                        - /url: /cheques/be1424b9-6657-541c-a7a6-5f5501d6f684
+                    - cell "29 Jun 2026" [ref=f127e1056]
+                    - cell "OMR 155.000" [ref=f127e1058]
+                    - cell [ref=f127e1059]
+                    - cell "Majid Al Farsi" [ref=f127e1061]
+                    - cell "102" [ref=f127e1062]
+                    - cell "Bank Nizwa" [ref=f127e1063]
+                    - cell [ref=f127e1064]:
+                      - button "Actions for cheque 118797" [ref=f127e1066] [cursor=pointer]
+            - navigation "Pagination" [ref=f127e1068]:
+              - paragraph [ref=f127e1069]: Showing 50 of 481
+              - generic [ref=f127e1070]:
+                - group "Rows per page" [ref=f127e1071]:
+                  - generic [ref=f127e1073]:
+                    - link "25" [ref=f127e1074] [cursor=pointer]:
+                      - /url: /cheques?status=cleared&dir=desc&size=25
+                    - link "50" [ref=f127e1075] [cursor=pointer]:
+                      - /url: /cheques?status=cleared&dir=desc
+                    - link "100" [ref=f127e1076] [cursor=pointer]:
+                      - /url: /cheques?status=cleared&dir=desc&size=100
+                - generic [ref=f127e1077]:
+                  - button "Previous" [disabled] [ref=f127e1078]
+                  - link "Next" [ref=f127e1081] [cursor=pointer]:
+                    - /url: /cheques?status=cleared&dir=desc&after=eyJkIjoiMjAyNi0wNi0yOSIsImlkIjoiYmUxNDI0YjktNjY1Ny01NDFjLWE3YTYtNWY1NTAxZDZmNjg0In0
+        - contentinfo [ref=f127e1084]:
+          - link "Powered by Lucent" [ref=f127e1085] [cursor=pointer]:
+            - /url: http://lvh.me
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f127e1091] [cursor=pointer]
+  - alert [ref=f127e1095]

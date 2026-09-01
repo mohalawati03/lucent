@@ -1,0 +1,220 @@
+- generic:
+  - generic:
+    - link:
+      - /url: "#main"
+      - text: Skip to content
+    - generic:
+      - complementary:
+        - generic:
+          - link:
+            - /url: /
+            - generic:
+              - generic: A
+              - generic: Al Manara Property Management
+        - navigation:
+          - generic:
+            - heading [level=2]: Systems
+            - list:
+              - listitem:
+                - link:
+                  - /url: /property
+                  - text: Property
+              - listitem:
+                - link:
+                  - /url: http://lvh.me
+                  - text: Explore more
+          - generic:
+            - heading [level=2]: Property
+            - list:
+              - listitem:
+                - link:
+                  - /url: /property
+                  - text: Overview
+              - listitem:
+                - link:
+                  - /url: /property/buildings
+                  - text: Buildings
+              - listitem:
+                - link:
+                  - /url: /property/units
+                  - text: Units
+              - listitem:
+                - link:
+                  - /url: /property/utilities
+                  - text: Utilities
+              - listitem:
+                - link:
+                  - /url: /property/owners
+                  - text: Owners
+              - listitem:
+                - link:
+                  - /url: /property/tenants
+                  - text: Tenants
+              - listitem:
+                - link:
+                  - /url: /property/contracts
+                  - text: Contracts
+              - listitem:
+                - link:
+                  - /url: /property/cheques
+                  - text: Cheques
+              - listitem:
+                - link:
+                  - /url: /property/payments
+                  - text: Payments
+              - listitem:
+                - link:
+                  - /url: /property/maintenance
+                  - text: Maintenance
+              - listitem:
+                - link:
+                  - /url: /property/expenses
+                  - text: Expenses
+              - listitem:
+                - link:
+                  - /url: /property/reports
+                  - text: Reports
+              - listitem:
+                - link:
+                  - /url: /property/import
+                  - text: Import and export
+              - listitem:
+                - link:
+                  - /url: /property/settings
+                  - text: Settings
+        - generic:
+          - generic:
+            - paragraph: سلطان الفارسي
+            - paragraph: Manager
+          - generic:
+            - generic:
+              - group:
+                - button: Light
+                - button [pressed]: Dark
+                - button: System
+            - generic:
+              - group:
+                - button [pressed]: English
+                - button: العربية
+          - generic:
+            - button: Sign out
+    - generic:
+      - banner:
+        - button:
+          - generic: Search by name, phone, or number
+          - generic:
+            - text: Ctrl
+            - generic: K
+        - generic:
+          - button:
+            - generic: English
+          - button
+          - generic:
+            - button:
+              - generic: "3"
+      - main:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]:
+                  - generic: "106111"
+                  - generic: Pending
+                - paragraph: Cheque record
+              - generic:
+                - link:
+                  - /url: /property/cheques
+                  - text: Back to cheques
+                - button: Print
+            - generic:
+              - generic:
+                - term: Bank
+                - definition: Bank Muscat
+              - generic:
+                - term: Account name
+                - definition: Aisha Al Saadi
+              - generic:
+                - term: Amount
+                - definition: OMR 600.000
+              - generic:
+                - term: Due
+                - definition: 6 Aug 2026
+              - generic:
+                - term: Contract
+                - definition:
+                  - link:
+                    - /url: /property/contracts/f2a15e93-a480-5ddb-8e99-2dcad11e2828
+                    - text: MNR-C-0129
+              - generic:
+                - term: Unit
+                - definition:
+                  - link:
+                    - /url: /property/units/3bec2acb-900c-51b0-8f3c-007566918e7d
+                    - text: 404 · Al Ghubra Heights
+              - generic:
+                - term: Tenant
+                - definition:
+                  - link:
+                    - /url: /property/tenants/6c84a589-4515-5160-886a-2110dda8f8ed
+                    - text: Aisha Al Saadi
+          - generic:
+            - generic:
+              - generic: Status timeline
+              - generic:
+                - list:
+                  - listitem:
+                    - generic:
+                      - paragraph: Created
+                      - paragraph: 7 Jul 2026
+                  - listitem:
+                    - generic:
+                      - paragraph: Deposited
+                      - paragraph: Pending
+                  - listitem:
+                    - generic:
+                      - paragraph: Cleared
+                      - paragraph: Pending
+            - generic:
+              - generic: Cheque image
+              - generic:
+                - generic:
+                  - button
+                  - button
+                  - generic: No image yet
+                  - paragraph: Photograph the cheque you are holding, or upload a scan.
+                  - generic:
+                    - button: Take photo
+                    - button: Upload file
+          - generic:
+            - generic:
+              - button: Deposit
+              - button [expanded]: Bounce
+              - button: Mark returned
+              - button: Cancel
+      - contentinfo:
+        - link:
+          - /url: http://lvh.me
+          - text: Powered by Lucent
+    - button
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f15e344] [cursor=pointer]
+  - alert
+  - dialog [ref=f15e801]:
+    - generic [ref=f15e802]:
+      - heading "Record a bounced cheque" [level=2] [ref=f15e803]
+      - paragraph [ref=f15e804]: Note why it bounced. If you have the replacement cheque, add it now.
+    - generic [ref=f15e805]:
+      - generic [ref=f15e806]:
+        - generic [ref=f15e807] [cursor=pointer]:
+          - text: Why did it bounce?
+          - generic [ref=f15e808]: "*"
+        - textbox "Why did it bounce?" [active] [ref=f15e809]
+        - paragraph [ref=f15e810]: "For example: insufficient funds, signature differs, account closed."
+      - generic [ref=f15e811]:
+        - checkbox "I have the replacement cheque" [ref=f15e812] [cursor=pointer]
+        - text: I have the replacement cheque
+      - generic [ref=f15e813]:
+        - button "Record bounce" [ref=f15e814] [cursor=pointer]
+        - button "Cancel" [ref=f15e815] [cursor=pointer]
+    - button "Close" [ref=f15e816] [cursor=pointer]:
+      - generic [ref=f15e817]: ×
