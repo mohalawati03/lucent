@@ -5,6 +5,9 @@ import { Menu } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { LucentLogo } from "@/components/brand/logo"
+import { LocaleSwitcher } from "@/components/locale-switcher"
+import { CurrencySwitcher } from "@/components/shared/currency-switcher"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -59,7 +62,28 @@ export function MobileNav() {
             </Link>
           ))}
         </nav>
-        <div className="mt-auto px-4 pb-6">
+        {/* THE THREE SETTINGS, MOVED OFF THE BAR (founder, phone pass: "the
+            header in the mobile version is SO FULL"). Currency, language and
+            theme used to sit beside the hamburger, which put four controls
+            plus the logo on a 390px row — the bar was doing the work of a
+            settings panel while the menu beside it sat half empty. They are
+            preferences, not navigation, so they belong where a reader goes
+            looking for them rather than in the line of thumbs.
+
+            They stay in the header from lg, where there is room and where a
+            desktop reader expects them: the header hides them below lg, this
+            shows them below lg, and neither width ever has both. */}
+        <div className="mt-auto flex flex-col gap-4 px-4 pb-6">
+          <div className="border-border/60 flex items-center justify-between border-t pt-5">
+            <span className="text-muted-foreground text-sm">{t("settings")}</span>
+            {/* The controls keep their own dress; only their address changed. */}
+            <div className="flex items-center gap-1">
+              <CurrencySwitcher />
+              <LocaleSwitcher />
+              <ThemeToggle />
+            </div>
+          </div>
+
           <Button variant="luminous" size="xl" className="w-full" asChild>
             <Link href="/contact" onClick={() => setOpen(false)}>
               {cta("requestAccess")}

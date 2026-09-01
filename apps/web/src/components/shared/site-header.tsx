@@ -45,9 +45,18 @@ export async function SiteHeader() {
             margin went again, so the phone row also loses a little of the
             bar's own inline padding above. */}
         <div className="flex items-center gap-0.5 sm:gap-1.5">
-          <CurrencySwitcher />
-          <LocaleSwitcher />
-          <ThemeToggle />
+          {/* FROM lg, WITH THE NAV LINKS (founder, phone pass). Below lg these
+              three moved into the menu: on a 390px phone the bar carried the
+              logo, three switchers and a hamburger, and it read as clutter
+              rather than as chrome. They are preferences, not navigation, and
+              the menu is where a reader looks for preferences. mobile-nav.tsx
+              renders the same three — the two are mirrored, so exactly one
+              copy exists at any width. */}
+          <span className="hidden items-center gap-1.5 lg:flex">
+            <CurrencySwitcher />
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </span>
           {/* FROM lg, WITH THE NAV LINKS. The bar carries a logo, three
               links, three controls and this pill, and at the site's new size
               that set stopped fitting a tablet — it ran 63px past a 768px

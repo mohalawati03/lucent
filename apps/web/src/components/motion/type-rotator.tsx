@@ -16,6 +16,29 @@ const GAP_MS = 380
  * LCP-safe); the loop starts only after mount. Under reduced motion the
  * first word simply stays. Works for Arabic — substrings of an Arabic word
  * re-shape correctly on every keystroke.
+ *
+ * ── THE BOX NEVER CHANGES SIZE (founder, phone pass) ──────────────────────
+ *
+ * On a phone the hero line has almost no slack, and a rotator that is only as
+ * wide as the letters currently typed changes width on EVERY keystroke. The
+ * line then re-wraps mid-word: the word jumps to the second line, the next
+ * keystroke pulls it back up, and the whole page shudders — "flog and glitch"
+ * was the founder's word for it, and on a narrow screen it is the most
+ * noticeable thing on the page.
+ *
+ * The fix is not to measure and branch. It is to make the rotator's box a
+ * fixed size — the size of the LONGEST word it will ever hold — so the line
+ * break is decided ONCE, by the browser, at the width the box will always be.
+ * If the longest word fits beside the prefix, every word does, and the line
+ * never breaks. If it does not fit, the box wraps to the second line and STAYS
+ * there for all of them, which is exactly the founder's rule: work out the
+ * longest word, and if it will land on the second line, put them all there.
+ *
+ * Every word is rendered invisibly in the same grid cell as the visible one,
+ * so the cell takes the width of the widest — measured by the browser in the
+ * real font, at the real size, in whichever language is loaded. No character
+ * counting, no font metrics, nothing to drift when the copy is rewritten: a
+ * translator can add a longer word and the reservation grows by itself.
  */
 export function TypeRotator({
   words,
@@ -63,9 +86,32 @@ export function TypeRotator({
   }, [reduced, words])
 
   return (
-    <span className={cn("whitespace-nowrap", className)}>
-      {display}
-      {reduced ? null : <span className="type-caret" aria-hidden="true" />}
+    /* inline-grid, one cell, everything stacked in it: the cell is as wide as
+       its widest child and as tall as its tallest, so the sizers below hold
+       the box open at the longest word's width for the whole cycle.
+       align-bottom keeps it sitting on the prefix's baseline rather than
+       hanging off the line box's bottom edge, which is what an inline-grid
+       does by default. */
+    <span className={cn("inline-grid align-bottom", className)}>
+      {/* THE SIZERS. Invisible, un-announced, and never re-rendered by the
+          loop — their only job is to be measured. `invisible` keeps them in
+          layout (unlike `hidden`), which is the entire point. */}
+      {words.map((word) => (
+        <span
+          key={word}
+          aria-hidden="true"
+          className="invisible col-start-1 row-start-1 whitespace-nowrap"
+        >
+          {word}
+        </span>
+      ))}
+
+      {/* The live word, in the same cell, so it is laid over the reservation
+          rather than adding to it. It is the only child that is read out. */}
+      <span className="col-start-1 row-start-1 whitespace-nowrap">
+        {display}
+        {reduced ? null : <span className="type-caret" aria-hidden="true" />}
+      </span>
     </span>
   )
 }

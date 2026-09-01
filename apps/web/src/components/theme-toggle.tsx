@@ -117,13 +117,28 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
       return
     }
 
+    /* THE CIRCLE HAS TO OPEN FROM THE ICON (founder, phone pass: "the change
+       is not initiated from the icon itself, it's in another place").
+
+       Both numbers below have to be stated in the SAME box, and they were not.
+       `getBoundingClientRect()` measures against the layout viewport, but
+       `window.innerWidth/innerHeight` is the visual one — and on a phone those
+       two differ by the height of the retractable browser chrome, which is why
+       this only ever looked wrong on a phone. The reveal opened from a point
+       roughly a URL-bar above the icon the thumb had just touched.
+
+       `document.documentElement.clientWidth/clientHeight` is the layout
+       viewport: the same box the rect is measured in, and the same box
+       `::view-transition-new(root)` is painted into. Stating the origin and
+       the radius in one frame is the whole fix. It also drops the classic
+       scrollbar overshoot on desktop, where innerWidth counts a scrollbar that
+       a fixed inset does not. */
     const { top, left, width, height } = event.currentTarget.getBoundingClientRect()
+    const viewW = document.documentElement.clientWidth
+    const viewH = document.documentElement.clientHeight
     const x = left + width / 2
     const y = top + height / 2
-    const radius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    )
+    const radius = Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y))
 
     const transition = document.startViewTransition(() => {
       flushSync(() => setTheme(next))
