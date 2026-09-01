@@ -14,13 +14,23 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts")
  * with an ENOENT on a manifest file. Giving build and start their own
  * `.next-build` directory means a build can never touch the dev server's, and
  * the two can run at once. Dev keeps plain `.next`.
+ *
+ * ON VERCEL IT MUST STAY `.next`. The split above solves a problem that only
+ * exists on this machine — a dev server and a build sharing one folder inside
+ * OneDrive. A build server has neither: nothing else is running, and there is
+ * no sync client to corrupt the write. Vercel, meanwhile, looks for `.next` by
+ * name and fails the deployment with "The Next.js output directory .next was
+ * not found" when the build quietly wrote somewhere else — which it did, on the
+ * first deploy, with every compile step reporting success. `VERCEL` is set on
+ * every Vercel build, so the local workaround switches itself off there.
  */
 const config = (phase: string): NextConfig => {
   const isBuildOrStart =
     phase === PHASE_PRODUCTION_BUILD || phase === PHASE_PRODUCTION_SERVER
+  const onVercel = Boolean(process.env.VERCEL)
 
   const nextConfig: NextConfig = {
-    distDir: isBuildOrStart ? ".next-build" : ".next",
+    distDir: isBuildOrStart && !onVercel ? ".next-build" : ".next",
     // The workspace is reached at {slug}.lvh.me in dev, so requests and client
     // Server Actions arrive from a subdomain rather than localhost. Without this,
     // Next treats those hosts as cross-origin and blocks _next resources, which

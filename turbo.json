@@ -7,7 +7,33 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "//": "Both output folders are listed because apps/app writes to .next-build LOCALLY (so a production build cannot corrupt a running dev server inside OneDrive) and to plain .next on Vercel. See apps/app/next.config.ts. Listing only one of them is what produced 'no output files found for task @lucent/app#build'.",
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        ".next-build/**",
+        "!.next-build/cache/**"
+      ],
+      "//env": "Turborepo 2 runs tasks in a STRICT environment: a variable set on the Vercel project is NOT passed through to the build unless it is named here. Undeclared, they vanish silently — the build still succeeds, and the app fails at runtime with no obvious cause. Every variable either app reads at build or runtime therefore has to be listed, including the ones that are deliberately empty.",
+      "env": [
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "NEXT_PUBLIC_ROOT_DOMAIN",
+        "NEXT_PUBLIC_APP_PROTOCOL",
+        "CRON_SECRET",
+        "RESEND_API_KEY",
+        "RESEND_FROM",
+        "PAYMENTS_MASTER_KEY",
+        "ADMIN_NOTIFY_EMAIL",
+        "SUPABASE_URL",
+        "SUPABASE_ANON_KEY",
+        "NEXT_PUBLIC_SITE_URL",
+        "TAP_SECRET_KEY",
+        "DATABASE_URL"
+      ],
+      "//globalEnv": "Vercel's own build-time variables. VERCEL is what apps/app/next.config.ts reads to decide it must write to plain .next rather than the local .next-build.",
+      "passThroughEnv": ["VERCEL", "VERCEL_ENV", "VERCEL_URL", "VERCEL_REGION", "CI"]
     },
     "lint": {},
     "typecheck": {},
