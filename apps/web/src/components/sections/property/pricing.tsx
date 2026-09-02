@@ -41,8 +41,8 @@ export async function PropertyPricing() {
 
       <PricingStage />
 
-      <StaggerGroup stagger={0.07} className="-mt-8 flex flex-col items-center sm:-mt-32">
-        <StaggerItem>
+      <StaggerGroup stagger={0.07} className="-mt-8 flex w-full flex-col items-center sm:-mt-32">
+        <StaggerItem className="w-full">
           {/* The features are one centred LINE OF TEXT, not a measured flex
               row (founder, fourth time on the dots). Each feature is an
               unbreakable span; each dot is glued to the feature BEFORE it
@@ -51,12 +51,18 @@ export async function PropertyPricing() {
               and started this saga. Text-flow centring is the browser's own
               and cannot flicker, and the dots exist on every device because
               they are ink, not layout. */}
-          <p className="text-foreground/90 max-w-3xl text-center text-sm leading-8">
+          <p className="text-foreground/90 mx-auto w-full max-w-3xl text-center text-sm leading-8">
             {INCLUDES.map((item, index) => (
               <React.Fragment key={item}>
                 {index > 0 ? (
-                  <span aria-hidden="true" className="text-lumen/50 px-2.5">
-                    {"\u00B7"}
+                  /* the separator carries REAL spaces - JSX children on their
+                     own lines emit none, which glued the whole row into one
+                     unbreakable 1400px run that the phone centre-clipped. The
+                     no-break space binds the dot to the feature BEFORE it;
+                     the plain space after it is the one legal wrap point, so
+                     a line may end on a dot and can never begin with one. */
+                  <span aria-hidden="true" className="text-lumen/50 px-1">
+                    {"\u00A0\u00B7 "}
                   </span>
                 ) : null}
                 <span className="whitespace-nowrap">{t(`includes.${item}`)}</span>
@@ -65,8 +71,8 @@ export async function PropertyPricing() {
           </p>
         </StaggerItem>
 
-        <StaggerItem>
-          <p className="text-muted-foreground mx-auto mt-8 max-w-2xl text-sm text-balance">
+        <StaggerItem className="w-full">
+          <p className="text-muted-foreground mx-auto mt-8 w-full max-w-2xl text-sm text-balance">
             {/* the founder's quiet emphasis on "two months free": a medium-
                 weight ink span, one shade brighter than the fine print it
                 sits in — nothing louder */}
@@ -76,7 +82,7 @@ export async function PropertyPricing() {
               ),
             })}
           </p>
-          <p className="text-muted-foreground/90 mx-auto mt-3 max-w-2xl text-xs text-balance">
+          <p className="text-muted-foreground/90 mx-auto mt-3 w-full max-w-2xl text-xs text-balance">
             {t("billedIn")}
           </p>
         </StaggerItem>
