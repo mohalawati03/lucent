@@ -98,7 +98,7 @@ export function BrandVignetteStudio({ labels }: { labels: BrandVignetteLabels })
       <div
         role="group"
         aria-label={labels.paletteLabel}
-        className="mt-3 flex flex-wrap items-center justify-center gap-1.5"
+        className="mt-3 flex flex-nowrap items-center justify-center gap-1 sm:flex-wrap sm:gap-1.5"
       >
         {PALETTES.map((p) => {
           const active = p.key === paletteKey
@@ -111,7 +111,7 @@ export function BrandVignetteStudio({ labels }: { labels: BrandVignetteLabels })
               aria-label={labels.paletteNames[p.key]}
               className={cn(
                 /* size-11 keeps a 44px touch target — this row lives on phones too */
-                "flex size-11 items-center justify-center rounded-full transition-all duration-200",
+                "flex size-10 items-center justify-center rounded-full transition-all duration-200 sm:size-11",
                 active
                   ? "ring-2 ring-[var(--ice)] ring-offset-2 ring-offset-[var(--background)]"
                   : "hover:scale-110 motion-reduce:hover:scale-100"

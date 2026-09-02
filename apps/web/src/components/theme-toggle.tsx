@@ -144,8 +144,21 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
        of the new ground and only then the content — "all the page becomes the
        colour of the background, THEN it shows the changes". */
     const { top, left, width, height } = event.currentTarget.getBoundingClientRect()
-    const viewW = document.documentElement.clientWidth
-    const viewH = document.documentElement.clientHeight
+    /* The percentages must be fractions OF THE SNAPSHOT BLOCK, and the
+       layout viewport is only an approximation of it: on a phone the block
+       is the LARGE viewport - the one behind the retracted URL bar - so
+       fractions of clientHeight ran a few percent hot and the circle opened
+       a whisker off the icon. 100lvh IS that block, and a throwaway probe
+       measures it in the same pixels the rect uses, page zoom included.
+       Where lv* units are unknown the probe collapses and the old
+       clientWidth/Height stands in. */
+    const probe = document.createElement("div")
+    probe.style.cssText =
+      "position:fixed;top:0;left:0;width:100lvw;height:100lvh;visibility:hidden;pointer-events:none"
+    document.body.appendChild(probe)
+    const viewW = probe.offsetWidth || document.documentElement.clientWidth
+    const viewH = probe.offsetHeight || document.documentElement.clientHeight
+    probe.remove()
     const xPct = ((left + width / 2) / viewW) * 100
     const yPct = ((top + height / 2) / viewH) * 100
 

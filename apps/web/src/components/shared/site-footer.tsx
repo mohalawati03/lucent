@@ -127,7 +127,7 @@ export async function SiteFooter() {
           <div className="absolute inset-x-0 bottom-0 h-[290svh] max-h-full [mask-image:linear-gradient(to_bottom,transparent,black_30%)]">
             <OrbitalHeroSection
               interactive={false}
-              maxDpr={1}
+              maxDpr={2}
               background="#0d1626"
               focus={[0.72, 0.69]}
               lead={0.05}
@@ -240,7 +240,7 @@ export async function SiteFooter() {
             </Reveal>
           </div>
 
-          <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6">
+          <div className="relative mx-auto w-full max-w-6xl px-4 pb-5 sm:px-6">
             <StaggerGroup className="grid gap-10 sm:grid-cols-3">
               {columns.map((column) => (
                 <StaggerItem key={column.heading}>

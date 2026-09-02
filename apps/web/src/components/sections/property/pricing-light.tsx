@@ -61,7 +61,7 @@ export function PricingLight() {
   const glow = (
     <div
       aria-hidden="true"
-      className="size-full bg-[radial-gradient(40rem_24rem_at_50%_0%,var(--glow-1),transparent_70%)]"
+      className="size-full bg-[radial-gradient(min(40rem,92vw)_min(24rem,56vw)_at_50%_0%,var(--glow-1),transparent_70%)]"
     />
   )
 

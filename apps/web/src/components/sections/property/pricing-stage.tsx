@@ -164,6 +164,18 @@ export function PricingStage() {
   const yearlyAmount = (Number(monthlyAmount) * YEARLY_PLAN_MONTHS).toFixed(decimals)
   // count passes as a STRING so ICU never reformats it into Arabic-Indic digits
   const example = t.rich("example", {
+    /* the halves ride the sentence’s own comma (founder: "it should be 2
+       LINES in ALL UNIT COUNTS"): each half refuses to wrap internally and
+       the break between them is forced on phones, so the count can grow to
+       2,000 without ever finding a third line. From sm the br vanishes and
+       the sentence flows as one line again. */
+    l1: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
+    l2: (chunks) => (
+      <>
+        <br className="sm:hidden" />
+        <span className="whitespace-nowrap">{chunks}</span>
+      </>
+    ),
     count: String(units),
     monthly: `${monthlyAmount} ${code}`,
     yearly: `${yearlyAmount} ${code}`,
@@ -286,7 +298,7 @@ export function PricingStage() {
         </div>
         <p
           aria-live="polite"
-          className="text-muted-foreground min-h-[4.8em] text-sm text-balance sm:min-h-[3.2em] sm:text-base"
+          className="text-muted-foreground min-h-[3.2em] text-[0.8125rem] text-balance min-[400px]:text-sm sm:text-base"
         >
           {example}
         </p>
@@ -357,7 +369,7 @@ export function PricingStage() {
         >
           <p
             aria-live="polite"
-            className="text-muted-foreground min-h-[4.8em] text-sm text-balance sm:min-h-[3.2em] sm:text-base"
+            className="text-muted-foreground min-h-[3.2em] text-[0.8125rem] text-balance min-[400px]:text-sm sm:text-base"
           >
             {example}
           </p>

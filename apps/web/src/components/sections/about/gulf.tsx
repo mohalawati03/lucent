@@ -36,12 +36,20 @@ export async function AboutGulf() {
               point that the platform is built FOR the Gulf but not ONLY for
               it. Radii sized so the outermost lap clears the heading above:
               the whole instrument lives inside its own box. */}
-          <div aria-hidden="true" className="relative mt-20 hidden h-[26rem] lg:block">
-            {["6.5rem", "10.5rem", "13rem"].map((ring) => (
+          {/* ON THE PHONE TOO (founder: "the orbiting Oman center thingy is not
+    there") - the rings were desktop-only because 13rem of radius is 416px
+    of diameter. The radii are container variables now: a phone flies the
+    same formation at 9rem and lg restores the original numbers, so no
+    chip, ring or duration is duplicated. */}
+          <div
+            aria-hidden="true"
+            className="relative mx-auto mt-14 h-[19.5rem] w-full [--ring1:4.6rem] [--ring2:7.2rem] [--ring3:9rem] lg:mt-20 lg:h-[26rem] lg:[--ring1:6.5rem] lg:[--ring2:10.5rem] lg:[--ring3:13rem]"
+          >
+            {["--ring1", "--ring2", "--ring3"].map((ring) => (
               <span
                 key={ring}
                 className="border-ice-line/60 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border"
-                style={{ width: `calc(${ring} * 2)`, height: `calc(${ring} * 2)` }}
+                style={{ width: `calc(var(${ring}) * 2)`, height: `calc(var(${ring}) * 2)` }}
               />
             ))}
             <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -53,11 +61,11 @@ export async function AboutGulf() {
             </span>
             {(
               [
-                ["bh", "6.5rem", 44, 0, 3],
-                ["qa", "6.5rem", 44, 1, 3],
-                ["kw", "6.5rem", 44, 2, 3],
-                ["sa", "10.5rem", 64, 0, 2],
-                ["ae", "10.5rem", 64, 1, 2],
+                ["bh", "var(--ring1)", 44, 0, 3],
+                ["qa", "var(--ring1)", 44, 1, 3],
+                ["kw", "var(--ring1)", 44, 2, 3],
+                ["sa", "var(--ring2)", 64, 0, 2],
+                ["ae", "var(--ring2)", 64, 1, 2],
               ] as const
             ).map(([code, radius, period, slot, count]) => (
               <span
@@ -90,8 +98,8 @@ export async function AboutGulf() {
                 className="orbit-chip block"
                 style={
                   {
-                    "--orx": "13rem",
-                    "--ory": "13rem",
+                    "--orx": "var(--ring3)",
+                    "--ory": "var(--ring3)",
                     "--orbit-duration": "96s",
                     "--orbit-delay": "-24s",
                   } as React.CSSProperties

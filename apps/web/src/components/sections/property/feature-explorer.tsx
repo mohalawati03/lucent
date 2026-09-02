@@ -207,6 +207,10 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
         width={NATIVE.w}
         height={NATIVE.h}
         sizes="(min-width: 1024px) 48rem, 92vw"
+        /* eager, not priority: the whole deck decodes before anyone deals
+           it, so a card entering the fan never pops from placeholder to
+           pixels mid-spring (founder: "glitching when switching"). */
+        loading="eager"
         priority={false}
         aria-hidden={isCentre ? undefined : true}
         className="pointer-events-none size-full object-cover object-top"

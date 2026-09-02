@@ -96,7 +96,12 @@ export function CapabilityExpander({ items, title }: { items: Capability[]; titl
           key={item.key}
           className={cn(
             "glass rounded-2xl p-6 sm:p-7",
-            !reduced && "sticky mb-6 shadow-[0_-8px_24px_rgb(0_0_0/0.06)]"
+            !reduced &&
+              /* -mt on every card after the first shortens each card’s
+                 runway (founder: "the one before last is way too down") -
+                 pinning is top-*, so the shingle is untouched; only the
+                 scroll distance between arrivals shrinks. */
+              "sticky mb-6 shadow-[0_-8px_24px_rgb(0_0_0/0.06)] [&:not(:first-child)]:-mt-14"
           )}
           /* each card's resting line steps down 2.5rem per index, so the
              pinned cards shingle instead of hiding each other completely */

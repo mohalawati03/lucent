@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server"
 
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
+import { IncludesRow } from "@/components/sections/property/includes-row"
 import { PricingLight } from "@/components/sections/property/pricing-light"
 import { PricingStage } from "@/components/sections/property/pricing-stage"
 import { Section } from "@/components/shared/section"
@@ -39,33 +40,13 @@ export async function PropertyPricing() {
 
       <PricingStage />
 
-      <StaggerGroup stagger={0.07} className="-mt-24 flex flex-col items-center sm:-mt-32">
+      <StaggerGroup stagger={0.07} className="-mt-8 flex flex-col items-center sm:-mt-32">
         <StaggerItem>
-          {/* THE DOTS LEAVE ON A PHONE (founder: the list "isn't fully middle
-              aligned cause of the dot"). Each separator lives INSIDE the item
-              that follows it, which is correct on one line and wrong the moment
-              the list wraps: whichever item begins a new line carries a leading
-              dot, so that line is 18px wider on its start side than on its end
-              side and sits visibly off-centre under a centred heading. Below sm
-              the list wraps on nearly every line, so the dots go and the row
-              gap carries the separation instead — equal units, wrapping and
-              centring cleanly. From sm the list fits its lines and the dots
-              return, where they read as the ledger rule they were drawn as. */}
-          <ul className="flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-0">
-            {INCLUDES.map((item, index) => (
-              <li key={item} className="flex items-center">
-                {index > 0 ? (
-                  <span
-                    aria-hidden="true"
-                    className="bg-lumen/40 size-1 rounded-full max-sm:hidden sm:mx-3.5"
-                  />
-                ) : null}
-                <span className="text-foreground/90 text-sm whitespace-nowrap">
-                  {t(`includes.${item}`)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {/* The dots are back on every width (founder: "i liked those,
+              bring them back") - IncludesRow hides only a dot that a line
+              wrap dragged to a line START, which is the one position where
+              a dot broke the centring. See the island for the mechanism. */}
+          <IncludesRow items={INCLUDES.map((item) => t(`includes.${item}`))} />
         </StaggerItem>
 
         <StaggerItem>

@@ -74,14 +74,13 @@ export function MobileNav() {
             desktop reader expects them: the header hides them below lg, this
             shows them below lg, and neither width ever has both. */}
         <div className="mt-auto flex flex-col gap-4 px-4 pb-6">
-          <div className="border-border/60 flex items-center justify-between border-t pt-5">
-            <span className="text-muted-foreground text-sm">{t("settings")}</span>
-            {/* The controls keep their own dress; only their address changed. */}
-            <div className="flex items-center gap-1">
-              <CurrencySwitcher />
-              <LocaleSwitcher />
-              <ThemeToggle />
-            </div>
+          {/* No heading over these three (founder: "remove the Settings, why
+              is it there") - a currency, a language and a theme control need
+              no caption; the border alone parts them from the links above. */}
+          <div className="border-border/60 flex items-center justify-center gap-1.5 border-t pt-5">
+            <CurrencySwitcher />
+            <LocaleSwitcher />
+            <ThemeToggle />
           </div>
 
           <Button variant="luminous" size="xl" className="w-full" asChild>

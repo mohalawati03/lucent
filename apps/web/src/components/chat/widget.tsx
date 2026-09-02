@@ -477,7 +477,7 @@ export function ChatWidget() {
                   className="overflow-hidden"
                 >
                   {chips.length > 0 && (
-                    <div className="flex max-h-[8.5rem] flex-wrap gap-2 overflow-y-auto overscroll-contain px-4 pt-2.5 pb-1.5">
+                    <div className="flex flex-wrap gap-2 px-4 pt-2.5 pb-1.5">
                       {chips.map((id, index) => (
                         <motion.button
                           key={id}

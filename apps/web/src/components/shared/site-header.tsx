@@ -25,7 +25,7 @@ export async function SiteHeader() {
 
   return (
     <ScrollHeader>
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-2 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between ps-5 pe-3.5 sm:px-6">
         {/* ONE inline-start group: the logo with the nav right beside it —
             the founder's arrangement. justify-between then pushes the whole
             control set (currency, language, theme, CTA) to the inline-end
