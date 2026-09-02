@@ -96,16 +96,19 @@ export function CapabilityExpander({ items, title }: { items: Capability[]; titl
           key={item.key}
           className={cn(
             "glass rounded-2xl p-6 sm:p-7",
-            !reduced &&
-              /* -mt on every card after the first shortens each card’s
-                 runway (founder: "the one before last is way too down") -
-                 pinning is top-*, so the shingle is untouched; only the
-                 scroll distance between arrivals shrinks. */
-              "sticky mb-6 shadow-[0_-8px_24px_rgb(0_0_0/0.06)] [&:not(:first-child)]:-mt-28"
+            !reduced && "sticky mb-6 shadow-[0_-8px_24px_rgb(0_0_0/0.06)]"
           )}
-          /* each card's resting line steps down 2.5rem per index, so the
-             pinned cards shingle instead of hiding each other completely */
-          style={reduced ? undefined : { top: `calc(4rem + ${index} * 2.5rem)` }}
+          /* THE PIN LADDER, 1rem a rung (founder, three times, finally in
+             capitals: "the upper edge of the second card is closer to the
+             upper edge of the first"). At 2.5rem a rung the fourth card
+             pinned 11.5rem down the screen and the card being read kept
+             losing its bottom to the next one's arrival. Tight rungs make
+             the pinned set read as one neat deck of title strips AND hand
+             the active card the tallest window the pattern can give. The
+             earlier -mt runway overlap is gone for the same reason: it
+             sent the next card over this one's content mid-read, which is
+             the exact burying he was pointing at. */
+          style={reduced ? undefined : { top: `calc(3.5rem + ${index} * 1rem)` }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span className="bg-ice-veil text-ice flex size-10 shrink-0 items-center justify-center rounded-xl">

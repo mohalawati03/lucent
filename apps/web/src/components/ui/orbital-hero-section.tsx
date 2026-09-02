@@ -781,19 +781,20 @@ export function OrbitalHeroSection({
           grad.addColorStop(0, `rgba(247,243,234,${k})`)
           grad.addColorStop(0.45, `rgba(200,217,230,${0.55 * k})`)
           grad.addColorStop(1, "rgba(159,189,216,0)")
+          const trackScale = Math.min(1, width / 1440)
           ctx!.strokeStyle = grad
           ctx!.lineCap = "round"
           ctx!.beginPath()
           ctx!.moveTo(hx, hy)
           ctx!.lineTo(P.x, P.y)
-          ctx!.lineWidth = 11
+          ctx!.lineWidth = 11 * trackScale
           ctx!.globalAlpha = 0.16
           ctx!.stroke()
-          ctx!.lineWidth = 4
+          ctx!.lineWidth = 4 * trackScale
           ctx!.globalAlpha = 0.3
           ctx!.stroke()
           ctx!.globalAlpha = 1
-          ctx!.lineWidth = 1.8
+          ctx!.lineWidth = Math.max(1, 1.8 * trackScale)
           ctx!.stroke()
         }
       }

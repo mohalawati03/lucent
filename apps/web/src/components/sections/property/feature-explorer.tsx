@@ -45,10 +45,6 @@ const NATIVE = { w: 1440, h: 1080 }
  */
 const AUTO_MS = 3000 // founder: one card every three seconds
 const SIDE = 2 // ranks visible either side of the centre — five cards in all
-const SIDE_PHONE = 1 // a phone composites three cards, not five: the two
-// outermost ranks were 55%-opacity slivers that cost as much to spring as
-// the centre card, and five springing layers is what stuttered the change
-// on a phone GPU (founder: "it glitches when i change cards by my own")
 const ROT_STEP = 4 // degrees per rank
 const X_STEP = 6.5 // percent of a card's own width per rank
 const Y_STEP = 8 // px per rank — a shallow arc, so the fan is not a flat row
@@ -112,17 +108,9 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
      navigation) and flips every inline-axis number in RTL, so "next" always
      lies toward the inline-end and the fan opens the way the page reads. */
   const rtl = useLocale() === "ar"
-  /* one subscription, no resize listeners of our own */
-  const phone = React.useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia("(max-width: 639px)")
-      mq.addEventListener("change", cb)
-      return () => mq.removeEventListener("change", cb)
-    },
-    () => window.matchMedia("(max-width: 639px)").matches,
-    () => false
-  )
-  const side = phone ? SIDE_PHONE : SIDE
+  /* the founder tried the three-card phone fan and preferred the full
+     hand: two either side on every width. */
+  const side = SIDE
   const f = rtl ? -1 : 1
 
   const count = items.length
