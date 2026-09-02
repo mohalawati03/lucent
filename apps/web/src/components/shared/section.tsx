@@ -36,7 +36,7 @@ export function Section({
   const inner = (
     <div
       className={cn(
-        "mx-auto w-full px-4 py-14 sm:px-6 sm:py-32",
+        "mx-auto w-full px-4 py-10 sm:px-6 sm:py-32",
         widths[width],
         innerClassName
       )}

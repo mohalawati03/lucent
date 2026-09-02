@@ -577,6 +577,18 @@ export function OrbitalHeroSection({
       if (w === width && h === height) return
       width = w
       height = h
+      /* dpr is granted from a PIXEL budget, not taken from the device: a
+         footer canvas of 290svh at a phone’s dpr3 would be ~9M fragments
+         a frame, which is the lag the old maxDpr=1 cap was bought to stop
+         - but that cap is also why the founder’s phone saw a smeared
+         star ("shadowich light") where the laptop saw a crisp one: the 1x
+         canvas was stretched threefold. ~6M device pixels is what the
+         laptop footer already spends at 1x, so granting sharpness until
+         that line keeps every device at a cost the design has already
+         proven it can afford. A phone lands at 2x and matches the laptop
+         star; the laptop itself computes to 1x and changes not at all. */
+      const budgetDpr = Math.sqrt(6_000_000 / Math.max(1, w * h))
+      dpr = Math.max(1, Math.min(dpr, budgetDpr))
       canvas!.width = Math.round(w * dpr)
       canvas!.height = Math.round(h * dpr)
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)

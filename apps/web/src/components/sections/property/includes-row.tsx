@@ -29,22 +29,39 @@ export function IncludesRow({ items }: { items: string[] }) {
     const list = listRef.current
     if (!list) return
 
-    const settle = () => {
+    /* THE MEASUREMENT MUST NOT MOVE THE GROUND IT MEASURES (founder: the
+       row "IS GLITCHING"). Hiding a line-leading dot re-wraps the row, which
+       can make a DIFFERENT item the line start, which the observer then
+       reacts to - and the dots argue forever at 60fps. So: restore every dot,
+       force one reflow, read the line starts from that single stable truth,
+       then write - and ignore the observer echo of our own write by only
+       re-measuring when the list's WIDTH changed, which is the one thing our
+       writes never touch. */
+    let lastWidth = -1
+    const settle = (force: boolean) => {
+      const width = list.clientWidth
+      if (!force && width === lastWidth) return
+      lastWidth = width
       const rows = Array.from(list.children) as HTMLElement[]
+      const dots = rows
+        .map((row) => row.querySelector<HTMLElement>("[data-dot]"))
+        .filter((dot): dot is HTMLElement => dot !== null)
+      dots.forEach((dot) => { dot.style.display = "" })
+      void list.offsetHeight // commit the all-dots layout before reading it
+      const starts = rows.map(
+        (row, index) => index > 0 && row.offsetTop !== rows[index - 1].offsetTop
+      )
       rows.forEach((row, index) => {
         const dot = row.querySelector<HTMLElement>("[data-dot]")
-        if (!dot) return
-        const startsALine =
-          index > 0 && row.offsetTop !== rows[index - 1].offsetTop
-        dot.style.display = startsALine ? "none" : ""
+        if (dot) dot.style.display = starts[index] ? "none" : ""
       })
     }
 
-    settle()
-    const watch = new ResizeObserver(settle)
+    settle(true)
+    const watch = new ResizeObserver(() => settle(false))
     watch.observe(list)
     // a late-arriving webfont re-measures every word and can re-wrap the row
-    document.fonts?.ready.then(settle).catch(() => {})
+    document.fonts?.ready.then(() => settle(true)).catch(() => {})
     return () => watch.disconnect()
   }, [items])
 

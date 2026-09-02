@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 export type ExplorerItem = {
   key: string
   title: string
-  /** Real capture of the workspace, 1440×900. */
+  /** Real capture of the workspace, 1440×1080. */
   src: string
   alt: string
   /** The path this capture actually lives at, shown in the chrome. */
@@ -24,11 +24,13 @@ export type ExplorerItem = {
 const DOMAIN = "almanara.lucentsuite.com"
 
 /**
- * The captures' own size. Every one of them is 1440×900, which is exactly
- * 16:10 — so a 16/10 card shows the WHOLE screen at any width, with nothing
- * cropped off any edge and no panning to reach it.
+ * The captures' own size. 1440×1080 — 4:3 — since the founder's note that
+ * the rail must show every destination down to Guide: the workspace only
+ * seats that full column at ~1040px of height, so the captures grew to hold
+ * it and the card ratio grew with them. A 4/3 card still shows the WHOLE
+ * screen: nothing cropped, no panning.
  */
-const NATIVE = { w: 1440, h: 900 }
+const NATIVE = { w: 1440, h: 1080 }
 
 /**
  * THE FAN, and every number in it.
@@ -43,6 +45,10 @@ const NATIVE = { w: 1440, h: 900 }
  */
 const AUTO_MS = 3000 // founder: one card every three seconds
 const SIDE = 2 // ranks visible either side of the centre — five cards in all
+const SIDE_PHONE = 1 // a phone composites three cards, not five: the two
+// outermost ranks were 55%-opacity slivers that cost as much to spring as
+// the centre card, and five springing layers is what stuttered the change
+// on a phone GPU (founder: "it glitches when i change cards by my own")
 const ROT_STEP = 4 // degrees per rank
 const X_STEP = 6.5 // percent of a card's own width per rank
 const Y_STEP = 8 // px per rank — a shallow arc, so the fan is not a flat row
@@ -106,6 +112,17 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
      navigation) and flips every inline-axis number in RTL, so "next" always
      lies toward the inline-end and the fan opens the way the page reads. */
   const rtl = useLocale() === "ar"
+  /* one subscription, no resize listeners of our own */
+  const phone = React.useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(max-width: 639px)")
+      mq.addEventListener("change", cb)
+      return () => mq.removeEventListener("change", cb)
+    },
+    () => window.matchMedia("(max-width: 639px)").matches,
+    () => false
+  )
+  const side = phone ? SIDE_PHONE : SIDE
   const f = rtl ? -1 : 1
 
   const count = items.length
@@ -200,7 +217,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
   const renderShot = (item: ExplorerItem, isCentre: boolean) => (
     /* 16/10, the captures' own ratio, so object-cover crops exactly nothing
        — the whole screen is on show at every width */
-    <div className="border-border/50 bg-ice-veil/30 relative aspect-[16/10] overflow-hidden rounded-b-xl border border-t-0">
+    <div className="border-border/50 bg-ice-veil/30 relative aspect-[4/3] overflow-hidden rounded-b-xl border border-t-0">
       <Image
         src={item.src}
         alt={isCentre ? item.alt : ""}
@@ -246,17 +263,17 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
               tall by construction (the transparent border matches the shot
               frame's), so the deck never collapses and nothing below it
               jumps. Every other card is scaled DOWN, so none can exceed it. */}
-          <div aria-hidden="true" className="invisible">
+          <div aria-hidden="true" className="invisible px-3 sm:px-0">
             {renderChrome(current)}
-            <div className="aspect-[16/10] border border-t-0 border-transparent" />
+            <div className="aspect-[4/3] border border-t-0 border-transparent" />
           </div>
 
           {items.map((item, index) => {
             const offset = offsetOf(index)
-            const beyond = Math.abs(offset) > SIDE
+            const beyond = Math.abs(offset) > side
             /* cards past the visible fan park at the outermost pose and wait
                there at zero opacity — they never sweep across the middle */
-            const parked = Math.max(-SIDE, Math.min(SIDE, offset))
+            const parked = Math.max(-side, Math.min(side, offset))
             const rank = Math.abs(parked)
             const isCentre = offset === 0
             return (
@@ -282,7 +299,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
                 style={{ transformOrigin: PIVOT, zIndex: SIDE + 1 - rank }}
                 /* pointer-events-none: the cards are pictures; every
                    interaction lives in the dots and the two chevrons */
-                className="shadow-ink/10 pointer-events-none absolute inset-x-0 top-0 rounded-xl shadow-lg"
+                className="shadow-ink/10 pointer-events-none absolute inset-x-3 top-0 rounded-xl shadow-lg sm:inset-x-0"
               >
                 {renderChrome(item)}
                 {renderShot(item, isCentre)}
@@ -300,7 +317,12 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
         aria-live="polite"
         className="relative mt-6 min-h-[8rem] text-center sm:min-h-[5.5rem]"
       >
-        <AnimatePresence initial={false} mode="wait">
+        {/* CROSSFADE, not wait-then-enter: with mode="wait" the old title
+            finished fading before the new one began, and that empty beat
+            mid-spring read as a stutter. Both captions overlap inside the
+            reserved block now; absolute positioning keeps the swap from
+            ever moving the ground. */}
+        <AnimatePresence initial={false}>
           <motion.div
             key={current.key}
             initial={{ opacity: 0, y: 6 }}
