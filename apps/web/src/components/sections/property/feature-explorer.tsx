@@ -108,9 +108,23 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
      navigation) and flips every inline-axis number in RTL, so "next" always
      lies toward the inline-end and the fan opens the way the page reads. */
   const rtl = useLocale() === "ar"
-  /* the founder tried the three-card phone fan and preferred the full
-     hand: two either side on every width. */
+  /* the full five-card hand on every width (founder’s pick) - but a
+     phone fans them TIGHTER: at the desktop spread the outer ranks poked
+     the screen edges, and the founder wants the deck clean inside them.
+     Same cards, smaller angles and steps. */
   const side = SIDE
+  const phone = React.useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(max-width: 639px)")
+      mq.addEventListener("change", cb)
+      return () => mq.removeEventListener("change", cb)
+    },
+    () => window.matchMedia("(max-width: 639px)").matches,
+    () => false
+  )
+  const xStep = phone ? 2.9 : X_STEP
+  const rotStep = phone ? 1.9 : ROT_STEP
+  const yStep = phone ? 5 : Y_STEP
   const f = rtl ? -1 : 1
 
   const count = items.length
@@ -274,9 +288,9 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
                 aria-hidden={isCentre ? undefined : true}
                 initial={false}
                 animate={{
-                  x: `${parked * X_STEP * f}%`,
-                  y: rank * Y_STEP,
-                  rotate: parked * ROT_STEP * f,
+                  x: `${parked * xStep * f}%`,
+                  y: rank * yStep,
+                  rotate: parked * rotStep * f,
                   scale: 1 - rank * SCALE_STEP,
                   opacity: beyond ? 0 : RANK_OPACITY[rank],
                 }}
@@ -303,7 +317,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
           and it announces politely so a keyboard visitor hears what landed. */}
       <div
         aria-live="polite"
-        className="relative mt-6 min-h-[8rem] text-center sm:min-h-[5.5rem]"
+        className="relative mt-6 min-h-[8rem] text-center sm:min-h-[5.5rem] [&>*]:absolute [&>*]:inset-x-0 [&>*]:top-0"
       >
         {/* CROSSFADE, not wait-then-enter: with mode="wait" the old title
             finished fading before the new one began, and that empty beat

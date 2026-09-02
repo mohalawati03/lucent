@@ -108,7 +108,7 @@ export function CapabilityExpander({ items, title }: { items: Capability[]; titl
              earlier -mt runway overlap is gone for the same reason: it
              sent the next card over this one's content mid-read, which is
              the exact burying he was pointing at. */
-          style={reduced ? undefined : { top: `calc(3.5rem + ${index} * 1rem)` }}
+          style={reduced ? undefined : { top: `calc(4.5rem + ${index} * 1rem)` }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <span className="bg-ice-veil text-ice flex size-10 shrink-0 items-center justify-center rounded-xl">

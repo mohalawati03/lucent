@@ -1,7 +1,8 @@
+import * as React from "react"
+
 import { getTranslations } from "next-intl/server"
 
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
-import { IncludesRow } from "@/components/sections/property/includes-row"
 import { PricingLight } from "@/components/sections/property/pricing-light"
 import { PricingStage } from "@/components/sections/property/pricing-stage"
 import { Section } from "@/components/shared/section"
@@ -42,11 +43,26 @@ export async function PropertyPricing() {
 
       <StaggerGroup stagger={0.07} className="-mt-8 flex flex-col items-center sm:-mt-32">
         <StaggerItem>
-          {/* The dots are back on every width (founder: "i liked those,
-              bring them back") - IncludesRow hides only a dot that a line
-              wrap dragged to a line START, which is the one position where
-              a dot broke the centring. See the island for the mechanism. */}
-          <IncludesRow items={INCLUDES.map((item) => t(`includes.${item}`))} />
+          {/* The features are one centred LINE OF TEXT, not a measured flex
+              row (founder, fourth time on the dots). Each feature is an
+              unbreakable span; each dot is glued to the feature BEFORE it
+              with a no-break space, so a wrapped line may END on a dot but
+              can never OPEN with one - the position that broke the centring
+              and started this saga. Text-flow centring is the browser's own
+              and cannot flicker, and the dots exist on every device because
+              they are ink, not layout. */}
+          <p className="text-foreground/90 max-w-3xl text-center text-sm leading-8">
+            {INCLUDES.map((item, index) => (
+              <React.Fragment key={item}>
+                {index > 0 ? (
+                  <span aria-hidden="true" className="text-lumen/50 px-2.5">
+                    {"\u00B7"}
+                  </span>
+                ) : null}
+                <span className="whitespace-nowrap">{t(`includes.${item}`)}</span>
+              </React.Fragment>
+            ))}
+          </p>
         </StaggerItem>
 
         <StaggerItem>
