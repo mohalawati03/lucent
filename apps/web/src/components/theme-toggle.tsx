@@ -109,11 +109,47 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
     const next = resolvedTheme === "dark" ? "light" : "dark"
     if (sound) playClick(lastSound)
 
-    if (
-      !document.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTheme(next)
+      return
+    }
+
+    /* NO VIEW TRANSITIONS IS NOT AN EXCUSE TO SNAP (founder: "why is the
+       change so fast? make it the platform's speed"). Browsers without
+       startViewTransition used to fall through to an instant swap - which IS
+       the fast change he was seeing, since the animated path already runs the
+       platform's exact 650ms curve. The fallback now sweeps an ordinary fixed
+       element from the icon at the same duration and easing, painted in the
+       INCOMING theme's own ground, and flips the theme underneath at the end
+       - the swap lands beneath a surface of exactly the colour it is swapping
+       to. Every browser gets the platform's tempo; only reduced-motion stays
+       instant, deliberately. */
+    if (!document.startViewTransition) {
+      const rect = event.currentTarget.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+      const vw = document.documentElement.clientWidth
+      const vh = document.documentElement.clientHeight
+      const rad = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy))
+      const veil = document.createElement("div")
+      veil.setAttribute("aria-hidden", "true")
+      veil.style.cssText = [
+        "position:fixed", "inset:0", "z-index:200", "pointer-events:none",
+        // the incoming ground, spelled here because the CSS token still holds
+        // the OUTGOING theme at this instant: Wool #f0ebe5 / night #0f1a2b.
+        `background:${next === "dark" ? "#0f1a2b" : "#f0ebe5"}`,
+        `clip-path:circle(0px at ${cx}px ${cy}px)`,
+      ].join(";")
+      document.body.appendChild(veil)
+      const sweep = veil.animate(
+        { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${rad}px at ${cx}px ${cy}px)`] },
+        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      )
+      const land = () => {
+        setTheme(next)
+        requestAnimationFrame(() => requestAnimationFrame(() => veil.remove()))
+      }
+      sweep.finished.then(land).catch(land)
       return
     }
 
