@@ -123,8 +123,8 @@
   --ice: #7e8a9f; /* ICY — icons and secondary marks. Re-tuned 2026-09-04, second pass: the founder wanted PASTEL, not vivid — same hue angle as lumen (262.6) at a quarter of its chroma (oklch 0.63 0.035), a dusty slate that whispers where #677ca3 spoke. 2.94:1 on wool — knowingly under the 3:1 icon gate by a hair; softness was the brief. Original note: it
      clears the 3:1 non-text gate but NOT 4.5 — body text takes the darker
      rung below, never this. */
-  --rime: #c8d9e6; /* SKY — the solid pill FILL, hover tints. NEVER text. */
-  --comet: #a9c8da; /* Sky one step deeper — glows, highlights */
+  --rime: #c1d2ef; /* SKY — the solid pill FILL, hover tints. NEVER text. Re-mixed 2026-09-04 on lumen's hue for the warm wool (was #c8d9e6, which vanished on it) */
+  --comet: #b5c5e2; /* Sky one step deeper — glows, highlights. Re-mixed with the family (was #a9c8da) */
 
   --background: var(--frost);
   /* the alternating section surface — one shaded step down the same ice,
@@ -205,7 +205,7 @@
   /* icons + text >= 24px only, so the gate is 3:1. The palette's original
      #72899d measures 3.31 on Frost — passing, but with no margin — so it
      sits one step down at 3.57 on Frost / 3.93 on Snow. */
-  --ice-soft: oklch(0.6 0.04 220);
+  --ice-soft: oklch(0.6 0.04 262.6); /* hue joined to the family 2026-09-04 (was hue 220) */
   /* THE WARM ACCENT, and where the 10 of 60/30/10 actually lives. Every
      section gets its share of it through this one token: it is the fill
      behind an icon, so it turns up wherever there is furniture and never
@@ -214,8 +214,8 @@
      chip is the whole proportion in miniature. */
   /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
      warm page, which is the cool accent doing the job the warm one used to. */
-  --ice-veil: #e2ebf1;
-  --ice-line: #c3d3de;
+  --ice-veil: #d3dff3; /* re-mixed 2026-09-04: the old #e2ebf1 sat 1.04:1 from the warm wool - the chatbot bubble the founder could not see */
+  --ice-line: #becbe2; /* follows the veil out (was #c3d3de) */
   /* light effects — never carry text.
      --glow-1 is Comet itself at 60% alpha: the pale-blue bloom IS the
      identity, and demoting it was the single change that made the warm
@@ -1646,8 +1646,8 @@ body:has(main > section.band-night:first-of-type) header[data-condensed="false"]
      chip is the whole proportion in miniature. */
   /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
      warm page, which is the cool accent doing the job the warm one used to. */
-  --ice-veil: #e2ebf1;
-  --ice-line: #c3d3de;
+  --ice-veil: #d3dff3; /* re-mixed 2026-09-04: the old #e2ebf1 sat 1.04:1 from the warm wool - the chatbot bubble the founder could not see */
+  --ice-line: #becbe2; /* follows the veil out (was #c3d3de) */
   --shimmer: oklch(1 0 0 / 92%);
   --glass: oklch(0.985 0.006 240 / 88%);
   --glass-border: oklch(0.46 0.05 248 / 20%);
