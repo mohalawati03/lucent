@@ -4,6 +4,15 @@ import createNextIntlPlugin from "next-intl/plugin"
 const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
+  // BUILD AND DEV NEVER SHARE A FOLDER (grafted from apps/app after the same
+  // disease finally bit this app too: a production build unlinking
+  // .next/static while next dev held it open died with EPERM under OneDrive
+  // - and, worse, the failed build was piped through tail once and its exit
+  // code vanished, so a push went out on a red build. Locally the build
+  // writes .next-build and the dev server keeps .next; on Vercel, which has
+  // neither a dev server nor a sync client and looks for .next by name, the
+  // split switches itself off. See apps/app/next.config.ts for the original.
+  distDir: process.env.NODE_ENV === "production" && !process.env.VERCEL ? ".next-build" : ".next",
   // OneDrive keeps corrupting Turbopack's on-disk cache database mid-write
   // (recurring "turbo-persistence" panics + EBUSY build failures). Trading
   // warm-start speed for stability until the repo moves out of OneDrive.
