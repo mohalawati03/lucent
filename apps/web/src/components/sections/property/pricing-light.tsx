@@ -53,12 +53,11 @@ export function PricingLight() {
   /* growth does the storytelling — transform only, so the spread costs the
      compositor nothing while the page scrolls under it */
   const scale = useTransform(p, [0, 0.65], [0.25, 1])
-  /* THE BEAM (founder: "add the light beam scroll effect"): a vertical ray
-     that lengthens out of the kernel toward the price as the reader scrolls
-     — scaleY on its own axis so the compositor pays nothing, slightly behind
-     the glow's own curve so the light spreads FIRST and then reaches. */
-  const beamGrow = useTransform(p, [0.12, 0.7], [0, 1])
-  const beamGlow = useTransform(p, [0.12, 0.4], [0, 1])
+  /* THE ILLUMINATION (founder, second pass: no beam — "make it illuminating
+     light instead"): a broad, shapeless wash that BRIGHTENS with scroll, a
+     beat behind the kernel's own growth, so the light first appears and then
+     fills the room. Opacity only — nothing moves, nothing points. */
+  const illumination = useTransform(p, [0.15, 0.6], [0, 0.85])
   /* the kernel kindles in early and then STAYS — no closing fade, per the
      founder: the effect is a small light spreading, never light that comes
      and goes */
@@ -71,14 +70,13 @@ export function PricingLight() {
     />
   )
 
-  /* The ray itself: a hair of core light inside a soft sheath, both drawn as
-     horizontal gradients so the beam has no hard vector edge anywhere. It
-     hangs from the kernel's own origin point and only ever scales on Y. */
-  const beam = (
-    <div aria-hidden="true" className="absolute inset-x-0 top-0 flex h-[26rem] justify-center">
-      <div className="h-full w-40 bg-[linear-gradient(to_right,transparent,var(--glow-1)_50%,transparent)] opacity-30" />
-      <div className="absolute h-full w-1 bg-[linear-gradient(to_bottom,var(--glow-1),transparent_85%)]" />
-    </div>
+  /* The wash: twice the kernel's spread at a fraction of its strength,
+     fading out well inside its own box so no edge can ever print. */
+  const wash = (
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(min(64rem,120%)_min(30rem,58%)_at_50%_6%,var(--glow-1),transparent_72%)]"
+    />
   )
 
   /* The sticky shell: pointer-events-none so the pinned layer can never
@@ -101,10 +99,10 @@ export function PricingLight() {
     return (
       <div ref={ref} className={shell}>
         <div className={canvas + " relative"}>
+          {/* reduced motion: the room rests lit — presence is layout, only
+              the brightening was motion */}
+          <div className="opacity-70">{wash}</div>
           {glow}
-          {/* reduced motion: the beam rests at full reach — presence is
-              layout, only the lengthening was motion */}
-          {beam}
         </div>
       </div>
     )
@@ -118,13 +116,10 @@ export function PricingLight() {
         style={{ opacity, scale, transformOrigin: "50% 0%" }}
         className={`${canvas} relative will-change-transform`}
       >
-        {glow}
-        <motion.div
-          style={{ opacity: beamGlow, scaleY: beamGrow, transformOrigin: "50% 0%" }}
-          className="absolute inset-0 will-change-transform"
-        >
-          {beam}
+        <motion.div style={{ opacity: illumination }} className="absolute inset-0">
+          {wash}
         </motion.div>
+        {glow}
       </motion.div>
     </div>
   )
