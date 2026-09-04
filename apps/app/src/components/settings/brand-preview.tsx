@@ -54,11 +54,11 @@ const SURFACES: Record<
   light: {
     /* --page = --canvas (wool) / --card (paper), --hairline, and two greys for
        the marks that stand for text: --border and --secondary. */
-    page: "#f5f1ea",
-    canvas: "#f5f1ea",
+    page: "#f0ebe5",
+    canvas: "#f0ebe5",
     card: "#ffffff",
     hairline: "#dbe2e8",
-    bar: "#c8d9e6",
+    bar: "#becbe2",
     barSoft: "#f3f7fa",
   },
   dark: {

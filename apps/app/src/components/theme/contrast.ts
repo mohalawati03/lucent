@@ -363,7 +363,7 @@ export type Palette = "light" | "dark"
  * is kept on the shipped value, per its own rule.)
  */
 const BRAND_SURFACE: Record<Palette, string> = {
-  light: "#f5f1ea",
+  light: "#f0ebe5", /* the kept wool, 2026-09-04 - derivations must measure against the REAL ground */
   dark: "#22334d",
 }
 
@@ -377,7 +377,7 @@ const BRAND_SURFACE: Record<Palette, string> = {
  * silently change the meaning of the other.
  */
 const CANVAS_SURFACE: Record<Palette, string> = {
-  light: "#f5f1ea",
+  light: "#f0ebe5", /* the kept wool, 2026-09-04 - derivations must measure against the REAL ground */
   dark: "#0f1a2b",
 }
 

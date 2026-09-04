@@ -97,8 +97,9 @@
   color-scheme: light;
 
   /* ── the raw base. Everything below points at these ──────────────────── */
-  /* WOOL — the page, back on the SITE'S OWN #faf8f4 by the founder's call.
-     It was briefly pinned to the platform's ground (#f5f1ea) so the door
+  /* WOOL — one ground for site AND platform since the 2026-09-04 swap: the
+     founder kept #f0ebe5 from a full palette test and both apps now share it.
+     (Historic: the site ran #faf8f4, the platform #f5f1ea, and the half-step
      into the workspace kept one floor colour; the founder weighed that and
      prefers this lighter wool for the marketing site — the platform keeps
      #f5f1ea, and the half-step between them at the doorway is accepted.
@@ -141,7 +142,7 @@
      mark in the contact success state, where the brand blue is what belongs. */
   --primary: var(--lumen);
   --primary-foreground: #fefdfb;
-  --secondary: #dde8f0;
+  --secondary: #dde5f2; /* family re-mix 2026-09-04 (was #dde8f0) */
   --secondary-foreground: oklch(0.3 0.014 262);
   --muted: #eee9e1;
   /*
@@ -155,7 +156,7 @@
      body gate. The same hue walked down holds 5.48 on the page
      and 5.7 on a card, so secondary text wears this and icons wear the ice. */
   --muted-foreground: #45688a;
-  --accent: #d3e1eb;
+  --accent: #d5deef; /* family re-mix (was #d3e1eb) */
   --accent-foreground: oklch(0.3 0.014 262);
   /*
    * §4.1's Danger is #b4453c. On the warm ground it measured 4.42:1 and had
@@ -164,11 +165,11 @@
    * retired and the brief's hex ships unmodified.
    */
   --destructive: #b4453c;
-  --border: #ccd9e2;
+  --border: #becbe2; /* aligned to --ice-line (was #ccd9e2) */
   /* the ledger rule's own colour, so the signature can be re-weighted in one
      place without disturbing every other border on the page */
   --border-subtle: var(--border);
-  --input: #b9cbd8;
+  --input: #b3bed2; /* family re-mix (was #b9cbd8) */
   /* THE FIELD SURFACE — the one OPAQUE colour that reads as the same piece
      as a text input. A field on this site is deliberately translucent
      (bg-background/60 over the contact glass card), which a FLOATING panel
@@ -193,9 +194,9 @@
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--lumen);
   --sidebar-primary-foreground: #fefdfb;
-  --sidebar-accent: #d5e0e9;
+  --sidebar-accent: #d6deed; /* family re-mix (was #d5e0e9) */
   --sidebar-accent-foreground: oklch(0.26 0.014 262);
-  --sidebar-border: #ccd9e2;
+  --sidebar-border: #becbe2; /* aligned to --border (was #ccd9e2) */
   --sidebar-ring: var(--lumen);
   /* Lucent ice — the cool signature family (text-safe: --ice only).
      --ice-veil is the chip/pill TINT: Rime pulled about 45% toward Snow, so a
@@ -1628,7 +1629,7 @@ body:has(main > section.band-night:first-of-type) header[data-condensed="false"]
   --lumen-contrast: #fefdfb;
   --foreground: var(--ink);
   --muted-foreground: #45688a; /* the body rung, on Wool: 5.48:1 */
-  --border: #ccd9e2;
+  --border: #becbe2; /* aligned to --ice-line (was #ccd9e2) */
   --border-subtle: var(--border);
   --lumen: #2f3b47;
   --ice: #7a8b99;

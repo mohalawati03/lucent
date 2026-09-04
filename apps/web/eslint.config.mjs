@@ -9,6 +9,9 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // the local build's own folder (next.config.ts splits build from dev
+    // so OneDrive cannot corrupt a live dev server) — generated, never linted
+    ".next-build/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
