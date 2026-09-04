@@ -207,13 +207,9 @@ const PALETTES: Record<"dark" | "light", Palette> = {
        founder's call — the platform keeps #f5f1ea, this site does not); mid
        holds the same half-step below it that it always kept, so the veil
        still melts into the page it sits on. */
-    // Re-brewed 2026-09-04 with the kept wool: base is the page's own
-    // #f0ebe5, mid a half-step deeper on the family hue, sheen the new rime -
-    // the old trio (#faf8f4/#f5f1ea/#c8d9e6) rendered a visibly COOLER sheet
-    // than the page it floated on.
-    base: hex("#f0ebe5"),
-    mid: hex("#e2e6ef"),
-    sheen: hex("#c1d2ef"),
+    base: hex("#faf8f4"),
+    mid: hex("#f5f1ea"),
+    sheen: hex("#c8d9e6"),
     accent: hex("#9db9cc"),
     intensity: 1,
     vignette: 0.2,

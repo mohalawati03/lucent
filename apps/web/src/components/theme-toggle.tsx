@@ -136,8 +136,8 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
       veil.style.cssText = [
         "position:fixed", "inset:0", "z-index:200", "pointer-events:none",
         // the incoming ground, spelled here because the CSS token still holds
-        // the OUTGOING theme at this instant: Wool #f0ebe5 / night #0f1a2b.
-        `background:${next === "dark" ? "#0f1a2b" : "#f0ebe5"}`,
+        // the OUTGOING theme at this instant: Wool #faf8f4 / night #0f1a2b.
+        `background:${next === "dark" ? "#0f1a2b" : "#faf8f4"}`,
         `clip-path:circle(0px at ${cx}px ${cy}px)`,
       ].join(";")
       document.body.appendChild(veil)

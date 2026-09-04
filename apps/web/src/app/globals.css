@@ -97,18 +97,17 @@
   color-scheme: light;
 
   /* ── the raw base. Everything below points at these ──────────────────── */
-  /* WOOL — one ground for site AND platform since the 2026-09-04 swap: the
-     founder kept #f0ebe5 from a full palette test and both apps now share it.
-     (Historic: the site ran #faf8f4, the platform #f5f1ea, and the half-step
+  /* WOOL — the page, back on the SITE'S OWN #faf8f4 by the founder's call.
+     It was briefly pinned to the platform's ground (#f5f1ea) so the door
      into the workspace kept one floor colour; the founder weighed that and
      prefers this lighter wool for the marketing site — the platform keeps
      #f5f1ea, and the half-step between them at the doorway is accepted.
      The dark palette's #faf8f4 is unrelated: there it is a TEXT colour on
      navy, not a surface. Every contrast ratio measured on the old wool only
      improves here — the ground got lighter under the same dark inks. */
-  --frost: #f0ebe5; /* WOOL — the founder tried a full palette swap on 2026-09-04 and kept exactly one card: this warmer, calmer ground (was #faf8f4). The blues went back the same day. */
+  --frost: #faf8f4; /* WOOL — the founder tried a full palette swap on 2026-09-04 and kept exactly one card: this warmer, calmer ground (was #faf8f4). The blues went back the same day. */
   --snow: #fefdfb; /* SNOW — cards and raised surfaces */
-  --ink: #1b2435; /* CHARCOAL — all text and headings. Tuned 2026-09-04 for the warmer wool: same depth, a whisper of the blue's own hue so ink and lumen read as one family (was the neutral #1c2229; 13.12:1 on wool) */
+  --ink: #1c2229; /* CHARCOAL — all text and headings */
   /* THE WARM. Everything else on this site is a cool — ice, blue, navy — and
      a page made only of cools reads as one long note. This is the break: a
      warm off-white used as the ground of a section here and there, never as
@@ -121,11 +120,11 @@
   --lumen-contrast: #fefdfb;
   /* the one vibrant blue on the site: the globe's own ink, nothing else's */
   --globe-ink: #2e6fbe;
-  --ice: #7e8a9f; /* ICY — icons and secondary marks. Re-tuned 2026-09-04, second pass: the founder wanted PASTEL, not vivid — same hue angle as lumen (262.6) at a quarter of its chroma (oklch 0.63 0.035), a dusty slate that whispers where #677ca3 spoke. 2.94:1 on wool — knowingly under the 3:1 icon gate by a hair; softness was the brief. Original note: it
+  --ice: #5f89ad; /* ICY — icons and secondary marks. 3.49:1 on Wool, so it
      clears the 3:1 non-text gate but NOT 4.5 — body text takes the darker
      rung below, never this. */
-  --rime: #c1d2ef; /* SKY — the solid pill FILL, hover tints. NEVER text. Re-mixed 2026-09-04 on lumen's hue for the warm wool (was #c8d9e6, which vanished on it) */
-  --comet: #b5c5e2; /* Sky one step deeper — glows, highlights. Re-mixed with the family (was #a9c8da) */
+  --rime: #c8d9e6; /* SKY — the solid pill FILL, hover tints. NEVER text. */
+  --comet: #a9c8da; /* Sky one step deeper — glows, highlights */
 
   --background: var(--frost);
   /* the alternating section surface — one shaded step down the same ice,
@@ -142,7 +141,7 @@
      mark in the contact success state, where the brand blue is what belongs. */
   --primary: var(--lumen);
   --primary-foreground: #fefdfb;
-  --secondary: #dde5f2; /* family re-mix 2026-09-04 (was #dde8f0) */
+  --secondary: #dde8f0;
   --secondary-foreground: oklch(0.3 0.014 262);
   --muted: #eee9e1;
   /*
@@ -156,7 +155,7 @@
      body gate. The same hue walked down holds 5.48 on the page
      and 5.7 on a card, so secondary text wears this and icons wear the ice. */
   --muted-foreground: #45688a;
-  --accent: #d5deef; /* family re-mix (was #d3e1eb) */
+  --accent: #d3e1eb;
   --accent-foreground: oklch(0.3 0.014 262);
   /*
    * §4.1's Danger is #b4453c. On the warm ground it measured 4.42:1 and had
@@ -165,11 +164,11 @@
    * retired and the brief's hex ships unmodified.
    */
   --destructive: #b4453c;
-  --border: #becbe2; /* aligned to --ice-line (was #ccd9e2) */
+  --border: #ccd9e2;
   /* the ledger rule's own colour, so the signature can be re-weighted in one
      place without disturbing every other border on the page */
   --border-subtle: var(--border);
-  --input: #b3bed2; /* family re-mix (was #b9cbd8) */
+  --input: #b9cbd8;
   /* THE FIELD SURFACE — the one OPAQUE colour that reads as the same piece
      as a text input. A field on this site is deliberately translucent
      (bg-background/60 over the contact glass card), which a FLOATING panel
@@ -194,9 +193,9 @@
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--lumen);
   --sidebar-primary-foreground: #fefdfb;
-  --sidebar-accent: #d6deed; /* family re-mix (was #d5e0e9) */
+  --sidebar-accent: #d5e0e9;
   --sidebar-accent-foreground: oklch(0.26 0.014 262);
-  --sidebar-border: #becbe2; /* aligned to --border (was #ccd9e2) */
+  --sidebar-border: #ccd9e2;
   --sidebar-ring: var(--lumen);
   /* Lucent ice — the cool signature family (text-safe: --ice only).
      --ice-veil is the chip/pill TINT: Rime pulled about 45% toward Snow, so a
@@ -206,7 +205,7 @@
   /* icons + text >= 24px only, so the gate is 3:1. The palette's original
      #72899d measures 3.31 on Frost — passing, but with no margin — so it
      sits one step down at 3.57 on Frost / 3.93 on Snow. */
-  --ice-soft: oklch(0.6 0.04 262.6); /* hue joined to the family 2026-09-04 (was hue 220) */
+  --ice-soft: oklch(0.6 0.04 220);
   /* THE WARM ACCENT, and where the 10 of 60/30/10 actually lives. Every
      section gets its share of it through this one token: it is the fill
      behind an icon, so it turns up wherever there is furniture and never
@@ -215,8 +214,8 @@
      chip is the whole proportion in miniature. */
   /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
      warm page, which is the cool accent doing the job the warm one used to. */
-  --ice-veil: #d3dff3; /* re-mixed 2026-09-04: the old #e2ebf1 sat 1.04:1 from the warm wool - the chatbot bubble the founder could not see */
-  --ice-line: #becbe2; /* follows the veil out (was #c3d3de) */
+  --ice-veil: #e2ebf1;
+  --ice-line: #c3d3de;
   /* light effects — never carry text.
      --glow-1 is Comet itself at 60% alpha: the pale-blue bloom IS the
      identity, and demoting it was the single change that made the warm
@@ -1629,7 +1628,7 @@ body:has(main > section.band-night:first-of-type) header[data-condensed="false"]
   --lumen-contrast: #fefdfb;
   --foreground: var(--ink);
   --muted-foreground: #45688a; /* the body rung, on Wool: 5.48:1 */
-  --border: #becbe2; /* aligned to --ice-line (was #ccd9e2) */
+  --border: #ccd9e2;
   --border-subtle: var(--border);
   --lumen: #2f3b47;
   --ice: #7a8b99;
@@ -1647,8 +1646,8 @@ body:has(main > section.band-night:first-of-type) header[data-condensed="false"]
      chip is the whole proportion in miniature. */
   /* Sky pulled ~55% toward Cloud: the chip fill is a breath of Sky on the
      warm page, which is the cool accent doing the job the warm one used to. */
-  --ice-veil: #d3dff3; /* re-mixed 2026-09-04: the old #e2ebf1 sat 1.04:1 from the warm wool - the chatbot bubble the founder could not see */
-  --ice-line: #becbe2; /* follows the veil out (was #c3d3de) */
+  --ice-veil: #e2ebf1;
+  --ice-line: #c3d3de;
   --shimmer: oklch(1 0 0 / 92%);
   --glass: oklch(0.985 0.006 240 / 88%);
   --glass-border: oklch(0.46 0.05 248 / 20%);

@@ -15,10 +15,7 @@ const EASE = [0.16, 1, 0.3, 1] as const
  * carries the product. Values are used only inside the preview mock.
  */
 const PALETTES = [
-  /* the DEFAULT is Lucent's own family (founder): lumen for the brand,
-     the pastel veil for the soft surfaces, the family ink — so the resting
-     preview is literally this site's palette until the visitor plays. */
-  { key: "sapphire", main: "oklch(0.478 0.128 262.6)", soft: "oklch(0.905 0.028 262.6)", ink: "oklch(0.30 0.055 262.6)" },
+  { key: "sapphire", main: "oklch(0.55 0.16 255)", soft: "oklch(0.93 0.03 250)", ink: "oklch(0.32 0.09 255)" },
   { key: "violet", main: "oklch(0.55 0.19 295)", soft: "oklch(0.93 0.035 295)", ink: "oklch(0.33 0.11 295)" },
   { key: "emerald", main: "oklch(0.6 0.13 165)", soft: "oklch(0.94 0.03 165)", ink: "oklch(0.34 0.07 165)" },
   { key: "amber", main: "oklch(0.72 0.14 70)", soft: "oklch(0.95 0.04 80)", ink: "oklch(0.4 0.09 60)" },
