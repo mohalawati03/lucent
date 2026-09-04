@@ -107,7 +107,7 @@
      improves here — the ground got lighter under the same dark inks. */
   --frost: #f0ebe5; /* WOOL — the founder tried a full palette swap on 2026-09-04 and kept exactly one card: this warmer, calmer ground (was #faf8f4). The blues went back the same day. */
   --snow: #fefdfb; /* SNOW — cards and raised surfaces */
-  --ink: #1c2229; /* CHARCOAL — all text and headings */
+  --ink: #1b2435; /* CHARCOAL — all text and headings. Tuned 2026-09-04 for the warmer wool: same depth, a whisper of the blue's own hue so ink and lumen read as one family (was the neutral #1c2229; 13.12:1 on wool) */
   /* THE WARM. Everything else on this site is a cool — ice, blue, navy — and
      a page made only of cools reads as one long note. This is the break: a
      warm off-white used as the ground of a section here and there, never as
@@ -120,7 +120,7 @@
   --lumen-contrast: #fefdfb;
   /* the one vibrant blue on the site: the globe's own ink, nothing else's */
   --globe-ink: #2e6fbe;
-  --ice: #5f89ad; /* ICY — icons and secondary marks. 3.49:1 on Wool, so it
+  --ice: #677ca3; /* ICY — icons and secondary marks. Tuned 2026-09-04: the old #5f89ad leaned cyan and sat oddly on the warmer wool; this sibling shares lumen's exact oklch hue (262.6) and measures 3.55:1 on wool. Original note: it
      clears the 3:1 non-text gate but NOT 4.5 — body text takes the darker
      rung below, never this. */
   --rime: #c8d9e6; /* SKY — the solid pill FILL, hover tints. NEVER text. */
@@ -687,10 +687,15 @@
   margin-inline-start: 3px;
   border-radius: 1px;
   background: currentColor;
-  animation: caret-blink 1.1s steps(2, start) infinite;
+  animation: caret-blink 1.1s step-end infinite;
 }
 @keyframes caret-blink {
-  50% {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
     opacity: 0;
   }
 }

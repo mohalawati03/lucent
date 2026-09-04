@@ -56,33 +56,46 @@ export function TypeRotator({
     let index = 0
     let pos = words[0].length
     let deleting = true
-    let timer: number
+    let wait = HOLD_MS
+    let last = performance.now()
+    let raf = 0
 
-    const tick = () => {
+    /* rAF, NOT setTimeout (founder: "still stuttering", third report — and
+       the instrumentation finally caught it). A 42ms timer lands mid-frame:
+       at 60Hz the painted keystrokes alternate 2 and 3 frames apart, a
+       visible 33/50/33/50ms limp that no geometry probe registers because
+       nothing moves — TIME judders, not space. Committing from the frame
+       callback quantises every interval to the SAME whole number of frames
+       on any refresh rate (50ms is exactly 3 frames at 60Hz, 6 at 120Hz),
+       and the loop pauses for free when the tab is hidden. */
+    const step = (now: number) => {
+      raf = requestAnimationFrame(step)
+      if (now - last < wait) return
+      last = now
       if (deleting) {
         pos -= 1
         setDisplay(words[index].slice(0, pos))
         if (pos === 0) {
           deleting = false
           index = (index + 1) % words.length
-          timer = window.setTimeout(tick, GAP_MS)
+          wait = GAP_MS
         } else {
-          timer = window.setTimeout(tick, DELETE_MS)
+          wait = DELETE_MS
         }
       } else {
         pos += 1
         setDisplay(words[index].slice(0, pos))
         if (pos === words[index].length) {
           deleting = true
-          timer = window.setTimeout(tick, HOLD_MS)
+          wait = HOLD_MS
         } else {
-          timer = window.setTimeout(tick, TYPE_MS)
+          wait = TYPE_MS
         }
       }
     }
 
-    timer = window.setTimeout(tick, HOLD_MS)
-    return () => window.clearTimeout(timer)
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
   }, [reduced, words])
 
   return (
@@ -127,7 +140,11 @@ export function TypeRotator({
             (measured alternating at 412px). Absolutely positioned at the text
             run’s inline end, it still rides the letters but weighs nothing. */}
         <span className="relative">
-          {display}
+          {/* the zero-width space is the line box's heartbeat: with display
+              empty the wrapper used to collapse and the caret's top-0
+              re-anchored 5px higher for the gap between words - a rhythmic
+              hop the founder could see and the box probes could not. */}
+          {display === "" ? "\u200B" : display}
           {reduced ? null : (
             <span className="type-caret absolute start-full top-0" aria-hidden="true" />
           )}
