@@ -119,8 +119,19 @@ export function TypeRotator({
       {/* The live word, in the same cell, so it is laid over the reservation
           rather than adding to it. It is the only child that is read out. */}
       <span className="col-start-1 row-start-1 whitespace-nowrap">
-        {display}
-        {reduced ? null : <span className="type-caret" aria-hidden="true" />}
+        {/* the caret hangs OFF layout (founder: "altering stutter"). It used
+            to sit in flow after the text, so whenever the word being typed was
+            the WIDEST one, text+caret out-measured every sizer and the cell
+            grew by a caret’s width - and since the hero line is centred, the
+            whole line shimmied ~3px side to side on each longest word
+            (measured alternating at 412px). Absolutely positioned at the text
+            run’s inline end, it still rides the letters but weighs nothing. */}
+        <span className="relative">
+          {display}
+          {reduced ? null : (
+            <span className="type-caret absolute start-full top-0" aria-hidden="true" />
+          )}
+        </span>
       </span>
     </span>
   )
