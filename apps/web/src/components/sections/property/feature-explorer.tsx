@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 export type ExplorerItem = {
   key: string
   title: string
-  /** Real capture of the workspace, 1440×1080. */
+  /** Real capture of the workspace, 1728×1080. */
   src: string
   alt: string
   /** The path this capture actually lives at, shown in the chrome. */
@@ -24,13 +24,13 @@ export type ExplorerItem = {
 const DOMAIN = "almanara.lucentsuite.com"
 
 /**
- * The captures' own size. 1440×1080 — 4:3 — since the founder's note that
- * the rail must show every destination down to Guide: the workspace only
- * seats that full column at ~1040px of height, so the captures grew to hold
- * it and the card ratio grew with them. A 4/3 card still shows the WHOLE
- * screen: nothing cropped, no panning.
+ * The captures' own size. 1728×1080 — exactly 16:10, a laptop's own aspect
+ * (the founder's second note on these: 4:3 read as a tablet, "make them a
+ * little longer from the sides") — while the height stays at the ~1040px the
+ * workspace needs before it seats the full rail, Overview down to Guide. A
+ * 16/10 card still shows the WHOLE screen: nothing cropped, no panning.
  */
-const NATIVE = { w: 1440, h: 1080 }
+const NATIVE = { w: 1728, h: 1080 }
 
 /**
  * THE FAN, and every number in it.
@@ -219,7 +219,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
   const renderShot = (item: ExplorerItem, isCentre: boolean) => (
     /* 16/10, the captures' own ratio, so object-cover crops exactly nothing
        — the whole screen is on show at every width */
-    <div className="border-border/50 bg-ice-veil/30 relative aspect-[4/3] overflow-hidden rounded-b-xl border border-t-0">
+    <div className="border-border/50 bg-ice-veil/30 relative aspect-[16/10] overflow-hidden rounded-b-xl border border-t-0">
       <Image
         src={item.src}
         alt={isCentre ? item.alt : ""}
@@ -267,7 +267,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
               jumps. Every other card is scaled DOWN, so none can exceed it. */}
           <div aria-hidden="true" className="invisible px-3 sm:px-0">
             {renderChrome(current)}
-            <div className="aspect-[4/3] border border-t-0 border-transparent" />
+            <div className="aspect-[16/10] border border-t-0 border-transparent" />
           </div>
 
           {items.map((item, index) => {

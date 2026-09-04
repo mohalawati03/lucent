@@ -165,7 +165,7 @@ export const SidebarRail = ({
         RAIL_PAD_BLOCK,
         RAIL_GAP,
         // The drawer's own plane, below lg only.
-        "max-lg:h-svh max-lg:w-full max-lg:items-stretch max-lg:px-3 max-lg:shadow-xl",
+        "max-lg:h-svh max-lg:w-full max-lg:items-stretch max-lg:px-3 max-lg:shadow-[0_2px_10px_rgb(0_0_0/0.03)]", /* matched to the lg sidebar's softened whisper */
         /* The rail used to be sticky here so it could ride out a long page.
            The shell is VIEWPORT-LOCKED at lg+ now (note 18: pages scroll
            inside <main>), so the canvas never scrolls and sticky had nothing

@@ -389,7 +389,7 @@ function EnrollCard({
               an inline data: URI (zero bytes over the wire); next/image cannot
               optimise or proxy a data URI, so a plain <img> is exactly right. */}
           <img
-            className="size-44 shrink-0 self-center rounded-xl bg-white p-3 shadow-xs sm:self-start"
+            className="size-44 shrink-0 self-center rounded-xl bg-white p-3 sm:self-start"
             src={enrollment.qrCodeSvg}
             alt={t("qrAlt")}
           />

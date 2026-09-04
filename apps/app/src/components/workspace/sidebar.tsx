@@ -293,7 +293,7 @@ export const WorkspaceSidebar = async ({
              padding (4px, 6 on a tall screen — RAIL_PILL_PAD) is the 10/8
              split below. */
           "lg:bg-rail lg:text-rail-foreground lg:rounded-[2.625rem] lg:pt-2 lg:pb-2.5 [@media(min-height:900px)]:lg:pb-2",
-          "lg:shadow-[0_4px_24px_rgb(0_0_0/0.06)] dark:lg:shadow-none",
+          "lg:shadow-[0_2px_10px_rgb(0_0_0/0.03)] dark:lg:shadow-none", /* founder: "way less" — halved blur, half the ink */
           RAIL_GAP
         )}
       >

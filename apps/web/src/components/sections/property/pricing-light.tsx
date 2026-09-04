@@ -53,6 +53,12 @@ export function PricingLight() {
   /* growth does the storytelling — transform only, so the spread costs the
      compositor nothing while the page scrolls under it */
   const scale = useTransform(p, [0, 0.65], [0.25, 1])
+  /* THE BEAM (founder: "add the light beam scroll effect"): a vertical ray
+     that lengthens out of the kernel toward the price as the reader scrolls
+     — scaleY on its own axis so the compositor pays nothing, slightly behind
+     the glow's own curve so the light spreads FIRST and then reaches. */
+  const beamGrow = useTransform(p, [0.12, 0.7], [0, 1])
+  const beamGlow = useTransform(p, [0.12, 0.4], [0, 1])
   /* the kernel kindles in early and then STAYS — no closing fade, per the
      founder: the effect is a small light spreading, never light that comes
      and goes */
@@ -63,6 +69,16 @@ export function PricingLight() {
       aria-hidden="true"
       className="size-full bg-[radial-gradient(min(40rem,88%)_min(24rem,46%)_at_50%_0%,var(--glow-1),transparent_70%)]"
     />
+  )
+
+  /* The ray itself: a hair of core light inside a soft sheath, both drawn as
+     horizontal gradients so the beam has no hard vector edge anywhere. It
+     hangs from the kernel's own origin point and only ever scales on Y. */
+  const beam = (
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 flex h-[26rem] justify-center">
+      <div className="h-full w-40 bg-[linear-gradient(to_right,transparent,var(--glow-1)_50%,transparent)] opacity-30" />
+      <div className="absolute h-full w-1 bg-[linear-gradient(to_bottom,var(--glow-1),transparent_85%)]" />
+    </div>
   )
 
   /* The sticky shell: pointer-events-none so the pinned layer can never
@@ -84,7 +100,12 @@ export function PricingLight() {
   if (reduced)
     return (
       <div ref={ref} className={shell}>
-        <div className={canvas}>{glow}</div>
+        <div className={canvas + " relative"}>
+          {glow}
+          {/* reduced motion: the beam rests at full reach — presence is
+              layout, only the lengthening was motion */}
+          {beam}
+        </div>
       </div>
     )
 
@@ -95,9 +116,15 @@ export function PricingLight() {
            reads as light spreading outward from its source point at the
            seam, not as the whole layer zooming in from its middle */
         style={{ opacity, scale, transformOrigin: "50% 0%" }}
-        className={`${canvas} will-change-transform`}
+        className={`${canvas} relative will-change-transform`}
       >
         {glow}
+        <motion.div
+          style={{ opacity: beamGlow, scaleY: beamGrow, transformOrigin: "50% 0%" }}
+          className="absolute inset-0 will-change-transform"
+        >
+          {beam}
+        </motion.div>
       </motion.div>
     </div>
   )

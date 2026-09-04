@@ -197,6 +197,16 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
     probe.remove()
     const xPct = ((left + width / 2) / viewW) * 100
     const yPct = ((top + height / 2) / viewH) * 100
+    /* the exact percentage at which the circle meets the farthest corner:
+       circle()'s 100% is the reference box's diagonal over root two, so the
+       sweep used to reach full coverage ~6% before the animation ended and
+       read a beat quicker than the platform's pixel-exact version. Now the
+       final frame IS the covering frame, the platform's own tempo. */
+    const cornerPx = Math.hypot(
+      Math.max(left + width / 2, viewW - (left + width / 2)),
+      Math.max(top + height / 2, viewH - (top + height / 2))
+    )
+    const rPct = (cornerPx / (Math.hypot(viewW, viewH) / Math.SQRT2)) * 100
 
     const transition = document.startViewTransition(() => {
       flushSync(() => setTheme(next))
@@ -208,7 +218,7 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
           {
             clipPath: [
               `circle(0% at ${xPct}% ${yPct}%)`,
-              `circle(150% at ${xPct}% ${yPct}%)`,
+              `circle(${rPct}% at ${xPct}% ${yPct}%)`,
             ],
           },
           {
