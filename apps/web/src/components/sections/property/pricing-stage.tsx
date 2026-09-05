@@ -255,8 +255,6 @@ export function PricingStage() {
      arriving from "See pricing" it is there almost immediately. */
   const headingOpacity = useTransform(pv, [0, 0.06], [0, 1])
   const headingY = useTransform(pv, [0, 0.06], [14, 0])
-  const glowScale = useTransform(pv, [0.05, 0.5], [0.85, 1])
-  const glowOpacity = useTransform(pv, [0.05, 0.5], [0.15, 0.45])
   const unitOpacity = useTransform(pv, [0.4, 0.55], [0, 1])
   const unitY = useTransform(pv, [0.4, 0.55], [8, 0])
   const ruleOpacity = useTransform(pv, [0.5, 0.6], [0, 1])
@@ -319,15 +317,11 @@ export function PricingStage() {
           <h2 className="text-h2 mt-6">{title}</h2>
         </motion.div>
 
+        {/* No glow behind the figure (founder, 2026-09-05, right after the
+            seam lamp finally lit): with a real light above the stage, the
+            halo behind the price read as a second, competing source. The
+            number stands on the bare wool now. */}
         <div className="relative mt-16">
-          <motion.div
-            aria-hidden="true"
-            style={{ scale: glowScale, opacity: glowOpacity }}
-            className={cn(
-              "absolute -inset-x-24 -inset-y-16 rounded-full bg-[radial-gradient(closest-side,var(--glow-1),transparent_75%)] blur-2xl",
-              locked && "animate-glow-bloom"
-            )}
-          />
           <p className="relative flex items-baseline justify-center gap-3">
             <span className="sr-only">{price}</span>
             <span
