@@ -43,7 +43,7 @@ const NATIVE = { w: 1728, h: 1080 }
  * are screenshots full of type, and past about six degrees the text inside
  * them starts to read as crooked rather than as fanned.
  */
-const AUTO_MS = 3000 // founder: one card every three seconds
+const AUTO_MS = 5000 // founder: three seconds felt rushed - five per card now
 const SIDE = 2 // ranks visible either side of the centre — five cards in all
 const ROT_STEP = 4 // degrees per rank
 const X_STEP = 6.5 // percent of a card's own width per rank
@@ -87,8 +87,8 @@ function useCardLine() {
  * card names itself underneath the fan, and the only controls are the row
  * the founder asked for — dots for position, a small chevron either side.
  *
- * It advances itself every three seconds (founder), because the section is
- * called "Watch it work" and a visitor who never touched it saw one screen.
+ * It advances itself every five seconds (founder, retimed from three), as the
+ * section is called "Watch it work" and an untouched deck showed one screen.
  * The moment anyone drives it — an arrow, a dot, an arrow key — the timer
  * stops for good: a deck that keeps dealing itself while someone is reading
  * the screen under it is the opposite of calm, and that objection is right
@@ -137,7 +137,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
      image displayed"). The deck was only ever advanced by hand, so a visitor
      who did not think to touch it saw one screen and moved on — the section is
      called "Watch it work", and it was not working unless you worked it.
-     Every 3s the fan advances one card, wrapping at the end.
+     Every 5s the fan advances one card, wrapping at the end.
 
      TOUCHING IT STOPS IT, permanently. `paused` is set by the arrows, the dots
      and the keyboard alike, and is never unset: once a reader has said which
@@ -147,7 +147,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
 
      Off under reduced motion, where the deck does not animate at all, and the
      interval is cleared on unmount and re-armed whenever `active` changes so a
-     manual step always gets a full 3s before the next automatic one. */
+     manual step always gets a full 5s before the next automatic one. */
   const [paused, setPaused] = React.useState(false)
 
   React.useEffect(() => {

@@ -27,6 +27,12 @@ import { SPRING_SCRUB } from "@/lib/motion"
  *    family of reasons), so viewport-sticky genuinely works here, the same
  *    contract PricingStage already relies on.
  *
+ * A beam and then a room-filling wash were both tried under this light in
+ * September 2026 and both came out at the founder's word — the beam pointed,
+ * the wash drowned the kernel's own growth. What he kept asking for was the
+ * ORIGINAL story: a small light at the seam that spreads as you scroll, and
+ * nothing else. This file is that story and should stay it.
+ *
  * Geometry of the sticky wrapper: NET-ZERO in flow. The negative top
  * margin cancels the inner container's own py-24/py-32 so the light's
  * RESTING place stays the true section seam it was designed for, and the
@@ -53,11 +59,6 @@ export function PricingLight() {
   /* growth does the storytelling — transform only, so the spread costs the
      compositor nothing while the page scrolls under it */
   const scale = useTransform(p, [0, 0.65], [0.25, 1])
-  /* THE ILLUMINATION (founder, second pass: no beam — "make it illuminating
-     light instead"): a broad, shapeless wash that BRIGHTENS with scroll, a
-     beat behind the kernel's own growth, so the light first appears and then
-     fills the room. Opacity only — nothing moves, nothing points. */
-  const illumination = useTransform(p, [0.15, 0.6], [0, 0.85])
   /* the kernel kindles in early and then STAYS — no closing fade, per the
      founder: the effect is a small light spreading, never light that comes
      and goes */
@@ -67,15 +68,6 @@ export function PricingLight() {
     <div
       aria-hidden="true"
       className="size-full bg-[radial-gradient(min(40rem,88%)_min(24rem,46%)_at_50%_0%,var(--glow-1),transparent_70%)]"
-    />
-  )
-
-  /* The wash: twice the kernel's spread at a fraction of its strength,
-     fading out well inside its own box so no edge can ever print. */
-  const wash = (
-    <div
-      aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(min(64rem,120%)_min(30rem,58%)_at_50%_6%,var(--glow-1),transparent_72%)]"
     />
   )
 
@@ -98,12 +90,7 @@ export function PricingLight() {
   if (reduced)
     return (
       <div ref={ref} className={shell}>
-        <div className={canvas + " relative"}>
-          {/* reduced motion: the room rests lit — presence is layout, only
-              the brightening was motion */}
-          <div className="opacity-70">{wash}</div>
-          {glow}
-        </div>
+        <div className={canvas}>{glow}</div>
       </div>
     )
 
@@ -114,11 +101,8 @@ export function PricingLight() {
            reads as light spreading outward from its source point at the
            seam, not as the whole layer zooming in from its middle */
         style={{ opacity, scale, transformOrigin: "50% 0%" }}
-        className={`${canvas} relative will-change-transform`}
+        className={`${canvas} will-change-transform`}
       >
-        <motion.div style={{ opacity: illumination }} className="absolute inset-0">
-          {wash}
-        </motion.div>
         {glow}
       </motion.div>
     </div>
