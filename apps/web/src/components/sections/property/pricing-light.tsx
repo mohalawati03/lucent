@@ -64,12 +64,20 @@ export function PricingLight() {
      and goes */
   const opacity = useTransform(p, [0, 0.3], [0, 1])
 
-  const glow = (
-    <div
-      aria-hidden="true"
-      className="size-full bg-[radial-gradient(min(40rem,88%)_min(24rem,46%)_at_50%_0%,var(--glow-1),transparent_70%)]"
-    />
-  )
+  /* THREE LAYERS OR IT IS NOT A LIGHT (founder, after the single comet
+     radial read as a rumour on wool): a saturated lumen core where the
+     filament would be, a full-strength comet bloom around it, and the wide
+     soft halo the section always had. On the near-white wool ground,
+     "bright" can only be painted with the blue's own body — white-leaning
+     mixes vanish into the page. The stack lives in globals.css as
+     bg-pricing-lamp: a stacked-gradient ARBITRARY class silently fails
+     Tailwind's parser (no rule is emitted, the light never paints), which
+     is exactly how this light went missing in the first place. The utility
+     also carries the geometry lessons: proportional radii that finish
+     fading inside the box, and a top mask that blooms the light in just
+     under the seam — the section overflow-clips AT the seam, so anything
+     bright on the box's first row would print as a straight line. */
+  const glow = <div aria-hidden="true" className="bg-pricing-lamp size-full" />
 
   /* The sticky shell: pointer-events-none so the pinned layer can never
      shadow the CTA under it; w-full because the section's inner column is
@@ -80,7 +88,7 @@ export function PricingLight() {
 
   /* The glow's canvas hangs 30rem DOWN from the sticky line — exactly the
      box the old absolute layer occupied at the seam, now carried along. */
-  const canvas = "h-[30rem] w-full"
+  const canvas = "relative h-[30rem] w-full"
 
   /* The ref stays mounted on the reduced branch too: useScroll runs
      unconditionally (hooks order) and motion expects its target to exist

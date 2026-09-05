@@ -467,6 +467,54 @@
 @utility bg-aurora-side {
   background: radial-gradient(44rem 26rem at 85% 0%, var(--glow-1), transparent 70%);
 }
+@utility bg-pricing-lamp {
+  /* The pricing section's seam light, three layers deep: a saturated lumen
+     core where the filament would be, the full-strength comet bloom around
+     it, and the wide soft halo the section always had. Lives here as a
+     named utility for two hard-won reasons (2026-09-05, after the founder
+     asked twice where the light was):
+     1. a stacked-gradient ARBITRARY class silently fails Tailwind's parser —
+        no rule is emitted at all; and
+     2. Chromium rejects min()/max() inside a radial-gradient SIZE, dropping
+        the whole declaration — the old min(40rem,88%) light NEVER painted
+        in Chrome. Symmetric at 50% 0%, so no rtl variant is needed. */
+  /* Geometry, the third hard-won lesson: gradient sizes are RADII, and a
+     radius x fade-stop that reaches past 50% of the box width is still
+     mid-fade where the box ends — which prints the box as a RECTANGLE, the
+     one shape the founder has rejected every time. So every layer is sized
+     in PERCENTAGES of the lamp's own box (the light scales with the column,
+     phone to desktop, for free) and its fade COMPLETES at or inside the box
+     edge: the halo's 50% radius hits zero exactly at the sides. The mask
+     handles the top: the section overflow-clips at the seam, so any glow at
+     the box's first pixel row prints a straight line there — instead the
+     lamp fades IN from nothing at the seam to full strength 5rem down, and
+     the light blooms just under the seam with no edge anywhere. */
+  background:
+    radial-gradient(
+      19% 25% at 50% 0%,
+      color-mix(in oklab, var(--lumen) 58%, white),
+      transparent 72%
+    ),
+    radial-gradient(30% 57% at 50% 0%, var(--comet), transparent),
+    radial-gradient(50% 100% at 50% 0%, var(--glow-1), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 5rem);
+  mask-image: linear-gradient(to bottom, transparent, black 5rem);
+}
+@media (max-width: 40rem) {
+  /* On a phone the lamp's box is ~20rem wide but still 30rem tall, and the
+     desktop y-radii turn the dome into a PILLAR. Squash the verticals so the
+     light stays a dome under the seam; x-radii already scale with the box. */
+  .bg-pricing-lamp {
+    background:
+      radial-gradient(
+        19% 15% at 50% 0%,
+        color-mix(in oklab, var(--lumen) 58%, white),
+        transparent 72%
+      ),
+      radial-gradient(30% 34% at 50% 0%, var(--comet), transparent),
+      radial-gradient(50% 60% at 50% 0%, var(--glow-1), transparent);
+  }
+}
 [dir="rtl"] .bg-aurora-side {
   background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
 }
