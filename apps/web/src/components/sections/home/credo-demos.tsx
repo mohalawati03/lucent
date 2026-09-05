@@ -62,7 +62,11 @@ function OwnershipDemo() {
             "flex size-9 items-center justify-center rounded-lg transition-colors duration-300",
             shown > i
               ? "bg-ice-veil text-ice"
-              : "bg-secondary text-muted-foreground/40"
+              : /* the SAME light, unlit (founder, after two greys read as
+                   grey-brown beside the glass): the resting chip is the lit
+                   chip's own tokens at a whisper, so selection reads as one
+                   lamp warming up rather than two different materials. */
+                "bg-ice-veil/35 text-ice/35"
           )}
         >
           <Lock className="size-4" aria-hidden="true" />
