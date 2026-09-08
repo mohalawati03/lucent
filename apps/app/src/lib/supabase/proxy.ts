@@ -16,6 +16,17 @@ export const createProxySupabase = (request: NextRequest) => {
   const { supabaseUrl, supabaseAnonKey } = publicEnv()
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    /* The session cookie is the key to all tenant data and is only ever read
+       server-side (no createBrowserClient exists anywhere in this app), so
+       nothing justifies the @supabase/ssr defaults of httpOnly:false and no
+       Secure flag: an injected script could read the token wholesale. Locked
+       down here and in server.ts — both call sites or the weaker one wins. */
+    cookieOptions: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (cookiesToSet) => {

@@ -40,7 +40,7 @@ export function SectionHeading({
     <div className={cn(centered ? "text-center" : "text-start", className)}>
       {eyebrow ? (
         <div>
-          <p className="text-eyebrow text-ice">{eyebrow}</p>
+          <p className="text-eyebrow text-lumen">{eyebrow}</p>
           <hr
             className={cn("rule-shimmer rule-shimmer-animate mt-3 w-16", centered && "mx-auto")}
             aria-hidden="true"

@@ -107,7 +107,7 @@ export function ChequeVignette({ t }: { t: Awaited<ReturnType<typeof getTranslat
                     ? "bg-destructive/12 text-destructive ring-destructive/30 flex h-12 w-full flex-col items-center justify-center rounded-lg text-[0.6rem] font-semibold ring-1"
                     : state[index] === "ahead"
                       ? "border-ice-line text-muted-foreground flex h-12 w-full flex-col items-center justify-center rounded-lg border border-dashed text-[0.6rem]"
-                      : "bg-ice-veil text-ice flex h-12 w-full flex-col items-center justify-center rounded-lg text-[0.6rem] font-medium"
+                      : "bg-ice-veil text-muted-foreground flex h-12 w-full flex-col items-center justify-center rounded-lg text-[0.6rem] font-medium"
               }
             >
               <CreditCard className="size-3.5" />

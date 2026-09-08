@@ -234,7 +234,7 @@ export async function SiteFooter() {
             <Reveal delay={0.15}>
               <div className="mt-9 flex justify-center">
                 <Button variant="luminous" size="xl" asChild>
-                  <Link href="/contact">{cta("requestAccess")}</Link>
+                  <Link href="/subscribe">{cta("requestAccess")}</Link>
                 </Button>
               </div>
             </Reveal>

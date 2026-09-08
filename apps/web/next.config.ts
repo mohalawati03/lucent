@@ -19,6 +19,32 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackFileSystemCacheForDev: false,
   },
+  // Security headers, owned in-repo rather than inherited from platform
+  // defaults. Vercel already 308s http->https and serves a bare HSTS; this
+  // adds includeSubDomains and the anti-clickjacking/sniffing set. The
+  // marketing site is never legitimately framed, reads no camera/mic/
+  // location, and leaks at most origins in referrers.
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ]
+  },
   // Legacy suite-era URLs. The site pivoted from a multi-system suite to a
   // single product; /solutions and /solutions/property now live at /product.
   // These run before the next-intl middleware, and the bare (locale-less)

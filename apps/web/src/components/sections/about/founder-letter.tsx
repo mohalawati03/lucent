@@ -39,7 +39,7 @@ export async function FounderLetter() {
             <p className="text-lede mt-6 leading-loose">{t("p2")}</p>
           </StaggerItem>
           <StaggerItem preset="lucent">
-            <p className="font-heading text-ice mt-12">{t("signature")}</p>
+            <p className="font-heading text-muted-foreground mt-12">{t("signature")}</p>
             {/* the drawn signature ends the letter on its own — a rule under
                 it read as a second, competing underline */}
             <SignatureDraw className="mt-2" />

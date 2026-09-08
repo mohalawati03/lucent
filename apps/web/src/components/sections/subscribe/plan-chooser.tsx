@@ -123,7 +123,7 @@ export function PlanChooser({
             f: figure,
           })}
         </span>
-        <span className="text-muted-foreground/80 mt-2 block text-xs leading-relaxed">
+        <span className="text-muted-foreground mt-2 block text-xs leading-relaxed">
           {t(`${value}.note`)}
         </span>
       </label>
@@ -170,7 +170,7 @@ export function PlanChooser({
           aria-label={t("units.label")}
           className="mt-5 [&_[data-slot=slider-range]]:bg-ice [&_[data-slot=slider-thumb]]:border-ice"
         />
-        <div className="text-muted-foreground/70 mt-2 flex justify-between text-xs">
+        <div className="text-muted-foreground mt-2 flex justify-between text-xs">
           <span dir="ltr">{UNITS_MIN}</span>
           <span dir="ltr">{UNITS_MAX}</span>
         </div>
@@ -178,7 +178,7 @@ export function PlanChooser({
           {t("units.hint")}
         </p>
         {/* the honest quiet line: counts are re-checked on the 1st */}
-        <p className="text-muted-foreground/80 mt-1.5 text-xs">{t("recheck")}</p>
+        <p className="text-muted-foreground mt-1.5 text-xs">{t("recheck")}</p>
       </div>
 
       {/* one live region for both totals, so a screen reader hears the

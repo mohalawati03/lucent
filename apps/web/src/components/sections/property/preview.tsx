@@ -83,7 +83,10 @@ const EXTRA_SHOTS: Record<(typeof EXTRAS)[number], { src: string; ar: string; pa
 /**
  * The proof, right under the hero: five capabilities the visitor can drive,
  * each showing the real screen behind it inside the framed product window.
- * Below the fold, so every shot loads lazily and none of them touches LCP.
+ * The captures load EAGERLY by design (FeatureExplorer sets loading="eager"):
+ * the deck auto-advances through all eight within 40s and a mid-spring
+ * pop-in read as glitching (founder). The cost is ~1MB of below-fold images
+ * competing with the page load — accepted for the smooth deck.
  */
 export async function PropertyPreview() {
   const locale = await getLocale()

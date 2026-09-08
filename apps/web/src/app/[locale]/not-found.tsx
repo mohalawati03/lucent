@@ -1,8 +1,17 @@
+import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { LucentMark } from "@/components/brand/logo"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+
+/* Without this the tab falls back to the layout's full marketing tagline -
+   wrong register for an error page. The 404 status already blocks indexing;
+   the robots line just makes the page's own intent explicit. */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("notFound")
+  return { title: t("title"), robots: { index: false } }
+}
 
 export default async function NotFound() {
   const t = await getTranslations("notFound")

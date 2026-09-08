@@ -66,7 +66,7 @@ export async function SiteHeader() {
               a hamburger sitting next to the links it duplicates. */}
           <span className="cta-pulse ms-2 hidden rounded-full lg:inline-flex">
             <Button variant="luminous" className="px-4" asChild>
-              <Link href="/contact">{cta("requestAccess")}</Link>
+              <Link href="/subscribe">{cta("requestAccess")}</Link>
             </Button>
           </span>
           <MobileNav />

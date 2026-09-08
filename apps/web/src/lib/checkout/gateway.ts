@@ -1,3 +1,5 @@
+import "server-only"
+
 import { baisaToOmr } from "@/lib/checkout/plan"
 
 /**
@@ -98,4 +100,69 @@ export async function createCharge(input: ChargeInput): Promise<{ url: string }>
   }
 
   return { url }
+}
+
+/** What the success page needs to know about a finished charge. */
+export interface RetrievedCharge {
+  /** Tap's terminal CAPTURED state — anything else is not a payment. */
+  captured: boolean
+  status: string
+  /** The metadata createCharge attached, echoed back for rebuilding state. */
+  metadata: Record<string, string>
+  customer: { name: string; email: string; phone: string }
+}
+
+interface TapRetrieveResponse {
+  status?: string
+  metadata?: Record<string, string>
+  customer?: {
+    first_name?: string
+    email?: string
+    phone?: { country_code?: string; number?: string }
+  }
+}
+
+/**
+ * Fetch a charge back from Tap by the tap_id its hosted page appends to the
+ * redirect URL. Tap sends DECLINED and CANCELLED customers to the same
+ * redirect, so the success page must ask which story it is telling before it
+ * says "Welcome". Throws on network/API failure — the caller decides whether
+ * to fail open (a Tap blip must not bounce a customer who just paid).
+ */
+export async function retrieveCharge(tapId: string): Promise<RetrievedCharge> {
+  const key = process.env.TAP_SECRET_KEY
+  if (!key) {
+    throw new Error("retrieveCharge called while the gateway is in stub mode")
+  }
+
+  // tap_id is caller-supplied (a URL param): keep it from becoming a path
+  // traversal by allowing only Tap's own charge-id alphabet.
+  if (!/^[a-zA-Z0-9_]{1,64}$/.test(tapId)) {
+    throw new Error("retrieveCharge: malformed tap_id")
+  }
+
+  const response = await fetch(`https://api.tap.company/v2/charges/${tapId}`, {
+    headers: { Authorization: `Bearer ${key}` },
+    cache: "no-store",
+  })
+  if (!response.ok) {
+    throw new Error(`Tap retrieve failed (${response.status})`)
+  }
+
+  const charge = (await response.json().catch(() => null)) as TapRetrieveResponse | null
+  if (!charge?.status) {
+    throw new Error("Tap retrieve returned no status")
+  }
+
+  const phoneNumber = charge.customer?.phone?.number ?? ""
+  return {
+    captured: charge.status === "CAPTURED",
+    status: charge.status,
+    metadata: charge.metadata ?? {},
+    customer: {
+      name: charge.customer?.first_name ?? "",
+      email: charge.customer?.email ?? "",
+      phone: phoneNumber ? `+${charge.customer?.phone?.country_code ?? "968"}${phoneNumber}` : "",
+    },
+  }
 }

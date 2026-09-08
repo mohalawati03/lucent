@@ -162,7 +162,7 @@ export function AboutTimeline() {
             <div className="relative grid grid-cols-4">
               {STEPS.map((key, index) => (
                 <div key={key} className="flex justify-center">
-                  <span className="bg-ice-veil text-ice ring-background font-heading relative flex size-12 items-center justify-center rounded-full text-sm font-medium ring-8">
+                  <span className="bg-ice-veil text-muted-foreground ring-background font-heading relative flex size-12 items-center justify-center rounded-full text-sm font-medium ring-8">
                     {numeral(index)}
                     <StepRing
                       progress={progress}
@@ -209,7 +209,7 @@ export function AboutTimeline() {
               <Reveal key={key}>
                 <div className="relative" ref={key === "s4" ? lastRef : undefined}>
                   <span
-                    className="bg-ice-veil text-ice ring-background font-heading absolute top-0 -start-16 flex size-12 items-center justify-center rounded-full text-sm font-medium ring-8"
+                    className="bg-ice-veil text-muted-foreground ring-background font-heading absolute top-0 -start-16 flex size-12 items-center justify-center rounded-full text-sm font-medium ring-8"
                     aria-hidden="true"
                   >
                     {numeral(index)}

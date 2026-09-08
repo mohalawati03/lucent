@@ -1,5 +1,6 @@
 "use server"
 
+import { headers } from "next/headers"
 import { redirect as externalRedirect } from "next/navigation"
 
 import { getLocale } from "next-intl/server"
@@ -7,8 +8,10 @@ import { getLocale } from "next-intl/server"
 import { getPathname, redirect } from "@/i18n/navigation"
 import { createCharge, gatewayMode } from "@/lib/checkout/gateway"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
+import { recordCheckoutRequest } from "@/lib/checkout/record-request"
 import { checkoutRequestSchema } from "@/lib/checkout/schema"
 import { SITE_URL } from "@/lib/metadata"
+import { isRateLimited } from "@/lib/rate-limit"
 
 export type DetailsActionState =
   | { status: "idle" }
@@ -90,7 +93,24 @@ export async function beginCharge(formData: FormData): Promise<void> {
     return
   }
 
+  /* The one public action that creates real gateway objects gets the same
+     brake as the contact form (a replay loop would otherwise mint unbounded
+     Tap charges): 10 attempts an hour covers every honest retry. */
+  const headerList = await headers()
+  const ip = (headerList.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
+  if (isRateLimited(`charge:${ip}`, { limit: 10, windowMs: 60 * 60 * 1000 })) {
+    redirect({ href: "/subscribe", locale })
+    return
+  }
+
   const { plan, units, officeName, contactName, email, phone } = parsed.data
+
+  /* Live mode must not be invisible to the founder's own data: without this
+     row, the only record of a paying customer is Tap's dashboard. Same shape
+     as the stub path — the RLS insert policy admits only status='requested',
+     which is fine: the row means "reached payment with these details", and
+     whether it settled is Tap's ledger to answer. Never throws. */
+  await recordCheckoutRequest(parsed.data, locale)
 
   let payUrl: string | null = null
   try {

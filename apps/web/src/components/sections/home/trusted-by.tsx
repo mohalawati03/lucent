@@ -65,7 +65,7 @@ export async function TrustedBy() {
              3.29:1, under the 4.5 gate, and the names read as ghosts. The
              opacity is the only thing raised; the marquee's content is the
              founder's and is untouched. */
-          className="text-muted-foreground/90 hover:text-foreground me-16 flex items-center gap-2.5 whitespace-nowrap transition-colors duration-300"
+          className="text-muted-foreground hover:text-foreground me-16 flex items-center gap-2.5 whitespace-nowrap transition-colors duration-300"
         >
           <span aria-hidden="true" className={brand.glyph} />
           <span className={brand.wordmark}>{brand.name}</span>
@@ -76,7 +76,7 @@ export async function TrustedBy() {
 
   return (
     <section className="py-10">
-      <p className="text-eyebrow text-lumen/80 text-center">{t("label")}</p>
+      <p className="text-eyebrow text-lumen text-center">{t("label")}</p>
       <p className="sr-only">{BRANDS.map((brand) => brand.name).join(" · ")}</p>
       <div className="marquee mt-7" aria-hidden="true">
         {/* 92s, not the 46s default: the half grew from two sets of names to

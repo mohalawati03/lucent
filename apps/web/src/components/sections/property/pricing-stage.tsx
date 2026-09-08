@@ -279,7 +279,7 @@ export function PricingStage() {
   if (reduced) {
     return (
       <div className="flex w-full flex-col items-center text-center">
-        <p className="text-eyebrow text-ice">{eyebrow}</p>
+        <p className="text-eyebrow text-lumen">{eyebrow}</p>
         <hr className="rule-shimmer rule-shimmer-animate mt-3 w-16" aria-hidden="true" />
         <h2 className="text-h2 mt-6">{title}</h2>
         <div className="my-16">
@@ -312,7 +312,7 @@ export function PricingStage() {
           style={{ opacity: headingOpacity, y: headingY }}
           className="flex flex-col items-center"
         >
-          <p className="text-eyebrow text-ice">{eyebrow}</p>
+          <p className="text-eyebrow text-lumen">{eyebrow}</p>
           <hr className="rule-shimmer rule-shimmer-animate mt-3 w-16" aria-hidden="true" />
           <h2 className="text-h2 mt-6">{title}</h2>
         </motion.div>

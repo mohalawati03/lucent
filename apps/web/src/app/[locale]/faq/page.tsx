@@ -104,7 +104,7 @@ export default async function FaqPage({
       <Section width="narrow" innerClassName="pt-4 pb-28 sm:pt-8 sm:pb-40">
         <Reveal>
           <div className="text-center">
-            <p className="text-eyebrow text-ice">{t("closing.eyebrow")}</p>
+            <p className="text-eyebrow text-lumen">{t("closing.eyebrow")}</p>
             <hr
               className="rule-shimmer rule-shimmer-animate mx-auto mt-3 w-16"
               aria-hidden="true"

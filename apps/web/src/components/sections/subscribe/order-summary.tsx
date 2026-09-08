@@ -57,7 +57,7 @@ export async function OrderSummary({
       </div>
       {/* the plan's one honest footnote: the monthly snapshot, or the
           10-for-12 year with its single renewal date */}
-      <p className="text-muted-foreground/80 mt-3 text-xs leading-relaxed">
+      <p className="text-muted-foreground mt-3 text-xs leading-relaxed">
         {t(`note.${plan}`)}
       </p>
 

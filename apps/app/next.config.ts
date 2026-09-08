@@ -41,6 +41,33 @@ const config = (phase: string): NextConfig => {
     experimental: {
       turbopackFileSystemCacheForDev: false,
     },
+    // Security headers for an authenticated, money-adjacent workspace.
+    // frame-ancestors 'none' + X-Frame-Options DENY close the clickjacking
+    // door (confirm-payment and delete buttons live behind sessions here);
+    // HSTS gains includeSubDomains so every customer subdomain is covered
+    // from the first visit, not after its own first HTTPS request.
+    // camera=(self) stays open because cheque-image-capture uses it.
+    async headers() {
+      return [
+        {
+          source: "/(.*)",
+          headers: [
+            {
+              key: "Strict-Transport-Security",
+              value: "max-age=63072000; includeSubDomains",
+            },
+            { key: "X-Frame-Options", value: "DENY" },
+            { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+            { key: "X-Content-Type-Options", value: "nosniff" },
+            { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+            {
+              key: "Permissions-Policy",
+              value: "camera=(self), microphone=(), geolocation=()",
+            },
+          ],
+        },
+      ]
+    },
     // The single-product flatten moved /property/* to the workspace root.
     // Old URLs live on indefinitely (gateway return URLs, magic links,
     // bookmarks, localStorage recents) and all funnel through these 308s,

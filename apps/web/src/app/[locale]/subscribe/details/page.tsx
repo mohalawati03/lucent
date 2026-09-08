@@ -81,7 +81,7 @@ export default async function SubscribeDetailsPage({
             <p className="mt-3 text-center text-sm lg:text-start">
               <Link
                 href={{ pathname: "/subscribe", query: { plan, units: String(units) } }}
-                className="text-ice hover:text-foreground underline decoration-from-font underline-offset-4 transition-colors"
+                className="text-lumen hover:text-foreground underline decoration-from-font underline-offset-4 transition-colors"
               >
                 {t("details.changePlan")}
               </Link>

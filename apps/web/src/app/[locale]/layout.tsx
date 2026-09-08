@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next"
 import { Instrument_Serif, Inter, Jost, Tajawal } from "next/font/google"
 import { notFound } from "next/navigation"
@@ -75,8 +76,13 @@ export async function generateMetadata({
     openGraph: {
       siteName: t("name"),
       type: "website",
-      locale,
+      /* og:locale wants language_TERRITORY, not a bare tag */
+      locale: locale === "ar" ? "ar_OM" : "en_US",
+      alternateLocale: locale === "ar" ? "en_US" : "ar_OM",
     },
+    /* without an explicit card type, X and several chat clients ignore the
+       OG image and fall back to a bare-text summary */
+    twitter: { card: "summary_large_image" },
   }
 }
 
@@ -157,6 +163,11 @@ export default async function LocaleLayout({
             </ThemeProvider>
           </DirectionProvider>
         </NextIntlClientProvider>
+        {/* Cookieless page-view counting (Vercel Web Analytics): no cookies,
+            no cross-site identifiers, so the no-consent-banner stance holds.
+            Disclosed in the privacy policy. Needs Web Analytics switched ON
+            for the lucent-web project in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   )

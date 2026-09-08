@@ -82,7 +82,7 @@ export async function PropertyPricing() {
               ),
             })}
           </p>
-          <p className="text-muted-foreground/90 mx-auto mt-3 w-full max-w-2xl text-xs text-balance">
+          <p className="text-muted-foreground mx-auto mt-3 w-full max-w-2xl text-xs text-balance">
             {t("billedIn")}
           </p>
         </StaggerItem>

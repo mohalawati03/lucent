@@ -43,7 +43,12 @@ export async function AboutGulf() {
     chip, ring or duration is duplicated. */}
           <div
             aria-hidden="true"
-            className="relative mx-auto mt-14 h-[19.5rem] w-full [--ring1:4.6rem] [--ring2:7.2rem] [--ring3:9rem] lg:mt-20 lg:h-[26rem] lg:[--ring1:6.5rem] lg:[--ring2:10.5rem] lg:[--ring3:13rem]"
+            /* overflow-x-clip: the outer ring's orbiting chips (icon + nowrap
+               label) can lap ~70px past ±--ring3, which on a 390px viewport
+               exceeds the section's half-width and would drag page-level
+               horizontal scroll. The instrument is decoration - clipping the
+               lap's far edge is invisible; a sideways-scrolling page is not. */
+            className="relative mx-auto mt-14 h-[19.5rem] w-full overflow-x-clip [--ring1:4.6rem] [--ring2:7.2rem] [--ring3:9rem] lg:mt-20 lg:h-[26rem] lg:[--ring1:6.5rem] lg:[--ring2:10.5rem] lg:[--ring3:13rem]"
           >
             {["--ring1", "--ring2", "--ring3"].map((ring) => (
               <span

@@ -136,6 +136,10 @@ export const GET = async (request: Request, { params }: Params) => {
       // newline out of a column somebody later made editable.
       "content-disposition": `attachment; filename="${safeFileName(fileName)}"`,
       "cache-control": "private, no-store",
+      // Route handlers don't inherit the layout's meta noindex; if a share
+      // link ever leaks onto a public page, the PDF URL itself must not be
+      // indexable either.
+      "x-robots-tag": "noindex, nofollow",
     },
   })
 }

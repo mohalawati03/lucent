@@ -38,7 +38,7 @@ export function SubscribeSteps({
                   ? "text-foreground font-medium"
                   : done
                     ? "text-muted-foreground"
-                    : "text-muted-foreground/60"
+                    : "text-muted-foreground"
               )}
               aria-current={active ? "step" : undefined}
             >

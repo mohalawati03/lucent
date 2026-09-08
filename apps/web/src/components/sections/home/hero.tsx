@@ -78,7 +78,7 @@ export async function HomeHero() {
             style={{ "--hero-delay": "1.15s" } as React.CSSProperties}
           >
             <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
-              <Link href="/contact">{cta("requestAccess")}</Link>
+              <Link href="/subscribe">{cta("requestAccess")}</Link>
             </Button>
             <Button variant="outline" size="xl" className="w-full sm:w-auto" asChild>
               <Link href="/product">{cta("explorePlatform")}</Link>

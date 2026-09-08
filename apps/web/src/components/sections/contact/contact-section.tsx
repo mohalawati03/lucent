@@ -13,7 +13,7 @@ import { company } from "@/content/company"
    under the pointer), and stands still under reduced motion. inline-block
    gives the after: line a solid box to span. */
 const directLinkClass =
-  "text-ice hover:text-foreground focus-visible:text-foreground relative inline-block transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none hover:after:scale-x-100 focus-visible:after:scale-x-100"
+  "text-lumen hover:text-foreground focus-visible:text-foreground relative inline-block transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:origin-left rtl:after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none hover:after:scale-x-100 focus-visible:after:scale-x-100"
 
 export async function ContactSection() {
   const t = await getTranslations("contact")

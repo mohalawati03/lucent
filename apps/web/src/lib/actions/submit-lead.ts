@@ -3,6 +3,7 @@
 import { headers } from "next/headers"
 
 import { leadSchema } from "@/lib/lead-schema"
+import { isRateLimited } from "@/lib/rate-limit"
 import { getSupabase } from "@/lib/supabase"
 
 export type LeadActionState =
@@ -10,26 +11,10 @@ export type LeadActionState =
   | { status: "success" }
   | { status: "error"; error: "validation" | "server"; fields?: Record<string, string> }
 
-/**
- * Best-effort in-memory rate limit (per serverless instance). Proportionate
- * for a marketing site when combined with the honeypot, the fill-time gate,
- * and the DB check constraints — no extra infra until there's abuse.
- */
-const RATE_WINDOW_MS = 60 * 60 * 1000
-const RATE_LIMIT = 5
-const hits = new Map<string, number[]>()
-
-function isRateLimited(ip: string) {
-  const now = Date.now()
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS)
-  if (recent.length >= RATE_LIMIT) {
-    hits.set(ip, recent)
-    return true
-  }
-  recent.push(now)
-  hits.set(ip, recent)
-  return false
-}
+/* The limiter itself lives in @/lib/rate-limit so the checkout's charge
+   action rides the same brake; 5 leads an hour per IP is generous for a
+   human and a wall for a loop. */
+const LEAD_LIMIT = { limit: 5, windowMs: 60 * 60 * 1000 }
 
 export async function submitLead(
   _prev: LeadActionState,
@@ -40,7 +25,7 @@ export async function submitLead(
 
   const headerList = await headers()
   const ip = (headerList.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
-  if (isRateLimited(ip)) return { status: "error", error: "server" }
+  if (isRateLimited(ip, LEAD_LIMIT)) return { status: "error", error: "server" }
 
   // Fill-time signal, measured on the client's own clock (a duration, never a
   // cross-machine timestamp comparison). Log-only: a real lead must never be

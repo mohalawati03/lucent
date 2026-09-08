@@ -17,7 +17,7 @@ function LegalText({ text }: { text: string }) {
             href={part}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-ice underline underline-offset-4"
+            className="text-lumen underline underline-offset-4"
           >
             {part}
           </a>
@@ -48,7 +48,7 @@ export async function LegalArticle({ doc }: { doc: LegalDoc }) {
       <div className="mt-14 space-y-12">
         {doc.sections.map((section, index) => (
           <section key={section.id} id={section.id}>
-            <p className="text-eyebrow text-ice">
+            <p className="text-eyebrow text-lumen">
               {String(index + 1).padStart(2, "0")}
             </p>
             <h2 className="text-h3 mt-2">{section.heading}</h2>

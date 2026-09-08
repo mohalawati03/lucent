@@ -42,7 +42,7 @@ import { resolveLocale } from "@/i18n/locale"
 import { hasProductRole, requireProductRole } from "@/lib/auth"
 import { getOrgContext } from "@/lib/org"
 import { localiseGovernorate } from "@/lib/onboarding/governorates"
-import { formatDate, formatMoney, formatPercent, occupancyPercent } from "@/lib/format"
+import { displayName, formatDate, formatMoney, formatPercent, occupancyPercent } from "@/lib/format"
 import { createServerSupabase } from "@/lib/supabase/server"
 import type { UnitStatus } from "@/components/property/units/schema"
 
@@ -118,7 +118,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const locale = await resolveLocale()
   const { building } = await loadBuilding(id)
   if (!building) return {}
-  return { title: locale === "ar" ? building.name_ar || building.name_en : building.name_en }
+  /* displayName falls back BOTH directions (tenants/owners already use it):
+     a building imported with only an Arabic name must not leave an empty %s
+     in the tab title under an English locale. */
+  return { title: displayName(building.name_en, building.name_ar, locale) }
 }
 
 /**

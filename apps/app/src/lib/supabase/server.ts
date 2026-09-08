@@ -15,6 +15,14 @@ export const createServerSupabase = async () => {
   const { supabaseUrl, supabaseAnonKey } = publicEnv()
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    /* Mirrors proxy.ts: the session token is server-read-only, so it rides
+       httpOnly + Secure rather than the library's readable defaults. */
+    cookieOptions: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    },
     global: {
       /* FAIL FAST (learned during the 2026-08-28 Supabase outage): GoTrue hung
          while PostgREST stayed healthy, and every render that validated a

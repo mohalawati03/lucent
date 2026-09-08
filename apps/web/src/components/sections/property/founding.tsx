@@ -27,7 +27,7 @@ export async function PropertyFounding() {
       <Reveal>
         <div className="text-center">
           <FoundingSeal text={t("eyebrow")} className="mb-8" />
-          <p className="text-eyebrow text-ice">{t("eyebrow")}</p>
+          <p className="text-eyebrow text-lumen">{t("eyebrow")}</p>
           <hr className="rule-shimmer rule-shimmer-animate mx-auto mt-3 w-16" aria-hidden="true" />
           <h2 className="text-h2 mt-6">{t("title")}</h2>
           <p className="text-lede text-muted-foreground mx-auto mt-4 max-w-2xl text-balance">

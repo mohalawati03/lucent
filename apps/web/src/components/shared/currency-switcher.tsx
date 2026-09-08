@@ -21,6 +21,10 @@ function Flag({ code }: { code: string }) {
       src={`/flags/${code.toLowerCase()}.svg`}
       alt=""
       aria-hidden="true"
+      // explicit box: with only w-auto the width is 0 until the SVG loads,
+      // and the trigger label nudged sideways on first paint
+      width={20}
+      height={14}
       className="h-3.5 w-auto rounded-[2px]"
     />
   )

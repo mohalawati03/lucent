@@ -84,7 +84,7 @@ export function MobileNav() {
           </div>
 
           <Button variant="luminous" size="xl" className="w-full" asChild>
-            <Link href="/contact" onClick={() => setOpen(false)}>
+            <Link href="/subscribe" onClick={() => setOpen(false)}>
               {cta("requestAccess")}
             </Link>
           </Button>

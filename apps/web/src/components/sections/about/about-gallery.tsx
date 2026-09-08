@@ -38,7 +38,10 @@ export async function AboutGallery() {
                     motion */}
                 <FramedImage
                   src={src}
-                  alt={t(key)}
+                  /* empty on purpose: the visible caption below IS the
+                     description, and alt={t(key)} made screen readers hear
+                     every caption twice */
+                  alt=""
                   width={1120}
                   height={1400}
                   sizes="(min-width: 640px) 33vw, 100vw"

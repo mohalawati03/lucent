@@ -87,7 +87,7 @@ export function PropertyCreed() {
             {/* /70 measured 3.28:1 on Frost — under the 4.5 gate. Raised along its
                 own hue (Ice, alpha only) to 5.10:1; still a step quieter than
                 the paragraph above it. */}
-            <p className="text-muted-foreground/90 mt-6 text-sm">{t("note")}</p>
+            <p className="text-muted-foreground mt-6 text-sm">{t("note")}</p>
           </Reveal>
         </div>
 
