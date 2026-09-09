@@ -47,20 +47,14 @@ export async function OrderSummary({
     <div
       className={cn(
         "glass relative overflow-hidden rounded-2xl p-6 sm:p-8",
-        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]",
-        /* the yearly order keeps its aurora ring — the same card the
-           visitor chose on step one, still shimmering */
-        annual && "aurora-border"
+        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
       )}
     >
       {/* the same traveling beam that marked the chosen card on step one */}
       <BorderBeam />
-      {annual && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(18rem_10rem_at_85%_-10%,var(--glow-1),transparent_70%)] rtl:bg-[radial-gradient(18rem_10rem_at_15%_-10%,var(--glow-1),transparent_70%)]"
-        />
-      )}
+      {/* and the yearly order keeps its drifting aurora — the same card
+          the visitor chose, still breathing its light */}
+      {annual && <span aria-hidden="true" className="aurora-wash" />}
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-h3">{t("title")}</h2>
         {annual && (

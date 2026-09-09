@@ -113,33 +113,21 @@ export function PlanChooser({
         className={cn(
           "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-          /* the yearly card wears its AURORA ring at all times — the slow
-             turn of pale brand lights that marks the better deal before
-             either card is chosen */
-          annual && "aurora-border shadow-[0_0_22px_-14px_var(--glow-1)]",
-          selected
-            ? "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
-            : annual
-              ? "hover:[--glass-edge:var(--ice)]"
-              : "hover:[--glass-edge:var(--ice-line)]",
-          /* choosing the yearly card BREATHES once: the glow swells and
-             settles as the class arrives with the selection */
-          annual && selected && "animate-card-breathe"
+          /* ONE hover, worn by both cards alike (founder): the edge wakes
+             to ice and a soft glow gathers */
+          "hover:[--glass-edge:var(--ice)] hover:shadow-[0_0_24px_-12px_var(--glow-1)]",
+          /* the chosen card holds that state and adds the traveling beam
+             below — no breath, no ring (founder, third pass) */
+          selected && "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
         )}
       >
         {/* the traveling beam marks the CHOSEN card — the founder's own
             border animation, running the card's edge */}
         {selected && <BorderBeam />}
-        {/* the annual card carries the brand's one permitted bloom — a soft
-            comet light in its corner, so the better deal is also the lit
-            one before either is chosen (founder: make yearly the card
-            people look at) */}
-        {annual && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(18rem_10rem_at_85%_-10%,var(--glow-1),transparent_70%)] rtl:bg-[radial-gradient(18rem_10rem_at_15%_-10%,var(--glow-1),transparent_70%)]"
-          />
-        )}
+        {/* the yearly card's ONE resting distinction: the aurora drifting
+            quietly inside the glass (founder: "add the aurora one on it
+            perhaps on background") */}
+        {annual && <span aria-hidden="true" className="aurora-wash" />}
         <input
           type="radio"
           name="plan-cycle"
