@@ -91,23 +91,17 @@ export function PlanChooser({
 
   /* one big figure inside a translated sentence: the message decides where
      the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles
-     it — the yearly figure stands a step taller, and both step DOWN as the
-     slider grows the number so the sentence never breaks onto a second
-     line (founder: the two-line wrap at high unit counts) */
-  const figure = (large: boolean, amount: string) => {
-    const long = amount.length > 8
+     it. Sizes are FIXED (founder: no size changes while the slider moves):
+     monthly 3xl everywhere; yearly 3xl on phones and 4xl from sm — chosen
+     so the longest possible amount (13000.000 at 2000 units) still holds
+     one line at every width, with the sentence's own nowrap as the seal. */
+  const figure = (large: boolean) => {
     const render = (chunks: React.ReactNode) => (
       <span
         dir="ltr"
         className={cn(
           "font-heading text-foreground font-light",
-          large
-            ? long
-              ? "text-2xl sm:text-3xl"
-              : "text-4xl"
-            : long
-              ? "text-2xl sm:text-3xl"
-              : "text-3xl"
+          large ? "text-3xl sm:text-4xl" : "text-3xl"
         )}
       >
         {chunks}
@@ -126,10 +120,10 @@ export function PlanChooser({
         className={cn(
           "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-          /* ONE hover, worn by both cards alike (founder): the card LIFTS
-             like the site's other cards, the edge wakes, a glow gathers -
-             and the beam below starts its run */
-          "hover:-translate-y-1 hover:[--glass-edge:var(--ice)] hover:shadow-[0_0_24px_-12px_var(--glow-1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          /* hover = the LIFT and one small traveling light, nothing else
+             (founder: "ONLY ONE SMALL THINGY" - the edge-wake and gathering
+             glow made the whole border light up and are gone) */
+          "hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
           /* the chosen card: the beam expands into a FULL lit border (the
              static edge-swap is gone - founder); these classes stay as the
              reduced-motion fallback and the glow beneath the light */
@@ -174,7 +168,7 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-6 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
-            f: figure(annual, value === "monthly" ? monthly : annualTotal),
+            f: figure(annual),
           })}
         </span>
         {annual && (

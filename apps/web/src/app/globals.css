@@ -519,48 +519,67 @@
   background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
 }
 
-/* THE YEARLY CARD'S AURORA (founder, third pass: the animated ring was
-   "way over complicated" - "just add the aurora one on it perhaps on
-   background"). So the aurora lives INSIDE the card now: three soft pools
-   of the brand's pale light drifting slowly across the glass, the card's
-   own border left alone. The layer oversizes its box (inset -25%) so the
-   drift never exposes an edge; the card's overflow-hidden crops it. Under
-   reduced motion the pools simply rest. The traveling BEAM on the selected
-   card is a separate piece: components/motion/border-beam.tsx. */
-@keyframes aurora-drift {
-  /* a wandering loop, not a shuttle: the pools swing through three corners
-     of the card so the motion is visible without being busy (founder,
-     fourth pass: "make the background of the yearly moving") */
+/* THE YEARLY CARD'S AURORA (founder, third pass: "just add the aurora one
+   on it perhaps on background"; fifth pass: "it should be MOVING... ALL" -
+   translating the whole soft field by a few percent read as a still
+   image). So the POOLS THEMSELVES roam now: each radial lives in its own
+   background layer with a fixed size, and the keyframes walk each layer's
+   background-position on its own circuit of the card - light visibly
+   traveling corner to corner. Under reduced motion the pools simply rest.
+   The traveling BEAM on the selected card is a separate piece:
+   components/motion/border-beam.tsx. */
+@keyframes aurora-roam {
   0% {
-    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+    background-position:
+      8% 0%,
+      92% 100%,
+      50% 55%;
   }
   33% {
-    transform: translate3d(5%, 3%, 0) scale(1.1) rotate(3deg);
+    background-position:
+      88% 35%,
+      12% 55%,
+      18% 96%;
   }
   66% {
-    transform: translate3d(-3%, 5%, 0) scale(1.04) rotate(-2deg);
+    background-position:
+      42% 100%,
+      62% 4%,
+      88% 22%;
   }
   100% {
-    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+    background-position:
+      8% 0%,
+      92% 100%,
+      50% 55%;
   }
 }
 @utility aurora-wash {
   position: absolute;
-  inset: -25%;
+  inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(42% 38% at 72% 22%, var(--glow-1), transparent 70%),
+  background-image:
+    radial-gradient(closest-side, var(--glow-1), transparent 72%),
     radial-gradient(
-      36% 32% at 24% 78%,
-      color-mix(in oklab, var(--rime) 65%, transparent),
-      transparent 70%
+      closest-side,
+      color-mix(in oklab, var(--rime) 70%, transparent),
+      transparent 72%
     ),
     radial-gradient(
-      30% 26% at 55% 50%,
-      color-mix(in oklab, var(--lumen) 12%, transparent),
-      transparent 70%
+      closest-side,
+      color-mix(in oklab, var(--lumen) 14%, transparent),
+      transparent 72%
     );
-  animation: aurora-drift 9s ease-in-out infinite;
+  background-size:
+    30rem 20rem,
+    24rem 16rem,
+    20rem 14rem;
+  background-repeat: no-repeat;
+  background-position:
+    8% 0%,
+    92% 100%,
+    50% 55%;
+  animation: aurora-roam 10s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-wash {
