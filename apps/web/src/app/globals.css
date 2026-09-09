@@ -519,6 +519,62 @@
   background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
 }
 
+/* THE CHOSEN PLAN'S LIVING EDGE (founder: "illuminated moving borders" on
+   the selected subscribe card). A single comet-tailed spark of the brand's
+   own light rides the card's border: a conic gradient whose angle is a
+   registered custom property, so the ONLY thing animating is the angle -
+   the ring itself is painted once and costs the compositor nothing else.
+   The mask-composite pair cuts everything but a hairline ring out of the
+   pseudo-element, so the glass edge underneath stays visible and the spark
+   reads as light running along it, not as a second border. Engines without
+   @property (or readers with reduced motion) simply see the arc resting -
+   still an illuminated edge, never a broken one. */
+@property --plan-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes plan-border-sweep {
+  to {
+    --plan-angle: 360deg;
+  }
+}
+@utility plan-border-live {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--plan-angle),
+      transparent 0deg,
+      var(--glow-1) 42deg,
+      var(--lumen) 72deg,
+      color-mix(in oklab, var(--lumen) 55%, white) 82deg,
+      var(--lumen) 92deg,
+      var(--glow-1) 122deg,
+      transparent 164deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: plan-border-sweep 4.5s linear infinite;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-border-live::before {
+    animation: none;
+  }
+}
+
 @utility glass {
   background: var(--glass);
   /* 10px, not 16. A backdrop filter is re-evaluated over its own area on every

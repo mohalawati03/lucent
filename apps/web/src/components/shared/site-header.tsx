@@ -17,6 +17,9 @@ const NAV_ITEMS = [
      one door to /subscribe (the footer still deep-links the anchor). */
   { key: "about", href: "/about" },
   { key: "faq", href: "/faq" },
+  /* joined the bar 2026-09-09 (founder): with every "Join us now" pointing
+     at /subscribe, the header carried no path to a human at all. */
+  { key: "contact", href: "/contact" },
 ] as const
 
 export async function SiteHeader() {

@@ -56,7 +56,11 @@ export function PlanChooser({
   const [draft, setDraft] = React.useState<string | null>(null)
 
   const monthly = baisaToOmr(totalBaisa("monthly", units))
-  const annual = baisaToOmr(totalBaisa("annual", units))
+  const annualTotal = baisaToOmr(totalBaisa("annual", units))
+  /* what the annual cycle actually saves at this count: twelve monthly
+     invoices against the ten-month year, in integer baisa first so the
+     figure reconciles exactly with the two cards above it */
+  const savedYearly = baisaToOmr(totalBaisa("monthly", units) * 12 - totalBaisa("annual", units))
 
   const commitDraft = () => {
     if (draft === null) return
@@ -80,16 +84,30 @@ export function PlanChooser({
 
   const card = (value: PlanCycle) => {
     const selected = cycle === value
+    const annual = value === "annual"
     return (
       <label
         className={cn(
-          "glass relative flex cursor-pointer flex-col rounded-2xl p-6 transition-all sm:p-8",
+          "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
           selected
-            ? "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+            ? /* the chosen card wears the LIVING EDGE: the brand's spark
+                 riding the border (founder: "illuminated moving borders"),
+                 over the steady ice edge and its glow */
+              "plan-border-live [--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
             : "hover:[--glass-edge:var(--ice-line)]"
         )}
       >
+        {/* the annual card carries the brand's one permitted bloom — a soft
+            comet light in its corner, so the better deal is also the lit
+            one before either is chosen (founder: make yearly the card
+            people look at) */}
+        {annual && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(18rem_10rem_at_85%_-10%,var(--glow-1),transparent_70%)] rtl:bg-[radial-gradient(18rem_10rem_at_15%_-10%,var(--glow-1),transparent_70%)]"
+          />
+        )}
         <input
           type="radio"
           name="plan-cycle"
@@ -98,10 +116,13 @@ export function PlanChooser({
           onChange={() => setCycle(value)}
           className="sr-only"
         />
-        <span className="flex flex-wrap items-center justify-between gap-2">
+        <span className="relative flex flex-wrap items-center justify-between gap-2">
           <span className="text-h3">{t(`${value}.title`)}</span>
-          {value === "annual" ? (
-            <span className="bg-ice-veil text-foreground/90 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap">
+          {annual ? (
+            /* lumen, not the quiet veil: the two-free-months claim is the
+               strongest sentence on the card and now wears the one action
+               colour on the page section */
+            <span className="bg-lumen rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-white">
               {t("annual.free")}
             </span>
           ) : (
@@ -114,16 +135,23 @@ export function PlanChooser({
             />
           )}
         </span>
-        <span className="text-muted-foreground mt-1.5 block text-sm">
+        <span className="text-muted-foreground relative mt-1.5 block text-sm">
           {t(`${value}.perUnit`)}
         </span>
-        <span className="text-muted-foreground mt-6 block text-sm">
+        <span className="text-muted-foreground relative mt-6 block text-sm">
           {t.rich(`${value}.total`, {
-            amount: value === "monthly" ? monthly : annual,
+            amount: value === "monthly" ? monthly : annualTotal,
             f: figure,
           })}
         </span>
-        <span className="text-muted-foreground mt-2 block text-xs leading-relaxed">
+        {annual && (
+          /* the arithmetic spelled out: what two months free actually saves
+             at THIS unit count, following the slider live */
+          <span className="text-lumen relative mt-2 block text-sm font-medium">
+            {t("annual.saves", { amount: savedYearly })}
+          </span>
+        )}
+        <span className="text-muted-foreground relative mt-2 block text-xs leading-relaxed">
           {t(`${value}.note`)}
         </span>
       </label>
@@ -184,7 +212,7 @@ export function PlanChooser({
       {/* one live region for both totals, so a screen reader hears the
           arithmetic without either card shouting on every slider tick */}
       <p aria-live="polite" className="sr-only">
-        {t("srTotals", { count: String(units), monthly, annual })}
+        {t("srTotals", { count: String(units), monthly, annual: annualTotal })}
       </p>
 
       <div className="mt-10 text-center">
