@@ -1,9 +1,10 @@
 "use client"
 
-import React, { CSSProperties, useEffect, useRef } from "react"
+import React, { CSSProperties, useEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { EASE } from "@/lib/motion"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
 interface BorderBeamProps {
@@ -11,30 +12,35 @@ interface BorderBeamProps {
   duration?: number
   lightColor?: string
   borderWidth?: number
+  /** When true, the traveling light swells until the WHOLE border is lit —
+   *  the chosen state, expanding from wherever the beam happens to be. */
+  expanded?: boolean
   className?: string
   [key: string]: unknown
 }
 
 /**
- * A single beam of light traveling the card's border (the founder chose
- * this exact mechanism for the SELECTED subscribe card): a radial glow
- * riding an offset-path traced around the element, masked so only the
- * border ring ever shows. Differences from the reference implementation it
- * came from: the light defaults to the brand's own lumen-white rather than
- * bare white (invisible on wool), there is no resting track border (the
- * glass edge underneath is the track), it never eats pointer events, and
- * under reduced motion it renders nothing - the still glass edge and glow
- * already mark the chosen card.
+ * The founder's border light, worn two ways by the subscribe cards: on
+ * HOVER a beam of lumen-white travels the card's edge; on SELECTION the
+ * same light expands from wherever it is until the whole border glows -
+ * the mounted instance persists across the hover-to-click moment, so the
+ * growth genuinely starts where the beam was. Differences from the
+ * reference implementation: brand light instead of bare white (invisible
+ * on wool), no second resting border (the glass edge is the track), no
+ * pointer events, and under reduced motion nothing renders at all - the
+ * still edge and glow already mark the chosen card.
  */
 export function BorderBeam({
   lightWidth = 200,
   duration = 7,
   lightColor = "color-mix(in oklab, var(--lumen) 70%, white)",
   borderWidth = 1.5,
+  expanded = false,
   className,
   ...props
 }: BorderBeamProps) {
   const pathRef = useRef<HTMLDivElement>(null)
+  const [perimeter, setPerimeter] = useState(0)
   const reduced = useReducedMotionSafe()
 
   useEffect(() => {
@@ -46,6 +52,7 @@ export function BorderBeam({
           "--path",
           `path("M 0 0 H ${div.offsetWidth} V ${div.offsetHeight} H 0 V 0")`
         )
+        setPerimeter(2 * (div.offsetWidth + div.offsetHeight))
       }
     }
     updatePath()
@@ -81,19 +88,29 @@ export function BorderBeam({
         style={
           {
             "--light-color": lightColor,
-            "--light-width": `${lightWidth}px`,
-            width: "var(--light-width)",
             offsetPath: "var(--path)",
           } as CSSProperties
         }
         animate={{
           offsetDistance: ["0%", "100%"],
+          /* the swell: wide enough that the radial's bright core reaches
+             every point of the ring at once */
+          width: expanded ? Math.max(perimeter * 1.5, 1200) : lightWidth,
         }}
         transition={{
-          duration: duration,
-          repeat: Infinity,
-          ease: "linear",
+          offsetDistance: { duration, repeat: Infinity, ease: "linear" },
+          width: { duration: 0.7, ease: EASE },
         }}
+      />
+      {/* the settled full ring: a steady band of the same light fading in
+          under the swelling beam, so the lit border holds perfectly even
+          once the expansion lands */}
+      <motion.div
+        className="absolute inset-0 rounded-[inherit]"
+        style={{ background: "var(--light-color)", "--light-color": lightColor } as CSSProperties}
+        initial={false}
+        animate={{ opacity: expanded ? 1 : 0 }}
+        transition={{ duration: 0.7, ease: EASE, delay: expanded ? 0.15 : 0 }}
       />
     </div>
   )

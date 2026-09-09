@@ -528,11 +528,20 @@
    reduced motion the pools simply rest. The traveling BEAM on the selected
    card is a separate piece: components/motion/border-beam.tsx. */
 @keyframes aurora-drift {
-  from {
-    transform: translate3d(-3%, -2%, 0) scale(1);
+  /* a wandering loop, not a shuttle: the pools swing through three corners
+     of the card so the motion is visible without being busy (founder,
+     fourth pass: "make the background of the yearly moving") */
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
   }
-  to {
-    transform: translate3d(3%, 2%, 0) scale(1.06);
+  33% {
+    transform: translate3d(5%, 3%, 0) scale(1.1) rotate(3deg);
+  }
+  66% {
+    transform: translate3d(-3%, 5%, 0) scale(1.04) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
   }
 }
 @utility aurora-wash {
@@ -551,7 +560,7 @@
       color-mix(in oklab, var(--lumen) 12%, transparent),
       transparent 70%
     );
-  animation: aurora-drift 11s ease-in-out infinite alternate;
+  animation: aurora-drift 9s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-wash {

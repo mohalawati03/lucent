@@ -62,6 +62,9 @@ export function PlanChooser({
   }, [])
 
   const [cycle, setCycle] = React.useState<PlanCycle>(initialPlan)
+  /* which card the pointer is over — the beam runs on hover and must stay
+     mounted into the click so its expansion starts where the light is */
+  const [hovered, setHovered] = React.useState<PlanCycle | null>(null)
   const [units, setUnits] = React.useState(() => clampUnits(initialUnits))
   // the input's draft while typing — committed (and clamped) on blur, so a
   // half-typed "1" is never snapped to 10 mid-thought
@@ -88,15 +91,23 @@ export function PlanChooser({
 
   /* one big figure inside a translated sentence: the message decides where
      the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles
-     it — and the yearly figure stands a step taller, part of drawing the
-     eye to the better deal */
-  const figure = (large: boolean) => {
+     it — the yearly figure stands a step taller, and both step DOWN as the
+     slider grows the number so the sentence never breaks onto a second
+     line (founder: the two-line wrap at high unit counts) */
+  const figure = (large: boolean, amount: string) => {
+    const long = amount.length > 8
     const render = (chunks: React.ReactNode) => (
       <span
         dir="ltr"
         className={cn(
           "font-heading text-foreground font-light",
-          large ? "text-4xl" : "text-3xl"
+          large
+            ? long
+              ? "text-2xl sm:text-3xl"
+              : "text-4xl"
+            : long
+              ? "text-2xl sm:text-3xl"
+              : "text-3xl"
         )}
       >
         {chunks}
@@ -110,20 +121,26 @@ export function PlanChooser({
     const annual = value === "annual"
     return (
       <label
+        onMouseEnter={() => setHovered(value)}
+        onMouseLeave={() => setHovered(null)}
         className={cn(
-          "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all sm:p-8",
+          "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-          /* ONE hover, worn by both cards alike (founder): the edge wakes
-             to ice and a soft glow gathers */
-          "hover:[--glass-edge:var(--ice)] hover:shadow-[0_0_24px_-12px_var(--glow-1)]",
-          /* the chosen card holds that state and adds the traveling beam
-             below — no breath, no ring (founder, third pass) */
+          /* ONE hover, worn by both cards alike (founder): the card LIFTS
+             like the site's other cards, the edge wakes, a glow gathers -
+             and the beam below starts its run */
+          "hover:-translate-y-1 hover:[--glass-edge:var(--ice)] hover:shadow-[0_0_24px_-12px_var(--glow-1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          /* the chosen card: the beam expands into a FULL lit border (the
+             static edge-swap is gone - founder); these classes stay as the
+             reduced-motion fallback and the glow beneath the light */
           selected && "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
         )}
       >
-        {/* the traveling beam marks the CHOSEN card — the founder's own
-            border animation, running the card's edge */}
-        {selected && <BorderBeam />}
+        {/* mounted through hover AND selection so the expansion starts
+            from wherever the traveling light happens to be at the click */}
+        {(hovered === value || selected) && (
+          <BorderBeam expanded={selected} borderWidth={selected ? 2 : 1.5} />
+        )}
         {/* the yearly card's ONE resting distinction: the aurora drifting
             quietly inside the glass (founder: "add the aurora one on it
             perhaps on background") */}
@@ -154,10 +171,10 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-1.5 block text-sm">
           {t(`${value}.perUnit`)}
         </span>
-        <span className="text-muted-foreground relative mt-6 block text-sm">
+        <span className="text-muted-foreground relative mt-6 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
-            f: figure(annual),
+            f: figure(annual, value === "monthly" ? monthly : annualTotal),
           })}
         </span>
         {annual && (
