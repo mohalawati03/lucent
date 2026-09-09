@@ -91,24 +91,14 @@ export function PlanChooser({
 
   /* one big figure inside a translated sentence: the message decides where
      the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles
-     it. Sizes are FIXED (founder: no size changes while the slider moves):
-     monthly 3xl everywhere; yearly 3xl on phones and 4xl from sm — chosen
-     so the longest possible amount (13000.000 at 2000 units) still holds
-     one line at every width, with the sentence's own nowrap as the seal. */
-  const figure = (large: boolean) => {
-    const render = (chunks: React.ReactNode) => (
-      <span
-        dir="ltr"
-        className={cn(
-          "font-heading text-foreground font-light",
-          large ? "text-3xl sm:text-4xl" : "text-3xl"
-        )}
-      >
-        {chunks}
-      </span>
-    )
-    return render
-  }
+     it. ONE fixed size for both cards (founder: no resizing while the
+     slider moves, and the yearly figure must never crowd the card's edge —
+     the 4xl yearly did at high counts). */
+  const figure = (chunks: React.ReactNode) => (
+    <span dir="ltr" className="font-heading text-foreground text-3xl font-light">
+      {chunks}
+    </span>
+  )
 
   const card = (value: PlanCycle) => {
     const selected = cycle === value
@@ -124,17 +114,26 @@ export function PlanChooser({
              (founder: "ONLY ONE SMALL THINGY" - the edge-wake and gathering
              glow made the whole border light up and are gone) */
           "hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-          /* the chosen card: the beam expands into a FULL lit border (the
-             static edge-swap is gone - founder); these classes stay as the
-             reduced-motion fallback and the glow beneath the light */
-          selected && "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+          /* the chosen card: the expanded blue light IS the border - no
+             static edge swap underneath it (founder, seventh pass). Only a
+             soft glow for depth, and the ice edge solely where the beam
+             cannot render (reduced motion). */
+          selected &&
+            "shadow-[0_0_28px_-10px_var(--glow-1)] motion-reduce:[--glass-edge:var(--ice)]"
         )}
       >
-        {/* mounted through hover AND selection so the expansion starts
-            from wherever the traveling light happens to be at the click */}
-        {(hovered === value || selected) && (
-          <BorderBeam expanded={selected} borderWidth={selected ? 2 : 1.5} />
-        )}
+        {/* always mounted, FADED in and out (founder: the hover change must
+            arrive and leave smoothly, never suddenly) — and because the
+            same instance persists from hover into the click, the selection
+            expansion starts from wherever the light happens to be */}
+        <BorderBeam
+          expanded={selected}
+          borderWidth={selected ? 2 : 1.5}
+          className={cn(
+            "transition-opacity duration-500",
+            hovered === value || selected ? "opacity-100" : "opacity-0"
+          )}
+        />
         {/* the yearly card's ONE resting distinction: the aurora drifting
             quietly inside the glass (founder: "add the aurora one on it
             perhaps on background") */}
@@ -168,7 +167,7 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-6 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
-            f: figure(annual),
+            f: figure,
           })}
         </span>
         {annual && (

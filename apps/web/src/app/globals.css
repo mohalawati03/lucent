@@ -528,58 +528,38 @@
    traveling corner to corner. Under reduced motion the pools simply rest.
    The traveling BEAM on the selected card is a separate piece:
    components/motion/border-beam.tsx. */
-@keyframes aurora-roam {
-  0% {
-    background-position:
-      8% 0%,
-      92% 100%,
-      50% 55%;
+@keyframes aurora-flow {
+  from {
+    background-position: 50% 50%;
   }
-  33% {
-    background-position:
-      88% 35%,
-      12% 55%,
-      18% 96%;
-  }
-  66% {
-    background-position:
-      42% 100%,
-      62% 4%,
-      88% 22%;
-  }
-  100% {
-    background-position:
-      8% 0%,
-      92% 100%,
-      50% 55%;
+  to {
+    /* exactly one background-size period along X: with a REPEATING
+       gradient the pattern tiles, so the linear loop is seamless */
+    background-position: 350% 50%;
   }
 }
 @utility aurora-wash {
   position: absolute;
-  inset: 0;
+  inset: -12%;
   pointer-events: none;
-  background-image:
-    radial-gradient(closest-side, var(--glow-1), transparent 72%),
-    radial-gradient(
-      closest-side,
-      color-mix(in oklab, var(--rime) 70%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      closest-side,
-      color-mix(in oklab, var(--lumen) 14%, transparent),
-      transparent 72%
-    );
-  background-size:
-    30rem 20rem,
-    24rem 16rem,
-    20rem 14rem;
-  background-repeat: no-repeat;
-  background-position:
-    8% 0%,
-    92% 100%,
-    50% 55%;
-  animation: aurora-roam 10s ease-in-out infinite;
+  /* the aurora proper (founder, sixth pass: the roaming pools still read
+     wrong - "it should be aurora moving"): soft RIBBONS of the brand's
+     pale lights, heavily blurred and sliding continuously across the
+     card. A repeating diagonal gradient in the family hues, oversized and
+     translated forever - the recognisable flowing-aurora sheet, in wool's
+     own palette instead of neon. */
+  background-image: repeating-linear-gradient(
+    100deg,
+    var(--comet) 8%,
+    var(--ice-veil) 13%,
+    var(--rime) 18%,
+    color-mix(in oklab, var(--lumen) 22%, white) 23%,
+    var(--comet) 28%
+  );
+  background-size: 300% 200%;
+  filter: blur(16px);
+  opacity: 0.45;
+  animation: aurora-flow 16s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora-wash {

@@ -77,7 +77,12 @@ export function BorderBeam({
       className={cn(
         `pointer-events-none absolute inset-0 z-0 h-full w-full rounded-[inherit]`,
         `after:absolute after:inset-[var(--border-width)] after:rounded-[inherit] after:content-['']`,
-        "border-[length:var(--border-width)] ![mask-clip:padding-box,border-box]",
+        /* border-transparent, deliberately: the mask needs the border's
+           GEOMETRY to cut the ring, but the container's own border used to
+           paint currentcolor - a dark line over the whole edge the moment
+           the beam mounted (founder: "only the BLUE part, NOT ALL"). Now
+           nothing shows except the light itself. */
+        "border-[length:var(--border-width)] border-transparent ![mask-clip:padding-box,border-box]",
         "![mask-composite:intersect] [mask:linear-gradient(transparent,transparent),linear-gradient(red,red)]",
         className
       )}
@@ -93,24 +98,16 @@ export function BorderBeam({
         }
         animate={{
           offsetDistance: ["0%", "100%"],
-          /* the swell: wide enough that the radial's bright core reaches
-             every point of the ring at once */
-          width: expanded ? Math.max(perimeter * 1.5, 1200) : lightWidth,
+          /* THE EXPANSION IS THE LIGHT ITSELF (founder: "make that blue
+             light expand to the border"): the radial grows until its blue
+             reaches around the whole ring - brightest where the light was,
+             softening with distance, no flat ring painted over it. */
+          width: expanded ? Math.max(perimeter * 2.2, 2200) : lightWidth,
         }}
         transition={{
           offsetDistance: { duration, repeat: Infinity, ease: "linear" },
-          width: { duration: 0.7, ease: EASE },
+          width: { duration: 0.9, ease: EASE },
         }}
-      />
-      {/* the settled full ring: a steady band of the same light fading in
-          under the swelling beam, so the lit border holds perfectly even
-          once the expansion lands */}
-      <motion.div
-        className="absolute inset-0 rounded-[inherit]"
-        style={{ background: "var(--light-color)", "--light-color": lightColor } as CSSProperties}
-        initial={false}
-        animate={{ opacity: expanded ? 1 : 0 }}
-        transition={{ duration: 0.7, ease: EASE, delay: expanded ? 0.15 : 0 }}
       />
     </div>
   )
