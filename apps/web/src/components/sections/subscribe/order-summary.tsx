@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
+import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
 import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
 import type { CheckoutDetails } from "@/lib/checkout/schema"
@@ -45,10 +46,15 @@ export async function OrderSummary({
   return (
     <div
       className={cn(
-        "glass plan-border-live relative overflow-hidden rounded-2xl p-6 sm:p-8",
-        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+        "glass relative overflow-hidden rounded-2xl p-6 sm:p-8",
+        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]",
+        /* the yearly order keeps its aurora ring — the same card the
+           visitor chose on step one, still shimmering */
+        annual && "aurora-border"
       )}
     >
+      {/* the same traveling beam that marked the chosen card on step one */}
+      <BorderBeam />
       {annual && (
         <span
           aria-hidden="true"

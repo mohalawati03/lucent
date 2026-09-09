@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { useTranslations } from "next-intl"
 
+import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -112,18 +113,23 @@ export function PlanChooser({
         className={cn(
           "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+          /* the yearly card wears its AURORA ring at all times — the slow
+             turn of pale brand lights that marks the better deal before
+             either card is chosen */
+          annual && "aurora-border shadow-[0_0_22px_-14px_var(--glow-1)]",
           selected
-            ? /* the chosen card wears the LIVING EDGE: the brand's spark
-                 riding the border (founder: "illuminated moving borders"),
-                 over the steady ice edge and its glow */
-              "plan-border-live [--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+            ? "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
             : annual
-              ? /* even at rest the yearly card holds a defined edge and a
-                   breath of glow — lit before it is chosen */
-                "[--glass-edge:var(--ice-line)] shadow-[0_0_22px_-14px_var(--glow-1)] hover:[--glass-edge:var(--ice)]"
-              : "hover:[--glass-edge:var(--ice-line)]"
+              ? "hover:[--glass-edge:var(--ice)]"
+              : "hover:[--glass-edge:var(--ice-line)]",
+          /* choosing the yearly card BREATHES once: the glow swells and
+             settles as the class arrives with the selection */
+          annual && selected && "animate-card-breathe"
         )}
       >
+        {/* the traveling beam marks the CHOSEN card — the founder's own
+            border animation, running the card's edge */}
+        {selected && <BorderBeam />}
         {/* the annual card carries the brand's one permitted bloom — a soft
             comet light in its corner, so the better deal is also the lit
             one before either is chosen (founder: make yearly the card
@@ -144,7 +150,9 @@ export function PlanChooser({
         />
         <span className="relative flex flex-wrap items-center justify-between gap-2">
           <span className="text-h3">{t(`${value}.title`)}</span>
-          {annual ? (
+          {/* the monthly card's corner dot is gone (founder) — selection is
+              already told by the edge, the glow and the traveling beam */}
+          {annual && (
             /* the pill is gone (founder: "doesnt look like AI pill") — the
                claim is HAND-MARKED instead: ink text over the same drawn
                lumen stroke the pricing stage signs with */
@@ -153,14 +161,6 @@ export function PlanChooser({
                 {t("annual.free")}
               </FreeInk>
             </span>
-          ) : (
-            <span
-              aria-hidden="true"
-              className={cn(
-                "size-2 rounded-full transition-colors",
-                selected ? "bg-ice" : "bg-border"
-              )}
-            />
           )}
         </span>
         <span className="text-muted-foreground relative mt-1.5 block text-sm">

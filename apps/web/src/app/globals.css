@@ -519,43 +519,40 @@
   background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
 }
 
-/* THE CHOSEN PLAN'S LIVING EDGE (founder: "illuminated moving borders" on
-   the selected subscribe card). A single comet-tailed spark of the brand's
-   own light rides the card's border: a conic gradient whose angle is a
-   registered custom property, so the ONLY thing animating is the angle -
-   the ring itself is painted once and costs the compositor nothing else.
-   The mask-composite pair cuts everything but a hairline ring out of the
-   pseudo-element, so the glass edge underneath stays visible and the spark
-   reads as light running along it, not as a second border. Engines without
-   @property (or readers with reduced motion) simply see the arc resting -
-   still an illuminated edge, never a broken one. */
+/* THE YEARLY CARD'S AURORA EDGE (founder: "the yearly will have kinda an
+   aurora border always"). A slow-turning conic ring of the brand's pale
+   lights - comet, sky, a low-alpha lumen - riding the card's border at all
+   times, so the better deal shimmers quietly before it is even chosen. The
+   registered angle is the only thing animating; the mask-composite pair
+   cuts everything but a hairline ring, so this rides the glass edge rather
+   than replacing it. Without @property (or under reduced motion) the ring
+   simply rests. The traveling BEAM on the selected card is a separate
+   piece: components/motion/border-beam.tsx. */
 @property --plan-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
-@keyframes plan-border-sweep {
+@keyframes aurora-border-turn {
   to {
     --plan-angle: 360deg;
   }
 }
-@utility plan-border-live {
+@utility aurora-border {
   position: relative;
   &::before {
     content: "";
     position: absolute;
-    inset: -1px;
+    inset: 0;
     border-radius: inherit;
     padding: 1.5px;
     background: conic-gradient(
       from var(--plan-angle),
-      transparent 0deg,
-      var(--glow-1) 42deg,
-      var(--lumen) 72deg,
-      color-mix(in oklab, var(--lumen) 55%, white) 82deg,
-      var(--lumen) 92deg,
-      var(--glow-1) 122deg,
-      transparent 164deg
+      var(--comet),
+      var(--rime),
+      color-mix(in oklab, var(--lumen) 45%, var(--comet)),
+      var(--ice-veil),
+      var(--comet)
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -565,12 +562,38 @@
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     mask-composite: exclude;
-    animation: plan-border-sweep 4.5s linear infinite;
+    animation: aurora-border-turn 9s linear infinite;
     pointer-events: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plan-border-live::before {
+  .aurora-border::before {
+    animation: none;
+  }
+}
+
+/* ONE BREATH on choosing the yearly card (founder: "kinda like breathes
+   once"): the glow swells and settles, with a hair of lift - applied when
+   the card becomes selected, so re-choosing it breathes again. */
+@keyframes card-breathe {
+  0% {
+    box-shadow: 0 0 28px -10px var(--glow-1);
+    transform: scale(1);
+  }
+  40% {
+    box-shadow: 0 0 64px -4px var(--glow-1);
+    transform: scale(1.008);
+  }
+  100% {
+    box-shadow: 0 0 28px -10px var(--glow-1);
+    transform: scale(1);
+  }
+}
+@utility animate-card-breathe {
+  animation: card-breathe 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-breathe {
     animation: none;
   }
 }
