@@ -16,9 +16,10 @@ import { useTranslations } from "next-intl"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
+import { FreeInk } from "@/components/motion/free-ink"
 import { Slider } from "@/components/ui/slider"
 import { useCurrency } from "@/lib/currency"
-import { EASE, SPRING_SCRUB } from "@/lib/motion"
+import { SPRING_SCRUB } from "@/lib/motion"
 import {
   PROPERTY_PRICE_OMR as PRICE_OMR,
   YEARLY_PLAN_MONTHS,
@@ -60,70 +61,10 @@ function Glyph({
   )
 }
 
-/* one short irregular ink stroke — a hand's pass under the words, not a
-   ruler's: it dips and lifts twice across its run */
-const FREE_STROKE = "M2 5.4 C 16 3.4, 30 6.6, 48 4.8 C 66 3.1, 84 6.3, 98 4.4"
-
-/**
- * The quiet emphasis on "two months free": ink text over a hand-drawn
- * underline. The stroke stretches to the words in either language
- * (preserveAspectRatio="none"; the height is em-based so the rendered
- * weight stays a fine line at every size), mirrors under rtl so the pen
- * still starts at the logical start, and draws exactly once — `drawn`
- * flips when the stage's own scrub has landed the example line, never
- * before the words are visible.
- *
- * Round 6: RESTORED. Round 5 read "the founder removed the pill and the
- * signature" as both gone for good, but only the pill was rejected —
- * "i LOVED the signature line". This is the round-4 stroke, verbatim,
- * in the brand's own runtime light (var(--lumen), the token every band
- * scope re-points) rather than any fixed hex.
- */
-function FreeInk({
-  children,
-  drawn,
-  reduced,
-}: {
-  children: React.ReactNode
-  drawn: boolean
-  reduced: boolean
-}) {
-  return (
-    <span className="text-foreground/90 relative inline-block font-medium whitespace-nowrap">
-      {children}
-      <svg
-        viewBox="0 0 100 8"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute inset-x-0 -bottom-[0.3em] h-[0.34em] w-full rtl:-scale-x-100"
-      >
-        {/* no vector-effect here: non-scaling-stroke and the dash-based
-            pathLength draw disagree across engines, and a draw that might
-            not run is worse than a stroke a hair thicker on long words */}
-        {reduced ? (
-          <path
-            d={FREE_STROKE}
-            fill="none"
-            stroke="var(--lumen)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        ) : (
-          <motion.path
-            d={FREE_STROKE}
-            fill="none"
-            stroke="var(--lumen)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: drawn ? 1 : 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
-          />
-        )}
-      </svg>
-    </span>
-  )
-}
+/* The hand-drawn "two months free" underline was born here (round 6:
+   RESTORED — round 5 misread the founder; "i LOVED the signature line")
+   and now lives in components/motion/free-ink.tsx so the subscribe funnel
+   wears the same stroke. */
 
 /**
  * Act I of the pricing signature — a sticky stage over native scroll (never

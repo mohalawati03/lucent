@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { LucentMark } from "@/components/brand/logo"
 import { OrderSummary } from "@/components/sections/subscribe/order-summary"
 import { PayForm } from "@/components/sections/subscribe/pay-form"
 import { SubscribeSteps } from "@/components/sections/subscribe/steps"
@@ -125,7 +126,10 @@ export default async function SubscribeCheckoutPage({
             /* the honest card: no imitation checkout, no dead form — the
                truth of where payments stand, and what happens instead */
             <div className="glass halo-breathe rounded-2xl p-6 text-center sm:p-8">
-              <p className="text-eyebrow text-lumen">{t("checkout.stub.eyebrow")}</p>
+              {/* the mark above the promise — the same star that greets the
+                  visitor on the success page, small here */}
+              <LucentMark className="text-lumen mx-auto size-8" />
+              <p className="text-eyebrow text-lumen mt-5">{t("checkout.stub.eyebrow")}</p>
               <hr className="rule-shimmer rule-shimmer-once mx-auto mt-3 w-16" aria-hidden="true" />
               <h2 className="text-h3 mt-6">{t("checkout.stub.title")}</h2>
               <p className="text-muted-foreground mt-3 text-sm leading-relaxed text-balance">

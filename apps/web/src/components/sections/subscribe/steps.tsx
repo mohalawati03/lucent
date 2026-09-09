@@ -46,7 +46,13 @@ export function SubscribeSteps({
                 aria-hidden="true"
                 className={cn(
                   "size-1.5 rounded-full",
-                  active ? "bg-ice" : done ? "bg-ice/60" : "bg-border"
+                  /* the current step is a lit point — lumen with a breath
+                     of the brand's glow; walked steps keep their ice */
+                  active
+                    ? "bg-lumen shadow-[0_0_10px_1px_var(--glow-1)]"
+                    : done
+                      ? "bg-ice/60"
+                      : "bg-border"
                 )}
               />
               {label}

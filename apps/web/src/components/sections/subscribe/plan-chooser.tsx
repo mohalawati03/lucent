@@ -4,10 +4,12 @@ import * as React from "react"
 
 import { useTranslations } from "next-intl"
 
+import { FreeInk } from "@/components/motion/free-ink"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { Link } from "@/i18n/navigation"
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import {
   UNITS_MAX,
   UNITS_MIN,
@@ -48,6 +50,15 @@ export function PlanChooser({
   initialUnits?: number
 }) {
   const t = useTranslations("subscribe.plan")
+  const reduced = useReducedMotionSafe()
+
+  /* the hand stroke under "two months free" draws itself once the page has
+     settled — a beat after mount, like a pen arriving at the card */
+  const [inked, setInked] = React.useState(false)
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setInked(true), 350)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const [cycle, setCycle] = React.useState<PlanCycle>(initialPlan)
   const [units, setUnits] = React.useState(() => clampUnits(initialUnits))
@@ -75,12 +86,23 @@ export function PlanChooser({
   }
 
   /* one big figure inside a translated sentence: the message decides where
-     the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles it */
-  const figure = (chunks: React.ReactNode) => (
-    <span dir="ltr" className="font-heading text-foreground text-3xl font-light">
-      {chunks}
-    </span>
-  )
+     the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles
+     it — and the yearly figure stands a step taller, part of drawing the
+     eye to the better deal */
+  const figure = (large: boolean) => {
+    const render = (chunks: React.ReactNode) => (
+      <span
+        dir="ltr"
+        className={cn(
+          "font-heading text-foreground font-light",
+          large ? "text-4xl" : "text-3xl"
+        )}
+      >
+        {chunks}
+      </span>
+    )
+    return render
+  }
 
   const card = (value: PlanCycle) => {
     const selected = cycle === value
@@ -95,7 +117,11 @@ export function PlanChooser({
                  riding the border (founder: "illuminated moving borders"),
                  over the steady ice edge and its glow */
               "plan-border-live [--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
-            : "hover:[--glass-edge:var(--ice-line)]"
+            : annual
+              ? /* even at rest the yearly card holds a defined edge and a
+                   breath of glow — lit before it is chosen */
+                "[--glass-edge:var(--ice-line)] shadow-[0_0_22px_-14px_var(--glow-1)] hover:[--glass-edge:var(--ice)]"
+              : "hover:[--glass-edge:var(--ice-line)]"
         )}
       >
         {/* the annual card carries the brand's one permitted bloom — a soft
@@ -119,11 +145,13 @@ export function PlanChooser({
         <span className="relative flex flex-wrap items-center justify-between gap-2">
           <span className="text-h3">{t(`${value}.title`)}</span>
           {annual ? (
-            /* lumen, not the quiet veil: the two-free-months claim is the
-               strongest sentence on the card and now wears the one action
-               colour on the page section */
-            <span className="bg-lumen rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-white">
-              {t("annual.free")}
+            /* the pill is gone (founder: "doesnt look like AI pill") — the
+               claim is HAND-MARKED instead: ink text over the same drawn
+               lumen stroke the pricing stage signs with */
+            <span className="text-sm">
+              <FreeInk drawn={inked} reduced={reduced} delay={0.4}>
+                {t("annual.free")}
+              </FreeInk>
             </span>
           ) : (
             <span
@@ -141,7 +169,7 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-6 block text-sm">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
-            f: figure,
+            f: figure(annual),
           })}
         </span>
         {annual && (
@@ -217,8 +245,11 @@ export function PlanChooser({
 
       <div className="mt-10 text-center">
         {/* phones: the funnel's one action goes full width, like the submit
-            buttons on the two steps after it; sm restores the pill */}
-        <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
+            buttons on the two steps after it; sm restores the pill. The
+            header CTA's quiet pulse rides along — same invitation, same
+            breath. */}
+        <span className="cta-pulse block rounded-full sm:inline-flex sm:w-auto">
+          <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
           <Link
             href={{
               pathname: "/subscribe/details",
@@ -227,7 +258,8 @@ export function PlanChooser({
           >
             {t("continue")}
           </Link>
-        </Button>
+          </Button>
+        </span>
       </div>
     </div>
   )
