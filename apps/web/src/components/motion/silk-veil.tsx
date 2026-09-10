@@ -222,10 +222,16 @@ const emptySubscribe = () => () => {}
 export function SilkVeil({
   className,
   scrim = true,
+  plain = false,
 }: {
   className?: string
   /** The soft readability scrim behind centered content — off for bands. */
   scrim?: boolean
+  /** Canvas only — no scrim, no edge fades. The hero's overlays are sized
+   *  for a full viewport; inside a CARD (the yearly plan) they blanked the
+   *  silk almost completely, which is how "same as the hero" arrived
+   *  looking like nothing was moving at all (founder). */
+  plain?: boolean
 }) {
   const { resolvedTheme } = useTheme()
   const mounted = React.useSyncExternalStore(
@@ -434,19 +440,23 @@ export function SilkVeil({
         )}
       />
       {/* soft scrim behind the content column keeps text readable over ribbons */}
-      {scrim ? (
+      {scrim && !plain ? (
         <div className="bg-background/25 absolute start-1/2 top-1/2 size-[42rem] -translate-y-1/2 rounded-full blur-3xl ltr:-translate-x-1/2 rtl:translate-x-1/2" />
       ) : null}
-      {/* soft blend into the page background at the bottom edge */}
-      <div className="from-background absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t to-transparent" />
-      {/* And the TOP edge, for the same reason the bottom has one. The sticky
-          header is 64px tall and the hero begins at exactly y=64, so the header
-          shows the PAGE while the hero shows the SILK — and the silk's base sits
-          a step above the page, which drew a hard line across the full width in
-          dark (ΣΔRGB 56 against light's 31). A short fade from the page colour
-          dissolves that join without touching the palette: the original values
-          are preserved exactly, only the seam they always had is gone. */}
-      <div className="from-background absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent" />
+      {!plain && (
+        <>
+          {/* soft blend into the page background at the bottom edge */}
+          <div className="from-background absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t to-transparent" />
+          {/* And the TOP edge, for the same reason the bottom has one. The sticky
+              header is 64px tall and the hero begins at exactly y=64, so the header
+              shows the PAGE while the hero shows the SILK — and the silk's base sits
+              a step above the page, which drew a hard line across the full width in
+              dark (ΣΔRGB 56 against light's 31). A short fade from the page colour
+              dissolves that join without touching the palette: the original values
+              are preserved exactly, only the seam they always had is gone. */}
+          <div className="from-background absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent" />
+        </>
+      )}
     </div>
   )
 }

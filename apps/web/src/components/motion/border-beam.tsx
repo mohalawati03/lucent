@@ -105,16 +105,16 @@ export function BorderBeam({
           ease: "linear",
         }}
       />
-      {/* THE CHOSEN STATE (founder, eighth pass: "same as the one moving on
-          hover but basically covers the full border, same design" - and not
-          thicker): the ring fills with the beam's own light at the beam's
-          own thickness, fading in while the small light keeps running over
-          it. No width tricks, no second border weight. */}
+      {/* THE CHOSEN STATE (founder: the hover beam's exact thickness, light
+          and softness, "EXPANDED to FULL BORDER"): the ring fills with the
+          beam's own light at FULL strength - the same color the radial's
+          core paints the arc with on hover, at the same 1.5px, fading in
+          while the small light keeps running over it. */}
       <motion.div
         className="absolute inset-0 rounded-[inherit]"
         style={{ background: lightColor }}
         initial={false}
-        animate={{ opacity: expanded ? 0.85 : 0 }}
+        animate={{ opacity: expanded ? 1 : 0 }}
         transition={{ duration: 0.6, ease: EASE }}
       />
     </div>

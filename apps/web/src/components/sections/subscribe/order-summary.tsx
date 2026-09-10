@@ -51,13 +51,14 @@ export async function OrderSummary({
         "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
       )}
     >
-      {/* the same traveling beam that marked the chosen card on step one */}
-      <BorderBeam />
-      {/* and the yearly order keeps its drifting aurora — the same card
-          the visitor chose, still breathing its light */}
-      {/* the hero's silk again — the same background the yearly card wore
-          when it was chosen on step one */}
-      {annual && <SilkVeil />}
+      {/* the hero's silk, FIRST and PLAIN — the same background the yearly
+          card wore when it was chosen on step one; bare canvas, under
+          everything (the hero overlays blanked it inside a card, and a
+          later sibling painted over the beam) */}
+      {annual && <SilkVeil plain />}
+      {/* the same traveling beam that marked the chosen card on step one,
+          riding above the silk */}
+      <BorderBeam className="z-10" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-h3">{t("title")}</h2>
         {annual && (

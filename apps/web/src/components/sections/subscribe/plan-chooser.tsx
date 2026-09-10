@@ -123,22 +123,25 @@ export function PlanChooser({
             "shadow-[0_0_28px_-10px_var(--glow-1)] motion-reduce:[--glass-edge:var(--ice)]"
         )}
       >
+        {/* the yearly card's ONE resting distinction: the home hero's own
+            silk running inside the glass (founder: "same as the hero").
+            PLAIN and FIRST: the hero's scrim and edge fades are sized for
+            a viewport and blanked the silk inside a card, and rendering it
+            after the beam painted the canvas OVER the border light — the
+            silk sits at the bottom of the stack, bare. */}
+        {annual && <SilkVeil plain />}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the
             same instance persists from hover into the click, the selection
-            expansion starts from wherever the light happens to be */}
+            expansion starts from wherever the light happens to be. z-10 so
+            the ring rides ABOVE the yearly silk. */}
         <BorderBeam
           expanded={selected}
           className={cn(
-            "transition-opacity duration-500",
+            "z-10 transition-opacity duration-500",
             hovered === value || selected ? "opacity-100" : "opacity-0"
           )}
         />
-        {/* the yearly card's ONE resting distinction: the home hero's own
-            silk running inside the glass (founder, ninth pass: "make the
-            background of the yearly SAME as the background of the hero") —
-            the same IO-gated 30fps canvas, just wearing a card */}
-        {annual && <SilkVeil />}
         <input
           type="radio"
           name="plan-cycle"
