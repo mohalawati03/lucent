@@ -1,6 +1,6 @@
 "use client"
 
-import React, { CSSProperties, useEffect, useRef, useState } from "react"
+import React, { CSSProperties, useEffect, useRef } from "react"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -31,16 +31,15 @@ interface BorderBeamProps {
  * still edge and glow already mark the chosen card.
  */
 export function BorderBeam({
-  lightWidth = 200,
+  lightWidth = 300,
   duration = 7,
-  lightColor = "color-mix(in oklab, var(--lumen) 70%, white)",
+  lightColor = "color-mix(in oklab, var(--lumen) 88%, white)",
   borderWidth = 1.5,
   expanded = false,
   className,
   ...props
 }: BorderBeamProps) {
   const pathRef = useRef<HTMLDivElement>(null)
-  const [perimeter, setPerimeter] = useState(0)
   const reduced = useReducedMotionSafe()
 
   useEffect(() => {
@@ -52,7 +51,6 @@ export function BorderBeam({
           "--path",
           `path("M 0 0 H ${div.offsetWidth} V ${div.offsetHeight} H 0 V 0")`
         )
-        setPerimeter(2 * (div.offsetWidth + div.offsetHeight))
       }
     }
     updatePath()
@@ -93,21 +91,31 @@ export function BorderBeam({
         style={
           {
             "--light-color": lightColor,
+            "--light-width": `${lightWidth}px`,
+            width: "var(--light-width)",
             offsetPath: "var(--path)",
           } as CSSProperties
         }
         animate={{
           offsetDistance: ["0%", "100%"],
-          /* THE EXPANSION IS THE LIGHT ITSELF (founder: "make that blue
-             light expand to the border"): the radial grows until its blue
-             reaches around the whole ring - brightest where the light was,
-             softening with distance, no flat ring painted over it. */
-          width: expanded ? Math.max(perimeter * 2.2, 2200) : lightWidth,
         }}
         transition={{
-          offsetDistance: { duration, repeat: Infinity, ease: "linear" },
-          width: { duration: 0.9, ease: EASE },
+          duration,
+          repeat: Infinity,
+          ease: "linear",
         }}
+      />
+      {/* THE CHOSEN STATE (founder, eighth pass: "same as the one moving on
+          hover but basically covers the full border, same design" - and not
+          thicker): the ring fills with the beam's own light at the beam's
+          own thickness, fading in while the small light keeps running over
+          it. No width tricks, no second border weight. */}
+      <motion.div
+        className="absolute inset-0 rounded-[inherit]"
+        style={{ background: lightColor }}
+        initial={false}
+        animate={{ opacity: expanded ? 0.85 : 0 }}
+        transition={{ duration: 0.6, ease: EASE }}
       />
     </div>
   )

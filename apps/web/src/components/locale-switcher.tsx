@@ -19,7 +19,13 @@ const LOCALES = [
   { code: "ar", label: "العربية" },
 ] as const
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({
+  side,
+}: {
+  /** "top" in the mobile menu, where the row sits at the sheet's foot and a
+   *  downward menu would run off the screen's bottom edge. */
+  side?: "top" | "bottom"
+} = {}) {
   const t = useTranslations("common")
   const locale = useLocale()
   const router = useRouter()
@@ -52,7 +58,12 @@ export function LocaleSwitcher() {
           <ChevronDown className="size-3 opacity-50 transition-transform duration-200 group-aria-expanded/button:rotate-180 max-sm:hidden" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-auto min-w-36 duration-200">
+      <DropdownMenuContent
+        align="end"
+        side={side}
+        sideOffset={8}
+        className="w-auto min-w-36 duration-200"
+      >
         <DropdownMenuRadioGroup
           value={locale}
           onValueChange={(value) => {

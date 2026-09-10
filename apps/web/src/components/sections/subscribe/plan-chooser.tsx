@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
+import { SilkVeil } from "@/components/motion/silk-veil"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
@@ -128,16 +129,16 @@ export function PlanChooser({
             expansion starts from wherever the light happens to be */}
         <BorderBeam
           expanded={selected}
-          borderWidth={selected ? 2 : 1.5}
           className={cn(
             "transition-opacity duration-500",
             hovered === value || selected ? "opacity-100" : "opacity-0"
           )}
         />
-        {/* the yearly card's ONE resting distinction: the aurora drifting
-            quietly inside the glass (founder: "add the aurora one on it
-            perhaps on background") */}
-        {annual && <span aria-hidden="true" className="aurora-wash" />}
+        {/* the yearly card's ONE resting distinction: the home hero's own
+            silk running inside the glass (founder, ninth pass: "make the
+            background of the yearly SAME as the background of the hero") —
+            the same IO-gated 30fps canvas, just wearing a card */}
+        {annual && <SilkVeil />}
         <input
           type="radio"
           name="plan-cycle"

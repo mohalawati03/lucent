@@ -35,7 +35,10 @@ export async function HomeHero() {
         <SilkVeil />
       </ParallaxLayer>
 
-      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-14 pb-28 text-center sm:px-6">
+      {/* pb-36 below sm: the section centres its content, so growing only
+          the bottom padding floats the whole hero up ~16px on phones — the
+          founder's "bring it all up a little, only very little" */}
+      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-14 pb-36 text-center sm:px-6 sm:pb-28">
         <ParallaxLayer factor={0.28} fade>
           <div className="relative flex items-center justify-center">
             {/* tracks the luminous CTA at REST: light = its navy pill fill,

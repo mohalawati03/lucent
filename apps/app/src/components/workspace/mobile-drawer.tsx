@@ -36,6 +36,12 @@ const useDrawer = () => {
   return ctx
 }
 
+/** Nullable twin of useDrawer, for pieces that live inside the drawer but
+ *  must also work if mounted elsewhere — the guide closes the drawer before
+ *  it starts pointing at the page (a tour running behind an open drawer
+ *  confused everyone, founder). */
+export const useDrawerControls = () => React.useContext(DrawerContext)
+
 export const DrawerProvider = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = React.useState(false)
   const pathname = usePathname()

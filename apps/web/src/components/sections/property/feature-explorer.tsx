@@ -301,7 +301,11 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
                 style={{ transformOrigin: PIVOT, zIndex: SIDE + 1 - rank }}
                 /* pointer-events-none: the cards are pictures; every
                    interaction lives in the dots and the two chevrons */
-                className="shadow-ink/10 pointer-events-none absolute inset-x-3 top-0 rounded-xl shadow-lg sm:inset-x-0"
+                /* will-change-transform: on phones the compositor was
+                   promoting and demoting card layers mid-spring during fast
+                   paging, which flashed as a glitch — pinning the layers
+                   keeps rapid switches smooth (founder) */
+                className="shadow-ink/10 pointer-events-none absolute inset-x-3 top-0 rounded-xl shadow-lg will-change-transform sm:inset-x-0"
               >
                 {renderChrome(item)}
                 {renderShot(item, isCentre)}
@@ -329,7 +333,10 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
             key={current.key}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            /* exits clear FAST: rapid paging used to stack three or four
+               departing captions in the reserved block at once, and the
+               pile-up flashed as a glitch (founder, phone pass) */
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
             transition={textTransition}
           >
             <h3 className="font-heading text-lg font-medium sm:text-xl">

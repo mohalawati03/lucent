@@ -78,8 +78,10 @@ export function MobileNav() {
               is it there") - a currency, a language and a theme control need
               no caption; the border alone parts them from the links above. */}
           <div className="border-border/60 flex items-center justify-center gap-1.5 border-t pt-5">
-            <CurrencySwitcher />
-            <LocaleSwitcher />
+            {/* side="top": this row lives at the sheet's foot, so the menus
+                open UPWARD — downward ran off the screen (founder) */}
+            <CurrencySwitcher side="top" />
+            <LocaleSwitcher side="top" />
             <ThemeToggle />
           </div>
 

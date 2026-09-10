@@ -30,7 +30,13 @@ function Flag({ code }: { code: string }) {
   )
 }
 
-export function CurrencySwitcher() {
+export function CurrencySwitcher({
+  side,
+}: {
+  /** "top" in the mobile menu — the row sits at the sheet's foot, and a
+   *  downward menu would run off the bottom of the screen. */
+  side?: "top" | "bottom"
+} = {}) {
   const t = useTranslations("common")
   const { code } = useCurrency()
 
@@ -50,7 +56,12 @@ export function CurrencySwitcher() {
           <ChevronDown className="size-3 opacity-50 transition-transform duration-200 group-aria-expanded/button:rotate-180 max-sm:hidden" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="w-auto min-w-32 duration-200">
+      <DropdownMenuContent
+        align="end"
+        side={side}
+        sideOffset={8}
+        className="w-auto min-w-32 duration-200"
+      >
         <DropdownMenuRadioGroup
           value={code}
           onValueChange={(value) => setCurrency(value as CurrencyCode)}

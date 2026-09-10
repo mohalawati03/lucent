@@ -16,6 +16,7 @@ import {
   RAIL_FOOT_LABEL_TEXT,
   RAIL_NAV_LABEL,
 } from "./rail-metrics"
+import { useDrawerControls } from "./mobile-drawer"
 import { useRailTooltipSide, useSidebar } from "./sidebar-state"
 
 /*
@@ -66,6 +67,11 @@ export const HelpTour = ({ railRow = false }: { railRow?: boolean } = {}) => {
   const t = useTranslations("tour")
   const side = useRailTooltipSide()
   const { expanded } = useSidebar()
+  /* On phones and tablets this launcher lives INSIDE the drawer — a tour
+     that starts while the drawer is still open points at a covered page
+     (founder: "it starts guiding while the sidebar is open, which is
+     confusing"). Opening the guide closes the drawer first. */
+  const drawer = useDrawerControls()
 
   const [open, setOpen] = React.useState(false)
   const [topic, setTopic] = React.useState<Topic | null>(null)
@@ -88,9 +94,20 @@ export const HelpTour = ({ railRow = false }: { railRow?: boolean } = {}) => {
   }, [])
 
   const start = React.useCallback((picked: Topic) => {
-    const present = picked.steps.filter((step) =>
-      document.querySelector(`[data-tour="${step.target}"]`)
-    )
+    /* A step's subject must EXIST and be findable on screen. Existence
+       alone lied on phones: the rail lives in the (now closed) drawer,
+       translated off-canvas — its rect sits entirely outside the viewport
+       horizontally, and spotlighting it dimmed the page around nothing.
+       Vertical off-screen is fine (the step scrolls to it); horizontal
+       off-screen or zero-size means "not on this device's screen". */
+    const present = picked.steps.filter((step) => {
+      const el = document.querySelector(`[data-tour="${step.target}"]`)
+      if (!el) return false
+      const r = el.getBoundingClientRect()
+      if (r.width < 4 || r.height < 4) return false
+      if (r.right <= 0 || r.left >= window.innerWidth) return false
+      return true
+    })
     if (!present.length) return
     setTopic(picked)
     setLiveSteps(present)
@@ -302,7 +319,10 @@ export const HelpTour = ({ railRow = false }: { railRow?: boolean } = {}) => {
   const button = railRow ? (
     <button
       type="button"
-      onClick={() => setOpen(true)}
+      onClick={() => {
+        drawer?.setOpen(false)
+        setOpen(true)
+      }}
       aria-label={t("openLabel")}
       className={cn(
         RAIL_BUTTON_SKIN,
@@ -329,7 +349,10 @@ export const HelpTour = ({ railRow = false }: { railRow?: boolean } = {}) => {
   ) : (
     <button
       type="button"
-      onClick={() => setOpen(true)}
+      onClick={() => {
+        drawer?.setOpen(false)
+        setOpen(true)
+      }}
       aria-label={t("openLabel")}
       className={cn(
         RAIL_BUTTON_SKIN,

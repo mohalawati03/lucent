@@ -519,53 +519,6 @@
   background: radial-gradient(44rem 26rem at 15% 0%, var(--glow-1), transparent 70%);
 }
 
-/* THE YEARLY CARD'S AURORA (founder, third pass: "just add the aurora one
-   on it perhaps on background"; fifth pass: "it should be MOVING... ALL" -
-   translating the whole soft field by a few percent read as a still
-   image). So the POOLS THEMSELVES roam now: each radial lives in its own
-   background layer with a fixed size, and the keyframes walk each layer's
-   background-position on its own circuit of the card - light visibly
-   traveling corner to corner. Under reduced motion the pools simply rest.
-   The traveling BEAM on the selected card is a separate piece:
-   components/motion/border-beam.tsx. */
-@keyframes aurora-flow {
-  from {
-    background-position: 50% 50%;
-  }
-  to {
-    /* exactly one background-size period along X: with a REPEATING
-       gradient the pattern tiles, so the linear loop is seamless */
-    background-position: 350% 50%;
-  }
-}
-@utility aurora-wash {
-  position: absolute;
-  inset: -12%;
-  pointer-events: none;
-  /* the aurora proper (founder, sixth pass: the roaming pools still read
-     wrong - "it should be aurora moving"): soft RIBBONS of the brand's
-     pale lights, heavily blurred and sliding continuously across the
-     card. A repeating diagonal gradient in the family hues, oversized and
-     translated forever - the recognisable flowing-aurora sheet, in wool's
-     own palette instead of neon. */
-  background-image: repeating-linear-gradient(
-    100deg,
-    var(--comet) 8%,
-    var(--ice-veil) 13%,
-    var(--rime) 18%,
-    color-mix(in oklab, var(--lumen) 22%, white) 23%,
-    var(--comet) 28%
-  );
-  background-size: 300% 200%;
-  filter: blur(16px);
-  opacity: 0.45;
-  animation: aurora-flow 16s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .aurora-wash {
-    animation: none;
-  }
-}
 
 @utility glass {
   background: var(--glass);
@@ -1120,19 +1073,25 @@
   border-radius: 9999px;
   pointer-events: none;
   opacity: 0;
+  /* a painted ring that SCALES, not an animated box-shadow: the shadow
+     version repainted the pill on every frame of the pulse, and those
+     paints were among the main-thread spikes in the first-scroll profile
+     (founder: "some lag and glitchyness"). border+transform+opacity all
+     stay on the compositor. */
+  border: 2px solid var(--pulse-ring);
   animation: cta-ring 10s ease-out infinite;
 }
 @keyframes cta-ring {
   0%,
   90% {
-    box-shadow: 0 0 0 0 var(--pulse-ring);
+    transform: scale(1);
     opacity: 0;
   }
   91% {
-    opacity: 1;
+    opacity: 0.85;
   }
   100% {
-    box-shadow: 0 0 0 16px transparent;
+    transform: scale(1.12);
     opacity: 0;
   }
 }

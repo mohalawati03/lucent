@@ -26,17 +26,52 @@ export function IdleOffscreen() {
     const targets = document.querySelectorAll<HTMLElement>("[data-idle-offscreen]")
     if (!targets.length || typeof IntersectionObserver === "undefined") return
 
+    /* RESUME is urgent, PAUSE is not. Toggling a class on a big animated
+       subtree forces a style recalc of that whole subtree, and doing the
+       pause-side toggles synchronously inside IO callbacks put those
+       recalcs right onto the first-scroll frames (measured 50-70ms spikes
+       at 4x throttle - the founder's "lag on first scroll"). Resuming
+       still happens immediately, well before the element is visible; the
+       pause waits for an idle moment, and is cancelled if the element
+       comes straight back. */
+    const idler: typeof requestIdleCallback =
+      typeof requestIdleCallback === "function"
+        ? requestIdleCallback
+        : ((cb) => window.setTimeout(cb, 250)) as typeof requestIdleCallback
+    const cancelIdler =
+      typeof cancelIdleCallback === "function" ? cancelIdleCallback : clearTimeout
+    const pending = new Map<Element, number>()
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          entry.target.classList.toggle("is-idle", !entry.isIntersecting)
+          const el = entry.target
+          const queued = pending.get(el)
+          if (queued !== undefined) {
+            cancelIdler(queued)
+            pending.delete(el)
+          }
+          if (entry.isIntersecting) {
+            el.classList.remove("is-idle")
+          } else {
+            pending.set(
+              el,
+              idler(() => {
+                pending.delete(el)
+                el.classList.add("is-idle")
+              })
+            )
+          }
         }
       },
       { rootMargin: "400px 0px" }
     )
 
     targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      pending.forEach((id) => cancelIdler(id))
+    }
   }, [])
 
   return null

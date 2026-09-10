@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server"
 
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
+import { SilkVeil } from "@/components/motion/silk-veil"
 import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
 import type { CheckoutDetails } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
@@ -54,7 +55,9 @@ export async function OrderSummary({
       <BorderBeam />
       {/* and the yearly order keeps its drifting aurora — the same card
           the visitor chose, still breathing its light */}
-      {annual && <span aria-hidden="true" className="aurora-wash" />}
+      {/* the hero's silk again — the same background the yearly card wore
+          when it was chosen on step one */}
+      {annual && <SilkVeil />}
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-h3">{t("title")}</h2>
         {annual && (
