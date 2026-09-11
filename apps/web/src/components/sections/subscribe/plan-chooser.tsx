@@ -130,6 +130,10 @@ export function PlanChooser({
             after the beam painted the canvas OVER the border light — the
             silk sits at the bottom of the stack, bare. */}
         {annual && <SilkVeil plain />}
+        {/* and over the silk, the PASSING LIGHT: a bright gleam sweeping
+            the card every few seconds (founder: "something light and
+            moving so its more eye catching") */}
+        {annual && <span aria-hidden="true" className="card-shine" />}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the
             same instance persists from hover into the click, the selection

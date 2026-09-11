@@ -56,6 +56,8 @@ export async function OrderSummary({
           everything (the hero overlays blanked it inside a card, and a
           later sibling painted over the beam) */}
       {annual && <SilkVeil plain />}
+      {/* the same passing gleam the yearly card carries on step one */}
+      {annual && <span aria-hidden="true" className="card-shine" />}
       {/* the same traveling beam that marked the chosen card on step one,
           riding above the silk */}
       <BorderBeam className="z-10" />

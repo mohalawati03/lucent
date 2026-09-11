@@ -63,6 +63,11 @@ export function BorderBeam({
   if (reduced) return null
 
   return (
+    /* UNMASKED wrapper: the ring mask lives one level down, because the
+       chosen state's GLOW must bleed a few px beyond the border line and a
+       mask on this root would clip it to nothing (the founder kept seeing
+       "no full border" for exactly that reason - a 1.5px lit line with no
+       bloom does not read as a covered border at arm's length). */
     <div
       style={
         {
@@ -73,46 +78,61 @@ export function BorderBeam({
       ref={pathRef}
       aria-hidden="true"
       className={cn(
-        `pointer-events-none absolute inset-0 z-0 h-full w-full rounded-[inherit]`,
-        `after:absolute after:inset-[var(--border-width)] after:rounded-[inherit] after:content-['']`,
-        /* border-transparent, deliberately: the mask needs the border's
-           GEOMETRY to cut the ring, but the container's own border used to
-           paint currentcolor - a dark line over the whole edge the moment
-           the beam mounted (founder: "only the BLUE part, NOT ALL"). Now
-           nothing shows except the light itself. */
-        "border-[length:var(--border-width)] border-transparent ![mask-clip:padding-box,border-box]",
-        "![mask-composite:intersect] [mask:linear-gradient(transparent,transparent),linear-gradient(red,red)]",
+        "pointer-events-none absolute inset-0 z-0 h-full w-full rounded-[inherit]",
         className
       )}
       {...props}
     >
-      <motion.div
-        className="absolute inset-0 aspect-square bg-[radial-gradient(ellipse_at_center,var(--light-color),transparent,transparent)]"
-        style={
-          {
-            "--light-color": lightColor,
-            "--light-width": `${lightWidth}px`,
-            width: "var(--light-width)",
-            offsetPath: "var(--path)",
-          } as CSSProperties
-        }
-        animate={{
-          offsetDistance: ["0%", "100%"],
-        }}
-        transition={{
-          duration,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      />
-      {/* THE CHOSEN STATE (founder: the hover beam's exact thickness, light
-          and softness, "EXPANDED to FULL BORDER"): the ring fills with the
-          beam's own light at FULL strength - the same color the radial's
-          core paints the arc with on hover, at the same 1.5px, fading in
-          while the small light keeps running over it. */}
+      <div
+        className={cn(
+          `absolute inset-0 rounded-[inherit]`,
+          `after:absolute after:inset-[var(--border-width)] after:rounded-[inherit] after:content-['']`,
+          /* border-transparent, deliberately: the mask needs the border's
+             GEOMETRY to cut the ring, but the container's own border used to
+             paint currentcolor - a dark line over the whole edge the moment
+             the beam mounted (founder: "only the BLUE part, NOT ALL"). Now
+             nothing shows except the light itself. */
+          "border-[length:var(--border-width)] border-transparent ![mask-clip:padding-box,border-box]",
+          "![mask-composite:intersect] [mask:linear-gradient(transparent,transparent),linear-gradient(red,red)]"
+        )}
+      >
+        <motion.div
+          className="absolute inset-0 aspect-square bg-[radial-gradient(ellipse_at_center,var(--light-color),transparent,transparent)]"
+          style={
+            {
+              "--light-color": lightColor,
+              "--light-width": `${lightWidth}px`,
+              width: "var(--light-width)",
+              offsetPath: "var(--path)",
+            } as CSSProperties
+          }
+          animate={{
+            offsetDistance: ["0%", "100%"],
+          }}
+          transition={{
+            duration,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        {/* the ring FILL: the beam's core light, full strength, at the
+            beam's own thickness, around the whole border */}
+        <motion.div
+          className="absolute inset-0 rounded-[inherit]"
+          style={{ background: lightColor }}
+          initial={false}
+          animate={{ opacity: expanded ? 1 : 0 }}
+          transition={{ duration: 0.6, ease: EASE }}
+        />
+      </div>
+      {/* the ring's BLOOM, outside the mask: the same light breathing a few
+          px past the line, so the chosen border is unmistakably COVERED in
+          light (founder, twice) rather than merely traced */}
       <motion.div
         className="absolute inset-0 rounded-[inherit]"
-        style={{ background: lightColor }}
+        style={{
+          boxShadow: `0 0 0 1px ${lightColor}, 0 0 12px 2px color-mix(in oklab, ${lightColor} 55%, transparent), inset 0 0 10px 0 color-mix(in oklab, ${lightColor} 35%, transparent)`,
+        }}
         initial={false}
         animate={{ opacity: expanded ? 1 : 0 }}
         transition={{ duration: 0.6, ease: EASE }}
