@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { Check } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { BorderBeam } from "@/components/motion/border-beam"
@@ -105,11 +106,21 @@ export function PlanChooser({
     const selected = cycle === value
     const annual = value === "annual"
     return (
-      <label
+      /* the wrapper exists for the BADGE: the label clips its overflow (the
+         silk window and the beam need it), so the "Best value" marker
+         straddling the top border - the pasted component's signature - has
+         to hang from an unclipped parent */
+      <div className="relative">
+        {annual && (
+          <span className="bg-lumen absolute -top-3 start-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-white shadow-[0_2px_10px_-2px_var(--glow-1)] rtl:translate-x-1/2">
+            {t("annual.badge")}
+          </span>
+        )}
+        <label
         onMouseEnter={() => setHovered(value)}
         onMouseLeave={() => setHovered(null)}
         className={cn(
-          "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 sm:p-8",
+          "glass relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
           /* the yearly card is WHITE (the card/paper token over the glass
              tint) so its drifting icy light has a clean ground (founder) */
@@ -184,10 +195,15 @@ export function PlanChooser({
             </span>
           )}
         </span>
-        <span className="text-muted-foreground relative mt-1.5 block text-sm">
+        {/* the one-line character of the cycle — the pasted component's
+            CardDescription, in the house voice */}
+        <span className="text-muted-foreground relative mt-1 block text-sm">
+          {t(`${value}.blurb`)}
+        </span>
+        <span className="text-muted-foreground relative mt-4 block text-sm">
           {t(`${value}.perUnit`)}
         </span>
-        <span className="text-muted-foreground relative mt-6 block text-sm whitespace-nowrap">
+        <span className="text-muted-foreground relative mt-5 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
             f: figure,
@@ -200,10 +216,22 @@ export function PlanChooser({
             {t("annual.saves", { amount: savedYearly })}
           </span>
         )}
-        <span className="text-muted-foreground relative mt-2 block text-xs leading-relaxed">
-          {t(`${value}.note`)}
-        </span>
-      </label>
+        {/* the checklist, from the pasted component — lumen checks, no ✗
+            rows (one price, everything included; only the billing terms
+            differ). It replaces the old note paragraph: the same facts,
+            scannable. */}
+        <ul className="relative mt-5 space-y-2.5">
+          {(["p1", "p2", "p3"] as const).map((point) => (
+            <li key={point} className="flex items-start gap-2.5">
+              <Check className="text-lumen mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <span className="text-foreground/85 text-sm leading-relaxed">
+                {t(`${value}.points.${point}`)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        </label>
+      </div>
     )
   }
 
