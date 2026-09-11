@@ -45,10 +45,13 @@ const inputClass =
  * reorders under RTL.
  */
 export function PlanChooser({
-  initialPlan = "monthly",
+  initialPlan = null,
   initialUnits = UNITS_DEFAULT,
 }: {
-  initialPlan?: PlanCycle
+  /** null = the founder's resting state: NEITHER cycle chosen until the
+   *  visitor chooses. A deep link (?plan=..., "Change plan" re-entry)
+   *  still restores its selection. */
+  initialPlan?: PlanCycle | null
   initialUnits?: number
 }) {
   const t = useTranslations("subscribe.plan")
@@ -62,7 +65,7 @@ export function PlanChooser({
     return () => window.clearTimeout(timer)
   }, [])
 
-  const [cycle, setCycle] = React.useState<PlanCycle>(initialPlan)
+  const [cycle, setCycle] = React.useState<PlanCycle | null>(initialPlan)
   /* which card the pointer is over — the beam runs on hover and must stay
      mounted into the click so its expansion starts where the light is */
   const [hovered, setHovered] = React.useState<PlanCycle | null>(null)
@@ -109,9 +112,15 @@ export function PlanChooser({
          silk window and the beam need it), so the "Best value" marker
          straddling the top border - the pasted component's signature - has
          to hang from an unclipped parent */
-      <div className="relative">
+      /* the hover LIFT lives on this wrapper, not the label, so the badge
+         rises with the card as one object (founder: "make the effect of
+         Best value also hover same as the card so it matches") */
+      <div className="relative transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+        {/* dark: --lumen turns pale there, so white text washed out
+            (founder: "light on light") - the ink flips to the page's own
+            dark ground instead, like the luminous button does */}
         {annual && (
-          <span className="bg-lumen absolute -top-3 start-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-white shadow-[0_2px_10px_-2px_var(--glow-1)] rtl:translate-x-1/2">
+          <span className="bg-lumen dark:text-background absolute -top-3 start-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-white shadow-[0_2px_10px_-2px_var(--glow-1)] rtl:translate-x-1/2">
             {t("annual.badge")}
           </span>
         )}
@@ -124,10 +133,8 @@ export function PlanChooser({
           /* the yearly card is WHITE (the card/paper token over the glass
              tint) so its drifting icy light has a clean ground (founder) */
           annual && "[--glass:var(--card)]",
-          /* hover = the LIFT and one small traveling light, nothing else
-             (founder: "ONLY ONE SMALL THINGY" - the edge-wake and gathering
-             glow made the whole border light up and are gone) */
-          "hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          /* the LIFT moved up to the wrapper (it carries the badge too);
+             hover on the card itself changes nothing but the beam */
           /* the chosen card: the expanded blue light IS the border - no
              static edge swap underneath it (founder, seventh pass). Only a
              soft glow for depth, and the ice edge solely where the beam
@@ -152,7 +159,7 @@ export function PlanChooser({
                white breathe through cools the sheets toward ice and
                lightens the whole card (founder: "a little white background
                ... and icy blue color instead") */
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-15"
           >
             <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
               <SilkVeil plain />
@@ -208,10 +215,17 @@ export function PlanChooser({
             f: figure,
           })}
         </span>
-        {annual && (
+        {annual ? (
           /* the arithmetic spelled out: what two months free actually saves
              at THIS unit count, following the slider live */
           <span className="text-lumen relative mt-2 block text-sm font-medium">
+            {t("annual.saves", { amount: savedYearly })}
+          </span>
+        ) : (
+          /* the monthly card RESERVES this row invisibly, so both cards'
+             closing paragraphs start on the same line (founder: "start and
+             end on same place so its clean") */
+          <span aria-hidden="true" className="invisible relative mt-2 block text-sm font-medium">
             {t("annual.saves", { amount: savedYearly })}
           </span>
         )}
@@ -287,18 +301,26 @@ export function PlanChooser({
             buttons on the two steps after it; sm restores the pill. The
             header CTA's quiet pulse rides along — same invitation, same
             breath. */}
-        <span className="cta-pulse block rounded-full sm:inline-flex sm:w-auto">
-          <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
-          <Link
-            href={{
-              pathname: "/subscribe/details",
-              query: { plan: cycle, units: String(units) },
-            }}
-          >
+        {cycle ? (
+          <span className="cta-pulse block rounded-full sm:inline-flex sm:w-auto">
+            <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
+              <Link
+                href={{
+                  pathname: "/subscribe/details",
+                  query: { plan: cycle, units: String(units) },
+                }}
+              >
+                {t("continue")}
+              </Link>
+            </Button>
+          </span>
+        ) : (
+          /* nothing chosen yet (the resting default): the action waits,
+             visibly present but quiet, until a cycle is picked */
+          <Button variant="luminous" size="xl" className="w-full sm:w-auto" disabled>
             {t("continue")}
-          </Link>
           </Button>
-        </span>
+        )}
       </div>
     </div>
   )
