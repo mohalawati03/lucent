@@ -50,7 +50,7 @@ export async function OrderSummary({
         "glass relative overflow-hidden rounded-2xl p-6 sm:p-8",
         "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]",
         /* the yearly order keeps step one's white ground */
-        annual && "[--glass:var(--card)]"
+        annual && "[--glass:var(--card)] dark:[--glass:oklch(0.26_0.018_252_/_42%)]"
       )}
     >
       {/* the same window onto the hero the yearly card wears on step one:

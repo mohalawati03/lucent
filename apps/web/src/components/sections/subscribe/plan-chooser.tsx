@@ -132,7 +132,7 @@ export function PlanChooser({
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
           /* the yearly card is WHITE (the card/paper token over the glass
              tint) so its drifting icy light has a clean ground (founder) */
-          annual && "[--glass:var(--card)]",
+          annual && "[--glass:var(--card)] dark:[--glass:oklch(0.26_0.018_252_/_42%)]",
           /* the LIFT moved up to the wrapper (it carries the badge too);
              hover on the card itself changes nothing but the beam */
           /* the chosen card: the expanded blue light IS the border - no
