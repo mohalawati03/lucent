@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { Check } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { BorderBeam } from "@/components/motion/border-beam"
@@ -153,7 +152,7 @@ export function PlanChooser({
                white breathe through cools the sheets toward ice and
                lightens the whole card (founder: "a little white background
                ... and icy blue color instead") */
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-65"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40"
           >
             <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
               <SilkVeil plain />
@@ -216,20 +215,11 @@ export function PlanChooser({
             {t("annual.saves", { amount: savedYearly })}
           </span>
         )}
-        {/* the checklist, from the pasted component — lumen checks, no ✗
-            rows (one price, everything included; only the billing terms
-            differ). It replaces the old note paragraph: the same facts,
-            scannable. */}
-        <ul className="relative mt-5 space-y-2.5">
-          {(["p1", "p2", "p3"] as const).map((point) => (
-            <li key={point} className="flex items-start gap-2.5">
-              <Check className="text-lumen mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span className="text-foreground/85 text-sm leading-relaxed">
-                {t(`${value}.points.${point}`)}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {/* the quiet paragraph, restored (founder: "no bullet points, i
+            feel a small paragraph like before is better") */}
+        <span className="text-muted-foreground relative mt-4 block text-xs leading-relaxed">
+          {t(`${value}.note`)}
+        </span>
         </label>
       </div>
     )
