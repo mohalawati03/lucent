@@ -52,8 +52,8 @@ export async function OrderSummary({
         annual && "[--glass:var(--card)]"
       )}
     >
-      {/* the same drifting icy light the yearly card carries on step one */}
-      {annual && <span aria-hidden="true" className="icy-drift" />}
+      {/* the same drifting aurora the yearly card carries on step one */}
+      {annual && <span aria-hidden="true" className="card-aurora" />}
       {/* the same traveling beam that marked the chosen card on step one */}
       <BorderBeam className="z-10" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">

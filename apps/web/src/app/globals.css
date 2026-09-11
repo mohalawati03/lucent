@@ -520,36 +520,59 @@
 }
 
 
-/* THE YEARLY CARD'S ICY LIGHT (founder, final form: "should be WHITE with
-   some icy blue light moving"): one soft pool of the brand's icy glow
-   wandering a slow circuit of an otherwise white card. One layer, one
-   light - the silk and the sweeping gleam that came before it are gone. */
-@keyframes icy-drift {
+/* THE YEARLY CARD'S AURORA (founder, settled: WHITE background, then a
+   moving aurora "similar to the homepage hero section aurora"). These are
+   the hero's own three glow tokens - the exact lights bg-aurora-hero rests
+   at the top of the first viewport - each pool walking its own slow
+   circuit of the white card, so the card reads as a small piece of the
+   hero, alive. */
+@keyframes card-aurora {
   0% {
-    background-position: 12% 18%;
+    background-position:
+      20% 0%,
+      85% 20%,
+      10% 85%;
   }
   33% {
-    background-position: 82% 42%;
+    background-position:
+      75% 40%,
+      15% 70%,
+      60% 10%;
   }
   66% {
-    background-position: 38% 88%;
+    background-position:
+      35% 90%,
+      60% 5%,
+      90% 60%;
   }
   100% {
-    background-position: 12% 18%;
+    background-position:
+      20% 0%,
+      85% 20%,
+      10% 85%;
   }
 }
-@utility icy-drift {
+@utility card-aurora {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(closest-side, var(--glow-1), transparent 70%);
-  background-size: 26rem 18rem;
+  background-image:
+    radial-gradient(closest-side, var(--glow-1), transparent 70%),
+    radial-gradient(closest-side, var(--glow-2), transparent 70%),
+    radial-gradient(closest-side, var(--glow-3), transparent 70%);
+  background-size:
+    28rem 18rem,
+    22rem 15rem,
+    24rem 16rem;
   background-repeat: no-repeat;
-  background-position: 12% 18%;
-  animation: icy-drift 9s ease-in-out infinite;
+  background-position:
+    20% 0%,
+    85% 20%,
+    10% 85%;
+  animation: card-aurora 11s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .icy-drift {
+  .card-aurora {
     animation: none;
   }
 }

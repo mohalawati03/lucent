@@ -126,9 +126,8 @@ export function PlanChooser({
         )}
       >
         {/* the yearly card's resting distinction, final form (founder):
-            a WHITE card with one icy-blue light drifting slowly inside it.
-            The silk and the sweeping gleam are gone. */}
-        {annual && <span aria-hidden="true" className="icy-drift" />}
+            a WHITE card with the hero's own aurora drifting inside it. */}
+        {annual && <span aria-hidden="true" className="card-aurora" />}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the
             same instance persists from hover into the click, the selection
