@@ -159,7 +159,7 @@ export function PlanChooser({
                white breathe through cools the sheets toward ice and
                lightens the whole card (founder: "a little white background
                ... and icy blue color instead") */
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-25"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-25 dark:opacity-15"
           >
             <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
               <SilkVeil plain />
@@ -186,20 +186,12 @@ export function PlanChooser({
           onChange={() => setCycle(value)}
           className="sr-only"
         />
-        <span className="relative flex flex-wrap items-center justify-between gap-2">
+        {/* the title stands alone now — the top-right "Two months free" was
+            crowding it (founder: "ruining it"); the hand-inked signature
+            moved DOWN onto the savings line, where the claim and its
+            arithmetic are one sentence */}
+        <span className="relative block">
           <span className="text-h3">{t(`${value}.title`)}</span>
-          {/* the monthly card's corner dot is gone (founder) — selection is
-              already told by the edge, the glow and the traveling beam */}
-          {annual && (
-            /* the pill is gone (founder: "doesnt look like AI pill") — the
-               claim is HAND-MARKED instead: ink text over the same drawn
-               lumen stroke the pricing stage signs with */
-            <span className="text-sm">
-              <FreeInk drawn={inked} reduced={reduced} delay={0.4}>
-                {t("annual.free")}
-              </FreeInk>
-            </span>
-          )}
         </span>
         {/* the one-line character of the cycle — the pasted component's
             CardDescription, in the house voice */}
@@ -216,10 +208,13 @@ export function PlanChooser({
           })}
         </span>
         {annual ? (
-          /* the arithmetic spelled out: what two months free actually saves
-             at THIS unit count, following the slider live */
-          <span className="text-lumen relative mt-2 block text-sm font-medium">
-            {t("annual.saves", { amount: savedYearly })}
+          /* the savings sentence wears the hand-drawn signature now — the
+             claim and its arithmetic in one signed line, following the
+             slider live */
+          <span className="relative mt-2 block text-sm">
+            <FreeInk drawn={inked} reduced={reduced} delay={0.4}>
+              {t("annual.saves", { amount: savedYearly })}
+            </FreeInk>
           </span>
         ) : (
           /* the monthly card RESERVES this row invisibly, so both cards'
