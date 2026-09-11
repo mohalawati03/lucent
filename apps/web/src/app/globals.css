@@ -520,22 +520,6 @@
 }
 
 
-/* THE YEARLY CARD IS THE HERO IN MINIATURE (founder, after every other
-   reading missed: "similar to the hero section in home page"). The hero
-   is not wandering pools - it is bg-aurora-hero's three glows ANCHORED AT
-   THE TOP, with the silk canvas moving beneath them. So the card wears
-   exactly that: the same three glow tokens at the same composition
-   (centre high and wide, two smaller at the shoulders), scaled to card
-   size, resting still - the MOTION is the silk's, mounted separately. */
-@utility card-aurora-hero {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(26rem 15rem at 50% -4rem, var(--glow-1), transparent 70%),
-    radial-gradient(19rem 12rem at 78% 1rem, var(--glow-2), transparent 70%),
-    radial-gradient(19rem 12rem at 22% 1rem, var(--glow-3), transparent 70%);
-}
 
 @utility glass {
   background: var(--glass);

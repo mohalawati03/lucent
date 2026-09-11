@@ -126,14 +126,23 @@ export function PlanChooser({
             "shadow-[0_0_28px_-10px_var(--glow-1)] motion-reduce:[--glass-edge:var(--ice)]"
         )}
       >
-        {/* the yearly card IS THE HERO IN MINIATURE (founder): the hero's
-            aurora glows anchored at the card's top, and the hero's own
-            silk canvas moving beneath them, on the white ground */}
+        {/* the yearly card is a WINDOW ONTO THE HERO (founder, after three
+            misses: "look how the hero section is"). The silk canvas sizes
+            its waves to its container, so a card-sized canvas shrank them
+            into dense ripples that read nothing like the homepage. The
+            canvas now believes it is dressing a full first viewport
+            (80x56rem) and the card crops a corner of it - the same huge
+            soft sheets over the same warm ground, at the hero's own
+            scale. */}
         {annual && (
-          <>
-            <span aria-hidden="true" className="card-aurora-hero" />
-            <SilkVeil plain />
-          </>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+          >
+            <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
+              <SilkVeil plain />
+            </span>
+          </span>
         )}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the

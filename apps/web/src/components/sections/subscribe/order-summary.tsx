@@ -53,13 +53,17 @@ export async function OrderSummary({
         annual && "[--glass:var(--card)]"
       )}
     >
-      {/* the hero-in-miniature the yearly card wears on step one: the
-          anchored aurora glows and the moving silk beneath them */}
+      {/* the same window onto the hero the yearly card wears on step one:
+          the silk at hero scale, the card cropping a corner of it */}
       {annual && (
-        <>
-          <span aria-hidden="true" className="card-aurora-hero" />
-          <SilkVeil plain />
-        </>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
+            <SilkVeil plain />
+          </span>
+        </span>
       )}
       {/* the same traveling beam that marked the chosen card on step one */}
       <BorderBeam className="z-10" />
