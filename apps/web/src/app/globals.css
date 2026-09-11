@@ -520,61 +520,21 @@
 }
 
 
-/* THE YEARLY CARD'S AURORA (founder, settled: WHITE background, then a
-   moving aurora "similar to the homepage hero section aurora"). These are
-   the hero's own three glow tokens - the exact lights bg-aurora-hero rests
-   at the top of the first viewport - each pool walking its own slow
-   circuit of the white card, so the card reads as a small piece of the
-   hero, alive. */
-@keyframes card-aurora {
-  0% {
-    background-position:
-      20% 0%,
-      85% 20%,
-      10% 85%;
-  }
-  33% {
-    background-position:
-      75% 40%,
-      15% 70%,
-      60% 10%;
-  }
-  66% {
-    background-position:
-      35% 90%,
-      60% 5%,
-      90% 60%;
-  }
-  100% {
-    background-position:
-      20% 0%,
-      85% 20%,
-      10% 85%;
-  }
-}
-@utility card-aurora {
+/* THE YEARLY CARD IS THE HERO IN MINIATURE (founder, after every other
+   reading missed: "similar to the hero section in home page"). The hero
+   is not wandering pools - it is bg-aurora-hero's three glows ANCHORED AT
+   THE TOP, with the silk canvas moving beneath them. So the card wears
+   exactly that: the same three glow tokens at the same composition
+   (centre high and wide, two smaller at the shoulders), scaled to card
+   size, resting still - the MOTION is the silk's, mounted separately. */
+@utility card-aurora-hero {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(closest-side, var(--glow-1), transparent 70%),
-    radial-gradient(closest-side, var(--glow-2), transparent 70%),
-    radial-gradient(closest-side, var(--glow-3), transparent 70%);
-  background-size:
-    28rem 18rem,
-    22rem 15rem,
-    24rem 16rem;
-  background-repeat: no-repeat;
-  background-position:
-    20% 0%,
-    85% 20%,
-    10% 85%;
-  animation: card-aurora 11s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-aurora {
-    animation: none;
-  }
+  background:
+    radial-gradient(26rem 15rem at 50% -4rem, var(--glow-1), transparent 70%),
+    radial-gradient(19rem 12rem at 78% 1rem, var(--glow-2), transparent 70%),
+    radial-gradient(19rem 12rem at 22% 1rem, var(--glow-3), transparent 70%);
 }
 
 @utility glass {

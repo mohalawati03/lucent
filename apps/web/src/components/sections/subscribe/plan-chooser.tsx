@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
+import { SilkVeil } from "@/components/motion/silk-veil"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
@@ -125,9 +126,15 @@ export function PlanChooser({
             "shadow-[0_0_28px_-10px_var(--glow-1)] motion-reduce:[--glass-edge:var(--ice)]"
         )}
       >
-        {/* the yearly card's resting distinction, final form (founder):
-            a WHITE card with the hero's own aurora drifting inside it. */}
-        {annual && <span aria-hidden="true" className="card-aurora" />}
+        {/* the yearly card IS THE HERO IN MINIATURE (founder): the hero's
+            aurora glows anchored at the card's top, and the hero's own
+            silk canvas moving beneath them, on the white ground */}
+        {annual && (
+          <>
+            <span aria-hidden="true" className="card-aurora-hero" />
+            <SilkVeil plain />
+          </>
+        )}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the
             same instance persists from hover into the click, the selection
