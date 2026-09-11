@@ -137,7 +137,12 @@ export function PlanChooser({
         {annual && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+            /* opacity-65: the silk paints its own warm hero base edge to
+               edge, which buried the card's white ground - letting the
+               white breathe through cools the sheets toward ice and
+               lightens the whole card (founder: "a little white background
+               ... and icy blue color instead") */
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-65"
           >
             <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
               <SilkVeil plain />
