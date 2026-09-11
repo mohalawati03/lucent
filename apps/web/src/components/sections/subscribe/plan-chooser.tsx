@@ -186,12 +186,18 @@ export function PlanChooser({
           onChange={() => setCycle(value)}
           className="sr-only"
         />
-        {/* the title stands alone now — the top-right "Two months free" was
-            crowding it (founder: "ruining it"); the hand-inked signature
-            moved DOWN onto the savings line, where the claim and its
-            arithmetic are one sentence */}
-        <span className="relative block">
+        {/* the title row as the founder settled it: "Two months free" back
+            at the top-right in its hand-inked dress (the relocation
+            experiment was reversed at his word) */}
+        <span className="relative flex flex-wrap items-center justify-between gap-2">
           <span className="text-h3">{t(`${value}.title`)}</span>
+          {annual && (
+            <span className="text-sm">
+              <FreeInk drawn={inked} reduced={reduced} delay={0.4}>
+                {t("annual.free")}
+              </FreeInk>
+            </span>
+          )}
         </span>
         {/* the one-line character of the cycle — the pasted component's
             CardDescription, in the house voice */}
@@ -208,13 +214,11 @@ export function PlanChooser({
           })}
         </span>
         {annual ? (
-          /* the savings sentence wears the hand-drawn signature now — the
-             claim and its arithmetic in one signed line, following the
-             slider live */
-          <span className="relative mt-2 block text-sm">
-            <FreeInk drawn={inked} reduced={reduced} delay={0.4}>
-              {t("annual.saves", { amount: savedYearly })}
-            </FreeInk>
+          /* the arithmetic spelled out: what two months free actually saves
+             at THIS unit count, following the slider live — plain lumen,
+             the design the founder asked back */
+          <span className="text-lumen relative mt-2 block text-sm font-medium">
+            {t("annual.saves", { amount: savedYearly })}
           </span>
         ) : (
           /* the monthly card RESERVES this row invisibly, so both cards'

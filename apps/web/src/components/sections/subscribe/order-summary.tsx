@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server"
 
 import { BorderBeam } from "@/components/motion/border-beam"
+import { FreeInk } from "@/components/motion/free-ink"
 import { SilkVeil } from "@/components/motion/silk-veil"
 import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
 import type { CheckoutDetails } from "@/lib/checkout/schema"
@@ -29,6 +30,7 @@ export async function OrderSummary({
   details?: CheckoutDetails
 }) {
   const t = await getTranslations("subscribe.summary")
+  const planT = await getTranslations("subscribe.plan")
 
   const amount = baisaToOmr(totalBaisa(plan, units))
   const annual = plan === "annual"
@@ -67,6 +69,13 @@ export async function OrderSummary({
       <BorderBeam className="z-10" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-h3">{t("title")}</h2>
+        {annual && (
+          <span className="text-sm">
+            <FreeInk drawn reduced>
+              {planT("annual.free")}
+            </FreeInk>
+          </span>
+        )}
       </div>
       <dl className="relative mt-5 space-y-3 text-sm">
         {row(t("plan"), t(`cycle.${plan}`))}
