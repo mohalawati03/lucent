@@ -29,20 +29,20 @@ export async function HomeHero() {
      4rem, so the mark, the type and the section end land pixel-for-pixel
      where they did when the hero began below the bar. */
   return (
-    /* 88svh below sm: at 94 the phone hero ran so deep that "Explore the
-       platform" sat pinned to the screen's bottom edge (founder, second
-       pass) — a shorter stage plus the heavier bottom padding below floats
-       the whole composition clearly above the fold. Desktop keeps 94. */
-    <section className="bg-aurora-hero relative -mt-16 flex min-h-[calc(88svh+4rem)] items-center overflow-hidden pt-16 sm:min-h-[calc(94svh+4rem)]">
+    /* items-start below sm (founder, third pass: "bring all up, mobile
+       only"): centring maths kept parking the phone hero too low on tall
+       screens, so the phone simply pins the composition to the TOP of the
+       stage and it starts right under the bar on every device. Desktop
+       keeps the centred 94svh stage untouched. */
+    <section className="bg-aurora-hero relative -mt-16 flex min-h-[calc(88svh+4rem)] items-start overflow-hidden pt-16 sm:min-h-[calc(94svh+4rem)] sm:items-center">
       {/* oversized so the downward drift never reveals a seam */}
       <ParallaxLayer factor={0.4} className="absolute inset-x-0 -inset-y-[18%]">
         <SilkVeil />
       </ParallaxLayer>
 
-      {/* pb-44 below sm: the section centres its content, so the heavier
-          bottom padding floats the whole hero up (~44px with the shorter
-          phone stage above) — the founder twice: "make it start earlier" */}
-      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-14 pb-44 text-center sm:px-6 sm:pb-28">
+      {/* pt-8 below sm: with the phone stage top-pinned, this is the whole
+          distance between the bar and the mark — small on purpose */}
+      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-8 pb-24 text-center sm:px-6 sm:pt-14 sm:pb-28">
         <ParallaxLayer factor={0.28} fade>
           <div className="relative flex items-center justify-center">
             {/* tracks the luminous CTA at REST: light = its navy pill fill,
