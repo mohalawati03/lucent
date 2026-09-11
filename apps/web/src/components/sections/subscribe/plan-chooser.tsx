@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl"
 
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
-import { SilkVeil } from "@/components/motion/silk-veil"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
@@ -111,6 +110,9 @@ export function PlanChooser({
         className={cn(
           "glass relative flex cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 sm:p-8",
           "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+          /* the yearly card is WHITE (the card/paper token over the glass
+             tint) so its drifting icy light has a clean ground (founder) */
+          annual && "[--glass:var(--card)]",
           /* hover = the LIFT and one small traveling light, nothing else
              (founder: "ONLY ONE SMALL THINGY" - the edge-wake and gathering
              glow made the whole border light up and are gone) */
@@ -123,17 +125,10 @@ export function PlanChooser({
             "shadow-[0_0_28px_-10px_var(--glow-1)] motion-reduce:[--glass-edge:var(--ice)]"
         )}
       >
-        {/* the yearly card's ONE resting distinction: the home hero's own
-            silk running inside the glass (founder: "same as the hero").
-            PLAIN and FIRST: the hero's scrim and edge fades are sized for
-            a viewport and blanked the silk inside a card, and rendering it
-            after the beam painted the canvas OVER the border light — the
-            silk sits at the bottom of the stack, bare. */}
-        {annual && <SilkVeil plain />}
-        {/* and over the silk, the PASSING LIGHT: a bright gleam sweeping
-            the card every few seconds (founder: "something light and
-            moving so its more eye catching") */}
-        {annual && <span aria-hidden="true" className="card-shine" />}
+        {/* the yearly card's resting distinction, final form (founder):
+            a WHITE card with one icy-blue light drifting slowly inside it.
+            The silk and the sweeping gleam are gone. */}
+        {annual && <span aria-hidden="true" className="icy-drift" />}
         {/* always mounted, FADED in and out (founder: the hover change must
             arrive and leave smoothly, never suddenly) — and because the
             same instance persists from hover into the click, the selection

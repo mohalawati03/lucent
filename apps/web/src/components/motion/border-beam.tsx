@@ -108,11 +108,13 @@ export function BorderBeam({
           }
           animate={{
             offsetDistance: ["0%", "100%"],
+            /* once chosen, the RUNNER retires (founder: "the moving border
+               should be gone" on select) - only the settled ring remains */
+            opacity: expanded ? 0 : 1,
           }}
           transition={{
-            duration,
-            repeat: Infinity,
-            ease: "linear",
+            offsetDistance: { duration, repeat: Infinity, ease: "linear" },
+            opacity: { duration: 0.4, ease: EASE },
           }}
         />
         {/* the ring FILL: the beam's core light, full strength, at the
@@ -125,13 +127,13 @@ export function BorderBeam({
           transition={{ duration: 0.6, ease: EASE }}
         />
       </div>
-      {/* the ring's BLOOM, outside the mask: the same light breathing a few
-          px past the line, so the chosen border is unmistakably COVERED in
-          light (founder, twice) rather than merely traced */}
+      {/* the ring's BLOOM, outside the mask: the light breathing a few px
+          past the line so the chosen border reads COVERED, dialed back a
+          step at the founder's word ("less shiny a little") */}
       <motion.div
         className="absolute inset-0 rounded-[inherit]"
         style={{
-          boxShadow: `0 0 0 1px ${lightColor}, 0 0 12px 2px color-mix(in oklab, ${lightColor} 55%, transparent), inset 0 0 10px 0 color-mix(in oklab, ${lightColor} 35%, transparent)`,
+          boxShadow: `0 0 0 1px color-mix(in oklab, ${lightColor} 80%, transparent), 0 0 8px 1px color-mix(in oklab, ${lightColor} 35%, transparent), inset 0 0 6px 0 color-mix(in oklab, ${lightColor} 22%, transparent)`,
         }}
         initial={false}
         animate={{ opacity: expanded ? 1 : 0 }}

@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server"
 
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
-import { SilkVeil } from "@/components/motion/silk-veil"
 import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
 import type { CheckoutDetails } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
@@ -48,18 +47,14 @@ export async function OrderSummary({
     <div
       className={cn(
         "glass relative overflow-hidden rounded-2xl p-6 sm:p-8",
-        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]"
+        "[--glass-edge:var(--ice)] shadow-[0_0_28px_-10px_var(--glow-1)]",
+        /* the yearly order keeps step one's white ground */
+        annual && "[--glass:var(--card)]"
       )}
     >
-      {/* the hero's silk, FIRST and PLAIN — the same background the yearly
-          card wore when it was chosen on step one; bare canvas, under
-          everything (the hero overlays blanked it inside a card, and a
-          later sibling painted over the beam) */}
-      {annual && <SilkVeil plain />}
-      {/* the same passing gleam the yearly card carries on step one */}
-      {annual && <span aria-hidden="true" className="card-shine" />}
-      {/* the same traveling beam that marked the chosen card on step one,
-          riding above the silk */}
+      {/* the same drifting icy light the yearly card carries on step one */}
+      {annual && <span aria-hidden="true" className="icy-drift" />}
+      {/* the same traveling beam that marked the chosen card on step one */}
       <BorderBeam className="z-10" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-h3">{t("title")}</h2>
