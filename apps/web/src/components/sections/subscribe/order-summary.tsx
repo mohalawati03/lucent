@@ -58,7 +58,7 @@ export async function OrderSummary({
       {annual && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-60"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-25"
         >
           <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
             <SilkVeil plain />
