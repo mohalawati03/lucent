@@ -45,12 +45,12 @@ const inputClass =
  * reorders under RTL.
  */
 export function PlanChooser({
-  initialPlan = null,
+  initialPlan = "annual",
   initialUnits = UNITS_DEFAULT,
 }: {
-  /** null = the founder's resting state: NEITHER cycle chosen until the
-   *  visitor chooses. A deep link (?plan=..., "Change plan" re-entry)
-   *  still restores its selection. */
+  /** The YEARLY cycle greets the visitor pre-chosen (founder, reversing
+   *  the earlier nothing-selected rest); a deep link still restores its
+   *  own plan, and null remains legal for any future resting state. */
   initialPlan?: PlanCycle | null
   initialUnits?: number
 }) {
@@ -159,7 +159,7 @@ export function PlanChooser({
                white breathe through cools the sheets toward ice and
                lightens the whole card (founder: "a little white background
                ... and icy blue color instead") */
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-15"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-40 dark:opacity-60"
           >
             <span className="absolute -top-64 -left-40 block h-[56rem] w-[80rem]">
               <SilkVeil plain />

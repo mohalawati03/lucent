@@ -90,7 +90,7 @@ export default async function SubscribeSuccessPage({
     <main id="main" className="flex-1">
       <Section
         drift={false}
-        className="bg-aurora-hero -mt-16 overflow-hidden pt-16"
+        className="-mt-16 overflow-hidden pt-16"
         innerClassName="pt-20 pb-24 sm:pt-24 sm:pb-32"
       >
         <div className="animate-hero-enter flex flex-col items-center text-center">

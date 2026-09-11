@@ -48,7 +48,7 @@ export default async function SubscribePage({
           and the chooser below it is the room */}
       <Section
         drift={false}
-        className="bg-aurora-hero -mt-16 overflow-hidden pt-16"
+        className="-mt-16 overflow-hidden pt-16"
         innerClassName="pt-14 pb-10 sm:pt-16 sm:pb-12"
       >
         <div className="animate-hero-enter">
