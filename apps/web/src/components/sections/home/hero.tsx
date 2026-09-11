@@ -42,7 +42,7 @@ export async function HomeHero() {
 
       {/* pt-8 below sm: with the phone stage top-pinned, this is the whole
           distance between the bar and the mark — small on purpose */}
-      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-8 pb-24 text-center sm:px-6 sm:pt-14 sm:pb-28">
+      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-4 pb-24 text-center sm:px-6 sm:pt-14 sm:pb-28">
         <ParallaxLayer factor={0.28} fade>
           <div className="relative flex items-center justify-center">
             {/* tracks the luminous CTA at REST: light = its navy pill fill,
@@ -57,7 +57,7 @@ export async function HomeHero() {
           <h1
             /* mt-12 on phones: the 4rem gap under the mark read as dead air
                on a short viewport; sm restores the desktop's 4rem breath */
-            className="text-display animate-hero-enter mt-12 font-extralight sm:mt-16"
+            className="text-display animate-hero-enter mt-7 font-extralight sm:mt-16"
             style={{ "--hero-delay": "0.55s" } as React.CSSProperties}
           >
             {/* the serif-italic accent (Arabic: Lumen, one weight lighter) —
