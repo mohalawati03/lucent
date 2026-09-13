@@ -368,6 +368,19 @@ export function SilkVeil({
 
       const start = performance.now()
 
+      /* THE CLOCK BREATHES, IT NEVER COUNTS UP FOREVER. u_time used to be
+         plain seconds-since-mount, and every term in the shader multiplies
+         it into trig phases and noise-space offsets — all of which lose
+         float precision as the number grows. On GPUs that quietly demote
+         fragment "highp" (most phones, some laptops) the motion falls
+         below one representable step after a few minutes and the silk
+         visibly STUTTERS — the founder's "after a while it starts
+         stuttering". A cosine ping-pong keeps the uploaded clock inside
+         [0, CYCLE] forever: the drift eases to a momentary rest and flows
+         back, velocity continuous at the turns, and the shader never
+         leaves the numeric range its first minutes render smoothly. */
+      const CYCLE = 300
+
       /* ~30fps. The veils take seconds to cross the frame; at 60 the extra
          frames are invisible and simply double the GPU and main-thread cost,
          which on a page carrying three of these canvases is what a visitor
@@ -384,7 +397,11 @@ export function SilkVeil({
         mouse.x += (targetMouse.x - mouse.x) * 0.045
         mouse.y += (targetMouse.y - mouse.y) * 0.045
 
-        const elapsed = reducedMotion ? 8 : (now - start) / 1000
+        const raw = (now - start) / 1000
+        const phase = raw % (2 * CYCLE)
+        const elapsed = reducedMotion
+          ? 8
+          : CYCLE * 0.5 * (1 - Math.cos((Math.PI * phase) / CYCLE))
         gl!.uniform2f(uMouse, mouse.x, mouse.y)
         gl!.uniform1f(uTime, elapsed)
         gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4)
