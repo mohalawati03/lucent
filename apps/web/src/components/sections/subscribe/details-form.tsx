@@ -15,22 +15,52 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Link } from "@/i18n/navigation"
-import { submitDetails, type DetailsActionState } from "@/lib/checkout/actions"
+import {
+  checkSubdomain,
+  submitDetails,
+  type DetailsActionState,
+  type SubdomainCheckResult,
+} from "@/lib/checkout/actions"
 import type { PlanCycle } from "@/lib/checkout/plan"
-import { detailsSchema } from "@/lib/checkout/schema"
+import { detailsSchema, WORKSPACE_ROOT_DOMAIN } from "@/lib/checkout/schema"
+import { cn } from "@/lib/utils"
 
 /* the contact form's field spotlight — same focus bloom, same register */
 const inputClass =
   "h-11 bg-background/60 transition-[color,box-shadow] focus-visible:border-ice focus-visible:ring-ice/25 focus-visible:shadow-[0_0_0_1px_var(--ice),0_0_18px_-4px_var(--glow-1)] dark:bg-input/20"
 
-type ValidatedField = "officeName" | "contactName" | "email" | "phone"
+/* inputClass's spotlight restated with focus-WITHIN, because here the dress
+   moves one seam out: the address input and its ".lucentsuite.com" suffix
+   share ONE shell (the lead-form select precedent — reuse the field's skin
+   on a non-input — taken a step further), so the border, glass and focus
+   bloom wrap the pair as a single control instead of lighting half of it */
+const slugShell =
+  "border-input flex h-11 w-full items-stretch overflow-hidden rounded-lg border bg-background/60 transition-[color,box-shadow] focus-within:border-ice focus-within:ring-3 focus-within:ring-ice/25 focus-within:shadow-[0_0_0_1px_var(--ice),0_0_18px_-4px_var(--glow-1)] dark:bg-input/20"
+
+/* the shell owns the chrome, so the input inside sheds its own — border,
+   ring, background and radius all zeroed, in every state */
+const slugInput =
+  "h-full flex-1 rounded-none border-0 bg-transparent focus-visible:border-0 focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 dark:bg-transparent"
+
+type ValidatedField =
+  | "officeName"
+  | "subdomain"
+  | "contactName"
+  | "email"
+  | "phone"
+
+type Availability = "idle" | "checking" | SubdomainCheckResult["state"]
 
 /**
- * Step two: four fields that name the workspace and the person behind it.
- * Validation mirrors the contact lead form's manners — nothing is flagged
- * before the first submit attempt, blur re-checks after it, and the server
- * (submitDetails) runs the same zod schema before redirecting onward to
- * checkout with the whole request in the URL.
+ * Step two: five fields that name the workspace, choose its address, and
+ * name the person behind it. Validation mirrors the contact lead form's
+ * manners — nothing is flagged before the first submit attempt, blur
+ * re-checks after it, and the server (submitDetails) runs the same zod
+ * schema before redirecting onward to checkout with the whole request in
+ * the URL. The address field alone also asks the platform (debounced)
+ * whether its slug is free — an advisory line under the field, never a
+ * wall: only a confirmed "taken" holds the submit, and an unreachable
+ * check degrades to a promise to confirm availability by hand.
  */
 export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number }) {
   const t = useTranslations("subscribe.details")
@@ -60,6 +90,65 @@ export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number })
       ...prev,
       [name]: result.success ? "" : (result.error.issues[0]?.message ?? ""),
     }))
+  }
+
+  const [availability, setAvailability] = useState<Availability>("idle")
+  // A sequence counter, not a boolean: two checks can be in flight when the
+  // visitor types through a slow answer, and only the newest may speak.
+  const slugSeq = React.useRef(0)
+  const slugTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+  React.useEffect(
+    () => () => {
+      if (slugTimer.current) clearTimeout(slugTimer.current)
+    },
+    []
+  )
+
+  const runSlugCheck = (raw: string) => {
+    const seq = ++slugSeq.current
+    // the schema's own normalization, so what we check is what submits
+    const value = raw.trim().toLowerCase().replace(/\s+/g, "")
+    if (!value) {
+      setAvailability("idle")
+      return
+    }
+    setAvailability("checking")
+    checkSubdomain(value).then(
+      (result) => {
+        if (slugSeq.current === seq) {
+          setAvailability(result.state)
+          // a fresh "available" lifts the submit-time taken flag — without
+          // this the field kept blocking an address that had come free
+          if (result.state === "available") {
+            setClientErrors((prev) =>
+              prev.subdomain === "subdomainTaken" ? { ...prev, subdomain: "" } : prev
+            )
+          }
+        }
+      },
+      () => {
+        // a dropped action call is the same story as an unreachable RPC
+        if (slugSeq.current === seq) setAvailability("unknown")
+      }
+    )
+  }
+
+  const handleSlugChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target
+    // The old text's verdict dies with the keystroke: bumping the sequence
+    // orphans any in-flight answer, and idle — not checking, nothing is
+    // running yet — clears a settled verdict so a stale "taken" can't
+    // render against the new text or hold the submit.
+    slugSeq.current++
+    setAvailability("idle")
+    if (slugTimer.current) clearTimeout(slugTimer.current)
+    slugTimer.current = setTimeout(() => runSlugCheck(value), 500)
+  }
+
+  const handleSlugBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+    if (slugTimer.current) clearTimeout(slugTimer.current)
+    runSlugCheck(event.target.value)
+    handleBlur(event)
   }
 
   const errorFor = (field: string): string | undefined => {
@@ -121,10 +210,103 @@ export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number })
     </Field>
   )
 
+  /* The advisory line under the address field. A field ERROR (blur/submit
+     validation) outranks it — showing both would say the same thing twice —
+     and "unknown" stays deliberately neutral: an unreachable check must
+     read as "we'll confirm with you", never as a problem with the address
+     the visitor chose. Quiet text only; no spinner. */
+  const availabilityTone: Record<string, string> = {
+    checking: "text-muted-foreground",
+    available: "text-lumen",
+    taken: "text-destructive",
+    reserved: "text-destructive",
+    format: "text-destructive",
+    unknown: "text-muted-foreground",
+  }
+  const availabilityText =
+    availability === "idle" || errorFor("subdomain")
+      ? null
+      : availability === "format"
+        ? t("errors.subdomainFormat")
+        : t(`availability.${availability}`)
+  const availabilityLine = availabilityText ? (
+    <p
+      id="subscribe-subdomain-availability"
+      role={availabilityTone[availability] === "text-destructive" ? "alert" : "status"}
+      className={cn("text-sm", availabilityTone[availability])}
+    >
+      {availabilityText}
+    </p>
+  ) : null
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    setAttempted(true)
+    // Client-side courtesy only: a KNOWN-taken address should not travel to
+    // payment. Everything softer (unknown, still checking) passes through —
+    // provisioning re-checks the slug server-side regardless.
+    if (availability === "taken") {
+      event.preventDefault()
+      setClientErrors((prev) => ({ ...prev, subdomain: "subdomainTaken" }))
+    }
+  }
+
   return (
-    <form action={formAction} onSubmit={() => setAttempted(true)} noValidate>
+    <form action={formAction} onSubmit={handleSubmit} noValidate>
       <FieldGroup>
         {field("officeName", { autoComplete: "organization" })}
+        <Field data-invalid={!!errorFor("subdomain") || undefined}>
+          <FieldLabel
+            htmlFor="subscribe-subdomain"
+            className="transition-colors duration-200"
+          >
+            {t("labels.subdomain")} {requiredMark}
+          </FieldLabel>
+          {/* dir=ltr on the shell: a web address is latin left-to-right in
+              both locales, suffix hanging off the input's end */}
+          <div
+            dir="ltr"
+            className={cn(
+              slugShell,
+              errorFor("subdomain") &&
+                "border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40"
+            )}
+          >
+            <Input
+              id="subscribe-subdomain"
+              name="subdomain"
+              type="text"
+              dir="ltr"
+              required
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              placeholder="al-manara"
+              aria-invalid={!!errorFor("subdomain") || undefined}
+              aria-describedby={describedBy(
+                "subdomain",
+                availabilityLine
+                  ? "subscribe-subdomain-hint subscribe-subdomain-availability"
+                  : "subscribe-subdomain-hint"
+              )}
+              onChange={handleSlugChange}
+              onBlur={handleSlugBlur}
+              className={slugInput}
+            />
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground border-input flex items-center border-s bg-background/40 px-3 text-sm select-none dark:bg-input/30"
+            >
+              .{WORKSPACE_ROOT_DOMAIN}
+            </span>
+          </div>
+          <FieldDescription id="subscribe-subdomain-hint">
+            {t("hints.subdomain")}
+          </FieldDescription>
+          {availabilityLine}
+          <FieldError id="subscribe-subdomain-error">
+            {errorFor("subdomain")}
+          </FieldError>
+        </Field>
         {field("contactName", { autoComplete: "name" })}
         <div className="grid gap-5 sm:grid-cols-2">
           {field("email", { autoComplete: "email", type: "email", dir: "ltr" })}

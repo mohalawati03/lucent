@@ -4,7 +4,7 @@ import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
 import { SilkVeil } from "@/components/motion/silk-veil"
 import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
-import type { CheckoutDetails } from "@/lib/checkout/schema"
+import { WORKSPACE_ROOT_DOMAIN, type CheckoutDetails } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
 
 /**
@@ -107,6 +107,14 @@ export async function OrderSummary({
       {details ? (
         <dl className="border-border-subtle relative mt-5 space-y-3 border-t pt-4 text-sm">
           {row(t("office"), details.officeName)}
+          {row(
+            t("workspace"),
+            // a 63-char slug must wrap, not push the card wide
+            <span className="break-all">
+              {details.subdomain}.{WORKSPACE_ROOT_DOMAIN}
+            </span>,
+            true
+          )}
           {row(t("contact"), details.contactName)}
           {row(t("email"), details.email, true)}
           {row(t("phone"), details.phone, true)}

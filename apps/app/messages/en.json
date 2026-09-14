@@ -2532,12 +2532,13 @@
     },
     "settings": {
       "title": "Settings",
-      "subtitle": "Your team, branding, organisation profile, and document numbering.",
+      "subtitle": "Your team, branding, organisation profile, subscription, and document numbering.",
       "subtitleManager": "Your team, payment details, notifications, and account security.",
       "tabs": {
         "team": "Team",
         "branding": "Branding",
         "organisation": "Organisation",
+        "subscription": "Subscription",
         "numbering": "Numbering",
         "payee": "Payee",
         "gateways": "Gateways",
@@ -2742,6 +2743,75 @@
           "server": "Something went wrong. Please try again."
         },
         "payeeFor": "Payee for {building}"
+      },
+      "subscription": {
+        "planTitle": "Your plan",
+        "status": {
+          "trial": "Trial",
+          "active": "Active",
+          "past_due": "Past due",
+          "read_only": "Read-only",
+          "cancelled": "Cancelled"
+        },
+        "facts": {
+          "cycle": "Billing cycle",
+          "cycleMonthly": "Monthly",
+          "cycleAnnual": "Annual (two months free)",
+          "billedUnits": "Billed units",
+          "unitRate": "Rate per unit / month",
+          "periodAmount": "Amount per period",
+          "currentPeriod": "Current period",
+          "renews": "Renews",
+          "trialEnds": "Trial ends"
+        },
+        "endsNotice": "Your subscription ends on <d>{date}</d>. Everything stays as it is until then.",
+        "renew": "Renew early",
+        "cancel": "Cancel subscription",
+        "resume": "Resume subscription",
+        "cancelDialog": {
+          "title": "Cancel your subscription?",
+          "body": "Your team keeps full access until {date}. Nothing changes before then.",
+          "retention": "After that date the workspace closes, and your data is kept safely for 90 more days. You can resume any time before then and pick up exactly where you left off.",
+          "reasonLabel": "Reason (optional)",
+          "reasonPlaceholder": "Tell us what did not work — it helps us improve.",
+          "keep": "Keep my subscription",
+          "confirm": "Cancel at period end",
+          "done": "Cancellation scheduled. You can resume any time before the period ends."
+        },
+        "toasts": {
+          "renewed": "Your renewal invoice is ready below.",
+          "resumed": "Welcome back — your subscription continues as before.",
+          "unavailable": "This is not available yet. Please try again later.",
+          "readOnly": "This workspace is read only right now.",
+          "error": "That did not work. Please try again."
+        },
+        "invoices": {
+          "title": "Invoices",
+          "number": "Invoice",
+          "period": "Period",
+          "total": "Total",
+          "status": "Status",
+          "issued": "Issued",
+          "actions": "Actions",
+          "pdf": "PDF",
+          "pay": "Pay online",
+          "bankTransferNote": "Open invoices are settled by bank transfer. Our team confirms your payment and marks the invoice paid — details are on the invoice PDF.",
+          "emptyTitle": "No invoices yet",
+          "emptyBody": "Invoices appear here once your first billing period is invoiced.",
+          "status_draft": "Draft",
+          "status_sent": "Sent",
+          "status_paid": "Paid",
+          "status_overdue": "Overdue",
+          "status_void": "Void"
+        },
+        "chargeDescription": "Lucent subscription invoice {number}",
+        "notices": {
+          "paid": "Payment received — thank you. The invoice is marked paid.",
+          "paidPending": "Payment received — thank you. It will show as paid shortly, once our team confirms it.",
+          "payFailed": "The payment did not go through. Nothing was charged — you can try again any time.",
+          "payUnavailable": "Online payment is not available yet. Open invoices can be settled by bank transfer.",
+          "notPayable": "This invoice does not need a payment."
+        }
       }
     },
     "onboarding": {
@@ -3619,7 +3689,8 @@
     "intro": "You have been invited as {role}. Set your name and a password to get started.",
     "roles": {
       "staff": "staff",
-      "manager": "a manager"
+      "manager": "a manager",
+      "owner": "the owner"
     },
     "email": "Email",
     "name": "Your name",
@@ -3886,6 +3957,8 @@
       "trialEnds": "Trial ends",
       "periodEnds": "Renews",
       "graceEnds": "Grace ends",
+      "pendingCancel": "Cancels at period end",
+      "cancellationRequested": "Cancellation requested",
       "productsTitle": "Workspace",
       "productsDescription": "Enable or disable this organisation's workspace.",
       "noProductsTitle": "Workspace not provisioned",
@@ -3920,11 +3993,13 @@
       "requestsEmptyBody": "New checkout requests from the website appear here.",
       "colName": "Name",
       "colOffice": "Office",
+      "colSlug": "Workspace address",
       "colPlan": "Plan",
       "colUnits": "Units",
       "colTotal": "Total",
       "colStatus": "Status",
       "colDate": "Received",
+      "colActions": "Actions",
       "planMonthly": "Monthly",
       "planAnnual": "Annual",
       "totalPerMonth": "{amount} / month",
@@ -3933,6 +4008,9 @@
       "statusContacted": "Contacted",
       "statusConverted": "Converted",
       "statusClosed": "Closed",
+      "statusProvisioned": "Provisioned",
+      "statusDismissed": "Dismissed",
+      "viewOrganization": "View organization",
       "subsTitle": "Subscriptions",
       "subsDescription": "Every organisation's live billing state, from the same views the register reads.",
       "subsEmptyTitle": "No subscriptions yet",
@@ -3945,6 +4023,63 @@
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
       "periodValue": "{start} to {end}"
+    },
+    "provision": {
+      "trigger": "Provision",
+      "title": "Provision workspace",
+      "description": "Create this customer's organisation, issue and settle their first invoice, and email the owner their invitation — one act, all of it.",
+      "office": "Office name",
+      "ownerEmail": "Owner email",
+      "slug": "Subdomain",
+      "slugHint": "Lowercase letters, numbers and hyphens. Becomes the address they sign in at.",
+      "slugAvailable": "Available.",
+      "slugTakenHint": "Already taken by another organisation.",
+      "slugReservedHint": "Reserved by Lucent and cannot be used.",
+      "slugFormatHint": "2-63 lowercase letters, numbers and hyphens; must start and end with a letter or number.",
+      "units": "Billed units",
+      "cycle": "Billing cycle",
+      "cycleMonthly": "Monthly",
+      "cycleAnnual": "Annual",
+      "submit": "Provision workspace",
+      "provisioning": "Provisioning...",
+      "cancel": "Cancel",
+      "close": "Close",
+      "fieldsRequired": "Fill in the office name, owner email, subdomain and a positive unit count.",
+      "error": "Could not provision the workspace. Nothing was created; check the log and try again.",
+      "errorSlugTaken": "That subdomain is taken. Choose another and try again.",
+      "errorSlugInvalid": "That subdomain cannot be used. Check the format and try another.",
+      "errorUnavailable": "Provisioning is not available on this database yet (migration 0041). The request stays open.",
+      "errorNotRequested": "This request is no longer open — it was already provisioned or dismissed.",
+      "successTitle": "Workspace provisioned",
+      "successBody": "The organisation is live at",
+      "successAlready": "This request was already provisioned; the organisation exists and no second invitation was minted.",
+      "emailedLine": "The owner's invitation has been emailed.",
+      "notEmailedLine": "The owner's invitation email did not leave — re-invite the owner from their organisation's team screen.",
+      "openOrg": "Open organization"
+    },
+    "dismiss": {
+      "trigger": "Dismiss",
+      "title": "Dismiss request",
+      "body": "Close this checkout request without creating anything. The row stays on record as dismissed; a request that already became an organisation cannot be dismissed.",
+      "confirm": "Dismiss request",
+      "cancel": "Cancel",
+      "working": "Working...",
+      "error": "Could not dismiss the request. Try again.",
+      "unavailable": "Dismissing is not available on this database yet (migration 0041)."
+    },
+    "markPaid": {
+      "trigger": "Mark paid",
+      "title": "Mark invoice paid",
+      "titleNumbered": "Mark invoice {number} paid",
+      "body": "Record that Lucent received this invoice's amount — usually a bank transfer. If it is the queued renewal, the subscription period rolls forward and the organisation returns to active.",
+      "reference": "Payment reference",
+      "referencePlaceholder": "Transfer or receipt number (optional)",
+      "referenceHint": "Optional; recorded on the invoice for reconciliation.",
+      "cancel": "Cancel",
+      "confirm": "Mark paid",
+      "working": "Working...",
+      "error": "Could not mark the invoice paid. Try again.",
+      "unavailable": "Marking paid is not available on this database yet (migration 0041)."
     }
   },
   "billing": {
@@ -4027,6 +4162,25 @@
         "planAnnual": "Annual (two months free)",
         "noPayment": "Nothing is due yet. We will confirm the details with you before any invoice is issued.",
         "closing": "Thank you for choosing Lucent."
+      },
+      "workspaceInvite": {
+        "subject": "Your Lucent workspace for {org} is ready",
+        "greeting": "Dear {org} team,",
+        "body": "Welcome to Lucent. Your workspace has been set up and is ready for you.",
+        "addressLine": "Your workspace address:",
+        "planLine": "Your plan: {plan}, {units} units.",
+        "planMonthly": "Monthly",
+        "planAnnual": "Annual (two months free)",
+        "acceptButton": "Accept invitation",
+        "expiry": "This link is personal and single-use, and it expires in 14 days — please do not forward it. Opening it sets up your owner account.",
+        "closing": "Thank you for choosing Lucent."
+      },
+      "ended": {
+        "subject": "Your Lucent subscription has ended",
+        "greeting": "Dear {org} team,",
+        "body": "As requested, your Lucent subscription ended on {date}. Nothing further will be charged.",
+        "retention": "Your data remains safely stored and visible in read-only for 90 days. If you would like to return, or to arrange an export, just reply to this email.",
+        "closing": "Thank you for the time you spent with Lucent."
       }
     }
   },

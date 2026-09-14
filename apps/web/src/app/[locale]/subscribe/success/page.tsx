@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Link, redirect } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { gatewayMode, retrieveCharge } from "@/lib/checkout/gateway"
-import { firstParam } from "@/lib/checkout/schema"
+import { firstParam, isWorkspaceSlug, WORKSPACE_ROOT_DOMAIN } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
 
 const NEXT_STEPS = ["s1", "s2", "s3"] as const
@@ -49,17 +49,29 @@ export default async function SubscribeSuccessPage({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const tapId = firstParam((await searchParams).tap_id)
+  const sp = await searchParams
+  const tapId = firstParam(sp.tap_id)
+
+  /* The workspace-address line's source depends on which world sent the
+     visitor here: live mode reads it out of the VERIFIED charge's metadata
+     below; stub mode carries it in the URL from the checkout's CTA. Either
+     way it is display only — shown back to the visitor, trusted for
+     nothing — so a malformed value simply doesn't render. */
+  let workspaceSlug: string | null = null
+
   if (tapId && gatewayMode() === "live") {
     /* redirect() works by THROWING, so it must live outside the try — a
        catch around it would swallow the navigation and render success
        anyway, the exact bug this gate exists to prevent. */
     let failed: Awaited<ReturnType<typeof retrieveCharge>> | null = null
+    let captured: Awaited<ReturnType<typeof retrieveCharge>> | null = null
     try {
       const charge = await retrieveCharge(tapId)
       if (!charge.captured) {
         console.warn("[checkout] non-captured charge on success page:", tapId, charge.status)
         failed = charge
+      } else {
+        captured = charge
       }
     } catch (caught) {
       console.error("[checkout] charge verification failed — showing success:", tapId, caught)
@@ -72,6 +84,7 @@ export default async function SubscribeSuccessPage({
             plan: failed.metadata.plan_cycle ?? "monthly",
             units: failed.metadata.units ?? "",
             officeName: failed.metadata.office_name ?? "",
+            subdomain: failed.metadata.subdomain ?? "",
             contactName: failed.customer.name,
             email: failed.customer.email,
             phone: failed.customer.phone,
@@ -80,6 +93,62 @@ export default async function SubscribeSuccessPage({
         },
         locale: locale as Locale,
       })
+    }
+    if (captured) {
+      const metaSlug = captured.metadata.subdomain
+      if (metaSlug && isWorkspaceSlug(metaSlug)) {
+        workspaceSlug = metaSlug
+      }
+
+      /* The auto-provision handoff: a fire-safe nudge to the platform to
+         provision this charge's workspace NOW instead of on the next sweep.
+         Both envs absent means the seam isn't wired yet — skip silently.
+         Whatever happens here the page renders success, and the platform's
+         hourly checkout-notify cron sweeps Tap for captured charges no
+         workspace was provisioned for — but a paid customer deserves one
+         more try before leaning on that backstop, so a non-ok response is
+         retried once after a short pause, and the final failure logs the
+         tap_id the cron reconciles by. */
+      const platformUrl = process.env.PLATFORM_INTERNAL_URL
+      const webhookSecret = process.env.PROVISION_WEBHOOK_SECRET
+      if (platformUrl && webhookSecret) {
+        try {
+          const provision = () =>
+            fetch(`${platformUrl}/api/internal/provision`, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${webhookSecret}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ tap_id: tapId }),
+              signal: AbortSignal.timeout(5000),
+              cache: "no-store",
+            })
+          let response = await provision()
+          if (!response.ok) {
+            await new Promise((resolve) => setTimeout(resolve, 1500))
+            response = await provision()
+            if (!response.ok) {
+              console.error(
+                "[checkout] provision handoff failed twice (checkout-notify cron will catch up):",
+                tapId,
+                response.status
+              )
+            }
+          }
+        } catch (caught) {
+          console.error(
+            "[checkout] provision handoff threw (checkout-notify cron will catch up):",
+            tapId,
+            caught
+          )
+        }
+      }
+    }
+  } else if (gatewayMode() === "stub") {
+    const querySlug = firstParam(sp.subdomain)
+    if (querySlug && isWorkspaceSlug(querySlug)) {
+      workspaceSlug = querySlug
     }
   }
 
@@ -99,6 +168,18 @@ export default async function SubscribeSuccessPage({
           <p className="text-lede text-muted-foreground mt-4 max-w-xl text-balance">
             {t("body")}
           </p>
+          {workspaceSlug ? (
+            <p className="text-muted-foreground mt-4 max-w-xl text-sm leading-relaxed text-balance">
+              {t.rich("workspace", {
+                address: `${workspaceSlug}.${WORKSPACE_ROOT_DOMAIN}`,
+                d: (chunks) => (
+                  <span dir="ltr" className="text-foreground font-medium break-all">
+                    {chunks}
+                  </span>
+                ),
+              })}
+            </p>
+          ) : null}
         </div>
 
         {/* what happens next, in the order it happens — three quiet cards */}

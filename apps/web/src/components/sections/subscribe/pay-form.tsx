@@ -32,6 +32,7 @@ export function PayForm({ request }: { request: CheckoutRequest }) {
       <input type="hidden" name="plan" value={request.plan} />
       <input type="hidden" name="units" value={request.units} />
       <input type="hidden" name="officeName" value={request.officeName} />
+      <input type="hidden" name="subdomain" value={request.subdomain} />
       <input type="hidden" name="contactName" value={request.contactName} />
       <input type="hidden" name="email" value={request.email} />
       <input type="hidden" name="phone" value={request.phone} />

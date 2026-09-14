@@ -48,6 +48,10 @@ export const SettingsTabStrip = async () => {
           // the owner tabs, so an owner scanning the strip finds "Branding".
           { href: "/settings/branding", label: t("tabs.branding") },
           { href: "/settings/organisation", label: t("tabs.organisation") },
+          // §11: the office's commercial relationship with Lucent — plan,
+          // renewal, cancellation and Lucent's own invoices — is the owner's
+          // surface alone, like everything else money-shaped in this block.
+          { href: "/settings/subscription", label: t("tabs.subscription") },
           { href: "/settings/numbering", label: t("tabs.numbering") },
           // §8.5.1: connecting a merchant account is the owner's own act.
           { href: "/settings/gateways", label: t("tabs.gateways") },

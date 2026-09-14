@@ -205,3 +205,102 @@ export const buildCheckoutConfirmationEmail = (
   const text = `${heading}\n\n${body}\n${planLine}\n${noPayment}\n\n${closing}`
   return { subject, html, text }
 }
+
+/**
+ * The owner's welcome after provisioning: their workspace exists at
+ * {slug}.lucentsuite.com and this one link seats them as its owner. Written in
+ * the language the customer checked out in (the request row's locale), through
+ * billing.email.workspaceInvite like every other customer mail. The link is a
+ * one-time credential (the raw invitation token exists in readable form exactly
+ * once, at mint), so the copy says not to forward it, and a plain-text copy of
+ * the address follows the button for mail clients that strip styled anchors.
+ */
+export const buildWorkspaceInviteEmail = (
+  locale: Locale,
+  messages: Messages,
+  input: {
+    orgName: string
+    slug: string
+    inviteUrl: string
+    cycle: BillingCycle
+    units: number
+  }
+): EmailContent => {
+  const t = createTranslator({
+    locale,
+    messages,
+    namespace: "billing.email.workspaceInvite",
+  }) as unknown as LooseTranslator
+
+  const subject = t("subject", { org: input.orgName })
+  const heading = t("greeting", { org: input.orgName })
+  const body = t("body", { org: input.orgName })
+  // The workspace address and the plan line hold latin/digits, so both render
+  // inside dir="ltr" spans under an RTL shell.
+  const addressLine = t("addressLine")
+  const planLine = t("planLine", {
+    plan: t(input.cycle === "annual" ? "planAnnual" : "planMonthly"),
+    units: input.units,
+  })
+  const expiry = t("expiry")
+  const closing = t("closing")
+
+  // The address the office will live at, read off the invite link itself so
+  // the email can never name a different host than the one the button opens
+  // (lvh.me in development, lucentsuite.com in production).
+  let workspaceHost = input.slug
+  try {
+    workspaceHost = new URL(input.inviteUrl).host
+  } catch {
+    // A malformed URL still sends a useful mail; the slug alone stands in.
+  }
+
+  const button =
+    `<a href="${escapeHtml(input.inviteUrl)}" ` +
+    `style="display:inline-block;background:#3C4FA6;color:#ffffff;text-decoration:none;` +
+    `padding:10px 18px;border-radius:8px;font-size:15px">${escapeHtml(t("acceptButton"))}</a>`
+  const linkFallback =
+    `<span dir="ltr" style="display:block;padding-top:8px;font-size:12px;color:#555;word-break:break-all">` +
+    `${escapeHtml(input.inviteUrl)}</span>`
+
+  const html = shell(locale, heading, [
+    escapeHtml(body),
+    `${escapeHtml(addressLine)} <span dir="ltr">${escapeHtml(workspaceHost)}</span>`,
+    escapeHtml(planLine),
+    button + linkFallback,
+    escapeHtml(expiry),
+    escapeHtml(closing),
+  ])
+  const text =
+    `${heading}\n\n${body}\n${addressLine} ${workspaceHost}\n${planLine}\n\n` +
+    `${t("acceptButton")}: ${input.inviteUrl}\n\n${expiry}\n${closing}`
+  return { subject, html, text }
+}
+
+/**
+ * The quiet goodbye when a requested cancellation runs its term and the daily
+ * sweep retires the subscription. No sales pitch and no figures: the term the
+ * customer paid for is over exactly as they asked, their data stays readable
+ * through the retention window, and the door back runs through Lucent.
+ */
+export const subscriptionEndedEmail = (
+  locale: Locale,
+  messages: Messages,
+  input: { orgName: string; endedOn: string | null }
+): EmailContent => {
+  const t = createTranslator({
+    locale,
+    messages,
+    namespace: "billing.email.ended",
+  }) as unknown as LooseTranslator
+
+  const subject = t("subject")
+  const heading = t("greeting", { org: input.orgName })
+  const body = t("body", { date: formatDate(input.endedOn, locale) })
+  const retention = t("retention")
+  const closing = t("closing")
+
+  const html = shell(locale, heading, [body, retention, closing].map(escapeHtml))
+  const text = `${heading}\n\n${body}\n${retention}\n\n${closing}`
+  return { subject, html, text }
+}

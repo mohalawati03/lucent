@@ -17,12 +17,29 @@ import type { CheckoutRequest } from "@/lib/checkout/schema"
  * who has typed their office details must always land on the success state.
  * On any failure (missing env, missing table, outage) the full payload is
  * written to the server log so no request is ever silently lost.
+ *
+ * Returns the row's id when the full-shaped insert lands, so the caller can
+ * stamp it into Tap's charge metadata (request_id) and the provisioner can
+ * find its way back to this exact row. The id is minted HERE with
+ * randomUUID rather than read back — the anon role gets INSERT only, so a
+ * .select() would fail — which is why migration 0041 re-issues the anon
+ * grant to name the id column. Until that migration lands, the shaped
+ * insert errors on the ungranted new columns; the retry below falls back
+ * to the legacy row (exactly the seven columns 0038 granted anon) so a
+ * stale schema still captures the lead, and returns null because the id
+ * it minted never reached a row.
+ *
+ * NEITHER shape names status. Postgres column-level INSERT privilege
+ * rejects any insert naming an ungranted column, and status is in neither
+ * 0038's nor 0041's anon grant — the column's default fills in
+ * 'requested', and that default-filled row is what the RLS WITH CHECK
+ * evaluates.
  */
 export async function recordCheckoutRequest(
   request: CheckoutRequest,
   locale: string
-): Promise<void> {
-  const row = {
+): Promise<string | null> {
+  const legacyRow = {
     office_name: request.officeName,
     contact_name: request.contactName,
     email: request.email,
@@ -30,25 +47,41 @@ export async function recordCheckoutRequest(
     plan_cycle: request.plan,
     units: request.units,
     locale: locale === "ar" ? "ar" : "en",
-    status: "requested",
   }
+  const id = crypto.randomUUID()
+  const row = { id, requested_slug: request.subdomain, ...legacyRow }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) {
     console.warn("[checkout] Supabase env vars missing — request logged only:", row)
-    return
+    return null
   }
 
   try {
     const supabase = createClient(url, key, { auth: { persistSession: false } })
     // No .select() — the anon role gets INSERT only, a read-back would fail.
     const { error } = await supabase.from("checkout_requests").insert(row)
-    if (error) {
-      // e.g. 42P01 while the migration hasn't landed — degrade gracefully.
-      console.error("[checkout] insert failed:", error.code, error.message, row)
+    if (!error) {
+      return id
+    }
+    // e.g. 42703/42501 while 0041 hasn't landed — the new columns (or the
+    // re-issued grant naming them) don't exist yet. Log, then retry once
+    // with the legacy shape: exactly the seven columns 0038 granted anon.
+    console.error("[checkout] insert failed:", error.code, error.message, row)
+    const { error: legacyError } = await supabase
+      .from("checkout_requests")
+      .insert(legacyRow)
+    if (legacyError) {
+      console.error(
+        "[checkout] legacy-shape insert failed too:",
+        legacyError.code,
+        legacyError.message,
+        legacyRow
+      )
     }
   } catch (caught) {
     console.error("[checkout] insert threw:", caught, row)
   }
+  return null
 }

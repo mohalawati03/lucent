@@ -1,0 +1,394 @@
+import "server-only"
+
+import { publicEnv } from "@/lib/env"
+import { resolveEmailChannel } from "@/lib/notifications/channel"
+import { createAdminClient } from "@/lib/supabase/admin"
+import { RESERVED_SUBDOMAINS } from "@/lib/supabase/org-lookup"
+
+import {
+  loadBillingMessages,
+  looseCheckoutRequest,
+  sendAdminNotification,
+} from "./dispatch"
+import { adminPaymentEvent, buildWorkspaceInviteEmail } from "./emails"
+import { subscriptionLineBaisa, type BillingCycle } from "./pricing"
+import { listRecentCharges, tapConfigured } from "./subscription-tap"
+
+/**
+ * A paid checkout request becomes a live organisation (§11). This module is the
+ * ONE caller of public.provision_subscription (0041) and both doors go through
+ * it: the payment webhook (auto: true — the money already moved, so a taken
+ * subdomain is worked around rather than bounced) and the admin's Provision
+ * dialog (auto: false — the admin chose that slug on purpose, so a taken one
+ * comes back as a named refusal for the dialog to say).
+ *
+ * Everything commercial happens inside the RPC, atomically and idempotently:
+ * organisation + settings + product + paid first invoice + the owner
+ * invitation whose raw token exists in readable form exactly once, in this
+ * function's hands. What happens OUT here is the part SQL cannot do — the
+ * invitation email, and the founder's heads-up — and neither may fail the
+ * provisioning that already committed: the org exists whether or not the mail
+ * left, so both are logged best-effort.
+ *
+ * SERVICE CLIENT throughout: the webhook has no session, and the admin action
+ * has already proven admin + aal2 before calling in. Runs pre-0041 without
+ * throwing — a missing RPC resolves to the quiet 'unavailable' code, exactly
+ * the record-request.ts degradation contract.
+ */
+
+const SLUG_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
+
+/** The two spellings of "that function is not there yet" (pre-0041). */
+const rpcMissing = (error: { code?: string | null }): boolean =>
+  error.code === "42883" || error.code === "PGRST202"
+
+/**
+ * An office name folded into a candidate subdomain: latin letters and digits
+ * survive, every other run becomes one hyphen. An Arabic-only name folds to
+ * nothing — the caller then fails with slugInvalid and a human picks one.
+ */
+const slugify = (name: string): string | null => {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 63)
+    .replace(/-+$/g, "")
+  return SLUG_RE.test(slug) && slug.length >= 2 ? slug : null
+}
+
+const slugFormatOk = (slug: string): boolean =>
+  slug.length >= 2 && slug.length <= 63 && SLUG_RE.test(slug)
+
+export type ProvisionFailureCode =
+  | "notFound"
+  | "notRequested"
+  | "slugInvalid"
+  | "slugTaken"
+  | "ownerEmailMissing"
+  | "unavailable"
+  | "server"
+
+export type ProvisionOutcome =
+  | { ok: true; already: true; orgId: string }
+  | { ok: true; already: false; orgId: string; slug: string; emailed: boolean }
+  | { ok: false; code: ProvisionFailureCode }
+
+export type ProvisionInput = {
+  requestId: string
+  /** The admin's chosen slug; wins over the request's own requested_slug. */
+  slugOverride?: string | null
+  /** The gateway's charge id, recorded on the first (paid) invoice. */
+  paymentReference?: string | null
+  /**
+   * true: the payment webhook is calling and the customer already paid, so a
+   * taken slug tries -2…-9 before failing. false: an admin chose the slug in a
+   * dialog, and a taken one must come back as 'slugTaken' for the dialog to say.
+   */
+  auto: boolean
+  /** Admin-dialog overrides; the request row's own values otherwise. */
+  units?: number | null
+  cycle?: BillingCycle | null
+  ownerEmail?: string | null
+  officeName?: string | null
+}
+
+/** True when the slug is free as far as a direct probe can tell; null when the
+ *  probe itself failed (the RPC's own check then stays the arbiter). */
+const probeAvailable = async (slug: string): Promise<boolean | null> => {
+  const admin = createAdminClient()
+  const { data, error } = await admin
+    .from("organizations")
+    .select("id")
+    .eq("slug", slug)
+    .maybeSingle()
+  if (error) {
+    console.warn(`[billing:provision] slug probe failed for ${slug}: ${error.message}`)
+    return null
+  }
+  return data === null
+}
+
+export const provisionCheckoutRequest = async (
+  input: ProvisionInput
+): Promise<ProvisionOutcome> => {
+  const admin = createAdminClient()
+
+  // The request row under the service client — the admin queue reads it under
+  // a session, but the webhook has none. A read failure here is the pre-0038
+  // "table is not there" case and resolves to the quiet unavailable outcome.
+  const { data: rowData, error: rowErr } = await admin
+    .from("checkout_requests")
+    .select("*")
+    .eq("id", input.requestId)
+    .maybeSingle()
+
+  if (rowErr) {
+    console.error(`[billing:provision] checkout_requests unavailable: ${rowErr.message}`)
+    return { ok: false, code: "unavailable" }
+  }
+  if (!rowData) {
+    console.error(`[billing:provision] no checkout request ${input.requestId}`)
+    return { ok: false, code: "notFound" }
+  }
+
+  const request = looseCheckoutRequest(rowData as Record<string, unknown>)
+
+  // Idempotency the cheap way first; the RPC re-checks under a row lock, so a
+  // concurrent retry that slips past this read still resolves to {already}.
+  if (request.status === "provisioned" && request.provisionedOrgId) {
+    return { ok: true, already: true, orgId: request.provisionedOrgId }
+  }
+  if (request.status !== "requested") {
+    console.error(
+      `[billing:provision] request ${input.requestId} is '${request.status}', not provisionable`
+    )
+    return { ok: false, code: "notRequested" }
+  }
+
+  const officeName =
+    input.officeName?.trim() || request.officeName?.trim() || request.name.trim()
+  const ownerEmail = (input.ownerEmail ?? request.email ?? "").trim().toLowerCase()
+  if (!ownerEmail) {
+    console.error(`[billing:provision] request ${input.requestId} carries no owner email`)
+    return { ok: false, code: "ownerEmailMissing" }
+  }
+  const units = input.units ?? request.units
+  if (!Number.isInteger(units) || units <= 0) {
+    console.error(`[billing:provision] request ${input.requestId} has no positive unit count`)
+    return { ok: false, code: "server" }
+  }
+  const cycle: BillingCycle = input.cycle ?? request.cycle
+  const locale = request.locale
+
+  // ── the slug ────────────────────────────────────────────────────────────────
+  const base =
+    input.slugOverride?.trim().toLowerCase() ||
+    request.requestedSlug ||
+    (officeName ? slugify(officeName) : null)
+
+  if (!base || !slugFormatOk(base) || RESERVED_SUBDOMAINS.has(base)) {
+    console.error(
+      `[billing:provision] request ${input.requestId}: no usable slug (base ${base ?? "none"})`
+    )
+    return {
+      ok: false,
+      code: base && RESERVED_SUBDOMAINS.has(base) ? "slugTaken" : "slugInvalid",
+    }
+  }
+
+  // The webhook path works around a taken base with -2…-9 (the customer PAID;
+  // bouncing them over a name collision would be absurd). The admin path never
+  // does — the admin typed that slug and gets told the truth instead.
+  const candidates = input.auto
+    ? [base, ...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => `${base.slice(0, 61)}-${n}`)]
+    : [base]
+
+  let provisioned: { org_id: string; invite_token: string | null; already: boolean } | null =
+    null
+
+  for (const candidate of candidates) {
+    // A probe hit skips the RPC round-trip; a probe failure lets the RPC decide.
+    if ((await probeAvailable(candidate)) === false) continue
+
+    const { data, error } = await admin.rpc("provision_subscription", {
+      p_request_id: input.requestId,
+      p_slug: candidate,
+      // name_en = name_ar = the office name as given: checkout collects ONE
+      // name and the owner refines both spellings later in settings/organisation.
+      p_name_en: officeName,
+      p_name_ar: officeName,
+      p_owner_email: ownerEmail,
+      p_units: units,
+      p_cycle: cycle,
+      p_language: locale,
+      p_payment_reference: input.paymentReference ?? null,
+    })
+
+    if (!error) {
+      provisioned = data as { org_id: string; invite_token: string | null; already: boolean }
+      break
+    }
+    if (rpcMissing(error)) {
+      console.error(
+        `[billing:provision] provision_subscription not deployed (pre-0041); request ${input.requestId} left standing`
+      )
+      return { ok: false, code: "unavailable" }
+    }
+    if (error.code === "23505") {
+      // unique_violation: taken, or claimed in the race window after the probe.
+      console.warn(`[billing:provision] slug ${candidate} taken: ${error.message}`)
+      continue
+    }
+    console.error(`[billing:provision] request ${input.requestId}: ${error.message}`)
+    return { ok: false, code: "server" }
+  }
+
+  if (!provisioned) {
+    console.error(
+      `[billing:provision] request ${input.requestId}: every candidate slug for '${base}' is taken`
+    )
+    return { ok: false, code: "slugTaken" }
+  }
+
+  const orgId = provisioned.org_id
+  if (provisioned.already) {
+    // A webhook retry that lost the race to a concurrent first call: the org
+    // exists and the first call already sent the invitation. Nothing to redo.
+    return { ok: true, already: true, orgId }
+  }
+
+  // ── the slug the org actually got ───────────────────────────────────────────
+  // Read back rather than inferred from the loop: the row is the truth.
+  const { data: orgRow } = await admin
+    .from("organizations")
+    .select("slug")
+    .eq("id", orgId)
+    .maybeSingle()
+  const slug = (orgRow as { slug: string } | null)?.slug ?? base
+
+  // ── the owner invitation email — best-effort, never fails provisioning ──────
+  const { protocol, rootDomain } = publicEnv()
+  let emailed = false
+  if (provisioned.invite_token) {
+    const inviteUrl = `${protocol}://${slug}.${rootDomain}/invite/${provisioned.invite_token}`
+    try {
+      const messages = await loadBillingMessages(locale)
+      const email = buildWorkspaceInviteEmail(locale, messages, {
+        orgName: officeName,
+        slug,
+        inviteUrl,
+        cycle,
+        units,
+      })
+      const channel = resolveEmailChannel()
+      const result = await channel.send({ to: ownerEmail, ...email })
+      emailed = channel.live && result.ok && !result.skipped
+      if (!emailed) {
+        // The raw token existed exactly once and it was in that mail. The org
+        // stands either way; the recovery is an explicit admin re-invite.
+        console.warn(
+          `[billing:provision] owner invitation for ${slug} (${ownerEmail}) did not leave; re-invite from the admin surface`
+        )
+      }
+    } catch (caught) {
+      console.error(`[billing:provision] invitation email for ${slug} threw`, caught)
+    }
+  }
+
+  // ── the founder's heads-up, through the same channel as every other event ───
+  try {
+    await sendAdminNotification(
+      adminPaymentEvent({
+        orgName: officeName,
+        event: "Workspace provisioned",
+        amountBaisa: subscriptionLineBaisa(units, cycle),
+        invoiceNumber: null,
+        occurredAt: new Date().toISOString(),
+        detail:
+          `${slug}.${rootDomain} · owner ${ownerEmail} · ${cycle} · ${units} units` +
+          (input.paymentReference ? ` · ref ${input.paymentReference}` : "") +
+          (emailed ? "" : " · INVITATION EMAIL NOT SENT"),
+      })
+    )
+  } catch (caught) {
+    console.error("[billing:provision] founder notification threw", caught)
+  }
+
+  return { ok: true, already: false, orgId, slug, emailed }
+}
+
+/**
+ * The provisioning BACKSTOP, run from the hourly checkout-notify cron: Tap has
+ * no webhook registered and the success page's nudge at /api/internal/provision
+ * fires exactly once, so a nudge lost to a closed tab or a transient 5xx would
+ * otherwise leave a PAID request standing forever. This sweep asks Tap for the
+ * last 72 hours of charges, keeps the CAPTURED ones that carry a checkout
+ * request_id — and are NOT subscription-invoice renewals, which must never
+ * re-enter provisioning — matches them against checkout_requests still in
+ * 'requested', and provisions each match through the same idempotent door the
+ * nudge uses, so double-firing with the success page is harmless by design.
+ *
+ * Degradation all the way down: TAP_SECRET_KEY absent is a quiet skip, and a
+ * Tap or table failure resolves to a note in the result — the notify sweep
+ * this rides beside must never be broken by its backstop.
+ */
+export const sweepCapturedCheckoutCharges = async (): Promise<{
+  ok: boolean
+  checked: number
+  provisioned: number
+  note?: string
+}> => {
+  if (!tapConfigured()) {
+    return { ok: true, checked: 0, provisioned: 0, note: "TAP_SECRET_KEY not set; skipped" }
+  }
+
+  let charges
+  try {
+    const now = Date.now()
+    charges = await listRecentCharges({ fromMs: now - 72 * 60 * 60 * 1000, toMs: now })
+  } catch (caught) {
+    console.error("[billing:provision-sweep] Tap charge list failed", caught)
+    return { ok: true, checked: 0, provisioned: 0, note: "tap list failed" }
+  }
+
+  const candidates = charges.filter(
+    (charge) =>
+      charge.status === "CAPTURED" &&
+      typeof charge.metadata.request_id === "string" &&
+      charge.metadata.request_id !== "" &&
+      charge.metadata.kind !== "subscription_invoice"
+  )
+  if (candidates.length === 0) {
+    return { ok: true, checked: 0, provisioned: 0 }
+  }
+
+  // One read for all the candidates: only requests still 'requested' are owed
+  // anything — provisioned and dismissed ones are settled history.
+  const admin = createAdminClient()
+  const requestIds = [...new Set(candidates.map((charge) => charge.metadata.request_id))]
+  const { data, error } = await admin
+    .from("checkout_requests")
+    .select("id, status")
+    .in("id", requestIds)
+    .eq("status", "requested")
+  if (error) {
+    console.error(`[billing:provision-sweep] checkout_requests unavailable: ${error.message}`)
+    return { ok: true, checked: candidates.length, provisioned: 0, note: "checkout_requests unavailable" }
+  }
+
+  const open = new Set(
+    ((data ?? []) as { id: unknown }[]).map((row) => String(row.id))
+  )
+
+  let provisioned = 0
+  for (const charge of candidates) {
+    const requestId = charge.metadata.request_id
+    if (!open.has(requestId)) continue
+    // Two captured charges for one request would both resolve to the same org;
+    // the first call is enough, so the request leaves the set once taken.
+    open.delete(requestId)
+
+    const outcome = await provisionCheckoutRequest({
+      requestId,
+      auto: true,
+      paymentReference: charge.id,
+    })
+    if (outcome.ok) {
+      if (!outcome.already) provisioned += 1
+      console.info(
+        `[billing:provision-sweep] charge ${charge.id} → request ${requestId}: ${
+          outcome.already ? "already provisioned" : `provisioned org ${outcome.orgId}`
+        }`
+      )
+    } else {
+      // provisionCheckoutRequest already logged the specifics; this line ties
+      // the refusal back to the charge for hand reconciliation.
+      console.error(
+        `[billing:provision-sweep] charge ${charge.id} → request ${requestId} not provisioned: ${outcome.code}`
+      )
+    }
+  }
+
+  return { ok: true, checked: candidates.length, provisioned }
+}

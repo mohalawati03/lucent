@@ -62,6 +62,7 @@ export default async function SubscribeCheckoutPage({
     plan: firstParam(sp.plan),
     units: firstParam(sp.units),
     officeName: firstParam(sp.officeName),
+    subdomain: firstParam(sp.subdomain),
     contactName: firstParam(sp.contactName),
     email: firstParam(sp.email),
     phone: firstParam(sp.phone),
@@ -137,7 +138,16 @@ export default async function SubscribeCheckoutPage({
               </p>
               <div className="mt-8">
                 <Button variant="luminous" size="xl" asChild>
-                  <Link href="/subscribe/success">{t("checkout.stub.cta")}</Link>
+                  {/* the chosen address rides along so the success page can
+                      show it back — display only, never trusted for more */}
+                  <Link
+                    href={{
+                      pathname: "/subscribe/success",
+                      query: { subdomain: request.subdomain },
+                    }}
+                  >
+                    {t("checkout.stub.cta")}
+                  </Link>
                 </Button>
               </div>
             </div>

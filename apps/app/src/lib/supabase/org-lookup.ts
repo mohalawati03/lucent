@@ -108,8 +108,11 @@ export const isAdminHost = (rawHost: string | null | undefined): boolean => {
  * Never a workspace slug: `admin` is the platform surface (§11) and the rest
  * are infrastructure names an office must not be able to claim by signing up.
  * The database does not enforce this, so it is enforced on the way in.
+ * Exported for the provisioning layer, which refuses these before ever asking
+ * the database; 0041's subdomain_is_available() carries a hand-synced copy of
+ * this list in SQL — CHANGE THEM TOGETHER.
  */
-const RESERVED_SUBDOMAINS = new Set([
+export const RESERVED_SUBDOMAINS = new Set([
   "admin",
   "api",
   "app",

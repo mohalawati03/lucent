@@ -15,8 +15,10 @@ import {
   startImpersonation,
   suspendOrganization,
 } from "@/components/admin/actions"
+import { MarkPaidDialog } from "@/components/admin/mark-paid-dialog"
 import { ReasonDialog } from "@/components/admin/reason-dialog"
 import { InvoiceStatusBadge, StatusBadge } from "@/components/admin/status-badge"
+import { Badge } from "@/components/ui/badge"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PdfOptionsButton } from "@/components/shared/pdf-options-button"
 import type { Locale } from "@/i18n/config"
@@ -68,6 +70,15 @@ export default async function AdminOrganizationDetailPage({
     { label: t("graceEnds"), value: formatDate(org.gracePeriodEndsAt, locale) },
   ]
 
+  // Read defensively (see getOrganization): pre-0041 the column is not there
+  // and the fact simply does not render, the same as an org not cancelling.
+  if (org.cancelAtPeriodEnd) {
+    facts.push({
+      label: t("cancellationRequested"),
+      value: formatDate(org.cancellationRequestedAt, locale),
+    })
+  }
+
   return (
     <>
       <AdminNav active="organizations" />
@@ -85,6 +96,12 @@ export default async function AdminOrganizationDetailPage({
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="heading text-xl">{name}</h1>
             <StatusBadge status={org.status} label={tStatus(org.status)} />
+            {/* The 0041 standing intent: the org is still active and fully
+                writable, but its term ends on purpose — the founder should
+                see that before reading anything else on this page. */}
+            {org.cancelAtPeriodEnd && (
+              <Badge variant="overdue">{t("pendingCancel")}</Badge>
+            )}
           </div>
           <span className="numeric text-sm text-muted-foreground">
             {org.slug}
@@ -271,6 +288,19 @@ export default async function AdminOrganizationDetailPage({
                         />
                       </td>
                       <td className={cn(bodyCell, "text-end")}>
+                        <div className="flex items-center justify-end gap-1">
+                        {/* An invoice still asking for money can be settled by
+                            hand — the bank-transfer path (§11). The RPC also
+                            rolls the queued renewal's period forward, so the
+                            one act both books the money and re-activates. */}
+                        {(invoice.status === "sent" ||
+                          invoice.status === "overdue") && (
+                          <MarkPaidDialog
+                            orgId={org.id}
+                            invoiceId={invoice.id}
+                            invoiceNumber={invoice.invoiceNumber}
+                          />
+                        )}
                         {/* The Lucent invoice PDF is served live by the billing
                             route at /admin/invoices/{id}/pdf (its own platform-
                             admin gate). It was a bare link, so the one document
@@ -296,6 +326,7 @@ export default async function AdminOrganizationDetailPage({
                             label: tInv("pdf"),
                           }}
                         />
+                        </div>
                       </td>
                     </tr>
                   ))}

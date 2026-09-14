@@ -1,3 +1,4 @@
+import type { StatusTone } from "@/components/ui/status-chip"
 import type { Locale } from "@/i18n/config"
 import { formatMoney } from "@/lib/format"
 
@@ -29,3 +30,41 @@ export const formatUnitRate = (cycle: BillingCycle, locale: Locale): string =>
  * a monthly line one. Returned as a plain count the caller labels through i18n.
  */
 export const termMonths = (cycle: BillingCycle): number => cycleMonths(cycle)
+
+/**
+ * The StatusChip tone a subscription status wears — the same reading the admin
+ * surface gives it (components/admin/status-badge.tsx), stated once here so the
+ * owner's subscription page and any future surface cannot drift: active is
+ * settled, trial is in flight, past_due needs attention, read_only is the
+ * stopped state, cancelled is quiet history. Unknown statuses (a value newer
+ * than this build) fall to neutral rather than to a colour that would lie.
+ */
+export const subscriptionStatusTone = (status: string): StatusTone => {
+  switch (status) {
+    case "active":
+      return "cleared"
+    case "trial":
+      return "pending"
+    case "past_due":
+      return "overdue"
+    case "read_only":
+      return "bounced"
+    default:
+      return "neutral"
+  }
+}
+
+/** The tone a subscription-invoice status wears, same contract as above. */
+export const invoiceStatusTone = (status: string): StatusTone => {
+  switch (status) {
+    case "paid":
+      return "cleared"
+    case "sent":
+      return "pending"
+    case "overdue":
+      return "overdue"
+    default:
+      // draft, void, and anything newer: history, not a state to act on.
+      return "neutral"
+  }
+}

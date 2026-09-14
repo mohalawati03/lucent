@@ -1,0 +1,139 @@
+import { headers } from "next/headers"
+import { revalidatePath } from "next/cache"
+import { NextResponse } from "next/server"
+
+import { getSessionUser, hasProductRole } from "@/lib/auth"
+import { sendAdminNotification } from "@/lib/billing/dispatch"
+import { adminPaymentEvent } from "@/lib/billing/emails"
+import {
+  retrieveSubscriptionCharge,
+  tapConfigured,
+} from "@/lib/billing/subscription-tap"
+import { requestOrigin } from "@/lib/env"
+import { createAdminClient } from "@/lib/supabase/admin"
+
+/**
+ * Where Tap sends the owner back after the hosted payment page (§11). Tap
+ * sends DECLINED and CANCELLED customers to the SAME redirect as paid ones, so
+ * the first act is to retrieve the charge and ask which story this is; only a
+ * CAPTURED charge marks anything paid. The marking runs through
+ * public.mark_subscription_invoice_paid under the SERVICE client — the
+ * invoice ledger is on no client grant, and that RPC is also what rolls a
+ * renewal period forward and re-activates a past_due org — with the tap_id as
+ * the payment reference.
+ *
+ * The gates, in order: an owner session (a route handler re-checks, §15); the
+ * charge really being ours (metadata kind + the org matching the session, so
+ * a captured charge from some other context can never settle this org's
+ * invoice). Every outcome lands back on the Subscription tab as a quiet
+ * notice — including the one where money WAS captured but the marking RPC is
+ * not deployed yet (pre-0041, Postgres 42883 / PostgREST PGRST202) or failed:
+ * that says "payment received, being confirmed", never a false failure, and
+ * the log line carries what reconciliation needs.
+ */
+export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+
+const rpcMissing = (error: { code?: string | null }): boolean =>
+  error.code === "42883" || error.code === "PGRST202"
+
+export const GET = async (request: Request) => {
+  const user = await getSessionUser()
+  if (!user || !hasProductRole(user, "property", "owner")) {
+    return new NextResponse(null, { status: 404 })
+  }
+
+  const origin = requestOrigin(await headers())
+  const back = (notice: string) =>
+    NextResponse.redirect(`${origin}/settings/subscription?notice=${notice}`, 303)
+
+  if (!tapConfigured()) return back("payUnavailable")
+
+  const tapId = new URL(request.url).searchParams.get("tap_id")
+  if (!tapId) return back("payFailed")
+
+  let charge
+  try {
+    charge = await retrieveSubscriptionCharge(tapId)
+  } catch (caught) {
+    console.error("[subscription:pay-return] retrieve failed", caught)
+    return back("payFailed")
+  }
+
+  if (!charge.captured) return back("payFailed")
+
+  const invoiceId = charge.metadata.invoice_id
+  if (
+    charge.metadata.kind !== "subscription_invoice" ||
+    !invoiceId ||
+    charge.metadata.org_id !== user.orgId
+  ) {
+    // A captured charge that is not this org's subscription invoice is not a
+    // failure to invent a story for — log it whole and say nothing was marked.
+    console.error(
+      "[subscription:pay-return] captured charge with foreign metadata",
+      tapId,
+      charge.metadata
+    )
+    return back("payFailed")
+  }
+
+  const admin = createAdminClient()
+  const { data, error } = await admin.rpc("mark_subscription_invoice_paid", {
+    p_invoice_id: invoiceId,
+    p_reference: tapId,
+  })
+
+  if (error) {
+    // Money HAS been captured; whatever kept the marking from landing, the
+    // honest answer is "received, being confirmed" plus a log line that names
+    // the invoice and charge for hand reconciliation.
+    const reason = rpcMissing(error) ? "rpc not deployed (pre-0041)" : error.message
+    console.error(
+      `[subscription:pay-return] captured but not marked: invoice ${invoiceId}, tap ${tapId} — ${reason}`
+    )
+    return back("paidPending")
+  }
+
+  if ((data as { already?: boolean } | null)?.already) {
+    // The invoice was paid before this charge tried to settle it. Which story
+    // is it? The stored reference says: the same tap_id is a benign replay of
+    // the return URL (a refresh, a back button); a DIFFERENT one means the
+    // owner was charged twice for one invoice and a refund is owed.
+    const { data: paidRow } = await admin
+      .from("subscription_invoices")
+      .select("payment_reference, invoice_number, organizations(name_en)")
+      .eq("id", invoiceId)
+      .maybeSingle()
+    const paid = paidRow as {
+      payment_reference: string | null
+      invoice_number: string | null
+      organizations: { name_en: string } | null
+    } | null
+    const storedReference = paid?.payment_reference ?? null
+
+    if (storedReference !== tapId) {
+      console.error(
+        `[subscription:pay-return] DOUBLE COLLECTION: invoice ${invoiceId} already paid with reference ${storedReference ?? "none"}, but charge ${tapId} also CAPTURED — refund owed`
+      )
+      try {
+        await sendAdminNotification(
+          adminPaymentEvent({
+            orgName: paid?.organizations?.name_en ?? user.orgId,
+            event: "DOUBLE COLLECTION — refund owed",
+            amountBaisa: null,
+            invoiceNumber: paid?.invoice_number ?? null,
+            occurredAt: new Date().toISOString(),
+            detail: `Invoice ${invoiceId} was already paid (reference ${storedReference ?? "none"}); a second Tap charge ${tapId} also captured. Refund the second charge from the Tap dashboard.`,
+          })
+        )
+      } catch (caught) {
+        console.error("[subscription:pay-return] double-collection notification threw", caught)
+      }
+      return back("paidPending")
+    }
+  }
+
+  revalidatePath("/settings/subscription")
+  return back("paid")
+}

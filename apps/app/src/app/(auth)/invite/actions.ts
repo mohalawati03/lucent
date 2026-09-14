@@ -118,13 +118,16 @@ export async function acceptInvitation(
   // One generic answer for every "cannot be redeemed" case: a live token in the
   // wrong workspace, a spent one, or one that never existed all look the same to
   // someone probing, and none of them names another office's invitation.
+  // 'owner' joined the office roles with 0041: provisioning mints that
+  // invitation into an organisation where nobody exists yet, and this same
+  // name-and-password form is how the owner takes their seat.
   const unusable =
     !inv ||
     inv.org_id !== org.id ||
     inv.accepted_at !== null ||
     inv.revoked_at !== null ||
     new Date(inv.expires_at).getTime() <= Date.now() ||
-    (inv.role !== "staff" && inv.role !== "manager")
+    (inv.role !== "staff" && inv.role !== "manager" && inv.role !== "owner")
   if (unusable || !inv) return { status: "error", code: "invalid" }
 
   // The identity, with its email fixed to the invited address. If one already
@@ -158,18 +161,23 @@ export async function acceptInvitation(
     return { status: "error", code: "invalid" }
   }
 
-  // The role the invitation named. accept_invitation deliberately creates none;
-  // this is the explicit grant, attributed to the inviter. A failure here is not
-  // fatal to sign-in (the colleague can be given a role on the team screen), so
-  // it is logged rather than rolled back.
-  const { error: roleErr } = await admin.from("user_product_roles").insert({
-    org_id: inv.org_id,
-    user_id: userId,
-    product: inv.product ?? "property",
-    role: inv.role,
-    granted_by: inv.invited_by,
-  })
-  if (roleErr) console.error("[invite:grantRole]", roleErr.message)
+  // The role the invitation named. For staff and manager, accept_invitation
+  // deliberately creates none and this is the explicit grant, attributed to the
+  // inviter; a failure here is not fatal to sign-in (the colleague can be given
+  // a role on the team screen), so it is logged rather than rolled back. An
+  // OWNER's ('property', 'owner') row is written by accept_invitation ITSELF
+  // (0041) — in a freshly provisioned organisation there is nobody to grant it
+  // — so repeating it here would only raise a duplicate.
+  if (inv.role === "staff" || inv.role === "manager") {
+    const { error: roleErr } = await admin.from("user_product_roles").insert({
+      org_id: inv.org_id,
+      user_id: userId,
+      product: inv.product ?? "property",
+      role: inv.role,
+      granted_by: inv.invited_by,
+    })
+    if (roleErr) console.error("[invite:grantRole]", roleErr.message)
+  }
 
   // Establish the session in this browser with the password they just set.
   const supabase = await createServerSupabase()

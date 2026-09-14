@@ -101,8 +101,15 @@ export type CheckoutRequestRecord = {
   cycle: CheckoutRequestCycle
   units: number
   status: string
+  /** The language the visitor checked out in — what provisioning stamps on the
+   *  org and what the owner-invitation email is written in. */
+  locale: Locale
   createdAt: string | null
   notifiedAt: string | null
+  /** 0041's lifecycle columns, null on a database that predates them. */
+  requestedSlug: string | null
+  provisionedOrgId: string | null
+  processedAt: string | null
 }
 
 const text = (value: unknown): string | null =>
@@ -134,8 +141,14 @@ export const looseCheckoutRequest = (row: Record<string, unknown>): CheckoutRequ
       : "monthly",
   units: count(row.units ?? row.unit_count ?? row.units_count),
   status: text(row.status) ?? "new",
+  locale: text(row.locale) === "ar" ? "ar" : "en",
   createdAt: text(row.created_at) ?? text(row.submitted_at) ?? text(row.inserted_at),
   notifiedAt: text(row.notified_at),
+  // 0041's lifecycle columns; a pre-0041 row simply carries nulls, which every
+  // reader treats as "no slug asked for, nothing processed yet".
+  requestedSlug: text(row.requested_slug),
+  provisionedOrgId: text(row.provisioned_org_id),
+  processedAt: text(row.processed_at),
 })
 
 /**

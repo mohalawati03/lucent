@@ -134,6 +134,11 @@ export type AdminOrg = {
    *  off the same organizations row the names come from; no extra query. */
   defaultLanguage: Locale
   products: OrgProduct[]
+  /** 0041's standing cancellation intent, read defensively: false/null both on
+   *  a database that predates the columns and on an org with no cancellation
+   *  pending, which the surface deliberately cannot tell apart. */
+  cancelAtPeriodEnd: boolean
+  cancellationRequestedAt: string | null
 }
 
 type BillingRow = {
@@ -238,6 +243,10 @@ export const listOrganizations = async (): Promise<AdminOrg[]> => {
       products: (productsByOrg.get(row.id) ?? []).sort((a, b) =>
         a.product.localeCompare(b.product)
       ),
+      // The register does not show the cancellation intent; the detail page
+      // reads it for real (defensively) in getOrganization below.
+      cancelAtPeriodEnd: false,
+      cancellationRequestedAt: null,
     }
   })
 
@@ -250,7 +259,7 @@ export const getOrganization = async (
 ): Promise<AdminOrg | null> => {
   const supabase = await createServerSupabase()
 
-  const [billing, name, products] = await Promise.all([
+  const [billing, name, products, cancellation] = await Promise.all([
     supabase
       .from("org_billing")
       .select(
@@ -269,6 +278,16 @@ export const getOrganization = async (
         "org_id, product, status, billed_quantity, unit_rate_baisa, billing_cycle, activated_at, cancelled_at"
       )
       .eq("org_id", id),
+    // Its own query, not columns on the main org_billing read: the view gains
+    // these two with 0041, and naming them in the shared select would 400 the
+    // whole page on an older database. Here a 42703 fails only this probe, and
+    // the error branch reads as "no cancellation pending" — the same honest
+    // answer an untouched org gives.
+    supabase
+      .from("org_billing")
+      .select("cancel_at_period_end, cancellation_requested_at")
+      .eq("id", id)
+      .maybeSingle(),
   ])
 
   const row = billing.data as BillingRow | null
@@ -276,6 +295,11 @@ export const getOrganization = async (
   const nameRow = name.data as NameRow | null
   // Held as its own value so the guard narrows a plain reference.
   const clientLanguage = nameRow?.default_language
+
+  const cancelRow = (cancellation.error ? null : cancellation.data) as {
+    cancel_at_period_end?: boolean | null
+    cancellation_requested_at?: string | null
+  } | null
 
   return {
     id: row.id,
@@ -295,6 +319,8 @@ export const getOrganization = async (
     products: ((products.data ?? []) as ProductRow[])
       .map(toProduct)
       .sort((a, b) => a.product.localeCompare(b.product)),
+    cancelAtPeriodEnd: cancelRow?.cancel_at_period_end === true,
+    cancellationRequestedAt: cancelRow?.cancellation_requested_at ?? null,
   }
 }
 
@@ -364,13 +390,16 @@ export type { CheckoutRequestRecord } from "@/lib/billing/dispatch"
 
 /**
  * The website's checkout requests, newest first, read under the admin's own
- * session like everything else here. `null` — as distinct from an empty list —
- * means the table itself could not be read: migration 0038 has not been
- * applied to this database yet, and the page shows a quiet note instead of a
- * table. Rows go through the same loose mapper the founder-notification sweep
- * uses (lib/billing/dispatch), so the page and the mail can never disagree
- * about a request. Sorted here rather than in SQL so a differently named
- * timestamp column degrades to unsorted rows, not to a failed page.
+ * session like everything else here (the admin SELECT policy arrives with
+ * 0041). `null` — as distinct from an empty list — means the table itself
+ * could not be read: the migration has not been applied to this database yet,
+ * and the page shows a quiet note instead of a table. Rows go through the same
+ * loose mapper the founder-notification sweep uses (lib/billing/dispatch) —
+ * which now also carries 0041's lifecycle fields (requestedSlug,
+ * provisionedOrgId, processedAt), null on an older schema — so the page and
+ * the mail can never disagree about a request. Sorted here rather than in SQL
+ * so a differently named timestamp column degrades to unsorted rows, not to a
+ * failed page.
  */
 export const listCheckoutRequests = async (): Promise<
   CheckoutRequestRecord[] | null

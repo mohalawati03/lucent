@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server"
 
 import type { Locale } from "@/i18n/config"
-import { buildDunningEmail, type DunningStage } from "@/lib/billing/emails"
+import {
+  buildDunningEmail,
+  subscriptionEndedEmail,
+  type DunningStage,
+} from "@/lib/billing/emails"
 import { loadBillingMessages, orgDisplayName, orgOwnerRecipients } from "@/lib/billing/dispatch"
 import { resolveEmailChannel } from "@/lib/notifications/channel"
 import { createAdminClient } from "@/lib/supabase/admin"
@@ -100,12 +104,67 @@ const run = async (request: Request) => {
     return NextResponse.json({ ok: false, reminded }, { status: 500 })
   }
 
+  // 3. Requested cancellations whose paid term has now ended (0041). The RPC
+  // does the cancelling — refund window, retention deadline, audit row, all
+  // 0027's cancel_subscription — and hands back the ids so the owners can be
+  // told their subscription has ended as they asked. Pre-0041 the function is
+  // simply not there (42883 / PGRST202): log and skip, never fail the sweep
+  // that already ran above.
+  let cancelled = 0
+  let cancellationNoticed = 0
+  const { data: sweepData, error: cancelErr } = await supabase.rpc(
+    "run_pending_cancellation_sweep"
+  )
+  if (cancelErr) {
+    if (cancelErr.code === "42883" || cancelErr.code === "PGRST202") {
+      console.info("[cron:billing-grace] cancellation sweep not deployed (pre-0041); skipped")
+    } else {
+      console.error("[cron:billing-grace:cancellations]", cancelErr.message)
+    }
+  } else {
+    const cancelledIds =
+      ((sweepData as { cancelled_org_ids?: string[] } | null)?.cancelled_org_ids ?? []).filter(
+        (id): id is string => typeof id === "string"
+      )
+    cancelled = cancelledIds.length
+
+    for (const orgId of cancelledIds) {
+      const { data: orgRow } = await supabase
+        .from("organizations")
+        .select("id, name_en, name_ar, default_language, current_period_end")
+        .eq("id", orgId)
+        .maybeSingle()
+      const org = orgRow as {
+        id: string
+        name_en: string
+        name_ar: string
+        default_language: string | null
+        current_period_end: string | null
+      } | null
+      if (!org) continue
+
+      const fallbackLocale: Locale = org.default_language === "ar" ? "ar" : "en"
+      const recipients = await orgOwnerRecipients(supabase, org.id, fallbackLocale)
+      for (const r of recipients) {
+        const messages = await loadBillingMessages(r.locale)
+        const email = subscriptionEndedEmail(r.locale, messages, {
+          orgName: orgDisplayName(org, r.locale),
+          endedOn: org.current_period_end,
+        })
+        const result = await channel.send({ to: r.email, ...email })
+        if (result.ok && !result.skipped) cancellationNoticed += 1
+      }
+    }
+  }
+
   return NextResponse.json({
     ok: true,
     channel: channel.name,
     live: channel.live,
     reminded,
     movedToReadOnly: flipped,
+    cancelled,
+    cancellationNoticed,
   })
 }
 

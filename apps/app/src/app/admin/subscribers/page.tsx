@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 
 import { AdminNav } from "@/components/admin/admin-nav"
@@ -6,6 +7,8 @@ import {
   listOrganizations,
   type CheckoutRequestRecord,
 } from "@/components/admin/data"
+import { DismissRequestDialog } from "@/components/admin/dismiss-request-dialog"
+import { ProvisionRequestDialog } from "@/components/admin/provision-request-dialog"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
@@ -13,6 +16,7 @@ import { Badge } from "@/components/ui/badge"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
 import { subscriptionLineBaisa } from "@/lib/billing/pricing"
+import { publicEnv } from "@/lib/env"
 import { displayName, formatDate, formatMoney } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
@@ -27,13 +31,16 @@ import { cn } from "@/lib/utils"
  * Every amount on this page is COMPUTED through lib/billing/pricing rather
  * than re-derived locally, so the figure beside a request or a subscription is
  * the same figure the ledger would invoice — the module's whole reason to
- * exist. Requests carry no actions yet: the follow-up conversation happens off
- * the platform today, and the row is the record that it should happen.
+ * exist. With 0041 the rows carry actions at last: a 'requested' row can be
+ * PROVISIONED (the same path the payment webhook takes, through
+ * provision_subscription) or DISMISSED, and a 'provisioned' one links to the
+ * organisation it became.
  */
 
-// The website's own request lifecycle words. Anything 0038 names differently
-// falls through to the raw word in a quiet outline pill — never a crash, never
-// a hidden row.
+// The website's own request lifecycle words. 0041 settles the vocabulary on
+// requested / provisioned / dismissed; anything an older schema says
+// differently falls through to the raw word in a quiet outline pill — never a
+// crash, never a hidden row.
 const REQUEST_STATUS: Record<
   string,
   { variant: "pending" | "cleared" | "outline"; key: string }
@@ -44,7 +51,8 @@ const REQUEST_STATUS: Record<
   contacted: { variant: "outline", key: "statusContacted" },
   converted: { variant: "cleared", key: "statusConverted" },
   closed: { variant: "outline", key: "statusClosed" },
-  dismissed: { variant: "outline", key: "statusClosed" },
+  provisioned: { variant: "cleared", key: "statusProvisioned" },
+  dismissed: { variant: "outline", key: "statusDismissed" },
 }
 
 const th =
@@ -60,6 +68,10 @@ export default async function AdminSubscribersPage() {
     listCheckoutRequests(),
     listOrganizations(),
   ])
+
+  // The address a requested slug would resolve to, shown whole so the founder
+  // reads what the customer will actually type.
+  const rootDomain = publicEnv().rootDomain
 
   const units = (n: number) =>
     new Intl.NumberFormat(locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM").format(n)
@@ -111,7 +123,7 @@ export default async function AdminSubscribersPage() {
             />
           ) : (
             <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full min-w-[52rem] border-collapse text-sm">
+              <table className="w-full min-w-[64rem] border-collapse text-sm">
                 <thead>
                   <tr>
                     <th scope="col" className={th}>
@@ -119,6 +131,9 @@ export default async function AdminSubscribersPage() {
                     </th>
                     <th scope="col" className={th}>
                       {t("colOffice")}
+                    </th>
+                    <th scope="col" className={th}>
+                      {t("colSlug")}
                     </th>
                     <th scope="col" className={th}>
                       {t("colPlan")}
@@ -134,6 +149,9 @@ export default async function AdminSubscribersPage() {
                     </th>
                     <th scope="col" className={th}>
                       {t("colDate")}
+                    </th>
+                    <th scope="col" className={cn(th, "text-end")}>
+                      {t("colActions")}
                     </th>
                   </tr>
                 </thead>
@@ -156,6 +174,20 @@ export default async function AdminSubscribersPage() {
                       </td>
                       <td className={td}>
                         {request.officeName ?? (
+                          <span className="text-xs text-muted-foreground">–</span>
+                        )}
+                      </td>
+                      <td className={td}>
+                        {/* A subdomain is latin-and-digits and must not reorder
+                            under an RTL page direction. */}
+                        {request.requestedSlug ? (
+                          <span
+                            dir="ltr"
+                            className="numeric whitespace-nowrap text-xs text-foreground"
+                          >
+                            {request.requestedSlug}.{rootDomain}
+                          </span>
+                        ) : (
                           <span className="text-xs text-muted-foreground">–</span>
                         )}
                       </td>
@@ -184,6 +216,31 @@ export default async function AdminSubscribersPage() {
                         )}
                       >
                         {formatDate(request.createdAt, locale)}
+                      </td>
+                      <td className={cn(td, "text-end")}>
+                        {request.status === "requested" ? (
+                          <div className="flex items-center justify-end gap-1">
+                            <ProvisionRequestDialog
+                              requestId={request.id}
+                              requestedSlug={request.requestedSlug}
+                              officeName={request.officeName}
+                              ownerEmail={request.email}
+                              units={request.units}
+                              cycle={request.cycle}
+                            />
+                            <DismissRequestDialog requestId={request.id} />
+                          </div>
+                        ) : request.status === "provisioned" &&
+                          request.provisionedOrgId ? (
+                          <Link
+                            href={`/admin/organizations/${request.provisionedOrgId}`}
+                            className="text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            {t("viewOrganization")}
+                          </Link>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">–</span>
+                        )}
                       </td>
                     </tr>
                   ))}

@@ -642,19 +642,25 @@
       },
       "eyebrow": "Subscribe",
       "title": "Tell us about your office.",
-      "lede": "Four fields are all we need: they name your workspace and tell us where to send the invoice.",
+      "lede": "Five fields are all we need: they name your workspace, give it its address, and tell us where to send the invoice.",
       "changePlan": "Change plan",
       "labels": {
         "officeName": "Office name",
+        "subdomain": "Workspace address",
         "contactName": "Contact person",
         "email": "Email",
         "phone": "Phone"
       },
       "hints": {
+        "subdomain": "Where your team will sign in — yourname.lucentsuite.com, using letters, numbers and hyphens. It can be changed later by agreement.",
         "phone": "An Omani number, with or without +968."
       },
       "errors": {
         "officeName": "Please enter your office's name.",
+        "subdomain": "Please choose a workspace address of at least two characters.",
+        "subdomainFormat": "Addresses use lowercase English letters, numbers and hyphens, and can't start or end with a hyphen.",
+        "subdomainReserved": "That address is reserved for the platform. Please choose another.",
+        "subdomainTaken": "That address is already taken. Please choose another.",
         "contactName": "Please tell us who we should speak to.",
         "email": "Please enter your email so we can reach you.",
         "emailInvalid": "That email looks incomplete. Please check it.",
@@ -662,6 +668,13 @@
         "phoneInvalid": "That doesn't look like an Omani number. Please check it.",
         "plan": "Your plan selection didn't arrive with the form.",
         "units": "Your plan selection didn't arrive with the form."
+      },
+      "availability": {
+        "checking": "Checking availability…",
+        "available": "This address is available.",
+        "taken": "That address is already taken. Please choose another.",
+        "reserved": "That address is reserved for the platform. Please choose another.",
+        "unknown": "We could not confirm availability just now — we will confirm it with you."
       },
       "startOver": "Start over",
       "submit": "Continue to payment",
@@ -691,6 +704,7 @@
         "annual": "Pay for 10 months, use it for 12: two months free, and one renewal date."
       },
       "office": "Office",
+      "workspace": "Workspace",
       "contact": "Contact",
       "email": "Email",
       "phone": "Phone"
@@ -722,6 +736,7 @@
       },
       "title": "Welcome to Lucent.",
       "body": "Your subscription request is with us. Here is what happens next, in the order it happens.",
+      "workspace": "We're preparing your workspace at <d>{address}</d> — your sign-in invitation email will confirm your exact workspace address.",
       "next": {
         "s1": {
           "title": "A workspace with your name",

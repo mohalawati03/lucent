@@ -20,7 +20,7 @@ import { TenantAcceptForm } from "./tenant-accept-form"
 type Props = { params: Promise<{ token: string }> }
 
 type Outcome =
-  | { kind: "valid"; email: string; role: "staff" | "manager" }
+  | { kind: "valid"; email: string; role: "staff" | "manager" | "owner" }
   | { kind: "tenant"; email: string }
   | { kind: "owner"; email: string }
   | { kind: "invalid" }
@@ -64,8 +64,16 @@ export default async function InvitePage({ params }: Props) {
     // their account, a landlord in their portfolio. Both are passwordless.
     if (data.role === "tenant_portal") return { kind: "tenant", email: data.email as string }
     if (data.role === "owner_portal") return { kind: "owner", email: data.email as string }
-    if (data.role !== "staff" && data.role !== "manager") return { kind: "portal" }
-    return { kind: "valid", email: data.email as string, role: data.role as "staff" | "manager" }
+    // 'owner' (0041) is an OFFICE role: provisioning invites the org owner to
+    // the same name-and-password form staff and managers use.
+    if (data.role !== "staff" && data.role !== "manager" && data.role !== "owner") {
+      return { kind: "portal" }
+    }
+    return {
+      kind: "valid",
+      email: data.email as string,
+      role: data.role as "staff" | "manager" | "owner",
+    }
   })()
 
   // An already-accepted invitation for a signed-in colleague is just a stale

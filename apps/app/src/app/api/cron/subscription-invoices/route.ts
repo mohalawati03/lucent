@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import type { Locale } from "@/i18n/config"
 import { buildInvoiceEmail } from "@/lib/billing/emails"
 import { loadBillingMessages, orgDisplayName, orgOwnerRecipients } from "@/lib/billing/dispatch"
+import { publicEnv } from "@/lib/env"
 import { resolveEmailChannel } from "@/lib/notifications/channel"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -32,6 +33,7 @@ const DAY = 86_400_000
 
 type OrgRow = {
   id: string
+  slug: string
   name_en: string
   name_ar: string
   default_language: string | null
@@ -59,13 +61,28 @@ const run = async (request: Request) => {
 
   // Orgs whose renewal lands inside the next 30 days. read_only and past_due orgs
   // are still billed — the invoice is how they clear the balance and come back.
-  const { data: orgData, error: orgErr } = await supabase
-    .from("organizations")
-    .select("id, name_en, name_ar, default_language, current_period_end")
-    .in("subscription_status", ["active", "past_due", "read_only"])
-    .not("current_period_end", "is", null)
-    .gte("current_period_end", now.toISOString())
-    .lte("current_period_end", windowEnd.toISOString())
+  // Orgs with a pending cancellation are NOT: their term is ending on purpose,
+  // and request_subscription_cancellation (0041) voided the queued renewal.
+  const baseQuery = () =>
+    supabase
+      .from("organizations")
+      .select("id, slug, name_en, name_ar, default_language, current_period_end")
+      .in("subscription_status", ["active", "past_due", "read_only"])
+      .not("current_period_end", "is", null)
+      .gte("current_period_end", now.toISOString())
+      .lte("current_period_end", windowEnd.toISOString())
+
+  let { data: orgData, error: orgErr } = await baseQuery().eq(
+    "cancel_at_period_end",
+    false
+  )
+
+  if (orgErr?.code === "42703") {
+    // Pre-0041 tolerance: cancel_at_period_end is not deployed yet, so no org
+    // can be pending-cancel — the unfiltered query is the same set of rows.
+    console.info("[cron:subscription-invoices] cancel_at_period_end not deployed; unfiltered sweep")
+    ;({ data: orgData, error: orgErr } = await baseQuery())
+  }
 
   if (orgErr) {
     console.error("[cron:subscription-invoices]", orgErr.message)
@@ -101,9 +118,9 @@ const run = async (request: Request) => {
     if (!invoiceId) continue // no active product to bill
     generated += 1
 
-    // Notify the owner(s). The PDF lives behind the admin surface today, so the
-    // notice carries the figures and no self-service link yet (owner-facing view
-    // is a downstream deliverable); email still degrades to no-op without a key.
+    // Notify the owner(s). The notice links the org's own Subscription tab —
+    // the owner-facing page where the invoice, its PDF and the pay/renew acts
+    // all live; email still degrades to no-op without a key.
     const { data: inv } = await supabase
       .from("subscription_invoices")
       .select("invoice_number, total_baisa, due_at")
@@ -120,7 +137,7 @@ const run = async (request: Request) => {
         invoiceNumber: invoice.invoice_number,
         totalBaisa: Number(invoice.total_baisa),
         dueAt: invoice.due_at,
-        url: null,
+        url: `${publicEnv().protocol}://${org.slug}.${publicEnv().rootDomain}/settings/subscription`,
       })
       const result = await channel.send({ to: r.email, ...email })
       if (result.ok && !result.skipped) emailed += 1

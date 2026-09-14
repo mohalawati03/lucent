@@ -4,7 +4,12 @@ import { headers } from "next/headers"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
-import { platformTwoFactorSatisfied } from "@/lib/admin"
+import { getPlatformAdmin, platformTwoFactorSatisfied } from "@/lib/admin"
+import {
+  provisionCheckoutRequest,
+  type ProvisionFailureCode,
+} from "@/lib/billing/provisioning"
+import type { BillingCycle } from "@/lib/billing/pricing"
 import { publicEnv } from "@/lib/env"
 import { createServerSupabase } from "@/lib/supabase/server"
 
@@ -191,4 +196,190 @@ export async function startImpersonation(
   // only first segment on this host, so swapping it lands on the target org.
   const targetHost = host.replace(/^admin\./, `${slug}.`)
   redirect(`${proto}://${targetHost}/`)
+}
+
+// ── the checkout-request lifecycle (0041) ────────────────────────────────────
+
+/** The two spellings of "that function is not there yet" (pre-0041). */
+const rpcMissing = (error: { code?: string | null }): boolean =>
+  error.code === "42883" || error.code === "PGRST202"
+
+/**
+ * The gate for the two actions below that leave the session client:
+ * provisioning runs under the SERVICE client (the webhook path shares the
+ * module and has no session), so unlike the RPC-backed actions above, the
+ * database cannot re-assert who is asking — this check IS the lock, not just
+ * the legible half of one. Admin roster AND aal2, the same bar the layout
+ * gate holds.
+ */
+const requireAdminStepUp = async (): Promise<ActionResult | null> => {
+  if (!(await getPlatformAdmin())) return { ok: false, error: "forbidden" }
+  if (!(await platformTwoFactorSatisfied())) return { ok: false, error: "twoFactor" }
+  return null
+}
+
+export type SlugAvailability =
+  | { state: "available" }
+  | { state: "format" | "reserved" | "taken" }
+  | { state: "unknown" }
+
+/**
+ * The Provision dialog's live availability hint, through the same
+ * public.subdomain_is_available() the checkout form and the provisioning RPC
+ * use — one list of reserved names, one arbiter. Session client (the function
+ * is anon-executable by design); pre-0041 the RPC is not there and the hint
+ * quietly says nothing rather than blocking the dialog.
+ */
+export async function checkSubdomainAvailability(
+  slug: string
+): Promise<SlugAvailability> {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("subdomain_is_available", {
+    p_slug: slug.trim().toLowerCase(),
+  })
+  if (error || !data) return { state: "unknown" }
+
+  const result = data as { available?: boolean; reason?: string | null }
+  if (result.available === true) return { state: "available" }
+  return result.reason === "format" || result.reason === "reserved" || result.reason === "taken"
+    ? { state: result.reason }
+    : { state: "unknown" }
+}
+
+export type ProvisionRequestResult =
+  | { ok: true; orgId: string; slug: string; emailed: boolean; already: boolean }
+  | {
+      ok: false
+      error:
+        | "forbidden"
+        | "twoFactor"
+        | "fields"
+        | "slugTaken"
+        | "slugInvalid"
+        | "notRequested"
+        | "unavailable"
+        | "server"
+    }
+
+const PROVISION_ERROR: Record<
+  ProvisionFailureCode,
+  Extract<ProvisionRequestResult, { ok: false }>["error"]
+> = {
+  notFound: "server",
+  notRequested: "notRequested",
+  slugInvalid: "slugInvalid",
+  slugTaken: "slugTaken",
+  ownerEmailMissing: "fields",
+  unavailable: "unavailable",
+  server: "server",
+}
+
+/**
+ * The admin's manual door onto the same provisioning path the payment webhook
+ * uses. auto: false — the admin chose this slug in the dialog, so a taken one
+ * comes back as the named 'slugTaken' refusal instead of being suffixed
+ * around. Everything commercial happens inside provision_subscription (0041),
+ * atomic and idempotent; the invitation email and founder heads-up ride along
+ * in lib/billing/provisioning.
+ */
+export async function provisionRequest(
+  formData: FormData
+): Promise<ProvisionRequestResult> {
+  const blocked = await requireAdminStepUp()
+  if (blocked) return { ok: false, error: blocked.error === "twoFactor" ? "twoFactor" : "forbidden" }
+
+  const requestId = String(formData.get("requestId") ?? "").trim()
+  const slug = String(formData.get("slug") ?? "").trim().toLowerCase()
+  const officeName = String(formData.get("officeName") ?? "").trim()
+  const ownerEmail = String(formData.get("ownerEmail") ?? "").trim()
+  const units = Number(formData.get("units") ?? 0)
+  const cycle: BillingCycle =
+    String(formData.get("cycle") ?? "monthly") === "annual" ? "annual" : "monthly"
+
+  if (!requestId || !slug || !officeName || !ownerEmail || !Number.isInteger(units) || units <= 0) {
+    return { ok: false, error: "fields" }
+  }
+
+  const outcome = await provisionCheckoutRequest({
+    requestId,
+    slugOverride: slug,
+    auto: false,
+    units,
+    cycle,
+    ownerEmail,
+    officeName,
+  })
+
+  if (!outcome.ok) return { ok: false, error: PROVISION_ERROR[outcome.code] }
+
+  revalidatePath("/admin/subscribers")
+  revalidatePath("/admin/organizations")
+  revalidatePath("/admin")
+
+  return outcome.already
+    ? { ok: true, orgId: outcome.orgId, slug: "", emailed: false, already: true }
+    : {
+        ok: true,
+        orgId: outcome.orgId,
+        slug: outcome.slug,
+        emailed: outcome.emailed,
+        already: false,
+      }
+}
+
+/**
+ * Close a request that came to nothing. The RPC (0041) re-asserts platform
+ * admin AND aal2 in the database and runs under the SESSION client, so the
+ * pre-check here is the legible half of a lock the database holds either way.
+ * Idempotent in SQL: dismissing twice is a no-op, dismissing a provisioned
+ * request is refused.
+ */
+export async function dismissCheckoutRequest(
+  requestId: string
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_dismiss_checkout_request", {
+    p_request_id: requestId,
+  })
+  if (error) {
+    if (rpcMissing(error)) return { ok: false, error: "unavailable" }
+    return { ok: false, error: error.message }
+  }
+
+  revalidatePath("/admin/subscribers")
+  return { ok: true }
+}
+
+/**
+ * Record that Lucent received an invoice's money outside the gateway — a bank
+ * transfer, usually. public.mark_subscription_invoice_paid (0041) runs under
+ * the SESSION client (its guard admits platform admins as authenticated),
+ * marks the invoice, and rolls a renewal period forward when the invoice is
+ * the queued renewal. The reference is optional — the transfer's slip number
+ * when there is one.
+ */
+export async function markInvoicePaid(
+  orgId: string,
+  invoiceId: string,
+  reference: string
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const trimmed = reference.trim()
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("mark_subscription_invoice_paid", {
+    p_invoice_id: invoiceId,
+    p_reference: trimmed === "" ? null : trimmed.slice(0, 200),
+  })
+  if (error) {
+    if (rpcMissing(error)) return { ok: false, error: "unavailable" }
+    return { ok: false, error: error.message }
+  }
+
+  revalidateOrg(orgId)
+  return { ok: true }
 }

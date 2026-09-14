@@ -34,8 +34,62 @@ export const planSelectionSchema = z.object({
  */
 const OMANI_PHONE = /^(?:\+968|00968|968)?([279]\d{7})$/
 
+/**
+ * A DNS label: lowercase letters, digits, hyphens; no leading or trailing
+ * hyphen. Length (2-63) is checked separately so "too short" can speak with
+ * its own error key instead of a generic format complaint.
+ */
+const SUBDOMAIN_PATTERN = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/
+
+/** The root every workspace address hangs off — display only on this site. */
+export const WORKSPACE_ROOT_DOMAIN = "lucentsuite.com"
+
+/**
+ * Names an office must not claim as its workspace address — the platform's
+ * own surfaces and infrastructure hosts. KEEP IN SYNC with the platform's
+ * RESERVED_SUBDOMAINS in apps/app/src/lib/supabase/org-lookup.ts: the proxy
+ * over there refuses these hosts, so a slug admitted here but reserved there
+ * would provision a workspace nobody can ever reach.
+ */
+export const RESERVED_SUBDOMAINS = [
+  "admin",
+  "api",
+  "app",
+  "assets",
+  "auth",
+  "cdn",
+  "mail",
+  "static",
+  "status",
+  "www",
+] as const
+
+/**
+ * Display-only guard for a slug that arrives from somewhere untrusted (a
+ * query param, charge metadata): says nothing about availability, only that
+ * the string is shaped like a workspace address and safe to print.
+ */
+export const isWorkspaceSlug = (value: string) =>
+  value.length >= 2 && value.length <= 63 && SUBDOMAIN_PATTERN.test(value)
+
 export const detailsSchema = z.object({
   officeName: z.string().trim().min(2, "officeName").max(150, "officeName"),
+  // normalize first — visitors type with stray spaces and capitals; the
+  // canonical lowercase slug is what every later seam (row, RPC, metadata,
+  // provisioning) sees
+  subdomain: z
+    .string()
+    .trim()
+    .transform((value) => value.toLowerCase().replace(/\s+/g, ""))
+    .refine((value) => value.length >= 2, "subdomain")
+    .refine(
+      (value) => value.length <= 63 && SUBDOMAIN_PATTERN.test(value),
+      "subdomainFormat"
+    )
+    .refine(
+      (value) => !(RESERVED_SUBDOMAINS as readonly string[]).includes(value),
+      "subdomainReserved"
+    ),
   contactName: z.string().trim().min(2, "contactName").max(100, "contactName"),
   // normalize BEFORE the format check — the format check runs on the piped value
   email: z
