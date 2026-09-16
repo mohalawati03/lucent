@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import { z } from "zod"
 
 import { isLocale } from "@/i18n/config"
+import { getPlatformAdmin } from "@/lib/admin"
 import { requestOrigin } from "@/lib/env"
 import { getOrgContext } from "@/lib/org"
 import {
@@ -14,6 +15,7 @@ import {
   safeReturnPath,
 } from "@/lib/preferences"
 import { createAdminClient } from "@/lib/supabase/admin"
+import { isAdminHost } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 export type LoginErrorCode =
@@ -53,23 +55,44 @@ const emailSchema = z.object({ email: z.email().max(254) })
 const WINDOW_MS = 15 * 60 * 1000
 const MAX_ATTEMPTS = 10
 
+/** The admin door's own ceiling, tighter than the office one. See the second
+    bucket in signInPlatformAdmin for why it exists at all. */
+const ADMIN_MAX_ATTEMPTS = 5
+
 /** Bounded like the org cache: a script cycling addresses must not grow this
     map for the life of the process. */
 const MAX_KEYS = 500
 
 const attempts = new Map<string, number[]>()
 
-const isRateLimited = (key: string) => {
+/** The ceiling a stored bucket answers to. Eviction below must not judge an
+    admin bucket by the customer ceiling, or a locked admin account at six
+    attempts would look "under the limit" and be forgotten. */
+const limitFor = (key: string) =>
+  key.startsWith("admin:") ? ADMIN_MAX_ATTEMPTS : MAX_ATTEMPTS
+
+const isRateLimited = (key: string, limit = MAX_ATTEMPTS) => {
   const now = Date.now()
   const recent = (attempts.get(key) ?? []).filter((at) => now - at < WINDOW_MS)
-  if (recent.length >= MAX_ATTEMPTS) {
+  if (recent.length >= limit) {
     attempts.set(key, recent)
     return true
   }
 
-  // Dropping everything is cheaper than tracking per-entry recency, and the
-  // cost of a cleared window is at worst a few extra attempts allowed.
-  if (!attempts.has(key) && attempts.size >= MAX_KEYS) attempts.clear()
+  // At capacity, shed only buckets that are cold or still under their own
+  // ceiling. The old clear() here was a reset button: five hundred fresh
+  // emails wiped every live lockout, including the one guarding an admin
+  // account mid-attack. A bucket at or over its limit is the one doing its
+  // job, so it is never the one evicted — and if every slot holds a live
+  // lockout, the newcomer is turned away instead of the map forgetting.
+  if (!attempts.has(key) && attempts.size >= MAX_KEYS) {
+    for (const [stored, stamps] of attempts) {
+      const live = stamps.filter((at) => now - at < WINDOW_MS)
+      if (live.length < limitFor(stored)) attempts.delete(stored)
+      if (attempts.size < MAX_KEYS) break
+    }
+    if (attempts.size >= MAX_KEYS) return true
+  }
 
   recent.push(now)
   attempts.set(key, recent)
@@ -80,11 +103,83 @@ const isRateLimited = (key: string) => {
 const safeNext = (value: FormDataEntryValue | null): string =>
   safeReturnPath(typeof value === "string" ? value : undefined)
 
+/**
+ * The admin host's arm of signIn. The reserved host resolves no organisation,
+ * so there is no membership to check — the roster is the test instead:
+ * platform_admins is read under the caller's own fresh session (the self-select
+ * policy admits only their own row), and anyone the roster does not name is
+ * signed straight back out with the same generic answer the workspace door
+ * gives a wrong-workspace account, so this form reveals nothing about who
+ * administers the platform.
+ *
+ * Password only, deliberately. The dev magic-link path mints a session through
+ * the service key with no password at all, and the production one mails a link
+ * that skips the password too — on this host either would be a second, weaker
+ * door into the platform surface, so an emailed-link POST is refused with the
+ * same words as a wrong password.
+ */
+const signInPlatformAdmin = async (ip: string, formData: FormData): Promise<LoginState> => {
+  if (formData.get("mode") === "magicLink") {
+    return { status: "error", code: "invalidCredentials" }
+  }
+
+  const parsed = credentialsSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  })
+  if (!parsed.success) return { status: "error", code: "invalidInput" }
+  if (isRateLimited(`password:${ip}:${parsed.data.email}`)) {
+    return { status: "error", code: "rateLimited" }
+  }
+
+  // The shared bucket above pairs IP with email because an office is one NAT
+  // address — a rationale that protects a customer building, not this door.
+  // An attacker rotating exit addresses never fills the pair for an admin
+  // account, so this arm also counts the email alone, and more tightly. The
+  // answer on refusal is the same rateLimited the office door gives, so the
+  // form still reveals nothing about who administers the platform. (Requiring
+  // TOTP enrolment at sign-in was considered and rejected: the aal2 layout
+  // gate owns that, and a login-time rule could lock the founder out
+  // mid-enrolment.)
+  if (isRateLimited(`admin:${parsed.data.email}`, ADMIN_MAX_ATTEMPTS)) {
+    return { status: "error", code: "rateLimited" }
+  }
+
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data)
+  if (error || !data.user) {
+    // Same honesty as the workspace door: an unreachable auth service is not a
+    // wrong password, so it is not reported as one.
+    if (error && (error.status === 0 || error.status === undefined || /abort|time.?out|fetch failed/i.test(error.message ?? "")))
+      return { status: "error", code: "serviceUnavailable" }
+    return { status: "error", code: "invalidCredentials" }
+  }
+
+  const admin = await getPlatformAdmin()
+  if (!admin) {
+    await supabase.auth.signOut()
+    return { status: "error", code: "wrongWorkspace" }
+  }
+
+  // The host rewrite lands / on /admin, where the layout enforces 2FA
+  // enrolment or step-up before anything renders. No users row to reconcile:
+  // a platform admin holds no org identity, which is why this branch exists.
+  redirect("/")
+}
+
 export async function signIn(_previous: LoginState, formData: FormData): Promise<LoginState> {
   const requestHeaders = await headers()
   const ip = (requestHeaders.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
   const next = safeNext(formData.get("next"))
   const mode = formData.get("mode")
+
+  // The reserved admin host, decided the same way requestOrigin decides it:
+  // x-forwarded-host first, then Host, because an action render's own Host is
+  // the server's binding, not the address the browser dialled. Everything past
+  // this line is the customer path, byte for byte as it was.
+  if (isAdminHost(requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"))) {
+    return signInPlatformAdmin(ip, formData)
+  }
 
   const org = await getOrgContext()
   if (!org) return { status: "error", code: "server" }

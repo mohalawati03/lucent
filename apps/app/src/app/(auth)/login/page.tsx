@@ -1,9 +1,13 @@
+import { headers } from "next/headers"
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 
 import { AuthShell } from "@/components/auth/auth-shell"
+import { getPlatformAdmin } from "@/lib/admin"
 import { getSessionUser } from "@/lib/auth"
 import { requireOrgContext } from "@/lib/org"
 import { safeReturnPath } from "@/lib/preferences"
+import { isAdminHost } from "@/lib/supabase/org-lookup"
 
 import type { LoginErrorCode } from "./actions"
 import { LoginForm } from "./login-form"
@@ -42,13 +46,43 @@ type Props = {
  * interpolates the address the reader just typed.
  */
 export default async function LoginPage({ searchParams }: Props) {
-  /* Before anything else, exactly as before: an unknown subdomain is a URL that
-     does not exist, and it must 404 rather than redirect a signed-in visitor
-     into a workspace this host does not name. Cached per request, so the shell
-     below pays nothing for asking again. */
-  await requireOrgContext()
   const params = await searchParams
   const next = safeReturnPath(params.next)
+  const initialError = isErrorCode(params.error) ? params.error : null
+
+  /* The reserved admin host is the one address this page serves with NO
+     organisation: the proxy exempts /login from the /admin rewrite exactly so
+     the platform surface has a door, and requireOrgContext() below would 404
+     it. The variant is deliberately plain — Lucent's own name, no office
+     palette, no portal or invitation affordances, no Google (the callback
+     re-checks the roster anyway, but this door is password-first) — and a
+     session already on the roster skips the form the way a workspace session
+     skips theirs. */
+  const requestHeaders = await headers()
+  if (isAdminHost(requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"))) {
+    const admin = await getPlatformAdmin()
+    if (admin) redirect(next)
+
+    const t = await getTranslations("adminAuth")
+    return (
+      <div className="flex min-h-svh flex-col items-center justify-center bg-canvas px-5 py-10">
+        <main className="flex w-full max-w-100 flex-col">
+          <section className="flex w-full flex-col gap-6 rounded-card bg-card p-7 text-card-foreground max-sm:p-5">
+            <p className="text-sm font-semibold tracking-tight text-muted-foreground">
+              {t("brand")}
+            </p>
+            <LoginForm next={next} initialError={initialError} variant="admin" />
+          </section>
+        </main>
+      </div>
+    )
+  }
+
+  /* Exactly as before on every customer host: an unknown subdomain is a URL
+     that does not exist, and it must 404 rather than redirect a signed-in
+     visitor into a workspace this host does not name. Cached per request, so
+     the shell below pays nothing for asking again. */
+  await requireOrgContext()
 
   const user = await getSessionUser()
   if (user) redirect(next)
@@ -57,7 +91,7 @@ export default async function LoginPage({ searchParams }: Props) {
     <AuthShell>
       <LoginForm
         next={next}
-        initialError={isErrorCode(params.error) ? params.error : null}
+        initialError={initialError}
         googleEnabled={process.env.AUTH_GOOGLE === "1"}
       />
     </AuthShell>

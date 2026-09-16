@@ -103,6 +103,223 @@ export const getUnitsGrowth = async (
   }))
 }
 
+// ── revenue summary (0042 command center) ────────────────────────────────────
+
+export type RevenueSummary = {
+  collectedMonthBaisa: number
+  dueMonthBaisa: number
+  expectedMonthBaisa: number
+  lockedInMonthBaisa: number
+  atRiskMonthBaisa: number
+  monthlyOrgs: number
+  annualOrgs: number
+  monthlyUnits: number
+  annualUnits: number
+  newOrgsMonth: number
+  pendingCancellations: number
+  cancelledMonth: number
+}
+
+/**
+ * The founder's this-month money, in one RPC round trip
+ * (admin_revenue_summary, 0042). The metric definitions live as comments on
+ * the SQL function — the hints the overview page shows restate them in plain
+ * words. `null` covers both "the migration is not applied yet" (42883) and any
+ * other failure, and the overview simply leaves the band out, the same quiet
+ * absence the metrics EmptyState convention uses.
+ */
+export const getRevenueSummary = async (): Promise<RevenueSummary | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("admin_revenue_summary")
+  if (error || !data) return null
+
+  const row = (Array.isArray(data) ? data[0] : data) as
+    | Record<string, unknown>
+    | undefined
+  if (!row) return null
+
+  return {
+    collectedMonthBaisa: num(row.collected_month_baisa),
+    dueMonthBaisa: num(row.due_month_baisa),
+    expectedMonthBaisa: num(row.expected_month_baisa),
+    lockedInMonthBaisa: num(row.locked_in_month_baisa),
+    atRiskMonthBaisa: num(row.at_risk_month_baisa),
+    monthlyOrgs: num(row.monthly_orgs),
+    annualOrgs: num(row.annual_orgs),
+    monthlyUnits: num(row.monthly_units),
+    annualUnits: num(row.annual_units),
+    newOrgsMonth: num(row.new_orgs_month),
+    pendingCancellations: num(row.pending_cancellations),
+    cancelledMonth: num(row.cancelled_month),
+  }
+}
+
+// ── owner directory (0042) ───────────────────────────────────────────────────
+
+export type OwnerContact = {
+  orgId: string
+  kind: "member" | "invited"
+  name: string | null
+  nameAr: string | null
+  email: string | null
+  phone: string | null
+}
+
+/**
+ * What an org's owner resolves to on this side of the counter: a directory
+ * row from admin_owner_directory (0042) — either the accepted owner member or
+ * a still-open owner invitation. The view is WHERE-gated on
+ * app.is_platform_admin(), read here under the admin's own session like
+ * everything else. `null` means the view is not there yet (pre-0042) and the
+ * surfaces fall back to the checkout request's contact, or to an em-dash.
+ */
+export const listOwnerDirectory = async (): Promise<OwnerContact[] | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase
+    .from("admin_owner_directory")
+    .select("org_id, kind, name, name_ar, email, phone")
+
+  if (error || !data) return null
+
+  return (data as Record<string, unknown>[]).map((row) => ({
+    orgId: String(row.org_id),
+    kind: row.kind === "invited" ? "invited" : "member",
+    name: typeof row.name === "string" ? row.name : null,
+    nameAr: typeof row.name_ar === "string" ? row.name_ar : null,
+    email: typeof row.email === "string" ? row.email : null,
+    phone: typeof row.phone === "string" ? row.phone : null,
+  }))
+}
+
+/**
+ * The one owner contact a surface shows for an org, with where it came from:
+ * a real member beats a pending invitation beats the checkout request the org
+ * was provisioned from. Kept as its own type so the fallback source is legible
+ * to the page (an invited owner has not accepted yet; a checkout contact may
+ * be the person who filled the form, not the eventual owner).
+ */
+export type OwnerContactInfo = {
+  source: "member" | "invited" | "checkout"
+  name: string | null
+  nameAr: string | null
+  email: string | null
+  phone: string | null
+}
+
+const directoryContact = (
+  rows: OwnerContact[] | undefined
+): OwnerContactInfo | null => {
+  if (!rows || rows.length === 0) return null
+  const best = rows.find((row) => row.kind === "member") ?? rows[0]
+  return {
+    source: best.kind,
+    name: best.name,
+    nameAr: best.nameAr,
+    email: best.email,
+    phone: best.phone,
+  }
+}
+
+const checkoutContact = (
+  request: CheckoutRequestRecord | undefined
+): OwnerContactInfo | null => {
+  if (!request) return null
+  if (!request.name && !request.email && !request.phone) return null
+  return {
+    source: "checkout",
+    name: request.name || null,
+    nameAr: null,
+    email: request.email,
+    phone: request.phone,
+  }
+}
+
+// ── cancellation intents (0041/0042) ─────────────────────────────────────────
+
+export type CancellationIntent = {
+  id: string
+  cancelAtPeriodEnd: boolean
+  cancellationRequestedAt: string | null
+  cancellationReason: string | null
+}
+
+/**
+ * Every org's standing cancellation intent off org_billing, read in its own
+ * query so the three column generations degrade one at a time: the intent
+ * columns arrive with 0041 and the reason column with 0042. Asking for all
+ * three on a post-0041/pre-0042 database 400s the whole select (42703), so
+ * that failure retries without the reason — pending flags still show, reasons
+ * read as not-yet-recorded. Only when even the retry fails (pre-0041) does
+ * this return `null`, which the cancellations page turns into its unavailable
+ * note.
+ */
+export const listCancellationIntents = async (): Promise<
+  CancellationIntent[] | null
+> => {
+  const supabase = await createServerSupabase()
+
+  const toIntent = (row: Record<string, unknown>): CancellationIntent => ({
+    id: String(row.id),
+    cancelAtPeriodEnd: row.cancel_at_period_end === true,
+    cancellationRequestedAt:
+      typeof row.cancellation_requested_at === "string"
+        ? row.cancellation_requested_at
+        : null,
+    cancellationReason:
+      typeof row.cancellation_reason === "string" &&
+      row.cancellation_reason.trim() !== ""
+        ? row.cancellation_reason
+        : null,
+  })
+
+  const full = await supabase
+    .from("org_billing")
+    .select("id, cancel_at_period_end, cancellation_requested_at, cancellation_reason")
+  if (!full.error && full.data) {
+    return (full.data as Record<string, unknown>[]).map(toIntent)
+  }
+
+  const partial = await supabase
+    .from("org_billing")
+    .select("id, cancel_at_period_end, cancellation_requested_at")
+  if (partial.error || !partial.data) return null
+  return (partial.data as Record<string, unknown>[]).map(toIntent)
+}
+
+export type CancellationReasonCode =
+  | "price"
+  | "features"
+  | "switching"
+  | "closing"
+  | "service"
+  | "other"
+
+export type ParsedCancellationReason = {
+  code: CancellationReasonCode
+  text: string | null
+}
+
+/**
+ * The frozen storage convention for a cancellation reason: the workspace
+ * cancel dialog writes '<code> — <free text>' or a bare '<code>'. Anything
+ * that does not match — a legacy free-text value, a code this build does not
+ * know — is honestly 'other' with the whole string kept as the text, so no
+ * word a customer wrote is ever dropped on the floor.
+ */
+export const parseCancellationReason = (
+  raw: string | null | undefined
+): ParsedCancellationReason | null => {
+  if (typeof raw !== "string" || raw.trim() === "") return null
+  const match =
+    /^(price|features|switching|closing|service|other)( — ([\s\S]*))?$/.exec(raw)
+  if (!match) return { code: "other", text: raw }
+  const text = match[3]?.trim()
+  return {
+    code: match[1] as CancellationReasonCode,
+    text: text ? text : null,
+  }
+}
+
 // ── organisations (§11 management) ───────────────────────────────────────────
 
 export type OrgProduct = {
@@ -139,6 +356,13 @@ export type AdminOrg = {
    *  pending, which the surface deliberately cannot tell apart. */
   cancelAtPeriodEnd: boolean
   cancellationRequestedAt: string | null
+  /** The stored '<code> — <text>' reason (0042); null before the column
+   *  exists, when no reason was given, or when the intent read failed. */
+  cancellationReason: string | null
+  /** Who Lucent calls about this org: the owner directory row (0042), falling
+   *  back to the checkout request the org was provisioned from. Null when
+   *  neither source knows anyone. */
+  ownerContact: OwnerContactInfo | null
 }
 
 type BillingRow = {
@@ -188,27 +412,43 @@ const toProduct = (row: ProductRow): OrgProduct => ({
 
 /**
  * Every organisation, merged from the billing view (the commercial columns),
- * the organisations row (names, created date) and the product-billing view
- * (each product row). Sorted newest first.
+ * the organisations row (names, created date), the product-billing view (each
+ * product row), the owner directory (0042, with the checkout request as the
+ * fallback contact) and the standing cancellation intents (0041/0042). Every
+ * one of the newer sources degrades to absence on an older database — the
+ * merged row simply carries nulls there. Sorted newest first.
+ *
+ * A caller that has already fetched the intents (the cancellations page reads
+ * them first as its availability signal) passes them in — an explicit
+ * `intents` key, even a null one, skips the internal fetch so the two reads
+ * can never diverge. Omitting the option keeps the self-contained behaviour.
  */
-export const listOrganizations = async (): Promise<AdminOrg[]> => {
+export const listOrganizations = async (opts?: {
+  intents?: CancellationIntent[] | null
+}): Promise<AdminOrg[]> => {
   const supabase = await createServerSupabase()
 
-  const [billing, names, products] = await Promise.all([
-    supabase
-      .from("org_billing")
-      .select(
-        "id, slug, subscription_status, billing_cycle, billed_units, unit_rate_baisa, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
-      ),
-    supabase
-      .from("organizations")
-      .select("id, name_en, name_ar, default_language, created_at"),
-    supabase
-      .from("org_product_billing")
-      .select(
-        "org_id, product, status, billed_quantity, unit_rate_baisa, billing_cycle, activated_at, cancelled_at"
-      ),
-  ])
+  const [billing, names, products, directory, intents, requests] =
+    await Promise.all([
+      supabase
+        .from("org_billing")
+        .select(
+          "id, slug, subscription_status, billing_cycle, billed_units, unit_rate_baisa, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
+        ),
+      supabase
+        .from("organizations")
+        .select("id, name_en, name_ar, default_language, created_at"),
+      supabase
+        .from("org_product_billing")
+        .select(
+          "org_id, product, status, billed_quantity, unit_rate_baisa, billing_cycle, activated_at, cancelled_at"
+        ),
+      listOwnerDirectory(),
+      opts && "intents" in opts
+        ? Promise.resolve(opts.intents ?? null)
+        : listCancellationIntents(),
+      listCheckoutRequests(),
+    ])
 
   const billingRows = (billing.data ?? []) as BillingRow[]
   const nameById = new Map(
@@ -221,8 +461,30 @@ export const listOrganizations = async (): Promise<AdminOrg[]> => {
     productsByOrg.set(row.org_id, list)
   }
 
+  const contactsByOrg = new Map<string, OwnerContact[]>()
+  for (const row of directory ?? []) {
+    const list = contactsByOrg.get(row.orgId) ?? []
+    list.push(row)
+    contactsByOrg.set(row.orgId, list)
+  }
+
+  const intentById = new Map(
+    (intents ?? []).map((intent) => [intent.id, intent])
+  )
+
+  // The checkout request an org grew out of, for the contact fallback. The
+  // provisioned_org_id link arrives with 0041; on an older database requests
+  // is null and the map stays empty — an honest "nobody on record".
+  const requestByOrg = new Map<string, CheckoutRequestRecord>()
+  for (const request of requests ?? []) {
+    if (request.provisionedOrgId && !requestByOrg.has(request.provisionedOrgId)) {
+      requestByOrg.set(request.provisionedOrgId, request)
+    }
+  }
+
   const orgs: AdminOrg[] = billingRows.map((row) => {
     const name = nameById.get(row.id)
+    const intent = intentById.get(row.id)
     return {
       id: row.id,
       slug: row.slug,
@@ -243,10 +505,12 @@ export const listOrganizations = async (): Promise<AdminOrg[]> => {
       products: (productsByOrg.get(row.id) ?? []).sort((a, b) =>
         a.product.localeCompare(b.product)
       ),
-      // The register does not show the cancellation intent; the detail page
-      // reads it for real (defensively) in getOrganization below.
-      cancelAtPeriodEnd: false,
-      cancellationRequestedAt: null,
+      cancelAtPeriodEnd: intent?.cancelAtPeriodEnd === true,
+      cancellationRequestedAt: intent?.cancellationRequestedAt ?? null,
+      cancellationReason: intent?.cancellationReason ?? null,
+      ownerContact:
+        directoryContact(contactsByOrg.get(row.id)) ??
+        checkoutContact(requestByOrg.get(row.id)),
     }
   })
 
@@ -259,7 +523,8 @@ export const getOrganization = async (
 ): Promise<AdminOrg | null> => {
   const supabase = await createServerSupabase()
 
-  const [billing, name, products, cancellation] = await Promise.all([
+  const [billing, name, products, cancellation, reason, directory, request] =
+    await Promise.all([
     supabase
       .from("org_billing")
       .select(
@@ -288,6 +553,28 @@ export const getOrganization = async (
       .select("cancel_at_period_end, cancellation_requested_at")
       .eq("id", id)
       .maybeSingle(),
+    // The reason column is another generation younger (0042), so it gets its
+    // own probe again: on a post-0041/pre-0042 database this one fails alone
+    // and reads as "no reason recorded" while the intent above still shows.
+    supabase
+      .from("org_billing")
+      .select("cancellation_reason")
+      .eq("id", id)
+      .maybeSingle(),
+    // The owner directory (0042) for THIS org. A failure reads as an empty
+    // directory and the contact falls through to the checkout request.
+    supabase
+      .from("admin_owner_directory")
+      .select("org_id, kind, name, name_ar, email, phone")
+      .eq("org_id", id),
+    // The checkout request this org was provisioned from (the
+    // provisioned_org_id column arrives with 0041) — the contact of last
+    // resort. Pre-0041 the filter column is missing and the probe fails alone.
+    supabase
+      .from("checkout_requests")
+      .select("*")
+      .eq("provisioned_org_id", id)
+      .limit(1),
   ])
 
   const row = billing.data as BillingRow | null
@@ -300,6 +587,32 @@ export const getOrganization = async (
     cancel_at_period_end?: boolean | null
     cancellation_requested_at?: string | null
   } | null
+
+  const reasonRow = (reason.error ? null : reason.data) as {
+    cancellation_reason?: string | null
+  } | null
+  const cancellationReason =
+    typeof reasonRow?.cancellation_reason === "string" &&
+    reasonRow.cancellation_reason.trim() !== ""
+      ? reasonRow.cancellation_reason
+      : null
+
+  const directoryRows: OwnerContact[] = (
+    directory.error ? [] : ((directory.data ?? []) as Record<string, unknown>[])
+  ).map((row) => ({
+    orgId: String(row.org_id),
+    kind: row.kind === "invited" ? "invited" : "member",
+    name: typeof row.name === "string" ? row.name : null,
+    nameAr: typeof row.name_ar === "string" ? row.name_ar : null,
+    email: typeof row.email === "string" ? row.email : null,
+    phone: typeof row.phone === "string" ? row.phone : null,
+  }))
+
+  const requestRow = request.error
+    ? undefined
+    : ((request.data ?? []) as Record<string, unknown>[]).map(
+        looseCheckoutRequest
+      )[0]
 
   return {
     id: row.id,
@@ -321,6 +634,10 @@ export const getOrganization = async (
       .sort((a, b) => a.product.localeCompare(b.product)),
     cancelAtPeriodEnd: cancelRow?.cancel_at_period_end === true,
     cancellationRequestedAt: cancelRow?.cancellation_requested_at ?? null,
+    cancellationReason,
+    ownerContact:
+      directoryContact(directoryRows.length ? directoryRows : undefined) ??
+      checkoutContact(requestRow),
   }
 }
 

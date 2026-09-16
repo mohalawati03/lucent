@@ -694,6 +694,15 @@ describe("a security-definer helper that takes an organisation id", () => {
    */
   const KNOWN = [
     "begin_support_session(p_org_id uuid, p_reason text)",
+    // 0041 §4's shared invoice body, guarded in-body since 0042 §4: it refuses
+    // unless app.is_billing_caller() or the caller's OWN session holds
+    // (current_org_id() = p_org_id and has_org_role('owner')) — exactly the two
+    // doors that delegate to it. Probed by execution in
+    // founder-command-center.test.ts: the owner's renewal door still opens for
+    // their own org, an owner is refused EXECUTE on the core by name, and the
+    // schema owner calling it raw for a foreign org is refused by the in-body
+    // guard itself rather than by any grant.
+    "generate_subscription_invoice_core(p_org_id uuid, p_period_start date)",
     "has_support_session(p_org_id uuid)",
     "portal_product_is_writable(p_org_id uuid, p_product product)",
     "row_entity_in_org(p_kind text, p_id uuid, p_org_id uuid)",

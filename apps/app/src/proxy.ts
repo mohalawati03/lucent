@@ -62,6 +62,19 @@ export default async function proxy(request: NextRequest) {
   // app/admin/layout.tsx (requirePlatformAdmin + 2FA), never here: authorisation
   // is decided in one place, against the session and RLS.
   if (isAdminHost(host)) {
+    // The surface needs a door. /login and /auth/* are where a session is
+    // established — the sign-in page and the code-exchange callback — and no
+    // /admin/login or /admin/auth route exists, so rewriting them under the
+    // prefix 404s the only way in: an account that exists purely on the
+    // platform_admins roster could never hold a session anywhere. They pass
+    // through unrewritten; everything else on this host still lands under
+    // ADMIN_PATH_PREFIX, and authorisation still lives in the admin layout and
+    // the login action's own roster check, never here.
+    if (path === "/login" || path.startsWith("/auth/")) {
+      const response = NextResponse.next({ request: { headers: requestHeaders } })
+      applyCookies(response)
+      return response
+    }
     const url = request.nextUrl.clone()
     if (!path.startsWith(ADMIN_PATH_PREFIX)) {
       url.pathname = path === "/" ? ADMIN_PATH_PREFIX : `${ADMIN_PATH_PREFIX}${path}`

@@ -22,6 +22,10 @@ type Props = {
   /* rendered only once the founder has enabled the provider in Supabase and
      set AUTH_GOOGLE=1 — a dead social button is worse than none */
   googleEnabled?: boolean
+  /* "admin" is the reserved admin host's door: the same form posting to the
+     same action, but introduced in Lucent's own words rather than the
+     office's — there is no office here, and the intro must not pretend one */
+  variant?: "workspace" | "admin"
 }
 
 type Mode = "password" | "magicLink"
@@ -44,7 +48,12 @@ const REMEMBER_KEY = "lucent-login-email"
  * and the action still answers sent whether or not the address exists, so
  * this screen cannot be used to test who a client's tenants are.
  */
-export const LoginForm = ({ next, initialError, googleEnabled = false }: Props) => {
+export const LoginForm = ({
+  next,
+  initialError,
+  googleEnabled = false,
+  variant = "workspace",
+}: Props) => {
   const t = useTranslations("auth")
 
   const initial: LoginState = initialError
@@ -108,7 +117,10 @@ export const LoginForm = ({ next, initialError, googleEnabled = false }: Props) 
       className="flex flex-col gap-5"
     >
       <AuthLiveRegion message={error} />
-      <AuthCardHeading title={t("signInTitle")} description={t("signInIntro")} />
+      <AuthCardHeading
+        title={t("signInTitle")}
+        description={t(variant === "admin" ? "adminIntro" : "signInIntro")}
+      />
       <input type="hidden" name="next" value={next} />
 
       {error && <AuthNotice tone="error">{error}</AuthNotice>}

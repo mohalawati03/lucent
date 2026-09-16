@@ -499,7 +499,7 @@ describe("the invariant, shown failing", () => {
 /**
  * The other half of the brief: every allow-list entry verified BY EXECUTION.
  *
- * TABLE_WIDE_SELECT_ALLOWED in catalogue-invariants.test.ts excuses twelve
+ * TABLE_WIDE_SELECT_ALLOWED in catalogue-invariants.test.ts excuses thirteen
  * tables from naming their columns, and every entry rests on the same claim —
  * "the grant is wide, the POLICY is what decides". That claim is checkable and
  * was checked for nobody. The population here is derived from the catalogue
@@ -523,13 +523,43 @@ describe("a table-wide SELECT grant, against what the policies actually hand out
     expect((await tableWideReadable()).length).toBeGreaterThan(8)
   })
 
+  /**
+   * Tables whose rightful reader is LUCENT rather than anyone in the office:
+   * for these, "nobody in the office cast reads it" is not a dead policy, it IS
+   * the discrimination — total, against every customer identity there is. The
+   * entry's claim is checked both ways below: every office actor reads zero
+   * rows, AND the platform admin actually reads a seeded row, so a policy that
+   * had quietly started refusing everybody (grant as the only rule) still
+   * fails here.
+   */
+  const PLATFORM_DESK: Record<string, string> = {
+    checkout_requests:
+      "0041 §1: a purchase request is addressed TO Lucent — the admin checkout queue is the one reader, and checkout_requests_admin_select scopes every row to app.is_platform_admin(). A signed-in customer holds the table-wide grant and reads zero rows, which is exactly the shape 0041's own comment promises.",
+  }
+
   it("discriminates on every one of them: the grant is wide and the policy is not", async () => {
-    // The claim under all twelve entries. A table-wide grant is only survivable
+    // The claim under all the entries. A table-wide grant is only survivable
     // while the policy behind it refuses somebody — and "somebody" has to be an
     // authenticated member of the same organisation, not merely anon, or the
     // grant is doing the work and the policy is decoration.
     const tables = await tableWideReadable()
     const office = CAST.filter((r) => !r.platform && (r.actor as { userId?: string }).userId)
+    const platformReader = CAST.find(
+      (r) => r.label === "Lucent support, holding an open support session"
+    )!
+
+    // A PLATFORM_DESK claim needs a row to be read, or "the admin reads it" is
+    // vacuously false. The funnel row an anonymous buyer would have written:
+    expect(
+      Object.keys(PLATFORM_DESK).filter((t) => !tables.includes(t)),
+      "PLATFORM_DESK excuses a table that no longer holds a table-wide SELECT grant: remove the entry"
+    ).toEqual([])
+    await asRole(world.db, { role: "service_role" }, (tx) =>
+      tx.query(
+        `insert into public.checkout_requests (office_name, contact_name, email, plan_cycle, units)
+         values ('Ladder Probe Office', 'Probe', 'probe@ladder.test', 'monthly', 5)`
+      )
+    )
 
     const undiscriminating: string[] = []
     for (const table of tables) {
@@ -545,6 +575,25 @@ describe("a table-wide SELECT grant, against what the policies actually hand out
       }
       const readers = counts.filter((c) => c.n > 0)
       const refused = counts.filter((c) => c.n === 0)
+
+      if (PLATFORM_DESK[table] !== undefined) {
+        // Lucent's own desk: the office cast must read NOTHING (an office
+        // identity reading a buyer's contact details is the leak), and the
+        // platform admin must actually get the row, or the policy is refusing
+        // everybody and the wide grant is standing in for a rule.
+        for (const reader of readers) {
+          undiscriminating.push(
+            `${table}: ${reader.label} reads ${reader.n} row(s) of Lucent's own desk`
+          )
+        }
+        if ((await countVisible(platformReader.actor, table)) === 0) {
+          undiscriminating.push(
+            `${table}: not even the platform admin reads the seeded row, so the policy refuses everybody and the grant is the only rule`
+          )
+        }
+        continue
+      }
+
       if (readers.length === 0) undiscriminating.push(`${table}: nobody in the cast reads it`)
       if (refused.length === 0) undiscriminating.push(`${table}: every actor reads every row`)
     }

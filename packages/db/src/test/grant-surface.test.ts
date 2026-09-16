@@ -157,6 +157,18 @@ describe("the schema itself", () => {
    * privilege check. The refusal now comes one step earlier, at the privilege,
    * which is the difference the fix made.
    */
+  /**
+   * The one deliberate exception, argued in 0041's header: the checkout form's
+   * live slug check is the schema's FIRST anon-executable SECURITY DEFINER
+   * function, and that is a named decision rather than drift. It answers one
+   * yes/no question about namespace availability (plus which rule refused) and
+   * returns no row data, no counts, nothing an org owns — the same class of
+   * fact a browser learns anyway by trying https://{slug}.lucentsuite.com. The
+   * 0041 revoke strips PUBLIC before granting anon by name, so the second half
+   * of the query (PUBLIC execute) still admits nothing.
+   */
+  const ANON_CALLABLE = ["subdomain_is_available -> jsonb"]
+
   it("leaves anon no callable function in the public schema, trigger functions included", async () => {
     const rows = await asRole(world.db, { role: "service_role" }, (tx) =>
       tx.query<{ proname: string; rettype: string }>(
@@ -169,7 +181,7 @@ describe("the schema itself", () => {
           order by p.proname`
       )
     )
-    expect(rows.map((r) => `${r.proname} -> ${r.rettype}`)).toEqual([])
+    expect(rows.map((r) => `${r.proname} -> ${r.rettype}`)).toEqual(ANON_CALLABLE)
 
     const message = await expectDenied(
       world.db,

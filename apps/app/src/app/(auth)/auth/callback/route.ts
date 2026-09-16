@@ -1,8 +1,10 @@
 import type { EmailOtpType } from "@supabase/supabase-js"
 import { NextResponse, type NextRequest } from "next/server"
 
+import { getPlatformAdmin } from "@/lib/admin"
 import { requestOrigin } from "@/lib/env"
 import { getOrgContext } from "@/lib/org"
+import { isAdminHost } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -40,6 +42,22 @@ export async function GET(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return fail("link")
+
+  // The reserved admin host resolves no organisation, so the org gate below
+  // could only fail("server") — AFTER the exchange above already established a
+  // session, which would leave a live session parked behind an error screen.
+  // Password sign-in never lands here (the login action's admin arm answers
+  // it), but the path is reachable on this host since the proxy exempted
+  // /auth/*, so it is resolved the way the surface itself resolves authority:
+  // the roster or nothing. An admin still meets the layout's 2FA gate at /.
+  if (isAdminHost(request.headers.get("x-forwarded-host") ?? request.headers.get("host"))) {
+    const admin = await getPlatformAdmin()
+    if (!admin) {
+      await supabase.auth.signOut()
+      return fail("noAccess")
+    }
+    return NextResponse.redirect(`${origin}/`)
+  }
 
   const org = await getOrgContext()
   if (!org) return fail("server")

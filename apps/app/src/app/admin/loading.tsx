@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
  */
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
 
-const NAV_KEYS = ["overview", "organizations", "subscribers"] as const
+const NAV_KEYS = ["overview", "organizations", "cancellations", "subscribers"] as const
 
 function NavEcho({ active }: { active: (typeof NAV_KEYS)[number] }) {
   const t = useTranslations("admin.nav")
@@ -77,6 +77,58 @@ export default function Loading() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* The this-month band and the plan split (0042). Their headings pulse
+            too: on a database that predates the revenue RPC these sections do
+            not arrive at all, and a skeleton must not promise a heading it
+            cannot keep. */}
+        <div className="flex flex-col gap-3" aria-hidden>
+          <div className="flex h-5 items-center">
+            <Skeleton className="h-4 w-24" />
+          </div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((card) => (
+              <div
+                key={card}
+                className="flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3.5"
+              >
+                <div className="flex h-4 items-center">
+                  <Skeleton style={stagger(card)} className="h-3 w-20" />
+                </div>
+                <div className="flex h-8 items-center">
+                  <Skeleton style={stagger(card)} className="h-6 w-24" />
+                </div>
+                <div className="flex h-4 items-center">
+                  <Skeleton style={stagger(card)} className="h-3 w-32 max-w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3" aria-hidden>
+          <div className="flex h-5 items-center">
+            <Skeleton className="h-4 w-32" />
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[0, 1].map((tile) => (
+              <div
+                key={tile}
+                className="flex flex-col gap-2 rounded-lg border border-border bg-card px-4 py-3.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Skeleton style={stagger(tile)} className="h-3 w-16" />
+                  <Skeleton style={stagger(tile)} className="h-3 w-14" />
+                </div>
+                <div className="flex h-8 items-center">
+                  <Skeleton style={stagger(tile)} className="h-6 w-20" />
+                </div>
+                <Skeleton style={stagger(tile)} className="h-3 w-12" />
+                <Skeleton style={stagger(tile)} className="h-1 w-full rounded-full" />
+              </div>
+            ))}
+          </div>
         </div>
 
         <section className="flex flex-col gap-3">

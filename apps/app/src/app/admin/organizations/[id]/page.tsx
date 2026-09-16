@@ -7,6 +7,7 @@ import { AdminNav } from "@/components/admin/admin-nav"
 import {
   getOrganization,
   listOrgInvoices,
+  parseCancellationReason,
   type SubscriptionStatus,
 } from "@/components/admin/data"
 import {
@@ -45,9 +46,14 @@ export default async function AdminOrganizationDetailPage({
   const tActions = await getTranslations("admin.actions")
   const tImp = await getTranslations("admin.impersonate")
   const tInv = await getTranslations("admin.invoices")
+  const tCancel = await getTranslations("admin.cancellations")
 
   const name = displayName(org.nameEn, org.nameAr, locale)
   const writable = org.status !== "read_only" && org.status !== "cancelled"
+
+  // The frozen '<code> — <free text>' convention, parsed in the data layer; a
+  // legacy value reads as "other" with the customer's own words kept whole.
+  const cancellationReason = parseCancellationReason(org.cancellationReason)
 
   // Single product: the org's ONE workspace subscription is the property row in
   // org_products (the table stays as storage; the concept is org-level in the
@@ -98,9 +104,26 @@ export default async function AdminOrganizationDetailPage({
             <StatusBadge status={org.status} label={tStatus(org.status)} />
             {/* The 0041 standing intent: the org is still active and fully
                 writable, but its term ends on purpose — the founder should
-                see that before reading anything else on this page. */}
-            {org.cancelAtPeriodEnd && (
+                see that before reading anything else on this page. Once the
+                org IS cancelled the flag is history, and the status badge
+                already says so — no double badge. */}
+            {org.cancelAtPeriodEnd && org.status !== "cancelled" && (
               <Badge variant="overdue">{t("pendingCancel")}</Badge>
+            )}
+            {/* The WHY beside the badge (0042): the parsed reason code as its
+                own quiet chip, with the customer's free text after it. Absent
+                when no reason was recorded or the column is not there yet. */}
+            {org.cancelAtPeriodEnd && cancellationReason && (
+              <span className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="outline">
+                  {tCancel(`reason_${cancellationReason.code}`)}
+                </Badge>
+                {cancellationReason.text && (
+                  <span className="max-w-prose text-sm text-muted-foreground">
+                    {cancellationReason.text}
+                  </span>
+                )}
+              </span>
             )}
           </div>
           <span className="numeric text-sm text-muted-foreground">
@@ -165,6 +188,65 @@ export default async function AdminOrganizationDetailPage({
               </span>
             </div>
           ))}
+        </section>
+
+        {/* owner contact: the person Lucent calls about this client — the
+            0042 directory row, or the checkout request the org grew out of.
+            Absent sources read as "nobody on record", never as an error. */}
+        <section aria-labelledby="admin-owner" className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <h2 id="admin-owner" className="heading text-base">
+              {t("ownerTitle")}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {t("ownerDescription")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3">
+            {org.ownerContact ? (
+              <>
+                {displayName(
+                  org.ownerContact.name,
+                  org.ownerContact.nameAr,
+                  locale
+                ) !== "" && (
+                  <span className="text-sm font-medium text-foreground">
+                    {displayName(
+                      org.ownerContact.name,
+                      org.ownerContact.nameAr,
+                      locale
+                    )}
+                  </span>
+                )}
+                {/* An address and a number are latin-and-digits and must not
+                    reorder under an RTL page direction. */}
+                {org.ownerContact.email && (
+                  <span dir="ltr" className="numeric text-sm text-foreground">
+                    {org.ownerContact.email}
+                  </span>
+                )}
+                {org.ownerContact.phone && (
+                  <span dir="ltr" className="numeric text-sm text-foreground">
+                    {org.ownerContact.phone}
+                  </span>
+                )}
+                {org.ownerContact.source === "invited" && (
+                  <span className="text-xs text-muted-foreground">
+                    {t("ownerInvited")}
+                  </span>
+                )}
+                {org.ownerContact.source === "checkout" && (
+                  <span className="text-xs text-muted-foreground">
+                    {t("ownerFromCheckout")}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="text-sm text-muted-foreground">
+                {t("ownerNone")}
+              </span>
+            )}
+          </div>
         </section>
 
         {/* workspace: ONE org-level switch. Storage is still the org_products

@@ -136,7 +136,10 @@ export const looseCheckoutRequest = (row: Record<string, unknown>): CheckoutRequ
   officeName:
     text(row.office_name) ?? text(row.office) ?? text(row.company_name) ?? text(row.company),
   cycle:
-    (text(row.billing_cycle) ?? text(row.plan) ?? text(row.cycle)) === "annual"
+    (text(row.plan_cycle) ??
+      text(row.billing_cycle) ??
+      text(row.plan) ??
+      text(row.cycle)) === "annual"
       ? "annual"
       : "monthly",
   units: count(row.units ?? row.unit_count ?? row.units_count),

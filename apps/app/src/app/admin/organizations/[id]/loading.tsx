@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
  */
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
 
-const NAV_KEYS = ["overview", "organizations", "subscribers"] as const
+const NAV_KEYS = ["overview", "organizations", "cancellations", "subscribers"] as const
 
 function NavEcho({ active }: { active: (typeof NAV_KEYS)[number] }) {
   const t = useTranslations("admin.nav")
@@ -92,6 +92,24 @@ export default function Loading() {
               </div>
             ))}
           </div>
+
+          {/* the owner-contact block: heading, context line, the card of
+              stacked contact lines */}
+          <section className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <div className="flex h-6 items-center">
+                <Skeleton className="h-4 w-32" />
+              </div>
+              <div className="flex h-5 items-center">
+                <Skeleton className="h-4 w-64 max-w-full" />
+              </div>
+            </div>
+            <div className="flex flex-col gap-1.5 rounded-lg border border-border bg-card px-4 py-3">
+              <Skeleton className="h-4 w-40 max-w-full" />
+              <Skeleton className="h-4 w-56 max-w-full" />
+              <Skeleton className="h-4 w-32 max-w-full" />
+            </div>
+          </section>
 
           {/* the workspace block: heading, context line, one status row */}
           <section className="flex flex-col gap-3">

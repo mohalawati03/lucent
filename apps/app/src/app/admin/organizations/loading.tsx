@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
  */
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
 
-const NAV_KEYS = ["overview", "organizations", "subscribers"] as const
+const NAV_KEYS = ["overview", "organizations", "cancellations", "subscribers"] as const
 
 function NavEcho({ active }: { active: (typeof NAV_KEYS)[number] }) {
   const t = useTranslations("admin.nav")
@@ -59,11 +59,26 @@ export default function Loading() {
       />
 
       <div className="flex flex-col gap-3" aria-hidden>
+        {/* the filter row: the search field beside the status and cycle pill
+            groups, at the register's own h-7 measure */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Skeleton className="h-7 w-64 max-w-full rounded-md" />
+          <div className="flex flex-wrap gap-1">
+            {[0, 1, 2, 3, 4, 5].map((pill) => (
+              <Skeleton key={pill} style={stagger(pill)} className="h-7 w-16 rounded-md" />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {[0, 1, 2].map((pill) => (
+              <Skeleton key={pill} style={stagger(pill)} className="h-7 w-14 rounded-md" />
+            ))}
+          </div>
+        </div>
         <div className="flex h-5 items-center">
           <Skeleton className="h-4 w-40" />
         </div>
         <div className="overflow-x-auto rounded-lg border border-border">
-          <div className="min-w-[52rem]">
+          <div className="min-w-[56rem]">
             <div className="flex items-center gap-6 border-b border-border px-3 py-2">
               {[0, 1, 2, 3, 4, 5, 6].map((cell) => (
                 <Skeleton

@@ -1,46 +1,85 @@
-import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 
 import { AdminNav } from "@/components/admin/admin-nav"
+import { ClientsRegister, type ClientRow } from "@/components/admin/clients-register"
 import { CreateOrgDialog } from "@/components/admin/create-org-dialog"
 import { listOrganizations } from "@/components/admin/data"
-import { ReasonDialog } from "@/components/admin/reason-dialog"
-import {
-  reactivateOrganization,
-  suspendOrganization,
-} from "@/components/admin/actions"
-import { StatusBadge } from "@/components/admin/status-badge"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
-import { PRODUCT } from "@/lib/auth"
-import { displayName, formatDate } from "@/lib/format"
-import { cn } from "@/lib/utils"
+import { displayName, formatDate, formatMoney } from "@/lib/format"
 
 /**
- * The organisation register (§11): a dense, sortable-by-recency table with the
- * commercial facts a platform admin needs at a glance — status, unit count, the
- * workspace state, billing cycle — and the create / suspend / reactivate controls,
- * each of which routes through a stated-reason RPC that audits itself. The
- * workspace enable/disable and impersonation live one click deeper, on the org's page.
+ * The Clients register (§11, reframed by 0042): every client Lucent serves,
+ * with the commercial facts AND the person to call — owner contact off the
+ * 0042 directory with the checkout request as fallback, cycle, units, status,
+ * renewal date and the monthly value of the account. Filtering (status, cycle,
+ * free text over name / address / owner) happens in the browser inside
+ * ClientsRegister: the server formats every row once, in the reader's locale,
+ * and hands the register the whole small-N set.
  *
- * Last-login and in-app activity are deliberately absent: those are the customer's
- * data, readable only under a live support/impersonation session (0006), never on
- * this cross-org list. The register shows what Lucent sells and runs, not what a
- * tenant does.
+ * Suspend / reactivate / impersonate live on the client's own page now — the
+ * register is for finding and comparing, the detail page is for acting.
+ * Last-login and in-app activity stay deliberately absent: those are the
+ * customer's data, readable only under a live support session (0006).
  */
 export default async function AdminOrganizationsPage() {
   const locale = (await resolveLocale()) as Locale
   const t = await getTranslations("admin.orgs")
-  const tStatus = await getTranslations("admin.status")
-  const tActions = await getTranslations("admin.actions")
+  const tDetail = await getTranslations("admin.detail")
 
   const orgs = await listOrganizations()
 
-  const th =
-    "sticky top-0 z-10 border-b border-border bg-card px-3 py-2 text-start text-xs font-semibold text-muted-foreground"
-  const td = "border-b border-border px-3 py-2.5 align-middle"
+  const nf = new Intl.NumberFormat(
+    locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
+  )
+
+  const rows: ClientRow[] = orgs.map((org) => {
+    const ownerName = org.ownerContact
+      ? displayName(org.ownerContact.name, org.ownerContact.nameAr, locale)
+      : ""
+    return {
+      id: org.id,
+      name: displayName(org.nameEn, org.nameAr, locale),
+      slug: org.slug,
+      status: org.status,
+      cycle: org.billingCycle,
+      unitsLabel: nf.format(org.billedUnits),
+      periodEnd: formatDate(org.currentPeriodEnd, locale),
+      // The monthly-equivalent worth of the account: billed units × the row's
+      // own per-unit-per-month rate (one rate for both cycles — the annual
+      // advantage is months 11 and 12 free, not a lower figure).
+      monthlyEquivalent: t("amountPerMonth", {
+        amount: formatMoney(org.billedUnits * org.unitRateBaisa, locale),
+      }),
+      ownerName: ownerName === "" ? null : ownerName,
+      ownerEmail: org.ownerContact?.email ?? null,
+      ownerPhone: org.ownerContact?.phone ?? null,
+      // Where the contact came from: a pending invitation or the checkout
+      // form's own entry reads differently from an accepted owner, and the
+      // register should say so in the same words the detail page uses.
+      ownerCaption:
+        org.ownerContact?.source === "invited"
+          ? tDetail("ownerInvited")
+          : org.ownerContact?.source === "checkout"
+            ? tDetail("ownerFromCheckout")
+            : null,
+      // Both languages of the org and owner names, so a search in either
+      // script finds the row whatever locale the session displays.
+      searchText: [
+        org.nameEn,
+        org.nameAr,
+        org.ownerContact?.name,
+        org.ownerContact?.nameAr,
+      ]
+        .filter(Boolean)
+        .join(" "),
+      // A cancelled org's standing flag is history, not a pending exit — the
+      // badge belongs only on a row that is still on its way out.
+      cancelPending: org.cancelAtPeriodEnd && org.status !== "cancelled",
+    }
+  })
 
   return (
     <>
@@ -51,153 +90,14 @@ export default async function AdminOrganizationsPage() {
         actions={<CreateOrgDialog />}
       />
 
-      {orgs.length === 0 ? (
+      {rows.length === 0 ? (
         <EmptyState
           title={t("emptyTitle")}
           body={t("emptyBody")}
           action={<CreateOrgDialog />}
         />
       ) : (
-        <div className="flex flex-col gap-3">
-          <p className="text-sm text-muted-foreground">
-            {t("count", { count: orgs.length })}
-          </p>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[52rem] border-collapse text-sm">
-              <thead>
-                <tr>
-                  <th scope="col" className={th}>
-                    {t("colName")}
-                  </th>
-                  <th scope="col" className={th}>
-                    {t("colStatus")}
-                  </th>
-                  <th scope="col" className={cn(th, "text-end")}>
-                    {t("colUnits")}
-                  </th>
-                  <th scope="col" className={th}>
-                    {t("colProducts")}
-                  </th>
-                  <th scope="col" className={th}>
-                    {t("colCycle")}
-                  </th>
-                  <th scope="col" className={th}>
-                    {t("colCreated")}
-                  </th>
-                  <th scope="col" className={cn(th, "text-end")}>
-                    {t("colActions")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {orgs.map((org) => {
-                  const name = displayName(org.nameEn, org.nameAr, locale)
-                  const writable =
-                    org.status !== "read_only" && org.status !== "cancelled"
-                  // The ONE workspace subscription: the property row in
-                  // org_products (storage unchanged, framing org-level).
-                  const workspace =
-                    org.products.find((p) => p.product === PRODUCT) ?? null
-                  return (
-                    <tr key={org.id} className="hover:bg-accent/40">
-                      <td className={td}>
-                        <Link
-                          href={`/admin/organizations/${org.id}`}
-                          className="flex flex-col gap-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          <span className="font-medium text-foreground">
-                            {name}
-                          </span>
-                          <span className="numeric text-xs text-muted-foreground">
-                            {org.slug}
-                          </span>
-                        </Link>
-                      </td>
-                      <td className={td}>
-                        <StatusBadge
-                          status={org.status}
-                          label={tStatus(org.status)}
-                        />
-                      </td>
-                      <td className={cn(td, "text-end")}>
-                        <span className="numeric tabular-nums text-foreground">
-                          {new Intl.NumberFormat(
-                            locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
-                          ).format(org.billedUnits)}
-                        </span>
-                      </td>
-                      <td className={td}>
-                        {workspace === null ? (
-                          <span className="text-xs text-muted-foreground">
-                            {t("noProducts")}
-                          </span>
-                        ) : (
-                          <span
-                            className={cn(
-                              "inline-flex items-center rounded-md border px-1.5 py-0.5 text-xs",
-                              workspace.status === "active" ||
-                                workspace.status === "trial"
-                                ? "border-border text-foreground"
-                                : "border-dashed border-border text-muted-foreground"
-                            )}
-                          >
-                            {tStatus(workspace.status)}
-                          </span>
-                        )}
-                      </td>
-                      <td className={td}>
-                        <span className="text-xs text-muted-foreground">
-                          {org.billingCycle === "annual"
-                            ? t("cycleAnnual")
-                            : t("cycleMonthly")}
-                        </span>
-                      </td>
-                      <td className={cn(td, "numeric whitespace-nowrap text-xs text-muted-foreground")}>
-                        {formatDate(org.createdAt, locale)}
-                      </td>
-                      <td className={cn(td, "text-end")}>
-                        <div className="flex items-center justify-end gap-2">
-                          {writable ? (
-                            <ReasonDialog
-                              triggerLabel={tActions("suspend")}
-                              triggerVariant="outline"
-                              triggerSize="sm"
-                              title={tActions("suspendTitle")}
-                              body={tActions("suspendBody")}
-                              confirmLabel={tActions("suspend")}
-                              confirmVariant="destructive"
-                              reasonLabel={tActions("reason")}
-                              reasonPlaceholder={tActions("reasonPlaceholder")}
-                              action={suspendOrganization.bind(null, org.id)}
-                            />
-                          ) : (
-                            <ReasonDialog
-                              triggerLabel={tActions("reactivate")}
-                              triggerVariant="outline"
-                              triggerSize="sm"
-                              title={tActions("reactivateTitle")}
-                              body={tActions("reactivateBody")}
-                              confirmLabel={tActions("reactivate")}
-                              reasonLabel={tActions("reason")}
-                              reasonPlaceholder={tActions("reasonPlaceholder")}
-                              action={reactivateOrganization.bind(null, org.id)}
-                            />
-                          )}
-                          <Link
-                            href={`/admin/organizations/${org.id}`}
-                            className="inline-flex h-7 items-center rounded-md border border-border px-2 text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-11 pointer-coarse:px-3"
-                          >
-                            {t("view")}
-                          </Link>
-                        </div>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <ClientsRegister rows={rows} />
       )}
     </>
   )

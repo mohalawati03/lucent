@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
  * cookie-backed switcher is their only way into Arabic.
  */
 
-type Section = "overview" | "organizations" | "subscribers"
+type Section = "overview" | "organizations" | "cancellations" | "subscribers"
 
 export async function AdminNav({ active }: { active: Section }) {
   const t = await getTranslations("admin.nav")
@@ -20,6 +20,7 @@ export async function AdminNav({ active }: { active: Section }) {
   const tabs: { key: Section; href: string; label: string }[] = [
     { key: "overview", href: "/admin", label: t("overview") },
     { key: "organizations", href: "/admin/organizations", label: t("organizations") },
+    { key: "cancellations", href: "/admin/cancellations", label: t("cancellations") },
     { key: "subscribers", href: "/admin/subscribers", label: t("subscribers") },
   ]
 

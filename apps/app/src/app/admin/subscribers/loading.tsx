@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
  */
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
 
-const NAV_KEYS = ["overview", "organizations", "subscribers"] as const
+const NAV_KEYS = ["overview", "organizations", "cancellations", "subscribers"] as const
 
 function NavEcho({ active }: { active: (typeof NAV_KEYS)[number] }) {
   const t = useTranslations("admin.nav")

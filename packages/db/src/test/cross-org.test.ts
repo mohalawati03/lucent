@@ -57,11 +57,19 @@ describe("the table list under test", () => {
     // per-org one: it has no org_id, its rows belong to individual accounts
     // (staff, owners, admins) rather than to a tenant, and it is exercised by
     // two-factor.test.ts. So it belongs here beside the other non-org tables.
+    // checkout_requests (0038, lifecycle columns 0041) is the marketing site's
+    // checkout funnel: like leads, the row precedes every customer relationship
+    // — no org_id (provisioned_org_id records what a request BECAME, not whose
+    // data it is), anon insert-only, and its one read is Lucent's own
+    // platform-admin queue, so the cross-org read loop below has no ladder to
+    // exercise on it. Its admin gate is proven by execution in
+    // audit-ladder.test.ts and founder-command-center.test.ts.
     expect(await tableNames("all")).toEqual(
       [
         ...CUSTOMER_TABLES,
         "organizations",
         "leads",
+        "checkout_requests",
         "platform_admins",
         "impersonation_sessions",
         "mfa_recovery_codes",

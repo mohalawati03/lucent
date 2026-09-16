@@ -258,6 +258,18 @@ describe("a security definer function anywhere in the cluster", () => {
    */
   const PUBLIC_MAY_EXECUTE: Record<string, string> = {}
 
+  /**
+   * Definer functions granted to anon BY NAME — a stronger claim than a PUBLIC
+   * grant, because somebody wrote the role out, and the sentence beside the
+   * name is the argument they owed. The bar is 0041's header: the function must
+   * answer a question an unauthenticated browser could establish anyway, and
+   * return no row data, no counts, nothing an org owns.
+   */
+  const ANON_MAY_EXECUTE: Record<string, string> = {
+    "subdomain_is_available(text)":
+      "0041 §2 and its header: the checkout form's live slug check, the schema's FIRST and only deliberate anon-executable definer. It reads only the EXISTENCE of a slug and answers {available boolean, reason} — the same fact a browser learns by visiting https://{slug}.lucentsuite.com — with no row data, no counts, nothing an org owns; the 0041 revoke strips PUBLIC first so the grant is to anon by name, which is the distinction assert_security_invariants() draws.",
+  }
+
   type Fn = { schema: string; sig: string; grantee: string; lang: string; secdef: boolean }
 
   const definerGrants = (grantees: readonly string[]) =>
@@ -301,11 +313,17 @@ describe("a security definer function anywhere in the cluster", () => {
     ).toEqual([])
   })
 
-  it("hands anon no execute right on one either", async () => {
+  it("hands anon no execute right on one either, beyond the named 0041 exception", async () => {
     // PUBLIC includes anon, so this is implied — until somebody grants anon
-    // directly, which the PUBLIC query above would not see.
+    // directly, which the PUBLIC query above would not see. 0041 §2 did exactly
+    // that, once, deliberately, and argued it in its header: the availability
+    // boolean is subtracted here BY NAME and everything else is a violation.
     const rows = await definerGrants(["anon"])
-    expect(rows.map((r) => r.sig)).toEqual([])
+    const offenders = rows.filter((r) => ANON_MAY_EXECUTE[r.sig] === undefined)
+    expect(
+      offenders.map((r) => `${r.sig} [${r.schema}]`),
+      "a definer function is executable by an unauthenticated visitor. If that is deliberate, argue it the way 0041's header argues subdomain_is_available and add it to ANON_MAY_EXECUTE."
+    ).toEqual([])
   })
 
   it("subtracts only schemas that are genuinely not ours, and proves it", async () => {
@@ -334,8 +352,14 @@ describe("a security definer function anywhere in the cluster", () => {
 
   it("carries no stale allow-list entry", async () => {
     // An entry for a function that no longer exists is a rule that has stopped
-    // applying to anything, and it will be read as "this was considered".
-    for (const [sig, reason] of Object.entries(PUBLIC_MAY_EXECUTE)) {
+    // applying to anything, and it will be read as "this was considered". Both
+    // lists are held to it, and the anon entries additionally have to still
+    // CARRY the anon grant they excuse — an entry surviving a revoke would
+    // read as a standing invitation to grant it back.
+    for (const [sig, reason] of Object.entries({
+      ...PUBLIC_MAY_EXECUTE,
+      ...ANON_MAY_EXECUTE,
+    })) {
       expect(reason.length, `${sig} is allow-listed with no reason`).toBeGreaterThan(30)
       const rows = await query<{ secdef: boolean }>(
         `select p.prosecdef as secdef from pg_proc p
@@ -345,6 +369,12 @@ describe("a security definer function anywhere in the cluster", () => {
       expect(rows, `${sig} is allow-listed and does not exist`).toHaveLength(1)
       expect(rows[0].secdef, `${sig} is allow-listed and is not security definer`).toBe(true)
     }
+
+    const anonGranted = new Set((await definerGrants(["anon"])).map((r) => r.sig))
+    expect(
+      Object.keys(ANON_MAY_EXECUTE).filter((sig) => !anonGranted.has(sig)),
+      "ANON_MAY_EXECUTE excuses an anon grant that no longer exists: remove the entry so the list keeps meaning what it says"
+    ).toEqual([])
   })
 
   it("pins search_path on every one of them in our own schemas", async () => {
@@ -465,6 +495,10 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed mark_subscription_past_due another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller opens the 14-day grace window",
     "public.cancel_subscription(uuid,text,timestamp with time zone)":
       "billing.test.ts (billing authorisation and isolation): an org owner handed cancel_subscription another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller records the cancellation with a retention marker and a first-30-days refund flag",
+    "public.mark_subscription_invoice_paid(uuid,text)":
+      "founder-command-center.test.ts (0041's lifecycle doors): an org owner handed mark_subscription_invoice_paid ANOTHER org's open invoice id, refused with insufficient_privilege because it asserts app.is_billing_caller() (service role or platform admin) before touching anything, so the foreign invoice stays 'sent' and no period rolls; a session with no org is refused the same way, and a billing caller settles the invoice",
+    "public.provision_subscription(uuid,text,text,text,text,integer,billing_cycle,language_code,text)":
+      "founder-command-center.test.ts (0041's lifecycle doors): an org owner and a no-org session each handed provision_subscription a checkout request, refused with insufficient_privilege because it asserts app.is_billing_caller() before reading the request, so no organisation, invoice or owner invitation is minted — the slug they asked for stays unclaimed",
   }
 
   type Fn = { schema: string; sig: string; args: string; prosrc: string; all_uuid: boolean; arity: number }
@@ -1338,6 +1372,8 @@ describe("the shape of a client SELECT grant", () => {
   const TABLE_WIDE_SELECT_ALLOWED: Record<string, string> = {
     audit_log:
       "the evidence table. Every column of an audit row is the record, and which rows a caller sees is app.can_read_audit_entity() row by row. THE SENTENCE THAT USED TO BE HERE ENDED '…gated on the ladder of the entity each row witnesses', AND NOTHING CHECKED THAT THE LADDER IT NAMES MATCHES THE BASE TABLE'S — which is how R6-1 lived through 355 tests. What is checked, and where: audit-ladder.test.ts runs real queries as the whole seeded cast and requires the readers of each entity_type's audit rows to be a SUBSET of the readers of the row it witnesses, deriving the population from pg_trigger. The half of that claim this catalogue file can see is asserted below: the policy exists, and it hands the helper the witnessed row rather than the entity_type alone",
+    checkout_requests:
+      "the admin checkout queue (0041 §1): a purchase request is addressed TO Lucent — a buyer's name, email, phone and plan ask, no org_id, no customer record, no column in any withheld category. Table-wide SELECT is safe because the one read policy, checkout_requests_admin_select, scopes every row to app.is_platform_admin(): a signed-in customer holds the grant and reads zero rows, which audit-ladder.test.ts proves by execution against the whole office cast. The anon INSERT stays column-named and insert-only",
     cheques:
       "the office's own cheque book. No portal policy admits a landlord or a tenant, so the office reads its own notes and bounce reasons",
     documents:
