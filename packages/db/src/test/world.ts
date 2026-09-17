@@ -44,6 +44,9 @@ export type OrgWorld = {
   rentChargeId: string
   paymentId: string
   paymentSubmissionId: string
+  saleListingId: string
+  saleOfferId: string
+  saleInstallmentId: string
   expenseId: string
   utilityBillId: string
   maintenanceId: string
@@ -97,6 +100,9 @@ const buildOrg = (spec: OrgSpec) => {
     rentChargeId: id(),
     paymentId: id(),
     paymentSubmissionId: id(),
+    saleListingId: id(),
+    saleOfferId: id(),
+    saleInstallmentId: id(),
     expenseId: id(),
     utilityBillId: id(),
     maintenanceId: id(),
@@ -334,6 +340,27 @@ const buildOrg = (spec: OrgSpec) => {
         `${org.id}/${org.tenant.entityId}/seed-receipt.jpg`,
       ],
     ],
+    // A unit-sale listing and the offer + instalment hung off it (0044). One set
+    // per org so the cross-org isolation loop has a fixture in each sale table to
+    // prove against. sale_number is trigger-assigned, so it is omitted here.
+    [
+      `insert into public.unit_sale_listings
+         (id, org_id, unit_id, status, asking_price_baisa, agent_name, commission_percent)
+       values ($1, $2, $3, 'for_sale', 25000000, 'Gulf Property Partners', 2.5)`,
+      [org.saleListingId, org.id, org.unitId],
+    ],
+    [
+      `insert into public.unit_sale_offers
+         (id, org_id, listing_id, offer_amount_baisa, offered_at, buyer_name, status)
+       values ($1, $2, $3, 24000000, $4, 'Interested Buyer', 'pending')`,
+      [org.saleOfferId, org.id, org.saleListingId, isoDate(-3)],
+    ],
+    [
+      `insert into public.unit_sale_installments
+         (id, org_id, listing_id, seq, due_date, amount_baisa, status)
+       values ($1, $2, $3, 1, $4, 5000000, 'due')`,
+      [org.saleInstallmentId, org.id, org.saleListingId, isoDate(30)],
+    ],
     [
       `insert into public.expenses
          (id, org_id, building_id, category, amount_baisa, expense_date, vendor)
@@ -551,6 +578,9 @@ export const CUSTOMER_TABLES = [
   "payments",
   "payment_allocations",
   "payment_submissions",
+  "unit_sale_listings",
+  "unit_sale_offers",
+  "unit_sale_installments",
   "expenses",
   "utility_bills",
   "maintenance_requests",

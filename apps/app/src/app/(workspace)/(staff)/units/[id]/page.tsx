@@ -10,7 +10,9 @@ import { PrintButton } from "@/components/property/units/print-button"
 import { UnitUtilityBills } from "@/components/property/utilities/unit-utility-bills"
 import { UnitMaintenanceSection } from "@/components/property/maintenance/unit-maintenance-section"
 import { UnitStatusBadge } from "@/components/property/units/unit-status-badge"
+import { UnitSalesSection } from "@/components/property/sales/unit-sales-section"
 import { Badge } from "@/components/ui/badge"
+import { StatusChip } from "@/components/ui/status-chip"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown"
 import {
@@ -35,6 +37,8 @@ import { resolveLocale } from "@/i18n/locale"
 import { hasProductRole, requireProductRole } from "@/lib/auth"
 import { getOrgContext } from "@/lib/org"
 import { daysSince, daysUntil, formatDate, formatMoney } from "@/lib/format"
+import { annualRentFromMonthly } from "@/lib/sales/pricing"
+import { loadUnitSales } from "@/lib/sales/data"
 import { createServerSupabase } from "@/lib/supabase/server"
 import type { UnitStatus, UnitType } from "@/components/property/units/schema"
 
@@ -127,7 +131,7 @@ const RENT_TONE: Record<string, "cleared" | "pending" | "overdue" | "outline"> =
 
 /** The unit's sections. `money` exists only for a manager (§2), so the strip a
  *  staff member sees is five tabs, not six with one that refuses to open. */
-const ALL_TABS = ["overview", "money", "history", "documents", "utilities", "maintenance"] as const
+const ALL_TABS = ["overview", "sale", "money", "history", "documents", "utilities", "maintenance"] as const
 type Tab = (typeof ALL_TABS)[number]
 
 const loadUnit = async (id: string) => {
@@ -276,7 +280,29 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
           ? t("floorBasement", { n: Math.abs(unit.floor) })
           : String(unit.floor)
 
-  const tabKeys = ALL_TABS.filter((key) => key !== "money" || canSeeMoney)
+  // The sale side (step: unit sales). Read defensively: on a pre-0044 database
+  // the columns, tables and RPCs are absent and this returns disabled, so the
+  // tab and the sold marker simply do not appear — the page renders exactly as
+  // it always did. The owners list (for the complete-sale buyer picker) is only
+  // fetched when the sale side is actually on for this building.
+  const sales = await loadUnitSales(supabase, id, unit.building_id)
+  const showSales = sales.enabled
+  const ownerRows = showSales
+    ? ((
+        await supabase.from("owners").select("id, name_en, name_ar").is("deleted_at", null)
+      ).data ?? [])
+    : []
+  const saleOwners = (ownerRows as { id: string; name_en: string; name_ar: string | null }[]).map(
+    (o) => ({ id: o.id, nameEn: o.name_en, nameAr: o.name_ar })
+  )
+  // rent_baisa is the MONTHLY rent (lib/contracts/generate.ts ground truth), so a
+  // let unit's annual rent is its contract rent x 12; a vacant unit falls back to
+  // its market rent. Both cancel the baisa exponent inside priceToRent.
+  const annualRentBaisa = annualRentFromMonthly(current?.rent_baisa ?? unit.market_rent_baisa)
+
+  const tabKeys = ALL_TABS.filter(
+    (key) => (key !== "money" || canSeeMoney) && (key !== "sale" || showSales)
+  )
   const tab: Tab = (tabKeys as readonly string[]).includes(tabParam ?? "")
     ? (tabParam as Tab)
     : "overview"
@@ -344,7 +370,12 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
     <RecordPage
       back={{ href: "/units", label: t("back") }}
       title={<span className="numeric">{unit.unit_number}</span>}
-      status={<UnitStatusBadge status={unit.status} label={t(`status.${unit.status}`)} />}
+      status={
+        <span className="flex flex-wrap items-center gap-2">
+          <UnitStatusBadge status={unit.status} label={t(`status.${unit.status}`)} />
+          {sales.soldAt && <StatusChip status="cleared" label={t("soldMarker")} />}
+        </span>
+      }
       facts={facts}
       stats={stats}
       tabs={<RecordTabs label={t("sections")} tabs={tabs} />}
@@ -499,6 +530,26 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
           </RecordCard>
         </div>
       </RecordPanel>
+
+      {/* ── SALE (step: unit sales) ── office side only, shown when the building
+          allows selling and the sale side is deployed. Never rendered in the
+          tenant or owner portal (this page is staff-only); the owner-portal read
+          of a sold unit is a deliberate later follow-up. */}
+      {showSales && (
+        <RecordPanel active={tab === "sale"}>
+          <UnitSalesSection
+            unitId={id}
+            locale={locale}
+            canManage={canManage}
+            canWrite={canWrite}
+            listing={sales.listing}
+            offers={sales.offers}
+            installments={sales.installments}
+            owners={saleOwners}
+            annualRentBaisa={annualRentBaisa}
+          />
+        </RecordPanel>
+      )}
 
       {/* ── MONEY ── rent charges, payments and cheques. Manager+ only (§2). */}
       {canSeeMoney && (

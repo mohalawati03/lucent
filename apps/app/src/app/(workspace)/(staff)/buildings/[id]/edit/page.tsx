@@ -4,8 +4,9 @@ import { getTranslations } from "next-intl/server"
 
 import { updateBuilding } from "@/components/property/buildings/actions"
 import { BuildingForm, type BuildingDefaults } from "@/components/property/buildings/building-form"
+import { BuildingSaleToggle } from "@/components/property/sales/building-sale-toggle"
 import { PageHeader } from "@/components/shared/page-header"
-import { requireProductRole } from "@/lib/auth"
+import { hasProductRole, requireProductRole } from "@/lib/auth"
 import { getOrgContext } from "@/lib/org"
 import { createServerSupabase } from "@/lib/supabase/server"
 
@@ -20,9 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EditBuildingPage({ params }: Params) {
   const { id } = await params
-  await requireProductRole("property", "staff")
+  const user = await requireProductRole("property", "staff")
   const org = await getOrgContext()
   if (org?.isReadOnly) redirect(`/buildings/${id}`)
+  const canToggleSale = hasProductRole(user, "property", "manager")
 
   const t = await getTranslations("property.buildings")
   const supabase = await createServerSupabase()
@@ -48,6 +50,25 @@ export default async function EditBuildingPage({ params }: Params) {
   if (!base) notFound()
   const internal = (internalRes.data ?? {}) as Record<string, unknown>
 
+  // The sale-enabled switch (step: unit sales). Its own probe, never a column on
+  // the base read above: sale_enabled arrives with 0044, and naming it there
+  // would 42703 the whole page on a pre-0044 database. A failed probe simply
+  // hides the switch until the migration lands. Manager+ only.
+  let saleToggle: { available: boolean; enabled: boolean } = {
+    available: false,
+    enabled: false,
+  }
+  if (canToggleSale) {
+    const saleRes = await supabase
+      .from("buildings")
+      .select("sale_enabled")
+      .eq("id", id)
+      .maybeSingle()
+    if (!saleRes.error) {
+      saleToggle = { available: true, enabled: saleRes.data?.sale_enabled === true }
+    }
+  }
+
   const defaults: BuildingDefaults = {
     name_en: asString(base.name_en),
     name_ar: asString(base.name_ar),
@@ -72,6 +93,11 @@ export default async function EditBuildingPage({ params }: Params) {
         defaults={defaults}
         cancelHref={`/buildings/${id}`}
       />
+      {saleToggle.available && (
+        <div className="mt-4">
+          <BuildingSaleToggle buildingId={id} enabled={saleToggle.enabled} />
+        </div>
+      )}
     </div>
   )
 }

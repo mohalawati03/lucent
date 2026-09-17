@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 
 import { getOrgContext } from "@/lib/org"
-import { requireProductRole } from "@/lib/auth"
+import { hasProductRole, requireProductRole } from "@/lib/auth"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 import { buildingSchema, type BuildingFieldErrors } from "./schema"
@@ -141,6 +141,52 @@ export async function softDeleteBuilding(
   }
 
   revalidatePath("/buildings")
+  return { ok: true }
+}
+
+/**
+ * Turn selling individual units of this building on or off (step: unit sales).
+ * Owner/manager only — it decides whether a commercial workflow is even offered
+ * — and re-checked here beyond RLS so a staff post is named a refusal. Writes
+ * the single boolean buildings.sale_enabled, which is on 0044's buildings client
+ * UPDATE grant.
+ *
+ * DEGRADES PRE-0044: the column ships with 0044, after this code. A write to a
+ * column PostgREST does not know yet comes back as PGRST204 (or 42703), which is
+ * reported as `unavailable` rather than an error — the toggle simply is not
+ * live until the founder applies the migration, and the building edit page hides
+ * it in that window anyway.
+ */
+export async function setBuildingSaleEnabled(
+  id: string,
+  enabled: boolean
+): Promise<{ ok: boolean; error?: "forbidden" | "readOnly" | "unavailable" }> {
+  const user = await requireProductRole("property", "staff")
+  if (!hasProductRole(user, "property", "manager")) return { ok: false, error: "forbidden" }
+  const org = await getOrgContext()
+  if (org?.isReadOnly) return { ok: false, error: "readOnly" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase
+    .from("buildings")
+    .update({ sale_enabled: enabled })
+    .eq("id", id)
+    .is("deleted_at", null)
+
+  if (error) {
+    if (
+      error.code === "42703" ||
+      error.code === "PGRST204" ||
+      error.code === "PGRST205"
+    ) {
+      return { ok: false, error: "unavailable" }
+    }
+    console.error("[buildings:sale-enabled]", error.message)
+    return { ok: false }
+  }
+
+  revalidatePath(`/buildings/${id}`)
+  revalidatePath(`/buildings/${id}/edit`)
   return { ok: true }
 }
 
