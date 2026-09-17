@@ -62,7 +62,25 @@ const main = async (): Promise<void> => {
     return
   }
 
-  const migrations = await readMigrations()
+  // Optional name filters: `tsx src/migrate.ts 0043` (or `0042 0043`) applies
+  // only the migrations whose filename contains one of the given strings. This
+  // is the safe path once the schema is already live: re-running the WHOLE
+  // chain re-executes early files, and a `create or replace view` in an early
+  // migration cannot rebuild a view that a LATER migration has since widened
+  // ("cannot drop columns from view"). Applying just the new file sidesteps
+  // that entirely. With no argument the full chain runs, as before.
+  const filters = process.argv.slice(2)
+  const all = await readMigrations()
+  const migrations = filters.length
+    ? all.filter((m) => filters.some((f) => m.name.includes(f)))
+    : all
+
+  if (filters.length && migrations.length === 0) {
+    console.error(`no migration matched ${filters.join(", ")}`)
+    process.exitCode = 1
+    return
+  }
+
   const client = new Client({
     connectionString,
     // Supabase terminates TLS with a certificate this client has no root for.
@@ -72,7 +90,11 @@ const main = async (): Promise<void> => {
   })
 
   await client.connect()
-  console.log(`connected, applying ${migrations.length} migrations`)
+  console.log(
+    filters.length
+      ? `connected, applying ${migrations.length} of ${all.length} migrations matching ${filters.join(", ")}`
+      : `connected, applying ${migrations.length} migrations`
+  )
 
   try {
     for (const { name, sql } of migrations) {
