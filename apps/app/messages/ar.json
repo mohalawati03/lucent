@@ -3859,12 +3859,16 @@
   },
   "admin": {
     "nav": {
-      "brand": "إدارة منصة لوسنت",
       "overview": "نظرة عامة",
       "organizations": "العملاء",
       "cancellations": "الإلغاءات",
       "subscribers": "المشتركون"
     },
+    "chrome": {
+      "navLabel": "قائمة المنصة",
+      "roleLabel": "مسؤول المنصة"
+    },
+    "demoBadge": "عرض توضيحي",
     "metrics": {
       "title": "نظرة عامة على المنصة",
       "description": "ما تديره لوسنت وما تحققه من إيرادات عبر جميع المؤسسات.",
@@ -3899,6 +3903,11 @@
       "planAnnual": "سنوي",
       "planOrgs": "{count, plural, one {عميل واحد} two {عميلان} few {{n} عملاء} many {{n} عميلاً} other {{n} عميل}}",
       "planUnits": "الوحدات المفوترة",
+      "donutTitle": "الوحدات حسب الخطة",
+      "donutUnit": "وحدة",
+      "donutTotalLabel": "إجمالي الوحدات المفوترة",
+      "donutAria": "الوحدات المفوترة حسب الخطة: {monthly} شهري و{annual} سنوي.",
+      "meterLockedIn": "مستحق وتغطيه خطة سنوية",
       "attentionTitle": "يحتاج انتباهك",
       "pendingCancellations": "{count, plural, one {إلغاء واحد قيد الانتظار} two {إلغاءان قيد الانتظار} few {{n} إلغاءات قيد الانتظار} many {{n} إلغاءً قيد الانتظار} other {{n} إلغاء قيد الانتظار}}",
       "newRequests": "{count, plural, one {طلب اشتراك جديد واحد} two {طلبا اشتراك جديدان} few {{n} طلبات اشتراك جديدة} many {{n} طلب اشتراك جديدًا} other {{n} طلب اشتراك جديد}}",
@@ -4093,7 +4102,9 @@
       "reason_switching": "الانتقال إلى مزوّد آخر",
       "reason_closing": "إغلاق المكتب",
       "reason_service": "الخدمة",
-      "reason_other": "أخرى"
+      "reason_other": "أخرى",
+      "reasonsTitle": "لماذا يغادرون",
+      "reasonsHint": "الأسباب المسجَّلة عبر الإلغاءات قيد الانتظار والسابقة."
     },
     "provision": {
       "trigger": "تجهيز",

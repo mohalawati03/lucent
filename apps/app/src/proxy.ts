@@ -57,10 +57,15 @@ export default async function proxy(request: NextRequest) {
   // The reserved admin host is Lucent's own level-1 surface. It has no
   // organisation — resolveOrgByHost() already returns null for it (admin is a
   // reserved subdomain) — so it carries no x-lucent-org and never wears customer
-  // chrome. Every path is rewritten under ADMIN_PATH_PREFIX, so admin.host/ and
-  // {slug}.host/ cannot collide on the root page, and the gate lives in
-  // app/admin/layout.tsx (requirePlatformAdmin + 2FA), never here: authorisation
-  // is decided in one place, against the session and RLS.
+  // chrome. An unprefixed path is REDIRECTED under ADMIN_PATH_PREFIX, not
+  // rewritten: a rewrite serves the admin page while the browser keeps the bare
+  // spelling, so usePathname on the client never matches the routes the server
+  // rendered and the rail's active state and the header's page title go dark.
+  // The redirect leaves ONE canonical spelling in the address bar, client and
+  // server agree on it, admin.host/ and {slug}.host/ still cannot collide on
+  // the root page, and the gate lives in app/admin/layout.tsx
+  // (requirePlatformAdmin + 2FA), never here: authorisation is decided in one
+  // place, against the session and RLS.
   if (isAdminHost(host)) {
     // The surface needs a door. /login and /auth/* are where a session is
     // established — the sign-in page and the code-exchange callback — and no
@@ -75,11 +80,17 @@ export default async function proxy(request: NextRequest) {
       applyCookies(response)
       return response
     }
-    const url = request.nextUrl.clone()
     if (!path.startsWith(ADMIN_PATH_PREFIX)) {
+      const url = request.nextUrl.clone()
       url.pathname = path === "/" ? ADMIN_PATH_PREFIX : `${ADMIN_PATH_PREFIX}${path}`
+      // applyCookies on the redirect too: getUser() above may have refreshed
+      // the session, and a 307 that drops the rewritten auth cookies would
+      // leave the browser holding the stale ones.
+      const response = NextResponse.redirect(url)
+      applyCookies(response)
+      return response
     }
-    const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } })
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
     applyCookies(response)
     return response
   }

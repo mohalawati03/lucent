@@ -7,11 +7,11 @@ import { setStripesPreference } from "./actions"
 import { ChoiceGroup } from "./choice-group"
 
 /**
- * The "Striped tables" toggle (founder, note 16), in the same segmented-form
- * grammar as the theme and language groups beside it. Deliberately NOT part of
- * PreferenceControls: that block also mounts on the login and invite screens,
- * where a person has no tables to stripe and the control would be noise. It
- * lives on My profile alone, next to the other appearance choices.
+ * The "Striped tables" toggle (founder, note 16), in the segmented-form
+ * grammar the other preference choices wear. Deliberately absent from the
+ * login and invite screens, where a person has no tables to stripe and the
+ * control would be noise. It lives on My profile alone, next to the other
+ * appearance choices.
  *
  * The form round-trips through setStripesPreference (cookie, then the layout
  * re-renders and <html> is restamped), so it works with JavaScript disabled;

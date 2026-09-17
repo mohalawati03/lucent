@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 
-import { AdminNav } from "@/components/admin/admin-nav"
 import {
   listCheckoutRequests,
   listOrganizations,
@@ -63,6 +62,7 @@ export default async function AdminSubscribersPage() {
   const locale = (await resolveLocale()) as Locale
   const t = await getTranslations("admin.subscribers")
   const tStatus = await getTranslations("admin.status")
+  const tAdmin = await getTranslations("admin")
 
   const [requests, orgs] = await Promise.all([
     listCheckoutRequests(),
@@ -92,7 +92,6 @@ export default async function AdminSubscribersPage() {
 
   return (
     <>
-      <AdminNav active="subscribers" />
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="flex flex-col gap-10">
@@ -293,8 +292,15 @@ export default async function AdminSubscribersPage() {
                     <tr key={org.id} className="hover:bg-accent/40">
                       <td className={td}>
                         <div className="flex flex-col gap-0.5">
-                          <span className="font-medium text-foreground">
-                            {displayName(org.nameEn, org.nameAr, locale)}
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-medium text-foreground">
+                              {displayName(org.nameEn, org.nameAr, locale)}
+                            </span>
+                            {org.isDemo && (
+                              <Badge variant="outline">
+                                {tAdmin("demoBadge")}
+                              </Badge>
+                            )}
                           </span>
                           <span className="numeric text-xs text-muted-foreground">
                             {org.slug}

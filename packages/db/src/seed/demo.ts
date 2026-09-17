@@ -152,6 +152,10 @@ const addOrganisation = (ctx: DemoContext): void => {
     currency: "OMR",
     currency_exponent: 3,
     subscription_status: "active",
+    // The 0043 quarantine flag, written at birth: a re-seed must never hand
+    // the founder a mannequin that counts as revenue or a client. 0043's own
+    // UPDATE stamps rows that predate it; this is the flag's home from now on.
+    is_demo: true,
     billing_cycle: "monthly",
     billed_units: 142,
     unit_rate_baisa: 650,

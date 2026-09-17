@@ -3,6 +3,8 @@ import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 
 import { AuthShell } from "@/components/auth/auth-shell"
+import { HeaderLanguage } from "@/components/theme/language-switcher"
+import { HeaderThemeToggle } from "@/components/workspace/header-theme"
 import { getPlatformAdmin } from "@/lib/admin"
 import { getSessionUser } from "@/lib/auth"
 import { requireOrgContext } from "@/lib/org"
@@ -65,7 +67,19 @@ export default async function LoginPage({ searchParams }: Props) {
 
     const t = await getTranslations("adminAuth")
     return (
-      <div className="flex min-h-svh flex-col items-center justify-center bg-canvas px-5 py-10">
+      <div className="relative flex min-h-svh flex-col items-center justify-center bg-canvas px-5 py-10">
+        {/* The workspace header's own two circles, standing quietly at the
+            viewport's top end so the platform door speaks the same grammar as
+            every page behind it. Anonymous by construction: both controls
+            already work with no session — the theme toggle flips data-theme in
+            a View Transition and persistTheme writes the cookie alone when
+            there is no users row, and the language circle's action does the
+            same before its redirect lands back here. Absolute, so the centred
+            card never moves; logical `end`, so RTL mirrors it for free. */}
+        <div className="absolute end-5 top-5 flex items-center gap-3">
+          <HeaderLanguage />
+          <HeaderThemeToggle />
+        </div>
         <main className="flex w-full max-w-100 flex-col">
           <section className="flex w-full flex-col gap-6 rounded-card bg-card p-7 text-card-foreground max-sm:p-5">
             <p className="text-sm font-semibold tracking-tight text-muted-foreground">

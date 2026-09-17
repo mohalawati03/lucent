@@ -41,6 +41,17 @@ export type ProductKey =
 
 export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue" | "void"
 
+/**
+ * THE DEMO WORKSPACE'S SLUG — keep in sync with packages/db/src/seed/demo.ts
+ * and 0043's stamp; the SQL aggregates exclude it server-side from 0043 on.
+ * On this surface it is DISPLAY-ONLY: the admin pages hang a quiet chip on the
+ * demo org's rows so it reads as furniture, and nothing here subtracts it from
+ * any count or aggregate — before the founder applies 0043 the aggregates
+ * still include it (the chip is the explanation), and after 0043 a UI-side
+ * exclusion on top of the SQL's would double-exclude.
+ */
+export const DEMO_SLUG = "al-manara"
+
 const num = (value: unknown): number => {
   if (value === null || value === undefined) return 0
   const n = Number(value)
@@ -363,6 +374,9 @@ export type AdminOrg = {
    *  back to the checkout request the org was provisioned from. Null when
    *  neither source knows anyone. */
   ownerContact: OwnerContactInfo | null
+  /** The seeded showcase workspace (DEMO_SLUG above) — a display chip on the
+   *  surfaces, never an exclusion in the numbers. */
+  isDemo: boolean
 }
 
 type BillingRow = {
@@ -511,6 +525,7 @@ export const listOrganizations = async (opts?: {
       ownerContact:
         directoryContact(contactsByOrg.get(row.id)) ??
         checkoutContact(requestByOrg.get(row.id)),
+      isDemo: row.slug === DEMO_SLUG,
     }
   })
 
@@ -638,6 +653,7 @@ export const getOrganization = async (
     ownerContact:
       directoryContact(directoryRows.length ? directoryRows : undefined) ??
       checkoutContact(requestRow),
+    isDemo: row.slug === DEMO_SLUG,
   }
 }
 

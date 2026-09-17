@@ -74,23 +74,44 @@ const useReducedMotion = () => {
   return reduced
 }
 
-const tooltipContentStyle: React.CSSProperties = {
-  background: "var(--card)",
-  border: "1px solid var(--border)",
-  borderRadius: 8,
-  fontSize: 12,
-  padding: "6px 10px",
-  boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
-  /* A SERIES ROW IS ONE LINE, ALWAYS. recharts spells white-space: nowrap
-     into its OWN default contentStyle and merges this object over it, so the
-     nowrap survives today only because that merge is a merge. It is written
-     out here so the guarantee is this file's and not the library's: a label
-     must never break off its figure onto a second line, which is the same
-     rule the reports tooltip enforces in its own markup.
-     (See property/reports/overview/charts.tsx for why that one owns its
-     markup outright: nowrap fixes the wrap, not the shape.) */
-  whiteSpace: "nowrap",
-}
+/**
+ * THE ONE POPUP DRESS, worn here too. This is the reports ChartTooltip's own
+ * markup — property/reports/overview/charts.tsx is the origin and the file
+ * that documents every choice in it (the `w-max min-w-64` sizing, the
+ * caption-then-one-row-per-series shape, foreground ink with the hue kept on
+ * the decorative swatch, `whitespace-nowrap` stated three times so no later
+ * width can put a break back). A `content` render function rather than the
+ * old `contentStyle` patch, for the same reason that file gives: styling
+ * recharts' default rows fixes the wrap, not the shape, and the two panels of
+ * one product must break at the same widths or not at all.
+ */
+const ChartTooltip = ({
+  heading,
+  rows,
+}: {
+  heading: string
+  rows: { key: string; label: string; value: string; fill: string }[]
+}) => (
+  <div className="w-max min-w-64 max-w-none rounded-lg border border-border bg-popover px-2.5 py-1.5 text-start text-xs text-popover-foreground shadow-md">
+    <p className="font-medium whitespace-nowrap text-foreground">{heading}</p>
+    {rows.map((row) => (
+      <p
+        key={row.key}
+        className="numeric mt-0.5 flex items-center justify-between gap-6 whitespace-nowrap tabular-nums"
+      >
+        <span className="flex items-center gap-1.5 whitespace-nowrap text-muted-foreground">
+          <span
+            aria-hidden
+            className="inline-block size-2.5 rounded-[3px]"
+            style={{ background: row.fill }}
+          />
+          {row.label}
+        </span>
+        <span className="whitespace-nowrap font-medium text-foreground">{row.value}</span>
+      </p>
+    ))}
+  </div>
+)
 
 const AXIS_TICK = { fill: AXIS, fontSize: 11 }
 
@@ -141,15 +162,22 @@ export function UnitsGrowthChart({
           />
           <Tooltip
             cursor={{ stroke: GRID }}
-            contentStyle={tooltipContentStyle}
             wrapperStyle={{ direction: isRtl ? "rtl" : "ltr", outline: "none" }}
-            labelFormatter={(v) => monthLong(String(v), locale)}
-            formatter={(value) => [
-              new Intl.NumberFormat(
-                locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
-              ).format(Number(value)),
-              seriesLabel,
-            ]}
+            content={({ active, payload, label }) =>
+              active && payload.length > 0 ? (
+                <ChartTooltip
+                  heading={monthLong(String(label), locale)}
+                  rows={payload.map((entry, index) => ({
+                    key: String(entry.dataKey ?? index),
+                    label: seriesLabel,
+                    value: new Intl.NumberFormat(
+                      locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
+                    ).format(Number(entry.value ?? 0)),
+                    fill: BRAND,
+                  }))}
+                />
+              ) : null
+            }
           />
           <Area
             type="monotone"

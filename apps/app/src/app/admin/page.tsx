@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 
-import { AdminNav } from "@/components/admin/admin-nav"
 import {
   getAdminMetrics,
   getRevenueSummary,
@@ -11,6 +10,12 @@ import {
 import { StatCard } from "@/components/admin/stat-card"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { UnitsGrowthChart } from "@/components/admin/units-growth-chart-lazy"
+/* The property dashboard's server-rendered kits, reused as they stand: neither
+   file imports anything from the property surface (donut.tsx imports nothing at
+   all), so the platform desk spends the same marks the product's own dashboard
+   spends and a change to either kit moves both surfaces in one edit. */
+import { Donut } from "@/components/property/dashboard/analytics/donut"
+import { LegendItem, SegmentBar } from "@/components/property/dashboard/kpi/graphics"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import type { SubscriptionStatus } from "@/components/admin/data"
@@ -120,9 +125,35 @@ export default async function AdminOverviewPage() {
       ]
     : []
 
+  // The month's money as one part-to-whole spine (the kpi/graphics grammar).
+  // The RPC builds expected = collected + due, and atRisk is the part of due
+  // no prepaid year covers (atRisk ⊆ due) — so collected + dueCovered + atRisk
+  // IS the expected total, exactly, with no remainder invented. Clamped at
+  // zero so a data quirk can only shorten a segment, never draw a negative
+  // one. (The lockedIn StatCard above measures a different axis — collected
+  // plus the annual terms' monthly worth — and stays as it is.)
+  const dueCovered = revenue
+    ? Math.max(revenue.dueMonthBaisa - revenue.atRiskMonthBaisa, 0)
+    : 0
+  const meterSegments = revenue
+    ? [
+        {
+          key: "collected",
+          value: Math.max(revenue.collectedMonthBaisa, 0),
+          tone: "brand" as const,
+        },
+        { key: "dueCovered", value: dueCovered, tone: "cleared" as const },
+        {
+          key: "atRisk",
+          value: Math.max(revenue.atRiskMonthBaisa, 0),
+          tone: "overdue" as const,
+        },
+      ]
+    : []
+  const meterTotal = meterSegments.reduce((sum, s) => sum + s.value, 0)
+
   return (
     <>
-      <AdminNav active="overview" />
       <PageHeader title={t("title")} description={t("description")} />
 
       {!metrics ? (
@@ -192,6 +223,84 @@ export default async function AdminOverviewPage() {
                   label={tRevenue("collected")}
                   value={formatMoney(revenue.collectedMonthBaisa, locale)}
                   hint={tRevenue("collectedHint")}
+                />
+              </div>
+
+              {/* The month as ONE bar under the tiles — the dashboard kit's
+                  segment grammar (kpi/graphics.tsx): collected in the brand,
+                  due-covered-by-an-annual-plan in the cleared tone, at risk in
+                  overdue, against the expected whole. The bar is decoration
+                  over the legend's printed figures, never the figure itself,
+                  and it stands down with the section on a pre-0042 database. */}
+              {meterTotal > 0 && (
+                <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-card px-4 py-3.5">
+                  <SegmentBar segments={meterSegments} />
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    <LegendItem
+                      tone="brand"
+                      value={formatMoney(revenue.collectedMonthBaisa, locale)}
+                      label={tRevenue("collected")}
+                    />
+                    <LegendItem
+                      tone="cleared"
+                      value={formatMoney(dueCovered, locale)}
+                      label={tRevenue("meterLockedIn")}
+                    />
+                    <LegendItem
+                      tone="overdue"
+                      value={formatMoney(revenue.atRiskMonthBaisa, locale)}
+                      label={tRevenue("atRisk")}
+                    />
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Units by plan, as the dashboard's own server-rendered ring
+              (analytics/donut.tsx): two slices, monthly and annual, off the
+              revenue summary's unit counts. The ring's legend IS its data
+              table — a dot, the name and the exact count on one line — and
+              the svg carries the one-sentence summary a screen reader hears.
+              Absent with the section when the RPC or the units are not there. */}
+          {revenue && totalPlanUnits > 0 && (
+            <section
+              aria-labelledby="admin-units-plan"
+              className="flex flex-col gap-3"
+            >
+              <h2 id="admin-units-plan" className="heading text-sm">
+                {tRevenue("donutTitle")}
+              </h2>
+              <div className="rounded-lg border border-border bg-card px-4 py-4">
+                <Donut
+                  /* Zero-unit slices are dropped before the ring is drawn
+                     (analytics-band's precedent): a zero slice paints nothing
+                     but still puts a "0" line in the legend, claiming a plan
+                     nobody is on. The summary, total and aria keep both
+                     figures — the sentence saying "0 annual" is the truth,
+                     a legend dot for it is not. */
+                  slices={[
+                    {
+                      key: "monthly",
+                      label: tRevenue("planMonthly"),
+                      value: revenue.monthlyUnits,
+                      valueText: nf.format(revenue.monthlyUnits),
+                    },
+                    {
+                      key: "annual",
+                      label: tRevenue("planAnnual"),
+                      value: revenue.annualUnits,
+                      valueText: nf.format(revenue.annualUnits),
+                    },
+                  ].filter((slice) => slice.value > 0)}
+                  total={nf.format(totalPlanUnits)}
+                  totalUnit={tRevenue("donutUnit")}
+                  totalExact={nf.format(totalPlanUnits)}
+                  totalLabel={tRevenue("donutTotalLabel")}
+                  summaryLabel={tRevenue("donutAria", {
+                    monthly: nf.format(revenue.monthlyUnits),
+                    annual: nf.format(revenue.annualUnits),
+                  })}
                 />
               </div>
             </section>

@@ -67,6 +67,9 @@ export const buildStressWorld = (options: StressOptions = {}): SeedWorld => {
     currency: "OMR",
     currency_exponent: 3,
     subscription_status: "active",
+    // A seeded showroom, never a customer (0043): flagged at birth like the
+    // demo org, so 5,000 fake units can never read as fleet or MRR.
+    is_demo: true,
     billing_cycle: "annual",
     billed_units: unitTarget,
     unit_rate_baisa: 650,

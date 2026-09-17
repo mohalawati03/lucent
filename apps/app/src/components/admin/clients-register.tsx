@@ -46,6 +46,10 @@ export type ClientRow = {
    *  either script matches. Never rendered. */
   searchText: string
   cancelPending: boolean
+  /** The seeded showcase workspace (data.ts DEMO_SLUG). A quiet chip beside
+   *  the name — display-only; the count line below deliberately still counts
+   *  it, because the chip is the explanation, not an exclusion. */
+  isDemo: boolean
 }
 
 const STATUS_FILTERS = [
@@ -75,6 +79,7 @@ const pillClass = (active: boolean) =>
 export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
   const t = useTranslations("admin.orgs")
   const tStatus = useTranslations("admin.status")
+  const tAdmin = useTranslations("admin")
   const locale = useLocale()
   const nf = React.useMemo(
     () => new Intl.NumberFormat(locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"),
@@ -199,8 +204,13 @@ export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
                       href={`/admin/organizations/${row.id}`}
                       className="flex flex-col gap-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <span className="font-medium text-foreground">
-                        {row.name}
+                      <span className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-medium text-foreground">
+                          {row.name}
+                        </span>
+                        {row.isDemo && (
+                          <Badge variant="outline">{tAdmin("demoBadge")}</Badge>
+                        )}
                       </span>
                       <span
                         dir="ltr"

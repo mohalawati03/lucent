@@ -3859,12 +3859,16 @@
   },
   "admin": {
     "nav": {
-      "brand": "Lucent Platform Admin",
       "overview": "Overview",
       "organizations": "Clients",
       "cancellations": "Cancellations",
       "subscribers": "Subscribers"
     },
+    "chrome": {
+      "navLabel": "Platform navigation",
+      "roleLabel": "Platform admin"
+    },
+    "demoBadge": "Demo",
     "metrics": {
       "title": "Platform overview",
       "description": "What Lucent runs and earns across every organisation.",
@@ -3899,6 +3903,11 @@
       "planAnnual": "Annual",
       "planOrgs": "{count, plural, one {# client} other {# clients}}",
       "planUnits": "Billed units",
+      "donutTitle": "Units by plan",
+      "donutUnit": "units",
+      "donutTotalLabel": "Total billed units",
+      "donutAria": "Billed units by plan: {monthly} monthly, {annual} annual.",
+      "meterLockedIn": "Due, covered by an annual plan",
       "attentionTitle": "Needs attention",
       "pendingCancellations": "{count, plural, one {# pending cancellation} other {# pending cancellations}}",
       "newRequests": "{count, plural, one {# new checkout request} other {# new checkout requests}}",
@@ -4093,7 +4102,9 @@
       "reason_switching": "Switching provider",
       "reason_closing": "Closing the office",
       "reason_service": "Service",
-      "reason_other": "Other"
+      "reason_other": "Other",
+      "reasonsTitle": "Why they leave",
+      "reasonsHint": "Recorded reasons across pending and past cancellations."
     },
     "provision": {
       "trigger": "Provision",

@@ -5,55 +5,23 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /**
- * The level-1 metrics dashboard mid-load (note 68): the admin surface's own
- * shape — the section nav at its real geometry with its real labels (known
- * strings; the overview tab wears the active fill it will keep), the real
- * PageHeader, then the stat grid with the headline units card at its double
- * span, the status chips, and the growth chart's plane. The bordered planes
- * are deliberate: the backbone admin shell carries borders by design (§11's
- * bare shell, not the customer workspace's borderless dress), and a skeleton
- * that redressed it would jump on arrival. Sync; aria-hidden on the pulsing
- * parts; breathing pulse under the global reduced-motion kill-switch.
+ * The level-1 metrics dashboard mid-load (note 68): the page's own shape
+ * inside the workspace shell — the shell (layout.tsx) already holds the rail
+ * and the header still, so this file echoes only what the PAGE will draw: the
+ * real PageHeader, then the stat grid with the headline units card at its
+ * double span, the status chips, and the growth chart's plane. The bordered
+ * planes are deliberate: the admin pages carry borders by design, and a
+ * skeleton that redressed them would jump on arrival. Sync; aria-hidden on
+ * the pulsing parts; breathing pulse under the global reduced-motion
+ * kill-switch.
  */
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
-
-const NAV_KEYS = ["overview", "organizations", "cancellations", "subscribers"] as const
-
-function NavEcho({ active }: { active: (typeof NAV_KEYS)[number] }) {
-  const t = useTranslations("admin.nav")
-  return (
-    <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-      <ul className="flex flex-wrap items-center gap-1">
-        {NAV_KEYS.map((key) => (
-          <li key={key}>
-            <span
-              className={cn(
-                "inline-flex h-8 items-center rounded-md px-3 text-sm font-medium",
-                key === active
-                  ? "bg-secondary text-secondary-foreground"
-                  : "text-muted-foreground"
-              )}
-            >
-              {t(key)}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {/* the language/theme pair the nav carries */}
-      <div className="flex items-center gap-1" aria-hidden>
-        <Skeleton className="h-8 w-16 rounded-md" />
-        <Skeleton className="size-8 rounded-md" />
-      </div>
-    </nav>
-  )
-}
 
 export default function Loading() {
   const t = useTranslations("admin.metrics")
 
   return (
     <>
-      <NavEcho active="overview" />
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="flex flex-col gap-6">

@@ -28,12 +28,12 @@ import { cn } from "@/lib/utils"
  *     users.theme (0030) for staff, cookie only for portals. The page is
  *     already correct the frame the attribute changes, so nothing re-renders.
  *
- *   - The toggle is BINARY light↔dark from the resolved palette. The three-way
- *     system/light/dark choice lives on the surfaces that have no header of
- *     their own — the login and invite screens and the admin bar
- *     (PreferenceControls). Phase 6 (#4) took the duplicate copy out of the
- *     sidebar footer: this toggle is the workspace's one theme control, and it
- *     is where a person already looks for it, top-end beside the language.
+ *   - The toggle is BINARY light↔dark from the resolved palette. Every surface
+ *     mounts it the same way now — the workspace shells, the admin desk and the
+ *     auth screens all wear it through HeaderThemeToggle, top-end beside the
+ *     language — so this is the product's one theme control, where a person
+ *     already looks for it. (The old three-way system/light/dark ChoiceGroup
+ *     block is gone.)
  */
 
 /*
@@ -154,9 +154,9 @@ export function ThemeToggle({
   const rawId = React.useId()
   const maskId = `theme-morph${rawId.replace(/:/g, "")}`
 
-  // Track the truth: the OS preference (for "system") and the attribute other
-  // controls may stamp (the three-way ChoiceGroup on the auth screens and the
-  // admin bar writes it too).
+  // Track the truth: the OS preference (for "system") and the attribute, in
+  // case anything else ever stamps it — another mounted copy of this toggle,
+  // or a future control.
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)")
     const sync = () => setIsDark(resolveIsDark())
@@ -193,8 +193,8 @@ export function ThemeToggle({
          Setting the state here puts the finished glyph in the snapshot, so the
          icon arrives already correct and the morph is no longer a jump cut.
          The observer stays: it is what syncs this control when something ELSE
-         stamps the attribute (the auth screens' three-way group, the admin
-         bar), and a second identical setIsDark is a no-op React bails out of. */
+         stamps the attribute (another mounted copy of this toggle), and a
+         second identical setIsDark is a no-op React bails out of. */
       setIsDark(next === "dark")
     }
 
@@ -238,13 +238,10 @@ export function ThemeToggle({
 
     // Persist behind the paint: cookie + users.theme, no redirect, no
     // revalidate — the page is already in the new palette. THEN refresh the
-    // server tree so everything rendered from the server-resolved theme (the
-    // Toaster's palette prop, the sidebar ChoiceGroup's pressed state) catches
-    // up; by the time the refetch lands the circle animation is done, and the
-    // re-render is visually identical because the attribute already flipped.
-    // (What the refresh catches up is anything the SERVER rendered from the
-    // resolved theme — the Toaster's palette prop, the ChoiceGroups on the auth
-    // screens — not the sidebar, which no longer carries a copy of this.)
+    // server tree so anything the SERVER rendered from the resolved theme
+    // (the Toaster's palette prop) catches up; by the time the refetch lands
+    // the circle animation is done, and the re-render is visually identical
+    // because the attribute already flipped.
     React.startTransition(async () => {
       await persistTheme(next)
       router.refresh()

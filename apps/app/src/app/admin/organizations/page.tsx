@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server"
 
-import { AdminNav } from "@/components/admin/admin-nav"
 import { ClientsRegister, type ClientRow } from "@/components/admin/clients-register"
 import { CreateOrgDialog } from "@/components/admin/create-org-dialog"
 import { listOrganizations } from "@/components/admin/data"
@@ -78,12 +77,16 @@ export default async function AdminOrganizationsPage() {
       // A cancelled org's standing flag is history, not a pending exit — the
       // badge belongs only on a row that is still on its way out.
       cancelPending: org.cancelAtPeriodEnd && org.status !== "cancelled",
+      // The seeded showcase workspace, chipped so it reads as furniture rather
+      // than a customer. Display-only: the register's own count line keeps
+      // counting it — the chip is what explains the row, and a client-side
+      // exclusion would double-exclude once 0043's server-side filter lands.
+      isDemo: org.isDemo,
     }
   })
 
   return (
     <>
-      <AdminNav active="organizations" />
       <PageHeader
         title={t("title")}
         description={t("description")}
