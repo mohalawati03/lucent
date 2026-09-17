@@ -46,7 +46,6 @@ export default async function AdminOrganizationDetailPage({
   const tImp = await getTranslations("admin.impersonate")
   const tInv = await getTranslations("admin.invoices")
   const tCancel = await getTranslations("admin.cancellations")
-  const tAdmin = await getTranslations("admin")
 
   const name = displayName(org.nameEn, org.nameAr, locale)
   const writable = org.status !== "read_only" && org.status !== "cancelled"
@@ -100,11 +99,6 @@ export default async function AdminOrganizationDetailPage({
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="heading text-xl">{name}</h1>
             <StatusBadge status={org.status} label={tStatus(org.status)} />
-            {/* The seeded showcase workspace — a quiet neutral chip, display
-                only, so the founder reads this record as furniture. */}
-            {org.isDemo && (
-              <Badge variant="outline">{tAdmin("demoBadge")}</Badge>
-            )}
             {/* The 0041 standing intent: the org is still active and fully
                 writable, but its term ends on purpose — the founder should
                 see that before reading anything else on this page. Once the

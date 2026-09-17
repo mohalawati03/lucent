@@ -38,7 +38,6 @@ export default async function AdminCancellationsPage() {
   const locale = (await resolveLocale()) as Locale
   const t = await getTranslations("admin.cancellations")
   const tDetail = await getTranslations("admin.detail")
-  const tAdmin = await getTranslations("admin")
 
   const nf = new Intl.NumberFormat(
     locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
@@ -222,9 +221,6 @@ export default async function AdminCancellationsPage() {
                       >
                         {displayName(org.nameEn, org.nameAr, locale)}
                       </Link>
-                      {org.isDemo && (
-                        <Badge variant="outline">{tAdmin("demoBadge")}</Badge>
-                      )}
                       <span
                         dir="ltr"
                         className="numeric text-xs text-muted-foreground"
@@ -326,15 +322,8 @@ export default async function AdminCancellationsPage() {
                               href={`/admin/organizations/${org.id}`}
                               className="flex flex-col gap-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                              <span className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-medium text-foreground">
-                                  {displayName(org.nameEn, org.nameAr, locale)}
-                                </span>
-                                {org.isDemo && (
-                                  <Badge variant="outline">
-                                    {tAdmin("demoBadge")}
-                                  </Badge>
-                                )}
+                              <span className="font-medium text-foreground">
+                                {displayName(org.nameEn, org.nameAr, locale)}
                               </span>
                               <span
                                 dir="ltr"

@@ -43,12 +43,16 @@ export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue" | "void"
 
 /**
  * THE DEMO WORKSPACE'S SLUG — keep in sync with packages/db/src/seed/demo.ts
- * and 0043's stamp; the SQL aggregates exclude it server-side from 0043 on.
- * On this surface it is DISPLAY-ONLY: the admin pages hang a quiet chip on the
- * demo org's rows so it reads as furniture, and nothing here subtracts it from
- * any count or aggregate — before the founder applies 0043 the aggregates
- * still include it (the chip is the explanation), and after 0043 a UI-side
- * exclusion on top of the SQL's would double-exclude.
+ * and 0043's stamp. 0043 excludes it from every SQL aggregate server-side, and
+ * the founder then asked for it gone from the LISTING surfaces too: it is
+ * furniture, not a client, so a "Demo" chip on a real row was the wrong answer.
+ * listOrganizations now DROPS the demo row (the register, the cancellations
+ * page and the subscribers list all read through it, so it leaves all three at
+ * once) and its owner never surfaces as a contact. The one place it stays
+ * reachable is a direct /admin/organizations/[id] link, which reads through
+ * getOrganization and does NOT filter — a bookmarked demo record still opens.
+ * Nothing here touches a COUNT: the aggregates already exclude it, so a UI-side
+ * subtraction on top would double-exclude.
  */
 export const DEMO_SLUG = "al-manara"
 
@@ -374,8 +378,10 @@ export type AdminOrg = {
    *  back to the checkout request the org was provisioned from. Null when
    *  neither source knows anyone. */
   ownerContact: OwnerContactInfo | null
-  /** The seeded showcase workspace (DEMO_SLUG above) — a display chip on the
-   *  surfaces, never an exclusion in the numbers. */
+  /** The seeded showcase workspace (DEMO_SLUG above). listOrganizations drops
+   *  these rows before they reach any list, so a listed org is always false
+   *  here; getOrganization still stamps it truthfully for a direct-URL open.
+   *  The field stays the data layer's own filter key, never a rendered chip. */
   isDemo: boolean
 }
 
@@ -465,6 +471,13 @@ export const listOrganizations = async (opts?: {
     ])
 
   const billingRows = (billing.data ?? []) as BillingRow[]
+  // The demo workspace's id(s), identified by slug exactly as the display code
+  // did (DEMO_SLUG). Held as a set so both the contact merge below and the
+  // final row list drop it in one place — the founder wants it out of every
+  // listing surface, kept only for a direct-URL open (getOrganization).
+  const demoOrgIds = new Set(
+    billingRows.filter((row) => row.slug === DEMO_SLUG).map((row) => row.id)
+  )
   const nameById = new Map(
     ((names.data ?? []) as NameRow[]).map((r) => [r.id, r])
   )
@@ -477,6 +490,8 @@ export const listOrganizations = async (opts?: {
 
   const contactsByOrg = new Map<string, OwnerContact[]>()
   for (const row of directory ?? []) {
+    // The demo org's owner is furniture too — never offer it as a contact.
+    if (demoOrgIds.has(row.orgId)) continue
     const list = contactsByOrg.get(row.orgId) ?? []
     list.push(row)
     contactsByOrg.set(row.orgId, list)
@@ -496,7 +511,9 @@ export const listOrganizations = async (opts?: {
     }
   }
 
-  const orgs: AdminOrg[] = billingRows.map((row) => {
+  const orgs: AdminOrg[] = billingRows
+    .filter((row) => !demoOrgIds.has(row.id))
+    .map((row) => {
     const name = nameById.get(row.id)
     const intent = intentById.get(row.id)
     return {

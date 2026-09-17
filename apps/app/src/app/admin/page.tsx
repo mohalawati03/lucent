@@ -7,15 +7,17 @@ import {
   getUnitsGrowth,
   listCheckoutRequests,
 } from "@/components/admin/data"
+import { OverviewDonut } from "@/components/admin/overview-donut"
 import { StatCard } from "@/components/admin/stat-card"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { UnitsGrowthChart } from "@/components/admin/units-growth-chart-lazy"
 /* The property dashboard's server-rendered kits, reused as they stand: neither
    file imports anything from the property surface (donut.tsx imports nothing at
    all), so the platform desk spends the same marks the product's own dashboard
-   spends and a change to either kit moves both surfaces in one edit. */
-import { Donut } from "@/components/property/dashboard/analytics/donut"
-import { LegendItem, SegmentBar } from "@/components/property/dashboard/kpi/graphics"
+   spends and a change to either kit moves both surfaces in one edit. The donut
+   itself is reached through admin/overview-donut, which draws an empty ring
+   rather than nothing when every slice is zero. */
+import { LegendItem, Meter, SegmentBar } from "@/components/property/dashboard/kpi/graphics"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import type { SubscriptionStatus } from "@/components/admin/data"
@@ -152,6 +154,35 @@ export default async function AdminOverviewPage() {
     : []
   const meterTotal = meterSegments.reduce((sum, s) => sum + s.value, 0)
 
+  // The clients-by-status ring's slices, off the metrics counts (demo already
+  // excluded by 0043). The full five are handed over INCLUDING any zero — the
+  // ring drops the empty arcs itself and the total below still sums them, so a
+  // status nobody is in is honestly absent from the ring but present in the
+  // count. Colour is by position (the donut kit's series tones): the legend
+  // beside the ring names every slice, so hue never has to be told apart alone.
+  const statusDonutSlices = statusRows.map((row) => ({
+    key: row.status,
+    label: tStatus(row.status),
+    value: row.count,
+    valueText: nf.format(row.count),
+  }))
+
+  // Collection progress: collected against the month's expected, as one brand
+  // meter over a neutral track. Expected = collected + still-due (the RPC's own
+  // definition), so collected can never overrun it and the bar stays in [0,100].
+  // At zero the Meter still draws its full empty track — never nothing — and the
+  // caption says why.
+  const collectedBaisa = revenue ? Math.max(revenue.collectedMonthBaisa, 0) : 0
+  const expectedBaisa = revenue ? Math.max(revenue.expectedMonthBaisa, 0) : 0
+  const collectionPct =
+    expectedBaisa > 0 ? (collectedBaisa / expectedBaisa) * 100 : 0
+
+  // The growth series has "history" only once a snapshot recorded a non-zero
+  // month. An all-zero series (a brand-new command centre, or one whose only
+  // workspace is the excluded demo) reads as no history yet — a framed empty,
+  // not a flat line pretending to be data.
+  const hasGrowth = growth.some((point) => point.units > 0)
+
   return (
     <>
       <PageHeader title={t("title")} description={t("description")} />
@@ -187,6 +218,64 @@ export default async function AdminOverviewPage() {
               value={formatPercent(metrics.churnRatePct, locale, 1)}
             />
           </section>
+
+          {/* The visual band: two rings side by side, stacking on a phone.
+              CLIENTS BY STATUS is always here (its counts come from the metrics
+              the whole page is gated on); UNITS BY PLAN joins it once the
+              revenue RPC answers. Either ring draws an EMPTY RING with a caption
+              rather than vanishing when its figures are all zero — the state the
+              founder actually sees today, with only the excluded demo on the
+              books. */}
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <OverviewDonut
+              title={t("statusDonutTitle")}
+              slices={statusDonutSlices}
+              total={nf.format(metrics.orgsTotal)}
+              totalExact={nf.format(metrics.orgsTotal)}
+              totalUnit={t("statusDonutUnit")}
+              totalLabel={t("statusDonutTotalLabel")}
+              summaryLabel={t("statusDonutAria", {
+                active: nf.format(metrics.orgsActive),
+                trial: nf.format(metrics.orgsTrial),
+                pastDue: nf.format(metrics.orgsPastDue),
+                readOnly: nf.format(metrics.orgsReadOnly),
+                cancelled: nf.format(metrics.orgsCancelled),
+              })}
+              emptyCenter={nf.format(0)}
+              emptyAria={t("statusDonutEmptyAria")}
+              emptyCaption={t("statusDonutEmpty")}
+            />
+            {revenue && (
+              <OverviewDonut
+                title={tRevenue("donutTitle")}
+                slices={[
+                  {
+                    key: "monthly",
+                    label: tRevenue("planMonthly"),
+                    value: revenue.monthlyUnits,
+                    valueText: nf.format(revenue.monthlyUnits),
+                  },
+                  {
+                    key: "annual",
+                    label: tRevenue("planAnnual"),
+                    value: revenue.annualUnits,
+                    valueText: nf.format(revenue.annualUnits),
+                  },
+                ]}
+                total={nf.format(totalPlanUnits)}
+                totalExact={nf.format(totalPlanUnits)}
+                totalUnit={tRevenue("donutUnit")}
+                totalLabel={tRevenue("donutTotalLabel")}
+                summaryLabel={tRevenue("donutAria", {
+                  monthly: nf.format(revenue.monthlyUnits),
+                  annual: nf.format(revenue.annualUnits),
+                })}
+                emptyCenter={nf.format(0)}
+                emptyAria={tRevenue("donutEmptyAria")}
+                emptyCaption={tRevenue("donutEmpty")}
+              />
+            )}
+          </div>
 
           {/* The this-month money band (0042). Renders only when the revenue
               RPC answered: on a database that predates it the band is simply
@@ -226,6 +315,48 @@ export default async function AdminOverviewPage() {
                 />
               </div>
 
+              {/* Collection progress — collected of the month's expected, as a
+                  labelled brand meter over a neutral track (kpi/graphics.tsx).
+                  ALWAYS here while the revenue RPC answers: at zero the Meter
+                  still draws its full empty track and the caption says nothing
+                  is due yet, so the money panel never reads as broken. The
+                  figures are the data; the bar only lets the eye judge the
+                  share. */}
+              <div
+                role="img"
+                aria-label={tRevenue("collectionAria", {
+                  collected: formatMoney(collectedBaisa, locale),
+                  expected: formatMoney(expectedBaisa, locale),
+                  pct: formatPercent(collectionPct, locale, 0),
+                })}
+                className="flex flex-col gap-2.5 rounded-lg border border-border bg-card px-4 py-3.5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="label-caps text-muted-foreground">
+                    {tRevenue("collectionLabel")}
+                  </span>
+                  <span className="numeric text-sm font-semibold tabular-nums text-foreground">
+                    {formatPercent(collectionPct, locale, 0)}
+                  </span>
+                </div>
+                <Meter value={collectedBaisa} total={expectedBaisa} tone="brand" />
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="numeric text-xs tabular-nums text-foreground">
+                    {formatMoney(collectedBaisa, locale)}
+                  </span>
+                  <span className="numeric text-xs tabular-nums text-muted-foreground">
+                    {tRevenue("collectionOf", {
+                      amount: formatMoney(expectedBaisa, locale),
+                    })}
+                  </span>
+                </div>
+                {expectedBaisa <= 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    {tRevenue("collectionEmpty")}
+                  </p>
+                )}
+              </div>
+
               {/* The month as ONE bar under the tiles — the dashboard kit's
                   segment grammar (kpi/graphics.tsx): collected in the brand,
                   due-covered-by-an-annual-plan in the cleared tone, at risk in
@@ -254,55 +385,6 @@ export default async function AdminOverviewPage() {
                   </div>
                 </div>
               )}
-            </section>
-          )}
-
-          {/* Units by plan, as the dashboard's own server-rendered ring
-              (analytics/donut.tsx): two slices, monthly and annual, off the
-              revenue summary's unit counts. The ring's legend IS its data
-              table — a dot, the name and the exact count on one line — and
-              the svg carries the one-sentence summary a screen reader hears.
-              Absent with the section when the RPC or the units are not there. */}
-          {revenue && totalPlanUnits > 0 && (
-            <section
-              aria-labelledby="admin-units-plan"
-              className="flex flex-col gap-3"
-            >
-              <h2 id="admin-units-plan" className="heading text-sm">
-                {tRevenue("donutTitle")}
-              </h2>
-              <div className="rounded-lg border border-border bg-card px-4 py-4">
-                <Donut
-                  /* Zero-unit slices are dropped before the ring is drawn
-                     (analytics-band's precedent): a zero slice paints nothing
-                     but still puts a "0" line in the legend, claiming a plan
-                     nobody is on. The summary, total and aria keep both
-                     figures — the sentence saying "0 annual" is the truth,
-                     a legend dot for it is not. */
-                  slices={[
-                    {
-                      key: "monthly",
-                      label: tRevenue("planMonthly"),
-                      value: revenue.monthlyUnits,
-                      valueText: nf.format(revenue.monthlyUnits),
-                    },
-                    {
-                      key: "annual",
-                      label: tRevenue("planAnnual"),
-                      value: revenue.annualUnits,
-                      valueText: nf.format(revenue.annualUnits),
-                    },
-                  ].filter((slice) => slice.value > 0)}
-                  total={nf.format(totalPlanUnits)}
-                  totalUnit={tRevenue("donutUnit")}
-                  totalExact={nf.format(totalPlanUnits)}
-                  totalLabel={tRevenue("donutTotalLabel")}
-                  summaryLabel={tRevenue("donutAria", {
-                    monthly: nf.format(revenue.monthlyUnits),
-                    annual: nf.format(revenue.annualUnits),
-                  })}
-                />
-              </div>
             </section>
           )}
 
@@ -415,7 +497,7 @@ export default async function AdminOverviewPage() {
             <h2 id="admin-growth" className="heading text-sm">
               {t("growthTitle")}
             </h2>
-            {growth.length === 0 ? (
+            {!hasGrowth ? (
               <EmptyState
                 title={t("growthEmptyTitle")}
                 body={t("growthEmptyBody")}

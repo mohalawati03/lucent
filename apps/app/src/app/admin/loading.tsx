@@ -47,6 +47,28 @@ export default function Loading() {
           ))}
         </div>
 
+        {/* The two-ring visual band: a circle and a short ledger beside it,
+            twice. The rings are `rounded-full` so the skeleton reads as the
+            donuts the page draws — empty or full, the geometry is the same. */}
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2" aria-hidden>
+          {[0, 1].map((ring) => (
+            <div
+              key={ring}
+              className="flex flex-col gap-3 rounded-lg border border-border bg-card px-4 py-4"
+            >
+              <Skeleton style={stagger(ring)} className="h-4 w-28" />
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+                <Skeleton style={stagger(ring)} className="size-34 shrink-0 rounded-full" />
+                <div className="flex min-w-34 flex-1 flex-col gap-2">
+                  {[0, 1, 2].map((line) => (
+                    <Skeleton key={line} style={stagger(line)} className="h-3 w-full" />
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* The this-month band and the plan split (0042). Their headings pulse
             too: on a database that predates the revenue RPC these sections do
             not arrive at all, and a skeleton must not promise a heading it
@@ -72,6 +94,19 @@ export default function Loading() {
                 </div>
               </div>
             ))}
+          </div>
+          {/* The collection-progress meter under the tiles: a label row and the
+              full-width track the page fills with the brand meter. */}
+          <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-card px-4 py-3.5">
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-3 w-28" />
+              <Skeleton className="h-3 w-10" />
+            </div>
+            <Skeleton className="h-2 w-full rounded-full" />
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3 w-16" />
+            </div>
           </div>
         </div>
 

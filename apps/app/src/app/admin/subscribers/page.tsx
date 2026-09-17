@@ -62,7 +62,6 @@ export default async function AdminSubscribersPage() {
   const locale = (await resolveLocale()) as Locale
   const t = await getTranslations("admin.subscribers")
   const tStatus = await getTranslations("admin.status")
-  const tAdmin = await getTranslations("admin")
 
   const [requests, orgs] = await Promise.all([
     listCheckoutRequests(),
@@ -292,15 +291,8 @@ export default async function AdminSubscribersPage() {
                     <tr key={org.id} className="hover:bg-accent/40">
                       <td className={td}>
                         <div className="flex flex-col gap-0.5">
-                          <span className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-medium text-foreground">
-                              {displayName(org.nameEn, org.nameAr, locale)}
-                            </span>
-                            {org.isDemo && (
-                              <Badge variant="outline">
-                                {tAdmin("demoBadge")}
-                              </Badge>
-                            )}
+                          <span className="font-medium text-foreground">
+                            {displayName(org.nameEn, org.nameAr, locale)}
                           </span>
                           <span className="numeric text-xs text-muted-foreground">
                             {org.slug}
