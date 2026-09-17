@@ -9,7 +9,8 @@
     "seed": "tsx src/seed/run.ts",
     "lint": "echo \"no lint\"",
     "typecheck": "tsc --noEmit",
-    "migrate": "tsx src/migrate.ts"
+    "migrate": "tsx src/migrate.ts",
+    "setup:founder": "tsx src/migrate.ts && tsx src/setup-founder-admin.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.4",
