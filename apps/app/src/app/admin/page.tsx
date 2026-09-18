@@ -25,10 +25,8 @@ import {
   EmptyNote,
   FigureBand,
   HeadlineCard,
-  Stat,
 } from "@/components/property/reports/overview/summary-parts"
 import { EmptyState } from "@/components/shared/empty-state"
-import { PageHeader } from "@/components/shared/page-header"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
 import { formatDate, formatMoney, formatPercent } from "@/lib/format"
@@ -133,7 +131,6 @@ export default async function AdminOverviewPage() {
   // month. An all-zero series (a brand-new command centre, or one whose only
   // workspace is the excluded demo) reads as no history yet.
   const hasGrowth = growth.some((point) => point.units > 0)
-  const latestUnits = growth.length ? growth[growth.length - 1].units : 0
 
   // The needs-attention strip: only pills whose source answered render, so a
   // pre-0042 database shows fewer pills, never a broken strip.
@@ -176,8 +173,9 @@ export default async function AdminOverviewPage() {
        flex-1/min-h-0 — the same plumbing the workspace dashboard-home uses so
        it never scrolls. */
     <div className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5">
-      <PageHeader title={t("title")} description={t("description")} />
-
+      {/* No PageHeader here, exactly like the dashboard home: the shell's header
+          band already names the page, and the second title cost the one-screen
+          fit its margin. */}
       {!metrics ? (
         <EmptyState title={t("loadErrorTitle")} body={t("loadError")} />
       ) : (
@@ -292,13 +290,15 @@ export default async function AdminOverviewPage() {
               product draw the same row. The 12-month brand-bar trend rides the
               wide card ALONE now: its ledger table (a full month-by-month
               SummaryTable) is what pushed the page past one screen, so the chart
-              keeps the compact Stat headline and drops the table, which still
-              lives in full inside /admin/organizations. At zero the card frames a
+              rides alone — its headline figure already sits in the KPI row above —
+              and the table lives in full inside /admin/organizations. At zero the card frames a
               "no history yet" note rather than a flat line pretending to be data.
               Beside it, CLIENTS BY STATUS — the pie the founder asked for — which
               draws an EMPTY RING with a caption rather than vanishing when every
               slice is zero, the state the near-empty command centre shows today. */}
-          <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3 xl:items-stretch lg:min-h-0 lg:flex-1">
+          {/* Content-sized like the dashboard home's rows — never a flex-1
+              shrinker, which collapsed this row on short laptops. */}
+          <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3 xl:items-stretch">
             <DashCard
               as="section"
               aria-labelledby="admin-growth"
@@ -309,7 +309,6 @@ export default async function AdminOverviewPage() {
                 <EmptyNote>{t("growthEmptyBody")}</EmptyNote>
               ) : (
                 <>
-                  <Stat value={nf.format(latestUnits)} label={t("unitsHeadline")} />
                   <div className="min-h-0 flex-1" style={{ width: "100%" }}>
                     <UnitsGrowthChart
                       data={growth}

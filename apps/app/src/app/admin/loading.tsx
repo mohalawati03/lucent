@@ -1,6 +1,4 @@
-import { useTranslations } from "next-intl"
 
-import { PageHeader } from "@/components/shared/page-header"
 import { Skeleton } from "@/components/ui/skeleton"
 
 /**
@@ -18,11 +16,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 const stagger = (index: number) => ({ animationDelay: `${index * -140}ms` })
 
 export default function Loading() {
-  const t = useTranslations("admin.metrics")
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
 
       <div className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5">
         {/* The context line. */}

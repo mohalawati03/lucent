@@ -146,7 +146,7 @@ export function UnitsGrowthChart({
       style={{
         width: "100%",
         height: "100%",
-        minHeight: 160,
+        minHeight: 120,
         fontVariantNumeric: "tabular-nums",
       }}
     >
