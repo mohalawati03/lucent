@@ -108,6 +108,21 @@ export const formatPercent = (
     maximumFractionDigits: fractionDigits,
   }).format(toNumber(value))}%`
 
+/**
+ * A plain number, Western digits, the reader's grouping. For a bare ratio that
+ * is neither money nor a percentage — the price-to-rent multiple's "years of
+ * rent", say — where the money path would wrongly stamp a currency on it.
+ */
+export const formatNumber = (
+  value: Numeric,
+  locale: Locale,
+  fractionDigits = 1
+): string =>
+  new Intl.NumberFormat(numberLocale(locale), {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: fractionDigits,
+  }).format(toNumber(value))
+
 /** A Gregorian date, short form, Western digits. Accepts an ISO string or null. */
 export const formatDate = (
   value: string | Date | null | undefined,
