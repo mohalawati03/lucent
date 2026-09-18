@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react"
 import { useLocale } from "next-intl"
 import {
-  Area,
-  AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
@@ -22,7 +22,16 @@ import type { UnitsGrowthPoint } from "./data"
  * reached through `units-growth-chart-lazy.tsx` so it stays out of the first
  * bundle (§13).
  *
- * The series carries the Lucent brand accent token, never a fixed hue (§6). RTL:
+ * ONE COLUMN PER MONTH, in the brand hue (founder: the overview should read
+ * "similar to the report's page"). The reports summary draws its own 12-month
+ * trend as a grouped BAR chart (property/reports/overview/charts.tsx →
+ * MiniCollectionsChart, brand bars on a track), so the command centre's own
+ * trend joins that grammar rather than the softer area fill it used to wear:
+ * discrete monthly snapshots read as discrete columns, and the two surfaces of
+ * one product draw the same kind of mark. A single series, so one brand bar per
+ * month with the rounded 3px top the summary's columns carry.
+ *
+ * The bar carries the Lucent brand accent token, never a fixed hue (§6). RTL:
  * recharts always lays out left-to-right, so in Arabic the time axis is reversed
  * and the value axis moves to the right edge, and the chart then reads the same
  * direction as the page. Digits stay Western and tabular; the accessible number
@@ -135,13 +144,7 @@ export function UnitsGrowthChart({
       style={{ width: "100%", height: 260, fontVariantNumeric: "tabular-nums" }}
     >
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 4, right: 6, bottom: 0, left: 0 }}>
-          <defs>
-            <linearGradient id="admin-units-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={BRAND} stopOpacity={0.28} />
-              <stop offset="100%" stopColor={BRAND} stopOpacity={0.02} />
-            </linearGradient>
-          </defs>
+        <BarChart data={data} margin={{ top: 4, right: 6, bottom: 0, left: 0 }}>
           <CartesianGrid stroke={GRID} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="month"
@@ -150,6 +153,8 @@ export function UnitsGrowthChart({
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={{ stroke: GRID }}
+            interval="preserveStartEnd"
+            minTickGap={18}
           />
           <YAxis
             orientation={isRtl ? "right" : "left"}
@@ -161,7 +166,7 @@ export function UnitsGrowthChart({
             width={44}
           />
           <Tooltip
-            cursor={{ stroke: GRID }}
+            cursor={{ fill: "var(--muted)", opacity: 0.4 }}
             wrapperStyle={{ direction: isRtl ? "rtl" : "ltr", outline: "none" }}
             content={({ active, payload, label }) =>
               active && payload.length > 0 ? (
@@ -179,19 +184,15 @@ export function UnitsGrowthChart({
               ) : null
             }
           />
-          <Area
-            type="monotone"
+          <Bar
             dataKey="units"
             name={seriesLabel}
-            stroke={BRAND}
-            strokeWidth={2}
-            fill="url(#admin-units-fill)"
-            dot={{ r: 2, fill: BRAND, strokeWidth: 0 }}
-            activeDot={{ r: 4 }}
+            fill={BRAND}
+            radius={[3, 3, 0, 0]}
             isAnimationActive={!reduced}
             animationDuration={240}
           />
-        </AreaChart>
+        </BarChart>
       </ResponsiveContainer>
     </div>
   )
