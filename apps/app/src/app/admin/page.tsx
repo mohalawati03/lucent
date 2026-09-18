@@ -26,8 +26,6 @@ import {
   FigureBand,
   HeadlineCard,
   Stat,
-  SummaryTable,
-  type SummaryCell,
 } from "@/components/property/reports/overview/summary-parts"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
@@ -40,21 +38,25 @@ import { formatDate, formatMoney, formatPercent } from "@/lib/format"
 const NONE = "—"
 
 /**
- * THE LEVEL-1 COMMAND CENTRE (§11), DRESSED AS THE REPORTS SUMMARY.
+ * THE LEVEL-1 COMMAND CENTRE (§11), DRESSED AS THE REPORTS SUMMARY AND LOCKED
+ * TO ONE SCREEN.
  *
  * The founder pointed at /reports/summary and asked for the platform overview
- * to read the same way: visual, chart-rich, "shows everything simply". So this
- * page now wears that page's own anatomy and its own components rather than a
- * grid of plain tiles:
+ * to read the same way — visual, chart-rich, "shows everything simply" — and
+ * then to FIT ONE VIEWPORT with no scroll, exactly like the workspace dashboard
+ * home. So the page wears that page's own components inside the dashboard's own
+ * no-scroll plumbing (a flex column that is lg:h-full / lg:min-h-0, tight gaps,
+ * cards that stretch to share the height) rather than a tall stack of bands:
  *
- *   1  a row of HEADLINE CARDS, each a big figure over a caption and a tone
- *      meter (reports/overview HeadlineCard + the dashboard Meter);
- *   2  a FIGURE BAND of the remaining recurring-revenue numbers;
- *   3  a "clients at a glance" DashCard holding TWO donut rings — clients by
- *      status and billed units by plan — the pie charts the founder asked for;
- *   4  a "units under management over time" DashCard: the 12-month brand-bar
- *      trend with its months spelled out in a ledger table beneath it;
- *   5  a "needs attention" DashCard of the pills that link on to the work.
+ *   the context line  which portfolio, as of when — the reports <dl>;
+ *   ROW 1  HEADLINE CARDS — collected, at risk, active clients, units — each a
+ *          big figure over a caption and a tone meter (HeadlineCard + Meter);
+ *   ROW 2  the 12-month UNITS TREND (the chart alone now — its ledger table is
+ *          dropped, since that table is what pushed the page past one screen)
+ *          beside the CLIENTS-BY-STATUS ring;
+ *   ROW 3  the UNITS-BY-PLAN ring beside ONE card that folds the recurring-
+ *          revenue figures (MRR, ARR, orgs, churn) over the needs-attention
+ *          pills — the two former full-width bands share a card now.
  *
  * EVERY figure comes from the backbone aggregate RPCs (admin_metrics_summary,
  * admin_units_growth, admin_revenue_summary) — counts and sums only, never a
@@ -84,7 +86,6 @@ export default async function AdminOverviewPage() {
   )
 
   const money = (baisa: number) => formatMoney(baisa, locale)
-  const num = (text: string): SummaryCell => ({ text, numeric: true })
 
   const statusRows: { status: SubscriptionStatus; count: number }[] = metrics
     ? [
@@ -134,15 +135,6 @@ export default async function AdminOverviewPage() {
   const hasGrowth = growth.some((point) => point.units > 0)
   const latestUnits = growth.length ? growth[growth.length - 1].units : 0
 
-  const monthYear = (iso: string) => {
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return iso
-    return new Intl.DateTimeFormat(
-      locale === "ar" ? "ar-OM-u-nu-latn-ca-gregory" : "en-GB",
-      { month: "long", year: "numeric" }
-    ).format(d)
-  }
-
   // The needs-attention strip: only pills whose source answered render, so a
   // pre-0042 database shows fewer pills, never a broken strip.
   const attention: { key: string; label: string; href: string | null }[] = []
@@ -178,13 +170,18 @@ export default async function AdminOverviewPage() {
   }
 
   return (
-    <>
+    /* The whole page is ONE viewport-tall column: the header sits inside the
+       lg:h-full lock so its height is absorbed rather than added on top of a
+       full-height body, and the metrics column below takes the slack with
+       flex-1/min-h-0 — the same plumbing the workspace dashboard-home uses so
+       it never scrolls. */
+    <div className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5">
       <PageHeader title={t("title")} description={t("description")} />
 
       {!metrics ? (
         <EmptyState title={t("loadErrorTitle")} body={t("loadError")} />
       ) : (
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-3 lg:min-h-0 lg:flex-1 lg:gap-2.5">
           {/* THE CONTEXT LINE, the same <dl> the reports summary prints under
               its letterhead: which portfolio, and as of when. It stands in for a
               filter bar — the command centre is always the whole book. */}
@@ -201,7 +198,7 @@ export default async function AdminOverviewPage() {
             </div>
           </dl>
 
-          {/* ── 1 · the headline cards ──────────────────────────────────────
+          {/* ── ROW 1 · the headline cards ──────────────────────────────────
               Collected and at-risk this month, the active-client share, and the
               headline units — each a figure over a caption and a tone meter, the
               reports summary's own HeadlineCard. A meter at zero still draws its
@@ -288,174 +285,165 @@ export default async function AdminOverviewPage() {
             />
           </section>
 
-          {/* ── 2 · the figure band ─────────────────────────────────────────
-              The recurring-revenue numbers the headline cards do not carry —
-              MRR, ARR, the client head-count and churn — as the reports
-              summary's own borderless figure planes. */}
-          <FigureBand
-            figures={[
-              { label: t("mrr"), value: money(metrics.mrrBaisa) },
-              { label: t("arr"), value: money(metrics.arrBaisa) },
-              { label: t("totalOrgs"), value: nf.format(metrics.orgsTotal) },
-              { label: t("churn"), value: formatPercent(metrics.churnRatePct, locale, 1) },
-            ]}
-          />
+          {/* ── ROW 2 · units under management over time, beside the clients
+              ring ─────────────────────────────────────────────────────────────
+              The dashboard home's own ROW 2 shape (a wide chart card at
+              xl:col-span-2 beside a narrow ring), so the two surfaces of one
+              product draw the same row. The 12-month brand-bar trend rides the
+              wide card ALONE now: its ledger table (a full month-by-month
+              SummaryTable) is what pushed the page past one screen, so the chart
+              keeps the compact Stat headline and drops the table, which still
+              lives in full inside /admin/organizations. At zero the card frames a
+              "no history yet" note rather than a flat line pretending to be data.
+              Beside it, CLIENTS BY STATUS — the pie the founder asked for — which
+              draws an EMPTY RING with a caption rather than vanishing when every
+              slice is zero, the state the near-empty command centre shows today. */}
+          <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3 xl:items-stretch lg:min-h-0 lg:flex-1">
+            <DashCard
+              as="section"
+              aria-labelledby="admin-growth"
+              className="gap-3 p-4 lg:min-h-0 xl:col-span-2"
+            >
+              <DashCardHeader id="admin-growth" title={t("growthTitle")} />
+              {!hasGrowth ? (
+                <EmptyNote>{t("growthEmptyBody")}</EmptyNote>
+              ) : (
+                <>
+                  <Stat value={nf.format(latestUnits)} label={t("unitsHeadline")} />
+                  <div className="min-h-0 flex-1" style={{ width: "100%" }}>
+                    <UnitsGrowthChart
+                      data={growth}
+                      ariaLabel={t("growthAria")}
+                      seriesLabel={t("growthSeries")}
+                    />
+                  </div>
+                </>
+              )}
+            </DashCard>
 
-          {/* ── 3 · clients at a glance ─────────────────────────────────────
-              Two rings side by side inside one DashCard, stacking on a phone:
-              clients by STATUS and billed units by PLAN — the pie charts the
-              founder asked for. Either ring draws an EMPTY RING with a caption
-              rather than vanishing when its figures are all zero, the state the
-              founder actually sees today with only the excluded demo on the
-              books. */}
-          <DashCard as="section" aria-labelledby="admin-clients" className="p-6">
-            <DashCardHeader
-              id="admin-clients"
-              title={t("clientsGlance")}
-              action={<SeeAll href="/admin/organizations" label={t("seeClients")} />}
-            />
-            <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-3">
-                <h3 className="text-2xs font-medium text-tertiary-foreground">
-                  {t("statusDonutTitle")}
-                </h3>
-                <OverviewDonut
-                  slices={statusDonutSlices}
-                  total={nf.format(metrics.orgsTotal)}
-                  totalExact={nf.format(metrics.orgsTotal)}
-                  totalUnit={t("statusDonutUnit")}
-                  totalLabel={t("statusDonutTotalLabel")}
-                  summaryLabel={t("statusDonutAria", {
-                    active: nf.format(metrics.orgsActive),
-                    trial: nf.format(metrics.orgsTrial),
-                    pastDue: nf.format(metrics.orgsPastDue),
-                    readOnly: nf.format(metrics.orgsReadOnly),
-                    cancelled: nf.format(metrics.orgsCancelled),
-                  })}
-                  emptyCenter={nf.format(0)}
-                  emptyAria={t("statusDonutEmptyAria")}
-                  emptyCaption={t("statusDonutEmpty")}
-                />
-              </div>
+            <DashCard as="section" aria-labelledby="admin-status" className="gap-3 p-4">
+              <DashCardHeader
+                id="admin-status"
+                title={t("statusDonutTitle")}
+                action={<SeeAll href="/admin/organizations" label={t("seeClients")} />}
+              />
+              <OverviewDonut
+                slices={statusDonutSlices}
+                total={nf.format(metrics.orgsTotal)}
+                totalExact={nf.format(metrics.orgsTotal)}
+                totalUnit={t("statusDonutUnit")}
+                totalLabel={t("statusDonutTotalLabel")}
+                summaryLabel={t("statusDonutAria", {
+                  active: nf.format(metrics.orgsActive),
+                  trial: nf.format(metrics.orgsTrial),
+                  pastDue: nf.format(metrics.orgsPastDue),
+                  readOnly: nf.format(metrics.orgsReadOnly),
+                  cancelled: nf.format(metrics.orgsCancelled),
+                })}
+                emptyCenter={nf.format(0)}
+                emptyAria={t("statusDonutEmptyAria")}
+                emptyCaption={t("statusDonutEmpty")}
+              />
+            </DashCard>
+          </div>
 
-              <div className="flex flex-col gap-3">
-                <h3 className="text-2xs font-medium text-tertiary-foreground">
-                  {tRevenue("donutTitle")}
-                </h3>
-                {/* Units-by-plan needs the revenue RPC; before it answers the
-                    ring still draws its empty state rather than leaving the
-                    column blank, so the pair always reads as a pair. */}
-                <OverviewDonut
-                  slices={
-                    revenue
-                      ? [
-                          {
-                            key: "monthly",
-                            label: tRevenue("planMonthly"),
-                            value: revenue.monthlyUnits,
-                            valueText: nf.format(revenue.monthlyUnits),
-                          },
-                          {
-                            key: "annual",
-                            label: tRevenue("planAnnual"),
-                            value: revenue.annualUnits,
-                            valueText: nf.format(revenue.annualUnits),
-                          },
-                        ]
-                      : []
-                  }
-                  total={nf.format(totalPlanUnits)}
-                  totalExact={nf.format(totalPlanUnits)}
-                  totalUnit={tRevenue("donutUnit")}
-                  totalLabel={tRevenue("donutTotalLabel")}
-                  summaryLabel={tRevenue("donutAria", {
-                    monthly: nf.format(revenue ? revenue.monthlyUnits : 0),
-                    annual: nf.format(revenue ? revenue.annualUnits : 0),
-                  })}
-                  emptyCenter={nf.format(0)}
-                  emptyAria={tRevenue("donutEmptyAria")}
-                  emptyCaption={tRevenue("donutEmpty")}
-                />
-              </div>
-            </div>
-          </DashCard>
+          {/* ── ROW 3 · units by plan, beside the recurring-revenue figures and
+              the needs-attention pills ────────────────────────────────────────
+              The second ring — billed UNITS BY PLAN, empty state kept — beside
+              ONE card that FOLDS the two former full-width bands: the
+              recurring-revenue FigureBand (MRR, ARR, orgs, churn) on top, and the
+              "what to open next" needs-attention pills beneath it. Two tall bands
+              become one shared card so the whole overview keeps to a single
+              viewport. */}
+          <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-3 xl:items-stretch">
+            <DashCard as="section" aria-labelledby="admin-plan" className="gap-3 p-4">
+              <DashCardHeader id="admin-plan" title={tRevenue("donutTitle")} />
+              {/* Units-by-plan needs the revenue RPC; before it answers the ring
+                  still draws its empty state rather than leaving the card blank. */}
+              <OverviewDonut
+                slices={
+                  revenue
+                    ? [
+                        {
+                          key: "monthly",
+                          label: tRevenue("planMonthly"),
+                          value: revenue.monthlyUnits,
+                          valueText: nf.format(revenue.monthlyUnits),
+                        },
+                        {
+                          key: "annual",
+                          label: tRevenue("planAnnual"),
+                          value: revenue.annualUnits,
+                          valueText: nf.format(revenue.annualUnits),
+                        },
+                      ]
+                    : []
+                }
+                total={nf.format(totalPlanUnits)}
+                totalExact={nf.format(totalPlanUnits)}
+                totalUnit={tRevenue("donutUnit")}
+                totalLabel={tRevenue("donutTotalLabel")}
+                summaryLabel={tRevenue("donutAria", {
+                  monthly: nf.format(revenue ? revenue.monthlyUnits : 0),
+                  annual: nf.format(revenue ? revenue.annualUnits : 0),
+                })}
+                emptyCenter={nf.format(0)}
+                emptyAria={tRevenue("donutEmptyAria")}
+                emptyCaption={tRevenue("donutEmpty")}
+              />
+            </DashCard>
 
-          {/* ── 4 · units under management over time ────────────────────────
-              The 12-month brand-bar trend (units, not logos), then the months
-              themselves in the reports summary's own ledger table — the chart
-              and its numbers on screen together, exactly as the collections
-              chapter pairs its bars with its table. At zero the whole chapter is
-              a framed "no history yet" note rather than a flat line pretending
-              to be data. */}
-          <DashCard
-            as="section"
-            aria-labelledby="admin-growth"
-            className="gap-4 p-6"
-          >
-            <DashCardHeader id="admin-growth" title={t("growthTitle")} />
-            {!hasGrowth ? (
-              <EmptyNote>{t("growthEmptyBody")}</EmptyNote>
-            ) : (
-              <>
-                <Stat value={nf.format(latestUnits)} label={t("unitsHeadline")} />
-                <div style={{ width: "100%" }}>
-                  <UnitsGrowthChart
-                    data={growth}
-                    ariaLabel={t("growthAria")}
-                    seriesLabel={t("growthSeries")}
-                  />
-                </div>
-                <SummaryTable
-                  caption={t("growthTitle")}
-                  columns={[
-                    { label: t("growthMonthCol") },
-                    { label: t("growthSeries"), align: "end" },
-                  ]}
-                  rows={growth.map((point) => [
-                    { text: monthYear(point.month) },
-                    num(nf.format(point.units)),
-                  ])}
-                />
-              </>
-            )}
-          </DashCard>
+            <DashCard
+              as="section"
+              aria-labelledby="admin-attention"
+              className="gap-3 p-4 xl:col-span-2"
+            >
+              {/* The recurring-revenue numbers the headline cards do not carry —
+                  MRR, ARR, the client head-count and churn — as the reports
+                  summary's own figure planes, on top of the card. */}
+              <FigureBand
+                figures={[
+                  { label: t("mrr"), value: money(metrics.mrrBaisa) },
+                  { label: t("arr"), value: money(metrics.arrBaisa) },
+                  { label: t("totalOrgs"), value: nf.format(metrics.orgsTotal) },
+                  {
+                    label: t("churn"),
+                    value: formatPercent(metrics.churnRatePct, locale, 1),
+                  },
+                ]}
+              />
 
-          {/* ── 5 · needs attention ─────────────────────────────────────────
-              What to open next, as the small bordered pills the reports summary
-              would wear. Each pill renders only when its source answered, so an
-              earlier database shows a shorter strip; when nothing answered at
-              all the card holds a calm empty note rather than vanishing. */}
-          <DashCard
-            as="section"
-            aria-labelledby="admin-attention"
-            className="p-6"
-          >
-            <DashCardHeader id="admin-attention" title={tRevenue("attentionTitle")} />
-            {attention.length === 0 ? (
-              <EmptyNote>{tRevenue("attentionEmpty")}</EmptyNote>
-            ) : (
-              <ul className="flex flex-wrap gap-2">
-                {attention.map((pill) => (
-                  <li key={pill.key}>
-                    {pill.href ? (
-                      <Link
-                        href={pill.href}
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {pill.label}
-                      </Link>
-                    ) : (
-                      <span className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground">
-                        {pill.label}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </DashCard>
+              {/* What to open next: each pill renders only when its source
+                  answered, so an earlier database shows a shorter strip; when
+                  nothing answered at all the strip holds a calm empty note
+                  rather than vanishing. */}
+              <DashCardHeader id="admin-attention" title={tRevenue("attentionTitle")} />
+              {attention.length === 0 ? (
+                <EmptyNote>{tRevenue("attentionEmpty")}</EmptyNote>
+              ) : (
+                <ul className="flex flex-wrap gap-2">
+                  {attention.map((pill) => (
+                    <li key={pill.key}>
+                      {pill.href ? (
+                        <Link
+                          href={pill.href}
+                          className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {pill.label}
+                        </Link>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground">
+                          {pill.label}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </DashCard>
+          </div>
         </div>
       )}
-    </>
+    </div>
   )
 }

@@ -141,7 +141,14 @@ export function UnitsGrowthChart({
     <div
       role="img"
       aria-label={ariaLabel}
-      style={{ width: "100%", height: 260, fontVariantNumeric: "tabular-nums" }}
+      /* Fill the height its card is given (the overview stretches this cell to
+         absorb the page's slack) with a floor so the bars never collapse. */
+      style={{
+        width: "100%",
+        height: "100%",
+        minHeight: 160,
+        fontVariantNumeric: "tabular-nums",
+      }}
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 4, right: 6, bottom: 0, left: 0 }}>
