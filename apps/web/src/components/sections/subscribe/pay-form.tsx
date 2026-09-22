@@ -37,7 +37,9 @@ export function PayForm({ request }: { request: CheckoutRequest }) {
       <input type="hidden" name="email" value={request.email} />
       <input type="hidden" name="phone" value={request.phone} />
       <PayButton />
-      <p className="text-muted-foreground mt-3 text-center text-xs leading-relaxed">
+      {/* the reassurance rides UNDER the button — the explanation of what
+          happens next now sits mid-card, above it, where the eye lands */}
+      <p className="text-muted-foreground mt-4 text-center text-xs leading-relaxed">
         {t("note")}
       </p>
     </form>

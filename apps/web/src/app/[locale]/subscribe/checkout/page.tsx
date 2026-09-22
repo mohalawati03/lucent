@@ -152,13 +152,27 @@ export default async function SubscribeCheckoutPage({
               </div>
             </div>
           ) : (
-            <div className="glass rounded-2xl p-6 sm:p-8">
+            /* the live card wears the SAME dress as the stub it replaces —
+               mark, eyebrow, drawn rule, heading — so the last step of the
+               funnel does not fall to a bare button on a blank pane. The
+               sentence that says what happens next sits between the heading
+               and the button, mid-card, rather than orphaned underneath. */
+            <div className="glass halo-breathe rounded-2xl p-6 text-center sm:p-8">
+              <LucentMark className="text-lumen mx-auto size-8" />
+              <p className="text-eyebrow text-lumen mt-5">{t("checkout.pay.eyebrow")}</p>
+              <hr className="rule-shimmer rule-shimmer-once mx-auto mt-3 w-16" aria-hidden="true" />
+              <h2 className="text-h3 mt-6">{t("checkout.pay.title")}</h2>
               {payFailed ? (
-                <p role="alert" className="text-destructive mb-5 text-sm leading-relaxed">
+                <p role="alert" className="text-destructive mt-4 text-sm leading-relaxed">
                   {t("checkout.payError")}
                 </p>
               ) : null}
-              <PayForm request={request} />
+              <p className="text-muted-foreground mt-3 text-sm leading-relaxed text-balance">
+                {t("checkout.pay.body")}
+              </p>
+              <div className="mt-8">
+                <PayForm request={request} />
+              </div>
             </div>
           )}
         </div>
