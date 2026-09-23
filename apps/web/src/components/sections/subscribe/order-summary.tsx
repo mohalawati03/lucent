@@ -3,7 +3,12 @@ import { getTranslations } from "next-intl/server"
 import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
 import { SilkVeil } from "@/components/motion/silk-veil"
-import { baisaToOmr, totalBaisa, type PlanCycle } from "@/lib/checkout/plan"
+import {
+  baisaToOmr,
+  isBelowMinimum,
+  totalBaisa,
+  type PlanCycle,
+} from "@/lib/checkout/plan"
 import { WORKSPACE_ROOT_DOMAIN, type CheckoutDetails } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
 
@@ -34,6 +39,10 @@ export async function OrderSummary({
 
   const amount = baisaToOmr(totalBaisa(plan, units))
   const annual = plan === "annual"
+  /* whether the FLOOR, not the per-unit rate, set the total above — the rate
+     row below reads "0.650 OMR per unit" and would mislead a small office
+     straight into payment if the minimum went unsaid here too */
+  const floored = isBelowMinimum(plan, units)
 
   const row = (label: string, value: React.ReactNode, ltr = false) => (
     <div className="flex items-baseline justify-between gap-4">
@@ -82,6 +91,14 @@ export async function OrderSummary({
         {row(t("rate"), t(`rateValue.${plan}`))}
         {row(t("units"), t("unitsValue", { count: String(units) }))}
       </dl>
+      {/* the same quiet note step one showed, carried through to the last
+          page before payment: at this count the minimum is the price, and
+          the rate row above is not the whole story */}
+      {floored ? (
+        <p className="text-muted-foreground relative mt-2 text-xs">
+          {t(`minimum.${plan}`)}
+        </p>
+      ) : null}
       <div className="border-border-subtle relative mt-5 flex items-baseline justify-between gap-4 border-t pt-4">
         <span className="text-sm font-medium">{t("total")}</span>
         <span className="text-end text-sm">

@@ -436,3 +436,140 @@ describe("billing authorisation and isolation", () => {
     }
   })
 })
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 7. The 5 OMR minimum monthly charge (0045)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// The unit range opened to a single unit, and at 650 baisa a one-unit office
+// billed 0.650 a month — less than the fees on collecting it. 0045 puts a
+// floor under every subscription line: 5 OMR a month, and 50 OMR a year
+// (TEN monthly floors, because the annual cycle charges ten months — twelve
+// would quietly withdraw the two free months from the smallest customers).
+//
+// The boundary is the same in both cycles because both scale by the same ten:
+// SEVEN units pay the floor, EIGHT units pay per unit. These tests pin that
+// boundary from both sides, in both cycles, because it is the one place the
+// two pricing rules meet — and apps/web/src/lib/checkout/plan.ts and
+// apps/app/src/lib/billing/pricing.ts have to land on the same figures, which
+// pricing.test.ts proves against these same numbers.
+
+describe("the 5 OMR minimum monthly charge", () => {
+  const floorBaisa = (cycle: "monthly" | "annual") =>
+    svc((tx) =>
+      tx
+        .query<{ v: string }>(
+          "select app.subscription_floor_baisa($1::public.billing_cycle) as v",
+          [cycle]
+        )
+        .then((r) => n(r[0].v))
+    )
+
+  const lineBaisa = (units: number, cycle: "monthly" | "annual") =>
+    svc((tx) =>
+      tx
+        .query<{ v: string }>(
+          "select app.subscription_line_baisa($1::integer, $2::public.billing_cycle) as v",
+          [units, cycle]
+        )
+        .then((r) => n(r[0].v))
+    )
+
+  it("states the founder's two figures: 5 OMR a month, 50 OMR a year", async () => {
+    expect(await floorBaisa("monthly")).toBe(5_000)
+    // Ten monthly floors, not twelve — the same pay-10-use-12 deal the
+    // per-unit arithmetic gives at every count above the floor.
+    expect(await floorBaisa("annual")).toBe(50_000)
+    expect(await floorBaisa("annual")).toBe((await floorBaisa("monthly")) * 10)
+  })
+
+  it("floors a MONTHLY line at 7 units and prices per unit from 8", async () => {
+    // A one-unit office: 650 baisa of arithmetic, 5,000 baisa of invoice.
+    expect(await lineBaisa(1, "monthly")).toBe(5_000)
+    // The boundary, from below: 7 × 650 = 4,550 → still the floor.
+    expect(await lineBaisa(7, "monthly")).toBe(5_000)
+    // The boundary, from above: 8 × 650 = 5,200 → the floor is invisible.
+    expect(await lineBaisa(8, "monthly")).toBe(5_200)
+    // Well above it, nothing has changed at all.
+    expect(await lineBaisa(24, "monthly")).toBe(15_600)
+  })
+
+  it("floors an ANNUAL line at 7 units and prices per unit from 8", async () => {
+    // 6,500 baisa of arithmetic, 50,000 baisa of invoice.
+    expect(await lineBaisa(1, "annual")).toBe(50_000)
+    // The boundary, from below: 7 × 6,500 = 45,500 → still the floor.
+    expect(await lineBaisa(7, "annual")).toBe(50_000)
+    // The boundary, from above: 8 × 6,500 = 52,000 → the floor is invisible.
+    expect(await lineBaisa(8, "annual")).toBe(52_000)
+    // The founder's worked example is untouched: 24 units, 156,000 a year.
+    expect(await lineBaisa(24, "annual")).toBe(156_000)
+  })
+
+  it("still bills nothing for a non-positive unit count", async () => {
+    // There is no subscription line to put a minimum under: 0027's invoice
+    // builder filters billed_quantity > 0, and the app's period-amount
+    // display reads a trial workspace's 0 billed units, which must show
+    // 0.000 rather than a phantom 5 OMR.
+    expect(await lineBaisa(0, "monthly")).toBe(0)
+    expect(await lineBaisa(0, "annual")).toBe(0)
+    expect(await lineBaisa(-5, "monthly")).toBe(0)
+  })
+
+  it("leaves mid-term proration unfloored — an add is an increment, not a line", async () => {
+    // A single unit added with 8 months left is 1 × 650 × 8 = 5,200 baisa,
+    // NOT floored to 5,000-a-month: the subscription it joins already pays
+    // the floor, and flooring the increment would charge 5 OMR to add one
+    // unit. The §11 threshold is what keeps small adds off an invoice.
+    const prorated = await svc((tx) =>
+      tx
+        .query<{ v: string }>("select app.prorate_increase_baisa($1, $2) as v", [1, 8])
+        .then((r) => n(r[0].v))
+    )
+    expect(prorated).toBe(5_200)
+    // Two months of one unit is 1,300 baisa — far under the floor, and it
+    // stays there.
+    const small = await svc((tx) =>
+      tx
+        .query<{ v: string }>("select app.prorate_increase_baisa($1, $2) as v", [1, 2])
+        .then((r) => n(r[0].v))
+    )
+    expect(small).toBe(1_300)
+  })
+
+  it("carries the floor onto a real invoice line", async () => {
+    // End to end through generate_subscription_invoice, which prices every
+    // line through app.subscription_line_baisa: org B's daycare product
+    // shrinks to 2 units for one period, and the invoice bills the floor.
+    await svc((tx) =>
+      tx.query(
+        "update public.org_products set billed_quantity = 2 where org_id = $1 and product = 'daycare'",
+        [world.b.id]
+      )
+    )
+    const id = await svc((tx) =>
+      tx
+        .query<{ id: string }>("select public.generate_subscription_invoice($1, $2) as id", [
+          world.b.id,
+          "2033-01-01",
+        ])
+        .then((r) => r[0].id)
+    )
+    const lines = await linesFor(id)
+    const daycare = lines.find((l) => l.product === "daycare")!
+
+    // The quantity and the rate on the line still say what they always said —
+    // 2 units at 650 baisa — and the AMOUNT is the floor. A customer reading
+    // the invoice sees the minimum applied, not a fabricated unit count.
+    expect(n(daycare.quantity)).toBe(2)
+    expect(n(daycare.unit_rate_baisa)).toBe(650)
+    expect(n(daycare.amount_baisa)).toBe(5_000)
+
+    // Restore the world for anything that runs after this.
+    await svc((tx) =>
+      tx.query(
+        "update public.org_products set billed_quantity = 10 where org_id = $1 and product = 'daycare'",
+        [world.b.id]
+      )
+    )
+  })
+})

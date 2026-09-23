@@ -21,6 +21,7 @@ import { Slider } from "@/components/ui/slider"
 import { useCurrency } from "@/lib/currency"
 import { SPRING_SCRUB } from "@/lib/motion"
 import {
+  MIN_MONTHLY_OMR,
   PROPERTY_PRICE_OMR as PRICE_OMR,
   YEARLY_PLAN_MONTHS,
 } from "@/lib/pricing"
@@ -100,7 +101,14 @@ export function PricingStage() {
      per month, or 5071.56 per year"), so anyone multiplying by ten found an
      error. Rounding first, then multiplying, makes them reconcile exactly in
      every currency; OMR, where the rate is 1, is unchanged. */
-  const monthlyAmount = convert(PRICE_OMR * units)
+  /* The 5 OMR minimum, applied in OMR BEFORE conversion — the floor is a
+     billing figure, so it has to bite on the currency the invoice is issued
+     in, not on whatever the reader is browsing in. A one-unit office reads
+     5.000 OMR here and is quoted 5.000 OMR in the funnel and billed 5.000
+     OMR by app.subscription_line_baisa: one number, three surfaces. The
+     yearly line below multiplies this by ten, so it lands on the same 50 OMR
+     annual floor the invoice carries. */
+  const monthlyAmount = convert(Math.max(PRICE_OMR * units, MIN_MONTHLY_OMR))
   const decimals = monthlyAmount.split(".")[1]?.length ?? 0
   const yearlyAmount = (Number(monthlyAmount) * YEARLY_PLAN_MONTHS).toFixed(decimals)
   // count passes as a STRING so ICU never reformats it into Arabic-Indic digits

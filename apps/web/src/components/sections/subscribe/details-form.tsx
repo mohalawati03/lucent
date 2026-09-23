@@ -302,6 +302,18 @@ export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number })
           <FieldDescription id="subscribe-subdomain-hint">
             {t("hints.subdomain")}
           </FieldDescription>
+          {/* The question this field invites — "can we use our own domain?" —
+              answered here rather than left to be discovered after payment.
+              A sentence, not a step: no field, no checkbox, nothing to
+              decide now. Deliberately OUTSIDE aria-describedby, because the
+              answer is a LINK — flattened into a description it loses the
+              one thing that makes it useful, and a keyboard or screen-reader
+              visitor meets it on the very next tab stop anyway. */}
+          <FieldDescription>
+            {t.rich("customDomain", {
+              contact: (chunks) => <Link href="/contact">{chunks}</Link>,
+            })}
+          </FieldDescription>
           {availabilityLine}
           <FieldError id="subscribe-subdomain-error">
             {errorFor("subdomain")}

@@ -16,6 +16,7 @@ import {
   UNITS_MIN,
   baisaToOmr,
   clampUnits,
+  isBelowMinimum,
   totalBaisa,
   type PlanCycle,
 } from "@/lib/checkout/plan"
@@ -210,6 +211,16 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-4 block text-sm">
           {t(`${value}.perUnit`)}
         </span>
+        {/* the minimum, said OUT LOUD the moment it decides the price — a
+            small office must never multiply 0.650 by its unit count, believe
+            the answer, and meet a different figure at payment. Under 8 units
+            the floor is what the total above already shows; from 8 up
+            (5.200) the per-unit rate takes over and this line disappears. */}
+        {isBelowMinimum(value, units) && (
+          <span className="text-muted-foreground relative mt-1 block text-xs">
+            {t(`${value}.minimum`)}
+          </span>
+        )}
         <span className="text-muted-foreground relative mt-5 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,

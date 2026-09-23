@@ -3,19 +3,22 @@
  *
  * This module is the TypeScript mirror of the money rules the billing engine
  * enforces in SQL (supabase/migrations/0027_billing_engine.sql as re-priced by
- * 0038_founder_pricing_and_checkout.sql: app.subscription_line_baisa,
- * app.prorate_increase_baisa, app.midterm_is_billable). The database is the
- * source of truth — it is what actually issues an invoice — and these functions
- * exist so the invoice PDF, the dunning cron and the admin surface can compute
- * and DISPLAY the same figures without a round-trip. They are deliberately
- * dependency-free (no imports) so the same arithmetic can be unit tested in
- * isolation and can never disagree with the ledger.
+ * 0038_founder_pricing_and_checkout.sql and floored by
+ * 0045_subscription_minimum_charge.sql: app.subscription_line_baisa,
+ * app.subscription_floor_baisa, app.prorate_increase_baisa,
+ * app.midterm_is_billable). The database is the source of truth — it is what
+ * actually issues an invoice — and these functions exist so the invoice PDF,
+ * the dunning cron and the admin surface can compute and DISPLAY the same
+ * figures without a round-trip. They are deliberately dependency-free (no
+ * imports) so the same arithmetic can be unit tested in isolation and can
+ * never disagree with the ledger.
  *
- * IMPORTANT: migration 0038 MUST be applied before any real invoicing runs.
- * Until it is, the SQL engine still bills the pre-founder arithmetic
- * (542 × 12 = 6504 annual, day-prorated adds) while this file computes the
- * founder's locked terms below — and the two layers would disagree by real
- * baisa on every annual line and every mid-term add.
+ * IMPORTANT: migrations 0038 AND 0045 MUST be applied before any real
+ * invoicing runs. Until 0038 is, the SQL engine still bills the pre-founder
+ * arithmetic (542 × 12 = 6504 annual, day-prorated adds); until 0045 is, it
+ * bills a one-unit office 0.650 a month where this file computes the 5 OMR
+ * floor — and the two layers would disagree by real baisa on every annual
+ * line, every mid-term add and every small office.
  *
  * The founder's terms, stated once:
  *   • ONE customer-facing rate: 650 baisa per unit per month. There is no
@@ -33,6 +36,11 @@
  *     at all, only above 10 units OR 20 OMR; otherwise absorbed until renewal.
  *     Added units expire on the same renewal date.
  *   • Unit drops: no mid-term refund; credited at renewal.
+ *   • A MINIMUM CHARGE under every subscription line: 5 OMR a month, 50 OMR a
+ *     year. Once the unit range opened to a single unit, a one-unit office
+ *     billed 0.650 a month — less than the fees on collecting it. Below 8
+ *     units the floor decides the price; at 8 units (5.200) and above the
+ *     per-unit rate does.
  *
  * Every amount is bigint-safe integer baisa (1 OMR = 1000 baisa, §7). A unit
  * count and a term of months are small integers, and the 650-baisa rate keeps
@@ -64,6 +72,20 @@ export const ANNUAL_UNIT_YEAR_BAISA = MONTHLY_RATE_BAISA * ANNUAL_PREPAID_MONTHS
 export const MIDTERM_CAP_MONTHS = ANNUAL_PREPAID_MONTHS
 /** Months of SERVICE an annual term covers (the charge is 10, the term is 12). */
 export const ANNUAL_MONTHS = 12
+/**
+ * The floor under a MONTHLY subscription line: 5.000 OMR. Not a per-unit
+ * figure — the least a month of Lucent can cost at all, so the smallest
+ * office still pays for the cost of being served rather than costing more in
+ * payment fees than it brings in.
+ */
+export const MIN_MONTHLY_BAISA = 5_000
+/**
+ * The floor under an ANNUAL subscription line: 50.000 OMR — TEN monthly
+ * floors, never twelve, because the annual cycle charges ten months
+ * (ANNUAL_PREPAID_MONTHS). The floor keeps the same pay-10-use-12 deal the
+ * per-unit arithmetic gives at every count above it.
+ */
+export const MIN_ANNUAL_BAISA = MIN_MONTHLY_BAISA * ANNUAL_PREPAID_MONTHS
 /** A mid-term increase is invoiced only above this many units… (§11). */
 export const MIDTERM_UNIT_THRESHOLD = 10
 /** …OR above this prorated amount (20 OMR); at or below both, Lucent absorbs it. */
@@ -83,15 +105,29 @@ export const unitRateBaisa = (cycle: BillingCycle): number =>
 export const cycleMonths = (cycle: BillingCycle): number =>
   cycle === "annual" ? ANNUAL_MONTHS : 1
 
+/** The floor under one full term of a cycle: 5 OMR monthly, 50 OMR annual. */
+export const subscriptionFloorBaisa = (cycle: BillingCycle): number =>
+  cycle === "annual" ? MIN_ANNUAL_BAISA : MIN_MONTHLY_BAISA
+
 /**
  * One product line's charge for a full term: baisa, exact.
- *   monthly: units × 650
- *   annual:  units × 6500  (650 × 10 — pay for 10 months, get 12)
- * A non-positive unit count bills nothing.
+ *   monthly: max(units × 650, 5000)
+ *   annual:  max(units × 6500, 50000)  (650 × 10 — pay for 10 months, get 12)
+ * The floor bites below 8 units and is invisible from 8 up, where 8 × 650 =
+ * 5.200 already clears it — the same boundary in both cycles, since both
+ * scale by the same ten.
+ *
+ * A non-positive unit count bills NOTHING, floor included: there is no
+ * subscription line to put a minimum under. The SQL mirror agrees — 0027's
+ * generate_subscription_invoice only builds a line where billed_quantity > 0
+ * — and it matters here because a trial workspace carries 0 billed units and
+ * must read "0.000", not a phantom 5 OMR period amount.
  */
 export const subscriptionLineBaisa = (units: number, cycle: BillingCycle): number => {
   const u = Math.max(0, Math.trunc(units))
-  return cycle === "annual" ? u * ANNUAL_UNIT_YEAR_BAISA : u * MONTHLY_RATE_BAISA
+  if (u === 0) return 0
+  const perUnit = cycle === "annual" ? u * ANNUAL_UNIT_YEAR_BAISA : u * MONTHLY_RATE_BAISA
+  return Math.max(perUnit, subscriptionFloorBaisa(cycle))
 }
 
 /**
@@ -118,6 +154,11 @@ export const monthsRemaining = (from: Date, renewal: Date): number => {
  * defensively ceiled), capped at MIDTERM_CAP_MONTHS. The added units expire
  * with the rest of the term. Added on or after renewal, or a non-positive
  * count, charges nothing. No division, so nothing to round.
+ *
+ * The 5 OMR minimum deliberately does NOT apply here: a mid-term add is an
+ * INCREMENT on a subscription that already pays the floor, not a subscription
+ * line of its own, and flooring it would charge 5 OMR to add one unit. The
+ * §11 threshold below is what keeps small adds off an invoice.
  */
 export const prorateIncreaseBaisa = (
   addedUnits: number,
