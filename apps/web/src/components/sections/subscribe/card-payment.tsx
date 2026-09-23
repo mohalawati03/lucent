@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { PayForm, RequestFields } from "@/components/sections/subscribe/pay-form"
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
-import { chargeWithToken } from "@/lib/checkout/actions"
+import { beginCharge, chargeWithToken } from "@/lib/checkout/actions"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
 import type { CheckoutRequest } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
@@ -82,6 +82,30 @@ function loadCardSdk(): Promise<TapCardSdk> {
   })
   return pending
 }
+
+/* The three wallet marks, drawn rather than imported: a brand icon set
+   would be a dependency and a licence for three glyphs. Each is the
+   official silhouette at a size that reads on a 12px button. */
+const AppleMark = () => (
+  <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+    <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+  </svg>
+)
+const GoogleMark = () => (
+  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+    <path fill="#4285F4" d="M23.06 12.25c0-.85-.08-1.67-.22-2.45H12v4.64h6.2a5.3 5.3 0 0 1-2.3 3.48v2.89h3.72c2.18-2 3.44-4.96 3.44-8.56z" />
+    <path fill="#34A853" d="M12 23.5c3.11 0 5.72-1.03 7.62-2.79l-3.72-2.89c-1.03.69-2.35 1.1-3.9 1.1-3 0-5.54-2.03-6.45-4.75H1.71v2.98A11.5 11.5 0 0 0 12 23.5z" />
+    <path fill="#FBBC05" d="M5.55 14.17a6.9 6.9 0 0 1 0-4.34V6.85H1.71a11.5 11.5 0 0 0 0 10.3l3.84-2.98z" />
+    <path fill="#EA4335" d="M12 5.08c1.69 0 3.21.58 4.4 1.72l3.3-3.3C17.71 1.6 15.1.5 12 .5A11.5 11.5 0 0 0 1.71 6.85l3.84 2.98C6.46 7.11 9 5.08 12 5.08z" />
+  </svg>
+)
+const SamsungMark = () => null
+
+const WALLETS = [
+  { key: "apple", label: "walletApple", Mark: AppleMark },
+  { key: "google", label: "walletGoogle", Mark: GoogleMark },
+  { key: "samsung", label: "walletSamsung", Mark: SamsungMark },
+] as const
 
 type Phase = "loading" | "ready" | "tokenizing" | "submitting" | "hosted"
 
@@ -161,7 +185,7 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
                properties of undefined (reading 'loader')" from inside its
                own render when the object is missing — asynchronously, past
                any try/catch of ours. Verified in a browser, not assumed. */
-            addons: { loader: true, displayPaymentBrands: true, saveCard: false },
+            addons: { loader: true, displayPaymentBrands: false, saveCard: false },
             interface: {
               theme:
                 resolvedTheme === "dark"
@@ -258,18 +282,52 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
   }
 
   return (
+    <>
+      {/* THE WALLETS, first — the order a payment sheet is read in. They
+          ride their own form to Tap's page, which is where Apple, Google
+          and Samsung Pay are live on this account today; the card below
+          is the one that never leaves. When Tap enables the wallet SDKs
+          these buttons become native and this form retires. */}
+      <form action={beginCharge}>
+        <RequestFields request={request} />
+        <div className="grid grid-cols-3 gap-2">
+          {WALLETS.map((wallet) => (
+            <Button
+              key={wallet.key}
+              type="submit"
+              variant="outline"
+              className="h-12 flex-col gap-1 px-1"
+              aria-label={t(wallet.label)}
+            >
+              <wallet.Mark />
+              <span className="text-[0.65rem] leading-none font-medium">
+                {t(wallet.label)}
+              </span>
+            </Button>
+          ))}
+        </div>
+      </form>
+
+      {/* the rule that divides the two ways to pay */}
+      <div className="my-5 flex items-center gap-3" aria-hidden="true">
+        <span className="bg-border h-px flex-1" />
+        <span className="text-muted-foreground text-2xs tracking-wide uppercase">
+          {t("orCard")}
+        </span>
+        <span className="bg-border h-px flex-1" />
+      </div>
+
     <form action={chargeWithToken} ref={formRef}>
       <RequestFields request={request} />
       <input ref={tokenRef} type="hidden" name="token" defaultValue="" />
 
-      <p className="text-eyebrow text-muted-foreground text-center">{t("cardTitle")}</p>
       {/* the SDK paints its own iframe in here. The height is reserved only
           WHILE LOADING — enough that the pane does not jump as the fields
           arrive, and released the moment they do, so the button follows the
           card up instead of sitting below a chasm of reserved air. */}
       <div
         id={CARD_ELEMENT_ID}
-        className={cn("mt-3 text-start", phase === "loading" && "min-h-40")}
+        className={cn("text-start", phase === "loading" && "min-h-40")}
       />
 
       {phase === "loading" ? (
@@ -312,5 +370,6 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
         </button>
       </p>
     </form>
+    </>
   )
 }
