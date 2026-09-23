@@ -98,7 +98,11 @@ const GoogleMark = () => (
     <path fill="#EA4335" d="M12 5.08c1.69 0 3.21.58 4.4 1.72l3.3-3.3C17.71 1.6 15.1.5 12 .5A11.5 11.5 0 0 0 1.71 6.85l3.84 2.98C6.46 7.11 9 5.08 12 5.08z" />
   </svg>
 )
-const SamsungMark = () => null
+const SamsungMark = () => (
+  <span className="text-[1.05rem] leading-none font-bold" aria-hidden="true">
+    S
+  </span>
+)
 
 const WALLETS = [
   { key: "apple", label: "walletApple", Mark: AppleMark },
@@ -299,7 +303,8 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
               aria-label={t(wallet.label)}
             >
               <wallet.Mark />
-              <span className="text-xs font-medium">{t(wallet.label)}</span>
+              <span className="text-sm font-medium">{t("walletPay")}</span>
+              <span className="sr-only">{t(wallet.label)}</span>
             </Button>
           ))}
         </div>
@@ -308,7 +313,7 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
       {/* the rule that divides the two ways to pay */}
       <div className="my-5 flex items-center gap-3" aria-hidden="true">
         <span className="bg-border h-px flex-1" />
-        <span className="text-muted-foreground text-2xs tracking-wide uppercase">
+        <span className="text-muted-foreground text-xs">
           {t("orCard")}
         </span>
         <span className="bg-border h-px flex-1" />
@@ -326,7 +331,7 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
         <span className="text-muted-foreground mb-2 block text-xs font-medium">
           {t("cardLabel")}
         </span>
-        <div className="border-border bg-background/60 relative min-h-[6.5rem] rounded-xl border px-3 py-2">
+        <div className="border-border bg-background/60 relative min-h-[5.25rem] rounded-xl border px-2 py-1.5">
           <div id={CARD_ELEMENT_ID} />
           {phase === "loading" ? (
             <p className="text-muted-foreground absolute inset-0 flex items-center justify-center text-xs">
