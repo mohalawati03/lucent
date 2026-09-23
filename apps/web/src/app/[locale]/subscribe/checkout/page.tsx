@@ -122,7 +122,7 @@ export default async function SubscribeCheckoutPage({
       </Section>
 
       <Section innerClassName="pt-2 pb-24 sm:pt-4 sm:pb-32">
-        <div className="mx-auto grid max-w-4xl items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-10">
+        <div className="mx-auto grid max-w-4xl items-start gap-8 lg:grid-cols-2 lg:gap-10">
           <OrderSummary plan={plan} units={units} details={request} />
 
           {stubbed ? (

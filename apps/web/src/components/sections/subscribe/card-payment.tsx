@@ -331,7 +331,7 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
         <span className="text-muted-foreground mb-2 block text-xs font-medium">
           {t("cardLabel")}
         </span>
-        <div className="border-border bg-background/60 relative min-h-[5.25rem] rounded-xl border px-2 py-1.5">
+        <div className="relative min-h-[5.25rem]">
           <div id={CARD_ELEMENT_ID} />
           {phase === "loading" ? (
             <p className="text-muted-foreground absolute inset-0 flex items-center justify-center text-xs">
