@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button"
 import { beginCharge, chargeWithToken } from "@/lib/checkout/actions"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
 import type { CheckoutRequest } from "@/lib/checkout/schema"
-import { cn } from "@/lib/utils"
 
 /**
  * The slice of Tap's Card SDK this component speaks to. There is no npm
@@ -296,13 +295,11 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
               key={wallet.key}
               type="submit"
               variant="outline"
-              className="h-12 flex-col gap-1 px-1"
+              className="h-14 gap-1.5 rounded-xl px-2"
               aria-label={t(wallet.label)}
             >
               <wallet.Mark />
-              <span className="text-[0.65rem] leading-none font-medium">
-                {t(wallet.label)}
-              </span>
+              <span className="text-xs font-medium">{t(wallet.label)}</span>
             </Button>
           ))}
         </div>
@@ -325,16 +322,19 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
           WHILE LOADING — enough that the pane does not jump as the fields
           arrive, and released the moment they do, so the button follows the
           card up instead of sitting below a chasm of reserved air. */}
-      <div
-        id={CARD_ELEMENT_ID}
-        className={cn("text-start", phase === "loading" && "min-h-40")}
-      />
-
-      {phase === "loading" ? (
-        <p className="text-muted-foreground text-center text-xs leading-relaxed">
-          {t("cardLoading")}
-        </p>
-      ) : null}
+      <div className="text-start">
+        <span className="text-muted-foreground mb-2 block text-xs font-medium">
+          {t("cardLabel")}
+        </span>
+        <div className="border-border bg-background/60 relative min-h-[6.5rem] rounded-xl border px-3 py-2">
+          <div id={CARD_ELEMENT_ID} />
+          {phase === "loading" ? (
+            <p className="text-muted-foreground absolute inset-0 flex items-center justify-center text-xs">
+              {t("cardLoading")}
+            </p>
+          ) : null}
+        </div>
+      </div>
 
       {cardFailed ? (
         <p role="alert" className="text-destructive mt-2 text-sm leading-relaxed">
@@ -357,10 +357,7 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
       {/* the reassurance rides under the button, as it does on the hosted
           form — and under that, the quiet door back to Tap's own page for
           anyone this card will not serve */}
-      <p className="text-muted-foreground mt-4 text-center text-xs leading-relaxed">
-        {t("secure")}
-      </p>
-      <p className="mt-3 text-center">
+      <p className="mt-4 text-center">
         <button
           type="button"
           onClick={() => setPhase("hosted")}
