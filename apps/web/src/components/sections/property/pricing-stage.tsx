@@ -25,8 +25,8 @@ import {
   YEARLY_PLAN_MONTHS,
 } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
-const UNITS_MIN = 50
-const UNITS_MAX = 2000
+const UNITS_MIN = 1
+const UNITS_MAX = 500
 const UNITS_STEP = 50
 const UNITS_DEFAULT = 300
 

@@ -18,8 +18,8 @@ export const UNIT_PRICE_BAISA = 650
 /** The yearly plan bills 10 of the 12 months (two months free). */
 export const ANNUAL_MONTHS_PAID = 10
 
-export const UNITS_MIN = 10
-export const UNITS_MAX = 2000
+export const UNITS_MIN = 1
+export const UNITS_MAX = 10000
 
 export const PLAN_CYCLES = ["monthly", "annual"] as const
 export type PlanCycle = (typeof PLAN_CYCLES)[number]

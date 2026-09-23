@@ -13,7 +13,6 @@ import { Slider } from "@/components/ui/slider"
 import { Link } from "@/i18n/navigation"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import {
-  UNITS_MAX,
   UNITS_MIN,
   baisaToOmr,
   clampUnits,
@@ -23,7 +22,11 @@ import {
 import { cn } from "@/lib/utils"
 
 const UNITS_DEFAULT = 100
-const SLIDER_STEP = 10
+const SLIDER_STEP = 1
+/* The slider's own reach, NOT the validation ceiling: a track stretched to
+   10,000 would spend 99% of itself on counts nobody has, and land a small
+   office nowhere near its number. Past this, the visitor types. */
+const SLIDER_MAX = 500
 
 /** Eastern Arabic (٠-٩) and Extended Arabic-Indic (۰-۹) digits → ASCII. */
 const normalizeDigits = (value: string) =>
@@ -272,7 +275,7 @@ export function PlanChooser({
         <Slider
           value={[units]}
           min={UNITS_MIN}
-          max={UNITS_MAX}
+          max={SLIDER_MAX}
           step={SLIDER_STEP}
           onValueChange={(value) => setCount(value[0] ?? UNITS_DEFAULT)}
           aria-label={t("units.label")}
@@ -280,7 +283,7 @@ export function PlanChooser({
         />
         <div className="text-muted-foreground mt-2 flex justify-between text-xs">
           <span dir="ltr">{UNITS_MIN}</span>
-          <span dir="ltr">{UNITS_MAX}</span>
+          <span dir="ltr">{SLIDER_MAX}+</span>
         </div>
         <p id="subscribe-units-hint" className="text-muted-foreground mt-4 text-xs">
           {t("units.hint")}
