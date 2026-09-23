@@ -19,16 +19,15 @@ function PayButton() {
 }
 
 /**
- * The LIVE-gateway half of the checkout: one form whose hidden fields carry
- * the validated request back to the beginCharge action, which re-validates
- * and hands the visitor to Tap's hosted payment page. Rendered only when
- * TAP_SECRET_KEY exists — the stub card stands here until then.
+ * The whole request, restated as hidden fields — carried by BOTH payment
+ * forms (this one and the embedded card's) because both actions re-validate
+ * and re-price the request server-side from exactly these seven values.
+ * Never a source of truth: tampering with them only ever produces a
+ * failed parse and a trip back to the start of the funnel.
  */
-export function PayForm({ request }: { request: CheckoutRequest }) {
-  const t = useTranslations("subscribe.checkout.pay")
-
+export function RequestFields({ request }: { request: CheckoutRequest }) {
   return (
-    <form action={beginCharge}>
+    <>
       <input type="hidden" name="plan" value={request.plan} />
       <input type="hidden" name="units" value={request.units} />
       <input type="hidden" name="officeName" value={request.officeName} />
@@ -36,6 +35,24 @@ export function PayForm({ request }: { request: CheckoutRequest }) {
       <input type="hidden" name="contactName" value={request.contactName} />
       <input type="hidden" name="email" value={request.email} />
       <input type="hidden" name="phone" value={request.phone} />
+    </>
+  )
+}
+
+/**
+ * The HOSTED half of the live checkout: one form whose hidden fields carry
+ * the validated request back to the beginCharge action, which re-validates
+ * and hands the visitor to Tap's hosted payment page. Since the embedded
+ * card landed this is the FALLBACK — CardPayment renders it whenever the
+ * card SDK cannot serve the visitor — so the door it opens stays exactly
+ * as it was.
+ */
+export function PayForm({ request }: { request: CheckoutRequest }) {
+  const t = useTranslations("subscribe.checkout.pay")
+
+  return (
+    <form action={beginCharge}>
+      <RequestFields request={request} />
       <PayButton />
       {/* the reassurance rides UNDER the button — the explanation of what
           happens next now sits mid-card, above it, where the eye lands */}

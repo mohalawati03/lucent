@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { LucentMark } from "@/components/brand/logo"
+import { CardPayment } from "@/components/sections/subscribe/card-payment"
 import { OrderSummary } from "@/components/sections/subscribe/order-summary"
-import { PayForm } from "@/components/sections/subscribe/pay-form"
 import { SubscribeSteps } from "@/components/sections/subscribe/steps"
 import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
@@ -42,10 +42,12 @@ export async function generateMetadata({
  *   business day. A refresh may record the request twice — accepted: rows
  *   are cheap, a founder reads them by hand, and no visitor is ever blocked
  *   on a dedupe.
- * - LIVE (the key exists): the summary stands beside the PayForm, whose
- *   action opens a Tap charge and hands the visitor to Tap's hosted page.
- *   No code changes on the day the key lands — this branch is already the
- *   seam.
+ * - LIVE (the key exists): the summary stands beside CardPayment, which
+ *   mounts Tap's tokenising card fields inside this page — the visitor
+ *   types their card on lucentsuite.com and never leaves it, unless the
+ *   card needs a 3-D Secure challenge or the SDK cannot load, in which
+ *   case Tap's own page takes the last step. No code changes on the day
+ *   the key lands — this branch is already the seam.
  */
 export default async function SubscribeCheckoutPage({
   params,
@@ -154,9 +156,12 @@ export default async function SubscribeCheckoutPage({
           ) : (
             /* the live card wears the SAME dress as the stub it replaces —
                mark, eyebrow, drawn rule, heading — so the last step of the
-               funnel does not fall to a bare button on a blank pane. The
+               funnel does not fall to a bare form on a blank pane. The
                sentence that says what happens next sits between the heading
-               and the button, mid-card, rather than orphaned underneath. */
+               and the card fields, mid-card, rather than orphaned beneath.
+               The card itself is entered HERE: CardPayment mounts Tap's
+               tokenising fields inside this pane and only falls back to the
+               hosted page when the SDK cannot serve the visitor. */
             <div className="glass halo-breathe rounded-2xl p-6 text-center sm:p-8">
               <LucentMark className="text-lumen mx-auto size-8" />
               <p className="text-eyebrow text-lumen mt-5">{t("checkout.pay.eyebrow")}</p>
@@ -168,10 +173,10 @@ export default async function SubscribeCheckoutPage({
                 </p>
               ) : null}
               <p className="text-muted-foreground mt-3 text-sm leading-relaxed text-balance">
-                {t("checkout.pay.body")}
+                {t("checkout.pay.cardBody")}
               </p>
               <div className="mt-8">
-                <PayForm request={request} />
+                <CardPayment request={request} />
               </div>
             </div>
           )}

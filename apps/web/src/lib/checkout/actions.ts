@@ -8,10 +8,19 @@ import { getLocale } from "next-intl/server"
 import { createClient } from "@supabase/supabase-js"
 
 import { getPathname, redirect } from "@/i18n/navigation"
-import { createCharge, gatewayMode } from "@/lib/checkout/gateway"
+import {
+  createCharge,
+  createTokenCharge,
+  gatewayMode,
+  type ChargeInput,
+} from "@/lib/checkout/gateway"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
 import { recordCheckoutRequest } from "@/lib/checkout/record-request"
-import { checkoutRequestSchema, detailsSchema } from "@/lib/checkout/schema"
+import {
+  checkoutRequestSchema,
+  detailsSchema,
+  type CheckoutRequest,
+} from "@/lib/checkout/schema"
 import { SITE_URL } from "@/lib/metadata"
 import { isRateLimited } from "@/lib/rate-limit"
 
@@ -132,15 +141,22 @@ export async function checkSubdomain(slug: string): Promise<SubdomainCheckResult
   }
 }
 
-/**
- * The LIVE-gateway payment action: re-validates the request from the form's
- * hidden fields, opens a Tap charge, and hands the visitor to Tap's hosted
- * page. Only reachable when TAP_SECRET_KEY exists — the checkout page renders
- * the stub card instead of this form while the gateway is stubbed.
- */
-export async function beginCharge(formData: FormData): Promise<void> {
-  const locale = await getLocale()
+/** Whatever getLocale() hands back is exactly what redirect() will take. */
+type ActionLocale = Awaited<ReturnType<typeof getLocale>>
 
+/**
+ * Everything the two payment actions do IDENTICALLY before a charge exists:
+ * re-validate the whole request from the form's hidden fields (the browser
+ * is never trusted with the plan, the unit count or the price), take the
+ * same brake, record the same row, and build the same charge body.
+ *
+ * Returns null when the attempt must start over — the CALLER redirects,
+ * because redirect() works by throwing and may never sit inside a try.
+ */
+async function prepareCharge(
+  formData: FormData,
+  locale: ActionLocale
+): Promise<{ request: CheckoutRequest; charge: ChargeInput } | null> {
   const parsed = checkoutRequestSchema.safeParse({
     plan: formData.get("plan"),
     units: formData.get("units"),
@@ -152,19 +168,17 @@ export async function beginCharge(formData: FormData): Promise<void> {
   })
 
   // Hidden fields only fail if the form was tampered with — start over.
-  if (!parsed.success || gatewayMode() !== "live") {
-    redirect({ href: "/subscribe", locale })
-    return
-  }
+  if (!parsed.success || gatewayMode() !== "live") return null
 
   /* The one public action that creates real gateway objects gets the same
      brake as the contact form (a replay loop would otherwise mint unbounded
-     Tap charges): 10 attempts an hour covers every honest retry. */
+     Tap charges): 10 attempts an hour covers every honest retry. Both doors
+     — hosted page and embedded card — share the one counter, so moving
+     between them cannot buy a fresh allowance. */
   const headerList = await headers()
   const ip = (headerList.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
   if (isRateLimited(`charge:${ip}`, { limit: 10, windowMs: 60 * 60 * 1000 })) {
-    redirect({ href: "/subscribe", locale })
-    return
+    return null
   }
 
   const { plan, units, officeName, subdomain, contactName, email, phone } =
@@ -180,9 +194,9 @@ export async function beginCharge(formData: FormData): Promise<void> {
      provisioner can mark this exact row processed. */
   const requestId = await recordCheckoutRequest(parsed.data, locale)
 
-  let payUrl: string | null = null
-  try {
-    const charge = await createCharge({
+  return {
+    request: parsed.data,
+    charge: {
       amountBaisa: totalBaisa(plan, units),
       description: `Lucent Property & Rentals — ${units} units, ${plan} plan`,
       customer: { name: contactName, email, phone },
@@ -198,7 +212,46 @@ export async function beginCharge(formData: FormData): Promise<void> {
         amount_omr: baisaToOmr(totalBaisa(plan, units)),
         ...(requestId ? { request_id: requestId } : {}),
       },
-    })
+    },
+  }
+}
+
+/** Back to the payment step with every field intact and the calm note up. */
+function retryHref(request: CheckoutRequest) {
+  return {
+    pathname: "/subscribe/checkout",
+    query: {
+      plan: request.plan,
+      units: String(request.units),
+      officeName: request.officeName,
+      subdomain: request.subdomain,
+      contactName: request.contactName,
+      email: request.email,
+      phone: request.phone,
+      error: "payment",
+    },
+  }
+}
+
+/**
+ * The HOSTED-page payment action: opens a Tap charge against src_all and
+ * hands the visitor to Tap's own page. Since the card SDK landed this is
+ * the FALLBACK door — the checkout renders it when the SDK cannot load, or
+ * when a visitor asks for it by name — and it stays deliberately intact.
+ * Only reachable when TAP_SECRET_KEY exists.
+ */
+export async function beginCharge(formData: FormData): Promise<void> {
+  const locale = await getLocale()
+
+  const prepared = await prepareCharge(formData, locale)
+  if (!prepared) {
+    redirect({ href: "/subscribe", locale })
+    return
+  }
+
+  let payUrl: string | null = null
+  try {
+    const charge = await createCharge(prepared.charge)
     payUrl = charge.url
   } catch (caught) {
     // Gateway declined or unreachable — nothing was charged. Fall through
@@ -210,20 +263,70 @@ export async function beginCharge(formData: FormData): Promise<void> {
     externalRedirect(payUrl)
   }
 
-  redirect({
-    href: {
-      pathname: "/subscribe/checkout",
-      query: {
-        plan,
-        units: String(units),
-        officeName,
-        subdomain,
-        contactName,
-        email,
-        phone,
-        error: "payment",
-      },
-    },
-    locale,
-  })
+  redirect({ href: retryHref(prepared.request), locale })
+}
+
+/**
+ * Tap's token ids read "tok_xxx". The shape check is a guard, not a
+ * parser: the value is about to be interpolated into a charge body, and
+ * only Tap's own id alphabet may travel.
+ */
+const TOKEN_PATTERN = /^[a-zA-Z0-9_]{1,64}$/
+
+/**
+ * The EMBEDDED-card payment action: the card never touched this process —
+ * Tap's Card SDK tokenised it in the browser — so all that arrives is a
+ * tok_xxx beside the same hidden fields the hosted form carries. The
+ * request is re-validated and re-priced here exactly as before; the token
+ * is only ever a source id.
+ *
+ * Three ways out, and redirect() throws, so all three stand OUTSIDE the try:
+ *   settled  -> the success page, which re-verifies the charge with Tap
+ *               and fires the provisioning handoff (no special case: a
+ *               token charge's id is an ordinary chg_xxx)
+ *   3-D Secure -> Tap's challenge page, which returns the customer to this
+ *               charge's own redirect url — the same success page
+ *   declined / unreachable -> back to the payment step with the calm note
+ */
+export async function chargeWithToken(formData: FormData): Promise<void> {
+  const locale = await getLocale()
+
+  const token = String(formData.get("token") ?? "")
+  const prepared = TOKEN_PATTERN.test(token)
+    ? await prepareCharge(formData, locale)
+    : null
+  if (!prepared) {
+    redirect({ href: "/subscribe", locale })
+    return
+  }
+
+  let settledId: string | null = null
+  let secureUrl: string | null = null
+  try {
+    const charge = await createTokenCharge({ ...prepared.charge, tokenId: token })
+    if (charge.settled) {
+      settledId = charge.id
+    } else if (charge.transactionUrl) {
+      secureUrl = charge.transactionUrl
+    } else {
+      // A declined card is a normal answer, not an exception — but it is
+      // the one the founder will want to see a reason for in the logs.
+      console.error("[checkout] token charge unsettled:", charge.id, charge.status)
+    }
+  } catch (caught) {
+    console.error("[checkout] createTokenCharge failed:", caught)
+  }
+
+  if (settledId) {
+    redirect({
+      href: { pathname: "/subscribe/success", query: { tap_id: settledId } },
+      locale,
+    })
+  }
+
+  if (secureUrl) {
+    externalRedirect(secureUrl)
+  }
+
+  redirect({ href: retryHref(prepared.request), locale })
 }

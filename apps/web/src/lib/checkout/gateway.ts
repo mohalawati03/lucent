@@ -11,8 +11,14 @@ import { baisaToOmr } from "@/lib/checkout/plan"
  * the checkout runs in STUB mode (an honest "payments open soon" card that
  * records the request instead of charging). The day the founder adds the key
  * to the environment, gatewayMode() flips to "live" and the checkout page's
- * already-written branch calls createCharge() below — no code change, no
- * redeploy beyond the env var.
+ * already-written branch charges — no code change, no redeploy beyond the
+ * env var.
+ *
+ * Live mode has TWO doors onto the same charge object: createTokenCharge()
+ * for the card entered on our own page (Tap's Card SDK tokenises it in the
+ * browser), and createCharge() for Tap's hosted page, which stays as the
+ * fallback the moment the SDK cannot load. Both build the identical body —
+ * only source.id differs — so reconciliation never has to ask which door.
  */
 
 export type GatewayMode = "live" | "stub"
@@ -47,6 +53,33 @@ interface TapChargeResponse {
 }
 
 /**
+ * The charge body both payment shapes send. ONLY `source.id` differs between
+ * them — "src_all" opens Tap's hosted page, a tok_xxx charges the card the
+ * visitor typed into our own page — so the amount, currency, customer and
+ * metadata can never drift apart between the two paths.
+ */
+function chargeBody(input: ChargeInput, sourceId: string) {
+  return {
+    // Tap takes a decimal amount in the transaction currency. Invoicing
+    // is contractually OMR (3 decimals), never a converted figure.
+    amount: Number(baisaToOmr(input.amountBaisa)),
+    currency: "OMR",
+    description: input.description,
+    customer: {
+      first_name: input.customer.name,
+      email: input.customer.email,
+      phone: {
+        country_code: "968",
+        number: input.customer.phone.replace(/^\+968/, ""),
+      },
+    },
+    source: { id: sourceId },
+    redirect: { url: input.redirectUrl },
+    metadata: input.metadata,
+  }
+}
+
+/**
  * Create a Tap charge and return the hosted payment URL to redirect the
  * customer to. Throws when the gateway declines or the network fails — the
  * calling action catches, logs, and shows the calm retry note; nothing here
@@ -66,26 +99,9 @@ export async function createCharge(input: ChargeInput): Promise<{ url: string }>
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      // Tap takes a decimal amount in the transaction currency. Invoicing
-      // is contractually OMR (3 decimals), never a converted figure.
-      amount: Number(baisaToOmr(input.amountBaisa)),
-      currency: "OMR",
-      description: input.description,
-      customer: {
-        first_name: input.customer.name,
-        email: input.customer.email,
-        phone: {
-          country_code: "968",
-          number: input.customer.phone.replace(/^\+968/, ""),
-        },
-      },
-      // src_all lets the hosted page offer every method enabled on the
-      // Tap account (cards, mada, Apple Pay) without us enumerating them.
-      source: { id: "src_all" },
-      redirect: { url: input.redirectUrl },
-      metadata: input.metadata,
-    }),
+    // src_all lets the hosted page offer every method enabled on the Tap
+    // account (cards, mada, Apple Pay) without us enumerating them.
+    body: JSON.stringify(chargeBody(input, "src_all")),
   })
 
   const charge = (await response.json().catch(() => null)) as TapChargeResponse | null
@@ -100,6 +116,78 @@ export async function createCharge(input: ChargeInput): Promise<{ url: string }>
   }
 
   return { url }
+}
+
+export interface TokenChargeInput extends ChargeInput {
+  /**
+   * The tok_xxx Tap's Card SDK minted in the BROWSER from the card the
+   * visitor typed. Raw card numbers never reach this process — only this
+   * one-shot token does, and it stands in for src_all as the charge source.
+   */
+  tokenId: string
+}
+
+/** A token charge resolves one of two ways — settled, or owed a 3DS step. */
+export interface TokenCharge {
+  /** Tap's chg_xxx — the same id the success page verifies as tap_id. */
+  id: string
+  status: string
+  /**
+   * Tap's 3-D Secure page. Present when the issuer demands a challenge: the
+   * browser must be sent there, and Tap returns the customer to the charge's
+   * redirect url afterwards. Null when the charge resolved outright.
+   */
+  transactionUrl: string | null
+  /** CAPTURED/AUTHORIZED — the money moved; no further browser step. */
+  settled: boolean
+}
+
+/**
+ * Charge a card the visitor entered on OUR page, using the browser-minted
+ * token as the source. Everything else — amount, currency, customer,
+ * metadata, redirect — is the hosted flow's body verbatim, so a charge
+ * reconciles identically whichever door it came through.
+ *
+ * Returns the outcome rather than a URL, because a non-3DS card captures
+ * immediately (nothing to redirect to) while a 3DS one hands back a
+ * transaction.url the browser must visit. Throws only on transport/API
+ * failure; a DECLINED card is a normal answer and comes back as an
+ * unsettled charge with no url for the caller to turn into the retry note.
+ */
+export async function createTokenCharge(input: TokenChargeInput): Promise<TokenCharge> {
+  const key = process.env.TAP_SECRET_KEY
+  if (!key) {
+    throw new Error("createTokenCharge called while the gateway is in stub mode")
+  }
+
+  const response = await fetch("https://api.tap.company/v2/charges", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(chargeBody(input, input.tokenId)),
+  })
+
+  const charge = (await response.json().catch(() => null)) as TapChargeResponse | null
+
+  if (!response.ok || !charge?.id) {
+    throw new Error(
+      `Tap token charge failed (${response.status}): ${
+        charge?.errors?.[0]?.description ?? "no charge id in response"
+      }`
+    )
+  }
+
+  const status = charge.status ?? "UNKNOWN"
+  return {
+    id: charge.id,
+    status,
+    transactionUrl: charge.transaction?.url ?? null,
+    // AUTHORIZED rides alongside CAPTURED so an account configured to
+    // authorise-then-capture still reaches the success page.
+    settled: status === "CAPTURED" || status === "AUTHORIZED",
+  }
 }
 
 /** What the success page needs to know about a finished charge. */
