@@ -310,7 +310,10 @@ export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number })
               one thing that makes it useful, and a keyboard or screen-reader
               visitor meets it on the very next tab stop anyway. */}
           <FieldDescription>
-            {t.rich("customDomain", {
+            {/* Own domains ride with the YEARLY plan. A monthly visitor is
+                told so plainly rather than quoted a price they cannot buy —
+                the sentence becomes a reason to take the year. */}
+            {t.rich(plan === "annual" ? "customDomain" : "customDomainMonthly", {
               contact: (chunks) => <Link href="/contact">{chunks}</Link>,
             })}
           </FieldDescription>
