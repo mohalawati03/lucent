@@ -13,21 +13,23 @@ import { Slider } from "@/components/ui/slider"
 import { Link } from "@/i18n/navigation"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import {
-  UNITS_MIN,
   baisaToOmr,
   clampUnits,
-  isBelowMinimum,
   totalBaisa,
   type PlanCycle,
 } from "@/lib/checkout/plan"
 import { cn } from "@/lib/utils"
 
 const UNITS_DEFAULT = 100
-const SLIDER_STEP = 1
+const SLIDER_STEP = 10
+/* The track opens at zero so the first step lands on a round ten, but a
+   subscription of nothing is not a thing: clampUnits lifts a dragged zero
+   to one, which sits a thumb's width from the same end. */
+const SLIDER_MIN = 0
 /* The slider's own reach, NOT the validation ceiling: a track stretched to
    10,000 would spend 99% of itself on counts nobody has, and land a small
    office nowhere near its number. Past this, the visitor types. */
-const SLIDER_MAX = 500
+const SLIDER_MAX = 2000
 
 /** Eastern Arabic (٠-٩) and Extended Arabic-Indic (۰-۹) digits → ASCII. */
 const normalizeDigits = (value: string) =>
@@ -211,16 +213,6 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-4 block text-sm">
           {t(`${value}.perUnit`)}
         </span>
-        {/* the minimum, said OUT LOUD the moment it decides the price — a
-            small office must never multiply 0.650 by its unit count, believe
-            the answer, and meet a different figure at payment. Under 8 units
-            the floor is what the total above already shows; from 8 up
-            (5.200) the per-unit rate takes over and this line disappears. */}
-        {isBelowMinimum(value, units) && (
-          <span className="text-muted-foreground relative mt-1 block text-xs">
-            {t(`${value}.minimum`)}
-          </span>
-        )}
         <span className="text-muted-foreground relative mt-5 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
             amount: value === "monthly" ? monthly : annualTotal,
@@ -285,7 +277,7 @@ export function PlanChooser({
         </div>
         <Slider
           value={[units]}
-          min={UNITS_MIN}
+          min={SLIDER_MIN}
           max={SLIDER_MAX}
           step={SLIDER_STEP}
           onValueChange={(value) => setCount(value[0] ?? UNITS_DEFAULT)}
@@ -293,7 +285,7 @@ export function PlanChooser({
           className="mt-5 [&_[data-slot=slider-range]]:bg-ice [&_[data-slot=slider-thumb]]:border-ice"
         />
         <div className="text-muted-foreground mt-2 flex justify-between text-xs">
-          <span dir="ltr">{UNITS_MIN}</span>
+          <span dir="ltr">{SLIDER_MIN}</span>
           <span dir="ltr">{SLIDER_MAX}+</span>
         </div>
         <p id="subscribe-units-hint" className="text-muted-foreground mt-4 text-xs">
