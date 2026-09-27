@@ -14,11 +14,13 @@ import {
   gatewayMode,
   type ChargeInput,
 } from "@/lib/checkout/gateway"
+import { recordAndAttach } from "@/lib/checkout/attach"
+import { createPayPalOrder, paypalConfigured } from "@/lib/checkout/paypal"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
-import { recordCheckoutRequest } from "@/lib/checkout/record-request"
 import {
   checkoutRequestSchema,
   detailsSchema,
+  requestQuery,
   type CheckoutRequest,
 } from "@/lib/checkout/schema"
 import { SITE_URL } from "@/lib/metadata"
@@ -53,6 +55,7 @@ export async function submitDetails(
     contactName: formData.get("contactName"),
     email: formData.get("email"),
     phone: formData.get("phone"),
+    ref: formData.get("ref") ?? undefined,
   })
 
   if (!parsed.success) {
@@ -75,12 +78,15 @@ export async function submitDetails(
         contactName: parsed.data.contactName,
         email: parsed.data.email,
         phone: parsed.data.phone,
+        ...(parsed.data.ref ? { ref: parsed.data.ref } : {}),
       },
     },
     locale,
   })
   return { status: "idle" } // unreachable — redirect() throws
 }
+
+
 
 export type SubdomainCheckResult = {
   state: "available" | "taken" | "reserved" | "format" | "unknown"
@@ -153,10 +159,11 @@ type ActionLocale = Awaited<ReturnType<typeof getLocale>>
  * Returns null when the attempt must start over — the CALLER redirects,
  * because redirect() works by throwing and may never sit inside a try.
  */
-async function prepareCharge(
-  formData: FormData,
-  locale: ActionLocale
-): Promise<{ request: CheckoutRequest; charge: ChargeInput } | null> {
+/**
+ * Re-validate the whole request from a payment form's hidden fields and take
+ * the one shared brake. Null when the attempt must start over.
+ */
+async function validatePayment(formData: FormData): Promise<CheckoutRequest | null> {
   const parsed = checkoutRequestSchema.safeParse({
     plan: formData.get("plan"),
     units: formData.get("units"),
@@ -165,21 +172,33 @@ async function prepareCharge(
     contactName: formData.get("contactName"),
     email: formData.get("email"),
     phone: formData.get("phone"),
+    ref: formData.get("ref") ?? undefined,
   })
 
   // Hidden fields only fail if the form was tampered with — start over.
-  if (!parsed.success || gatewayMode() !== "live") return null
+  if (!parsed.success) return null
 
-  /* The one public action that creates real gateway objects gets the same
-     brake as the contact form (a replay loop would otherwise mint unbounded
-     Tap charges): 10 attempts an hour covers every honest retry. Both doors
-     — hosted page and embedded card — share the one counter, so moving
-     between them cannot buy a fresh allowance. */
+  /* The public actions that create real gateway objects get the same brake
+     as the contact form (a replay loop would otherwise mint unbounded
+     charges and orders): 10 attempts an hour covers every honest retry. All
+     three doors — hosted page, embedded card and PayPal — share the one
+     counter, so moving between them cannot buy a fresh allowance. */
   const headerList = await headers()
   const ip = (headerList.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
   if (isRateLimited(`charge:${ip}`, { limit: 10, windowMs: 60 * 60 * 1000 })) {
     return null
   }
+  return parsed.data
+}
+
+async function prepareCharge(
+  formData: FormData,
+  locale: ActionLocale
+): Promise<{ request: CheckoutRequest; charge: ChargeInput } | null> {
+  if (gatewayMode() !== "live") return null
+  const request = await validatePayment(formData)
+  if (!request) return null
+  const parsed = { data: request }
 
   const { plan, units, officeName, subdomain, contactName, email, phone } =
     parsed.data
@@ -192,7 +211,7 @@ async function prepareCharge(
      settled is Tap's ledger to answer. Never throws; the id it returns
      (when the shaped insert landed) rides the charge metadata so the
      provisioner can mark this exact row processed. */
-  const requestId = await recordCheckoutRequest(parsed.data, locale)
+  const requestId = await recordAndAttach(parsed.data, locale, { paymentProvider: "tap" })
 
   return {
     request: parsed.data,
@@ -211,26 +230,68 @@ async function prepareCharge(
         // 6.500 OMR for the year (10 months paid, 12 served).
         amount_omr: baisaToOmr(totalBaisa(plan, units)),
         ...(requestId ? { request_id: requestId } : {}),
+        ...(parsed.data.ref ? { referral_code: parsed.data.ref } : {}),
       },
     },
   }
 }
 
+
 /** Back to the payment step with every field intact and the calm note up. */
-function retryHref(request: CheckoutRequest) {
+function retryHref(request: CheckoutRequest, error = "payment") {
   return {
     pathname: "/subscribe/checkout",
-    query: {
-      plan: request.plan,
-      units: String(request.units),
-      officeName: request.officeName,
-      subdomain: request.subdomain,
-      contactName: request.contactName,
-      email: request.email,
-      phone: request.phone,
-      error: "payment",
-    },
+    query: { ...requestQuery(request), error },
   }
+}
+
+/**
+ * The PAYPAL door (0047). PayPal does not settle in Omani rial, so the order
+ * is in US dollars at the fixed peg (1 OMR = 2.6008 USD) — the checkout says
+ * the dollar figure out loud before the visitor clicks. The request id is
+ * minted FIRST, because the order must name it (custom_id) and the request
+ * row must name the order (payment_order_id): the return route captures and
+ * provisions, and the hourly sweep finishes any payment whose return trip
+ * was lost — trusting only what PayPal itself reports about the order.
+ */
+export async function beginPayPal(formData: FormData): Promise<void> {
+  const locale = await getLocale()
+
+  const request = paypalConfigured() ? await validatePayment(formData) : null
+  if (!request) {
+    redirect({ href: "/subscribe", locale })
+    return
+  }
+
+  const requestId = crypto.randomUUID()
+  const query = new URLSearchParams(requestQuery(request)).toString()
+  const localized = (path: string) => SITE_URL + getPathname({ locale, href: path })
+
+  let approveUrl: string | null = null
+  try {
+    const order = await createPayPalOrder({
+      amountBaisa: totalBaisa(request.plan, request.units),
+      description: `Lucent Property & Rentals — ${request.units} units, ${request.plan} plan`,
+      customId: requestId,
+      referenceId: request.subdomain,
+      returnUrl: `${localized("/subscribe/paypal")}?${query}`,
+      cancelUrl: `${localized("/subscribe/checkout")}?${query}&error=paypal`,
+      requestId: `order-${requestId}`,
+    })
+    await recordAndAttach(request, locale, {
+      id: requestId,
+      paymentProvider: "paypal",
+      paymentOrderId: order.id,
+    })
+    approveUrl = order.approveUrl
+  } catch (caught) {
+    console.error("[checkout] PayPal order failed:", caught)
+  }
+
+  if (approveUrl) {
+    externalRedirect(approveUrl)
+  }
+  redirect({ href: retryHref(request), locale })
 }
 
 /**

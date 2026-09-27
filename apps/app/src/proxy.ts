@@ -111,6 +111,25 @@ export default async function proxy(request: NextRequest) {
   // canonical spelling, so client route-matching and server renders agree.
   // Authorisation lives in the partners layout and its actions, never here.
   if (isPartnersHost(host)) {
+    // The website's links carry ?lang= so the portal opens in the visitor's language.
+    const lang = request.nextUrl.searchParams.get("lang")
+    if (lang === "en" || lang === "ar") {
+      const url = request.nextUrl.clone()
+      url.searchParams.delete("lang")
+      if (!url.pathname.startsWith(PARTNERS_PATH_PREFIX)) {
+        url.pathname = url.pathname === "/" ? PARTNERS_PATH_PREFIX : `${PARTNERS_PATH_PREFIX}${url.pathname}`
+      }
+      const response = NextResponse.redirect(url)
+      response.cookies.set(DEMO_LANGUAGE_COOKIE, lang, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      })
+      applyCookies(response)
+      return response
+    }
     if (!path.startsWith(PARTNERS_PATH_PREFIX) && !path.startsWith("/api/")) {
       const url = request.nextUrl.clone()
       url.pathname = path === "/" ? PARTNERS_PATH_PREFIX : `${PARTNERS_PATH_PREFIX}${path}`

@@ -436,6 +436,9 @@ describe("a function a client token can call that takes an id", () => {
     "portal_org_ids",
     "has_support_session",
     "can_read_owner_scope",
+    // 0047's one gate for the referral programme's admin doors: it raises
+    // unless app.is_platform_admin() (and, for an action, session_is_aal2()).
+    "require_affiliate_admin",
   ] as const
 
   /**
@@ -503,6 +506,18 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed cancel_subscription another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller records the cancellation with a retention marker and a first-30-days refund flag",
     "public.mark_subscription_invoice_paid(uuid,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner handed mark_subscription_invoice_paid ANOTHER org's open invoice id, refused with insufficient_privilege because it asserts app.is_billing_caller() (service role or platform admin) before touching anything, so the foreign invoice stays 'sent' and no period rolls; a session with no org is refused the same way, and a billing caller settles the invoice",
+    "public.admin_affiliate_set_status(uuid,text,text)":
+      "affiliate-program.test.ts: a partner and an office owner each handed admin_affiliate_set_status a partner's id, refused with insufficient_privilege by app.require_affiliate_admin (platform admin AND aal2) before anything is read, so the partner's status and the trail are untouched; an aal2 admin suspends with a reason that lands in the trail",
+    "public.admin_referral_void(uuid,text)":
+      "affiliate-program.test.ts: a partner and an office owner each handed admin_referral_void a referral id, refused by app.require_affiliate_admin before the row is locked; an aal2 admin voids it and its unpaid commission with the reason in the trail",
+    "public.admin_commission_approve(uuid,text)":
+      "affiliate-program.test.ts: a partner and an office owner each handed admin_commission_approve a commission id, refused by app.require_affiliate_admin, leaving it pending; an aal2 admin moves a pending commission to eligible early with a reason",
+    "public.admin_commission_void(uuid,text)":
+      "affiliate-program.test.ts: a partner, an office owner and an aal1 admin each handed admin_commission_void a commission id, refused — the aal1 roster member by the aal2 half of app.require_affiliate_admin — and an empty reason refused by app.require_reason",
+    "public.admin_commission_set_net(uuid,bigint,text)":
+      "affiliate-program.test.ts: a partner and an office owner refused admin_commission_set_net by app.require_affiliate_admin; an aal2 admin's correction recomputes the amount at the commission's own rate and cap and records net_overridden",
+    "public.admin_affiliate_record_payout(uuid,uuid[],text,text,text)":
+      "affiliate-program.test.ts: a partner and an office owner refused admin_affiliate_record_payout by app.require_affiliate_admin; an aal2 admin naming one partner with ANOTHER partner's commission ids is refused (every commission must be this partner's and ready), and a real payout marks exactly its commissions paid",
     "public.provision_subscription(uuid,text,text,text,text,integer,billing_cycle,language_code,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner and a no-org session each handed provision_subscription a checkout request, refused with insufficient_privilege because it asserts app.is_billing_caller() before reading the request, so no organisation, invoice or owner invitation is minted — the slug they asked for stays unclaimed",
   }

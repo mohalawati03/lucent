@@ -10,8 +10,11 @@ import {
   looseCheckoutRequest,
   sendAdminNotification,
 } from "./dispatch"
+import { flushAdminNotifications } from "./admin-notify"
 import { adminPaymentEvent, buildWorkspaceInviteEmail } from "./emails"
+import { capturePayPalOrder, getPayPalOrder, paypalConfigured } from "./paypal"
 import { subscriptionLineBaisa, type BillingCycle } from "./pricing"
+import { paypalSettlement, recordSettlement, tapSettlement, type Settlement } from "./settlement"
 import { listRecentCharges, tapConfigured } from "./subscription-tap"
 
 /**
@@ -91,6 +94,15 @@ export type ProvisionInput = {
   cycle?: BillingCycle | null
   ownerEmail?: string | null
   officeName?: string | null
+  /**
+   * What the payment netted Lucent (0047), recorded against paymentReference
+   * once the organisation exists — the figure a referral commission is
+   * calculated on. "tap" asks for the estimate from Lucent's Tap pricing on
+   * the invoice this provisioning issues; a PayPal caller passes the exact
+   * settlement PayPal reported. Omitted (an admin provisioning a bank
+   * transfer by hand): the invoice is taken at face value.
+   */
+  settlement?: Settlement | "tap"
 }
 
 /** True when the slug is free as far as a direct probe can tell; null when the
@@ -238,6 +250,16 @@ export const provisionCheckoutRequest = async (
     return { ok: true, already: true, orgId }
   }
 
+  // ── what the payment netted Lucent (0047) — best-effort, never fails ────────
+  if (input.settlement && input.paymentReference) {
+    await recordSettlement(
+      input.paymentReference,
+      input.settlement === "tap"
+        ? tapSettlement(subscriptionLineBaisa(units, cycle))
+        : input.settlement
+    )
+  }
+
   // ── the slug the org actually got ───────────────────────────────────────────
   // Read back rather than inferred from the loop: the row is the truth.
   const { data: orgRow } = await admin
@@ -294,6 +316,10 @@ export const provisionCheckoutRequest = async (
   } catch (caught) {
     console.error("[billing:provision] founder notification threw", caught)
   }
+
+  // A referred client just subscribed: the referral programme's own alerts
+  // (0047) go out now rather than on the next sweep.
+  await flushAdminNotifications()
 
   return { ok: true, already: false, orgId, slug, emailed }
 }
@@ -373,6 +399,7 @@ export const sweepCapturedCheckoutCharges = async (): Promise<{
       requestId,
       auto: true,
       paymentReference: charge.id,
+      settlement: "tap",
     })
     if (outcome.ok) {
       if (!outcome.already) provisioned += 1
@@ -391,4 +418,69 @@ export const sweepCapturedCheckoutCharges = async (): Promise<{
   }
 
   return { ok: true, checked: candidates.length, provisioned }
+}
+
+/**
+ * The PayPal backstop, beside the Tap one above. The marketing site records
+ * the PayPal order id on the checkout request before the payer ever leaves
+ * for PayPal, and captures on the way back — so a request still 'requested'
+ * with an order id is one whose return trip was lost (a closed tab, a network
+ * drop between PayPal and the site). For each: the order is fetched from
+ * PayPal under Lucent's own credentials, an APPROVED order the payer never
+ * came back from is captured now, and only an order whose custom_id names
+ * THIS request provisions anything — the request row is anonymous input and
+ * is trusted for nothing but where to look.
+ */
+export const sweepPayPalCheckouts = async (): Promise<{
+  ok: boolean
+  checked: number
+  provisioned: number
+  note?: string
+}> => {
+  if (!paypalConfigured()) {
+    return { ok: true, checked: 0, provisioned: 0, note: "PayPal not configured; skipped" }
+  }
+
+  const admin = createAdminClient()
+  const { data, error } = await admin
+    .from("checkout_requests")
+    .select("id, payment_order_id")
+    .eq("status", "requested")
+    .eq("payment_provider", "paypal")
+    .not("payment_order_id", "is", null)
+    .gte("created_at", new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString())
+    .limit(50)
+  if (error) {
+    // 42703 before 0047: no request can be a PayPal one yet.
+    if (error.code !== "42703") console.error("[billing:paypal-sweep]", error.message)
+    return { ok: true, checked: 0, provisioned: 0, note: "checkout_requests unavailable" }
+  }
+
+  let provisioned = 0
+  const rows = (data ?? []) as { id: string; payment_order_id: string }[]
+  for (const row of rows) {
+    try {
+      let order = await getPayPalOrder(row.payment_order_id)
+      if (order.customId !== row.id) {
+        console.error(`[billing:paypal-sweep] order ${row.payment_order_id} does not name request ${row.id}; skipped`)
+        continue
+      }
+      if (order.status === "APPROVED") order = await capturePayPalOrder(row.payment_order_id)
+      if (!order.completed) continue
+
+      const outcome = await provisionCheckoutRequest({
+        requestId: row.id,
+        auto: true,
+        paymentReference: order.captureId ?? order.orderId,
+        settlement: paypalSettlement(order),
+      })
+      if (outcome.ok && !outcome.already) provisioned += 1
+      if (!outcome.ok) {
+        console.error(`[billing:paypal-sweep] order ${order.orderId} → request ${row.id} not provisioned: ${outcome.code}`)
+      }
+    } catch (caught) {
+      console.error(`[billing:paypal-sweep] order ${row.payment_order_id}`, caught)
+    }
+  }
+  return { ok: true, checked: rows.length, provisioned }
 }

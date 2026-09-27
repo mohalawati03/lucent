@@ -10,8 +10,10 @@ import { SectionHeading } from "@/components/shared/section-heading"
 import { Button } from "@/components/ui/button"
 import { Link, redirect } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import { recordAndAttach } from "@/lib/checkout/attach"
 import { gatewayMode } from "@/lib/checkout/gateway"
-import { recordCheckoutRequest } from "@/lib/checkout/record-request"
+import { baisaToUsdCents, paypalConfigured, usdFromCents } from "@/lib/checkout/paypal"
+import { totalBaisa } from "@/lib/checkout/plan"
 import {
   checkoutRequestSchema,
   firstParam,
@@ -68,6 +70,7 @@ export default async function SubscribeCheckoutPage({
     contactName: firstParam(sp.contactName),
     email: firstParam(sp.email),
     phone: firstParam(sp.phone),
+    ref: firstParam(sp.ref),
   }
 
   const parsed = checkoutRequestSchema.safeParse(raw)
@@ -92,10 +95,20 @@ export default async function SubscribeCheckoutPage({
     // Never throws — degrades to a server log line if the table (another
     // agent's migration) hasn't landed yet. The visitor's path is identical
     // either way.
-    await recordCheckoutRequest(request, locale)
+    await recordAndAttach(request, locale)
   }
 
-  const payFailed = firstParam(sp.error) === "payment"
+  const errorParam = firstParam(sp.error)
+  const payFailed = errorParam === "payment"
+  const paypalCancelled = errorParam === "paypal"
+
+  /* PayPal (0047) rides beside the card whenever its keys are set. It cannot
+     settle in rial, so the dollar figure at the peg is worked out here, on
+     the server, from the same integer baisa the summary prints — and shown
+     before anyone clicks. */
+  const paypal = paypalConfigured()
+    ? { usd: usdFromCents(baisaToUsdCents(totalBaisa(plan, units))) }
+    : null
 
   const t = await getTranslations("subscribe")
 
@@ -171,12 +184,16 @@ export default async function SubscribeCheckoutPage({
                 <p role="alert" className="text-destructive mt-4 text-sm leading-relaxed">
                   {t("checkout.payError")}
                 </p>
+              ) : paypalCancelled ? (
+                <p role="status" className="text-muted-foreground mt-4 text-sm leading-relaxed">
+                  {t("checkout.paypalCancelled")}
+                </p>
               ) : null}
               <p className="text-muted-foreground mt-3 text-sm leading-relaxed text-balance">
                 {t("checkout.pay.cardBody")}
               </p>
               <div className="mt-8">
-                <CardPayment request={request} />
+                <CardPayment request={request} paypal={paypal} />
               </div>
             </div>
           )}

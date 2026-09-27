@@ -80,6 +80,19 @@ describe("the table list under test", () => {
         "impersonation_sessions",
         "mfa_recovery_codes",
         "demo_sandboxes",
+        // 0047: the referral programme, the settlement record and Lucent's own
+        // notification centre. Lucent's rows about partners, visits, payouts,
+        // fees and its own alerts — no org_id, no client grant on any of them,
+        // every read and write through a definer function that decides who is
+        // asking. Exercised by affiliate-program.test.ts.
+        "affiliates",
+        "affiliate_clicks",
+        "affiliate_referrals",
+        "affiliate_commissions",
+        "affiliate_payouts",
+        "affiliate_events",
+        "admin_notifications",
+        "subscription_settlements",
       ].sort()
     )
   })

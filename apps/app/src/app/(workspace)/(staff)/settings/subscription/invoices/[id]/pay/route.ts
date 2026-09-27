@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import { getTranslations } from "next-intl/server"
 
 import { getSessionUser, hasProductRole } from "@/lib/auth"
+import { createPayPalOrder, paypalConfigured } from "@/lib/billing/paypal"
 import {
   createSubscriptionCharge,
   tapConfigured,
@@ -40,7 +41,7 @@ type InvoiceRow = {
   total_baisa: number | string | null
 }
 
-export const GET = async (_request: Request, { params }: Params) => {
+export const GET = async (request: Request, { params }: Params) => {
   const user = await getSessionUser()
   if (!user || !hasProductRole(user, "property", "owner")) {
     return new NextResponse(null, { status: 404 })
@@ -76,9 +77,33 @@ export const GET = async (_request: Request, { params }: Params) => {
   // the visitor's copy is theirs to try, but money is not pretend.
   if ((await getOrgContext())?.isDemo) return back("demoPay")
 
-  if (!tapConfigured()) return back("payUnavailable")
-
   const t = await getTranslations("property.settings.subscription")
+
+  // PayPal (0047): an order in US dollars at the OMR peg, approved on PayPal's
+  // own page, captured by the return route. custom_id names the invoice, and
+  // the return route settles nothing whose custom_id is not an invoice of the
+  // signed-in owner's own office.
+  if (new URL(request.url).searchParams.get("method") === "paypal") {
+    if (!paypalConfigured()) return back("payUnavailable")
+    try {
+      const { approveUrl } = await createPayPalOrder({
+        amountBaisa,
+        description: t("chargeDescription", { number: invoice.invoice_number ?? invoice.id }),
+        customId: `inv:${invoice.id}`,
+        referenceId: invoice.invoice_number ?? invoice.id,
+        returnUrl: `${origin}/settings/subscription/pay/return?provider=paypal`,
+        cancelUrl: `${origin}/settings/subscription?notice=payFailed`,
+        // One order per invoice per minute: a double click never opens two.
+        requestId: `inv-${invoice.id}-${Math.floor(Date.now() / 60_000)}`,
+      })
+      return NextResponse.redirect(approveUrl, 303)
+    } catch (caught) {
+      console.error("[subscription:pay:paypal]", caught)
+      return back("payFailed")
+    }
+  }
+
+  if (!tapConfigured()) return back("payUnavailable")
 
   try {
     const { url } = await createSubscriptionCharge({

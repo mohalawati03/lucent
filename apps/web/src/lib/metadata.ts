@@ -74,6 +74,7 @@ export const SITE_ROUTES = [
   "/about",
   "/faq",
   "/contact",
+  "/referral",
   "/subscribe",
   "/privacy",
   "/terms",

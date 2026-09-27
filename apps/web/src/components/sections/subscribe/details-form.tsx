@@ -48,6 +48,7 @@ type ValidatedField =
   | "contactName"
   | "email"
   | "phone"
+  | "ref"
 
 type Availability = "idle" | "checking" | SubdomainCheckResult["state"]
 
@@ -62,7 +63,20 @@ type Availability = "idle" | "checking" | SubdomainCheckResult["state"]
  * wall: only a confirmed "taken" holds the submit, and an unreachable
  * check degrades to a promise to confirm availability by hand.
  */
-export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number }) {
+export function DetailsForm({
+  plan,
+  units,
+  linkedCode = null,
+  typedCode = null,
+}: {
+  plan: PlanCycle
+  units: number
+  /** A partner code this browser arrived with by LINK (0047) — first touch,
+      so it is applied as-is and no field is offered to override it. */
+  linkedCode?: string | null
+  /** A code typed on an earlier visit to this step (back navigation). */
+  typedCode?: string | null
+}) {
   const t = useTranslations("subscribe.details")
 
   const [state, formAction, pending] = useActionState(submitDetails, {
@@ -327,6 +341,48 @@ export function DetailsForm({ plan, units }: { plan: PlanCycle; units: number })
           {field("email", { autoComplete: "email", type: "email", dir: "ltr" })}
           {field("phone", { autoComplete: "tel", type: "tel", dir: "ltr", hint: true })}
         </div>
+
+        {/* THE REFERRAL CODE (0047). A partner's link has already been
+            remembered for this browser, so it is simply confirmed; without
+            one, the visitor may type the code a partner sent them (most are
+            shared over WhatsApp). Optional either way — nobody is held up by
+            a code they do not have. */}
+        {linkedCode ? (
+          <p className="text-muted-foreground text-sm">
+            {t.rich("referral.applied", {
+              code: linkedCode,
+              c: (chunks) => (
+                <span dir="ltr" className="text-foreground font-medium">
+                  {chunks}
+                </span>
+              ),
+            })}
+          </p>
+        ) : (
+          <Field data-invalid={!!errorFor("ref") || undefined}>
+            <FieldLabel htmlFor="subscribe-ref" className="transition-colors duration-200">
+              {t("labels.ref")}{" "}
+              <span className="text-muted-foreground font-normal">{t("optional")}</span>
+            </FieldLabel>
+            <Input
+              id="subscribe-ref"
+              name="ref"
+              type="text"
+              dir="ltr"
+              defaultValue={typedCode ?? ""}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={12}
+              aria-invalid={!!errorFor("ref") || undefined}
+              aria-describedby={describedBy("ref", "subscribe-ref-hint")}
+              onBlur={handleBlur}
+              className={cn(inputClass, "uppercase placeholder:normal-case")}
+            />
+            <FieldDescription id="subscribe-ref-hint">{t("hints.ref")}</FieldDescription>
+            <FieldError id="subscribe-ref-error">{errorFor("ref")}</FieldError>
+          </Field>
+        )}
 
         {/* honeypot — bots fill it, people never see it */}
         <div className="sr-only" aria-hidden="true">

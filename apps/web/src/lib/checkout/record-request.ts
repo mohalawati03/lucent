@@ -3,6 +3,21 @@ import "server-only"
 import { createClient } from "@supabase/supabase-js"
 
 import type { CheckoutRequest } from "@/lib/checkout/schema"
+import type { Referral } from "@/lib/referral"
+
+/**
+ * What 0047 lets a request row also carry: the partner code it arrived with
+ * (the provisioning trigger's fallback when the server-to-server attach never
+ * landed) and the PayPal order it is being paid through (the hourly sweep's
+ * way back to a payment whose return trip was lost). `id` lets a caller mint
+ * the row's id BEFORE creating the gateway order that must name it.
+ */
+export type RequestExtras = {
+  id?: string
+  referral?: Referral | null
+  paymentProvider?: "tap" | "paypal"
+  paymentOrderId?: string | null
+}
 
 /**
  * Records a subscribe request in the PLATFORM's Supabase project (the
@@ -37,7 +52,8 @@ import type { CheckoutRequest } from "@/lib/checkout/schema"
  */
 export async function recordCheckoutRequest(
   request: CheckoutRequest,
-  locale: string
+  locale: string,
+  extras: RequestExtras = {}
 ): Promise<string | null> {
   const legacyRow = {
     office_name: request.officeName,
@@ -48,8 +64,19 @@ export async function recordCheckoutRequest(
     units: request.units,
     locale: locale === "ar" ? "ar" : "en",
   }
-  const id = crypto.randomUUID()
+  const id = extras.id ?? crypto.randomUUID()
   const row = { id, requested_slug: request.subdomain, ...legacyRow }
+  // 0047's four columns, only when there is something to put in them — a
+  // plain request stays the 0041 shape and so keeps working on a database
+  // that predates 0047.
+  const extended = {
+    ...row,
+    ...(extras.referral
+      ? { referral_code: extras.referral.code, referral_source: extras.referral.source }
+      : {}),
+    ...(extras.paymentProvider ? { payment_provider: extras.paymentProvider } : {}),
+    ...(extras.paymentOrderId ? { payment_order_id: extras.paymentOrderId } : {}),
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -61,6 +88,12 @@ export async function recordCheckoutRequest(
   try {
     const supabase = createClient(url, key, { auth: { persistSession: false } })
     // No .select() — the anon role gets INSERT only, a read-back would fail.
+    if (Object.keys(extended).length > Object.keys(row).length) {
+      const { error: extendedError } = await supabase.from("checkout_requests").insert(extended)
+      if (!extendedError) return id
+      // 42703/42501 before 0047: fall back to the 0041 shape below.
+      console.warn("[checkout] 0047-shaped insert failed:", extendedError.code, extendedError.message)
+    }
     const { error } = await supabase.from("checkout_requests").insert(row)
     if (!error) {
       return id

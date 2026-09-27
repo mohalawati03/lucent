@@ -1,7 +1,9 @@
 import { createHash, timingSafeEqual } from "node:crypto"
 import { NextResponse } from "next/server"
 
-import { provisionCheckoutRequest } from "@/lib/billing/provisioning"
+import { getPayPalOrder, paypalConfigured } from "@/lib/billing/paypal"
+import { provisionCheckoutRequest, type ProvisionOutcome } from "@/lib/billing/provisioning"
+import { paypalSettlement } from "@/lib/billing/settlement"
 import {
   retrieveSubscriptionCharge,
   tapConfigured,
@@ -60,12 +62,47 @@ export const POST = async (request: Request) => {
     return NextResponse.json({ ok: false }, { status: 401 })
   }
 
+  const body = (await request.json().catch(() => null)) as {
+    tap_id?: unknown
+    paypal_order_id?: unknown
+  } | null
+
+  // ── PayPal (0047): the order, from PayPal itself — never the caller's word ──
+  const paypalOrderId = typeof body?.paypal_order_id === "string" ? body.paypal_order_id : ""
+  if (paypalOrderId) {
+    if (!paypalConfigured()) {
+      console.error("[internal:provision] PayPal not configured; cannot verify the order")
+      return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 })
+    }
+    let order
+    try {
+      order = await getPayPalOrder(paypalOrderId)
+    } catch (caught) {
+      console.error(`[internal:provision] PayPal read failed for ${paypalOrderId}`, caught)
+      return NextResponse.json({ ok: false, error: "retrieve_failed" }, { status: 502 })
+    }
+    if (!order.completed) {
+      console.error(`[internal:provision] refused: PayPal order ${paypalOrderId} is ${order.status}, not COMPLETED`)
+      return NextResponse.json({ ok: false, error: "not_captured" }, { status: 409 })
+    }
+    if (!order.customId) {
+      console.error(`[internal:provision] refused: PayPal order ${paypalOrderId} carries no request id`)
+      return NextResponse.json({ ok: false, error: "no_request_id" }, { status: 400 })
+    }
+    const outcome = await provisionCheckoutRequest({
+      requestId: order.customId,
+      auto: true,
+      paymentReference: order.captureId ?? order.orderId,
+      settlement: paypalSettlement(order),
+    })
+    return answer(outcome, order.customId, `PayPal ${paypalOrderId}`)
+  }
+
   if (!tapConfigured()) {
     console.error("[internal:provision] TAP_SECRET_KEY not set; cannot verify the charge")
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 })
   }
 
-  const body = (await request.json().catch(() => null)) as { tap_id?: unknown } | null
   const tapId = typeof body?.tap_id === "string" ? body.tap_id : ""
   if (!tapId) {
     console.error("[internal:provision] refused: body carries no tap_id")
@@ -99,23 +136,26 @@ export const POST = async (request: Request) => {
     requestId,
     auto: true,
     paymentReference: tapId,
+    settlement: "tap",
   })
+  return answer(outcome, requestId, `charge ${tapId}`)
+}
 
+/**
+ * Retryable refusals answer 5xx so the paid provisioning is never dropped;
+ * terminal ones answer 200 ok:false — retrying cannot change them, and the log
+ * line above each is the founder's pointer.
+ */
+const answer = (outcome: ProvisionOutcome, requestId: string, payment: string) => {
   if (outcome.ok) {
     return NextResponse.json(
       outcome.already ? { ok: true, already: true } : { ok: true },
       { status: 200 }
     )
   }
-
-  // Retryable refusals answer 5xx so the paid provisioning is never dropped;
-  // terminal ones answer 200 ok:false — retrying cannot change them, and the
-  // log line above each is the founder's pointer.
   if (outcome.code === "unavailable" || outcome.code === "server") {
     return NextResponse.json({ ok: false, error: outcome.code }, { status: 503 })
   }
-  console.error(
-    `[internal:provision] request ${requestId} (charge ${tapId}) not provisioned: ${outcome.code}`
-  )
+  console.error(`[internal:provision] request ${requestId} (${payment}) not provisioned: ${outcome.code}`)
   return NextResponse.json({ ok: false, error: outcome.code }, { status: 200 })
 }

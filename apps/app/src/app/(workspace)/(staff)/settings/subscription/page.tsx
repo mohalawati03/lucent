@@ -31,6 +31,7 @@ import {
   unitRateBaisa,
   type BillingCycle,
 } from "@/lib/billing/pricing"
+import { paypalConfigured } from "@/lib/billing/paypal"
 import { tapConfigured } from "@/lib/billing/subscription-tap"
 import { formatDate } from "@/lib/format"
 import { createServerSupabase } from "@/lib/supabase/server"
@@ -172,7 +173,11 @@ export default async function SubscriptionSettingsPage({
 
   // Whether Lucent's own Tap account is wired up decides if "Pay online"
   // renders at all; without it, an open invoice carries the bank-transfer note.
-  const payOnline = tapConfigured()
+  const payByCard = tapConfigured()
+  // PayPal (0047) sits beside the card door, never instead of it; either one
+  // being configured means an open invoice can be paid online.
+  const payByPayPal = paypalConfigured()
+  const payOnline = payByCard || payByPayPal
   const hasOpenInvoice = invoices.some((i) => PAYABLE.has(i.status))
 
   // The quiet, dismiss-less banners the pay routes redirect back to. A wrong
@@ -321,10 +326,17 @@ export default async function SubscriptionSettingsPage({
                           {t("invoices.pdf")}
                         </a>
                       </Button>
-                      {payOnline && PAYABLE.has(invoice.status) && (
+                      {payByCard && PAYABLE.has(invoice.status) && (
                         <Button asChild variant="outline" size="sm">
                           <a href={`/settings/subscription/invoices/${invoice.id}/pay`}>
                             {t("invoices.pay")}
+                          </a>
+                        </Button>
+                      )}
+                      {payByPayPal && PAYABLE.has(invoice.status) && (
+                        <Button asChild variant="outline" size="sm">
+                          <a href={`/settings/subscription/invoices/${invoice.id}/pay?method=paypal`}>
+                            {t("invoices.payPayPal")}
                           </a>
                         </Button>
                       )}

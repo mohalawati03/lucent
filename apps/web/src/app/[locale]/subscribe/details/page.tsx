@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { cookies } from "next/headers"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { DetailsForm } from "@/components/sections/subscribe/details-form"
@@ -10,6 +11,7 @@ import { Link, redirect } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { firstParam, planSelectionSchema } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
+import { REF_CODE, REF_COOKIE, parseRefCookie } from "@/lib/referral"
 
 export async function generateMetadata({
   params,
@@ -48,6 +50,11 @@ export default async function SubscribeDetailsPage({
     redirect({ href: "/subscribe", locale })
   }
   const { plan, units } = parsed.data!
+
+  // A partner's link remembered for this browser (0047), and any code typed
+  // here before (a visitor who stepped back from checkout).
+  const linked = parseRefCookie((await cookies()).get(REF_COOKIE)?.value)
+  const typed = firstParam(sp.ref)
 
   const t = await getTranslations("subscribe")
 
@@ -88,7 +95,12 @@ export default async function SubscribeDetailsPage({
             </p>
           </div>
           <div className="glass rounded-2xl p-6 sm:p-8">
-            <DetailsForm plan={plan} units={units} />
+            <DetailsForm
+              plan={plan}
+              units={units}
+              linkedCode={linked?.code ?? null}
+              typedCode={typed && REF_CODE.test(typed) ? typed.toUpperCase() : null}
+            />
           </div>
         </div>
       </Section>

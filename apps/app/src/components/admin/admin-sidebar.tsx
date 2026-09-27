@@ -1,5 +1,7 @@
 import {
+  BellIcon,
   Building2Icon,
+  HandshakeIcon,
   InboxIcon,
   LayoutDashboardIcon,
   UserMinusIcon,
@@ -69,6 +71,18 @@ export const AdminSidebar = async ({
       href: "/admin/subscribers",
       label: t("subscribers"),
       icon: <InboxIcon className={RAIL_GLYPH} aria-hidden />,
+    },
+    {
+      kind: "link",
+      href: "/admin/affiliates",
+      label: t("affiliates"),
+      icon: <HandshakeIcon className={RAIL_GLYPH} aria-hidden />,
+    },
+    {
+      kind: "link",
+      href: "/admin/notifications",
+      label: t("notifications"),
+      icon: <BellIcon className={RAIL_GLYPH} aria-hidden />,
     },
   ]
 

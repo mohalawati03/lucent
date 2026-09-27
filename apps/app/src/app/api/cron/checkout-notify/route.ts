@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server"
 
+import { flushAdminNotifications } from "@/lib/billing/admin-notify"
 import { processNewCheckoutRequests } from "@/lib/billing/dispatch"
-import { sweepCapturedCheckoutCharges } from "@/lib/billing/provisioning"
+import { sweepCapturedCheckoutCharges, sweepPayPalCheckouts } from "@/lib/billing/provisioning"
 
 /**
  * The hourly checkout sweep, two acts through one CRON_SECRET-guarded door:
@@ -35,7 +36,17 @@ const run = async (request: Request) => {
 
   const notify = await processNewCheckoutRequests()
   const provision = await sweepCapturedCheckoutCharges()
-  return NextResponse.json({ ok: notify.ok && provision.ok, notify, provision })
+  // PayPal's backstop (0047), and any of Lucent's own notifications whose
+  // email has not left yet — each degrades to a note on its own.
+  const paypal = await sweepPayPalCheckouts()
+  const alerts = await flushAdminNotifications()
+  return NextResponse.json({
+    ok: notify.ok && provision.ok && paypal.ok,
+    notify,
+    provision,
+    paypal,
+    alerts,
+  })
 }
 
 export const GET = run

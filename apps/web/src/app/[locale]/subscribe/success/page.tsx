@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Link, redirect } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { gatewayMode, retrieveCharge } from "@/lib/checkout/gateway"
+import { getPayPalOrder, paypalConfigured } from "@/lib/checkout/paypal"
+import { nudgeProvision } from "@/lib/checkout/provision"
 import { firstParam, isWorkspaceSlug, WORKSPACE_ROOT_DOMAIN } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
 
@@ -51,6 +53,7 @@ export default async function SubscribeSuccessPage({
 
   const sp = await searchParams
   const tapId = firstParam(sp.tap_id)
+  const paypalOrder = firstParam(sp.paypal_order)
 
   /* The workspace-address line's source depends on which world sent the
      visitor here: live mode reads it out of the VERIFIED charge's metadata
@@ -59,7 +62,27 @@ export default async function SubscribeSuccessPage({
      nothing — so a malformed value simply doesn't render. */
   let workspaceSlug: string | null = null
 
-  if (tapId && gatewayMode() === "live") {
+  /* PAYPAL (0047): the return route already captured the order and nudged
+     provisioning; this page only confirms with PayPal that the story is
+     true before saying "Welcome", and reads the workspace address back off
+     the order's own reference. An order that did not complete is somebody
+     typing the URL — they start over. A PayPal blip fails open, as Tap's
+     does, because bouncing a customer who just paid is the worse error. */
+  if (paypalOrder && paypalConfigured()) {
+    let incomplete = false
+    try {
+      const order = await getPayPalOrder(paypalOrder)
+      if (!order.completed) incomplete = true
+      else if (order.referenceId && isWorkspaceSlug(order.referenceId)) {
+        workspaceSlug = order.referenceId
+      }
+    } catch (caught) {
+      console.error("[checkout] PayPal verification failed — showing success:", paypalOrder, caught)
+    }
+    if (incomplete) {
+      redirect({ href: "/subscribe", locale: locale as Locale })
+    }
+  } else if (tapId && gatewayMode() === "live") {
     /* redirect() works by THROWING, so it must live outside the try — a
        catch around it would swallow the navigation and render success
        anyway, the exact bug this gate exists to prevent. */
@@ -88,6 +111,7 @@ export default async function SubscribeSuccessPage({
             contactName: failed.customer.name,
             email: failed.customer.email,
             phone: failed.customer.phone,
+            ...(failed.metadata.referral_code ? { ref: failed.metadata.referral_code } : {}),
             error: "payment",
           },
         },
@@ -109,41 +133,7 @@ export default async function SubscribeSuccessPage({
          more try before leaning on that backstop, so a non-ok response is
          retried once after a short pause, and the final failure logs the
          tap_id the cron reconciles by. */
-      const platformUrl = process.env.PLATFORM_INTERNAL_URL
-      const webhookSecret = process.env.PROVISION_WEBHOOK_SECRET
-      if (platformUrl && webhookSecret) {
-        try {
-          const provision = () =>
-            fetch(`${platformUrl}/api/internal/provision`, {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${webhookSecret}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ tap_id: tapId }),
-              signal: AbortSignal.timeout(5000),
-              cache: "no-store",
-            })
-          let response = await provision()
-          if (!response.ok) {
-            await new Promise((resolve) => setTimeout(resolve, 1500))
-            response = await provision()
-            if (!response.ok) {
-              console.error(
-                "[checkout] provision handoff failed twice (checkout-notify cron will catch up):",
-                tapId,
-                response.status
-              )
-            }
-          }
-        } catch (caught) {
-          console.error(
-            "[checkout] provision handoff threw (checkout-notify cron will catch up):",
-            tapId,
-            caught
-          )
-        }
-      }
+      await nudgeProvision({ tap_id: tapId })
     }
   } else if (gatewayMode() === "stub") {
     const querySlug = firstParam(sp.subdomain)

@@ -35,6 +35,7 @@ export function RequestFields({ request }: { request: CheckoutRequest }) {
       <input type="hidden" name="contactName" value={request.contactName} />
       <input type="hidden" name="email" value={request.email} />
       <input type="hidden" name="phone" value={request.phone} />
+      {request.ref ? <input type="hidden" name="ref" value={request.ref} /> : null}
     </>
   )
 }

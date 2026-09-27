@@ -712,6 +712,20 @@ describe("a security-definer helper that takes an organisation id", () => {
     // and covered by catalogue-invariants' PROBED_BY_HAND.
   ] as const
 
+  /**
+   * The second class, added with 0047 and kept deliberately small: helpers that
+   * take an organisation id but that NO client role may execute at all —
+   * revoked from anon, authenticated and PUBLIC, asserted below by execution
+   * privilege rather than by anybody's word. A client can never hand such a
+   * helper a foreign organisation, because a client can never call it; the
+   * only callers are other definer code that has already decided who is
+   * asking. Each entry names why it takes the id and where it is exercised.
+   */
+  const INTERNAL_ONLY: Record<string, string> = {
+    "affiliate_evaluate_org(p_org uuid)":
+      "0047's commission engine: recomputes what the referral programme owes for ONE referred office from its paid invoices. Reached only from the two affiliate triggers and record_subscription_settlement (service role); exercised end to end in affiliate-program.test.ts",
+  }
+
   type Fn = {
     proname: string
     args: string
@@ -719,6 +733,7 @@ describe("a security-definer helper that takes an organisation id", () => {
     secdef: boolean
     anon_exec: boolean
     public_exec: boolean
+    client_exec: boolean
   }
 
   const orgIdHelpers = () =>
@@ -728,7 +743,9 @@ describe("a security-definer helper that takes an organisation id", () => {
               p.prosrc,
               p.prosecdef as secdef,
               has_function_privilege('anon', p.oid, 'execute')   as anon_exec,
-              has_function_privilege('public', p.oid, 'execute') as public_exec
+              has_function_privilege('public', p.oid, 'execute') as public_exec,
+              has_function_privilege('authenticated', p.oid, 'execute')
+                or has_function_privilege('anon', p.oid, 'execute') as client_exec
          from pg_proc p
          join pg_namespace n on n.oid = p.pronamespace
         where n.nspname = 'app'
@@ -743,15 +760,30 @@ describe("a security-definer helper that takes an organisation id", () => {
     )
 
   it("is exactly the set somebody has written an execution probe for", async () => {
-    const found = (await orgIdHelpers()).map((f) => `${f.proname}(${f.args})`)
+    const found = (await orgIdHelpers())
+      .map((f) => `${f.proname}(${f.args})`)
+      .filter((sig) => INTERNAL_ONLY[sig] === undefined)
     expect(
       found,
       "a new helper takes an organisation id: give it a foreign-org probe in round-four.test.ts before adding it here"
     ).toEqual([...KNOWN])
   })
 
-  it("binds every one of them to the caller rather than to the argument", async () => {
+  it("keeps every internal-only helper out of every client's reach", async () => {
     const helpers = await orgIdHelpers()
+    const bySig = new Map(helpers.map((f) => [`${f.proname}(${f.args})`, f]))
+    for (const [sig, why] of Object.entries(INTERNAL_ONLY)) {
+      expect(why.length, `${sig} is listed with no reason`).toBeGreaterThan(40)
+      const fn = bySig.get(sig)
+      expect(fn, `${sig} is listed as internal-only but does not exist`).toBeDefined()
+      expect(fn?.client_exec, `${sig} is listed as internal-only but a client role may execute it`).toBe(false)
+    }
+  })
+
+  it("binds every one of them to the caller rather than to the argument", async () => {
+    const helpers = (await orgIdHelpers()).filter(
+      (f) => INTERNAL_ONLY[`${f.proname}(${f.args})`] === undefined
+    )
     expect(helpers.length).toBeGreaterThan(0)
 
     const ungated = helpers.filter(
@@ -852,6 +884,17 @@ describe("the ladder each policy answers to", () => {
       "single-use two-factor backup codes (§16, 0029), keyed to auth.users rather than to any org: self-addressed only — mfa_recovery_codes_self_select is user_id = auth.uid() — so like notifications and nps_responses above, no product or org ladder enters into it. The hash is off the client grant entirely and the codes are minted and consumed by SECURITY DEFINER functions",
     demo_sandboxes:
       "Lucent's registry of visitors' throwaway demo copies (0046): which sandbox, cloned from which template, which auth users it minted, when it dies. It is Lucent's bookkeeping about a visitor, not an office's records — no customer holds a role on it, its one read policy is Lucent's own app.is_platform_admin(), and every write is a service-role door (clone, touch, delete). Like impersonation_sessions above, no product or org ladder decides its rows",
+    affiliates:
+      "the referral programme's partners (0047): Lucent's own relationship with a person who refers clients — no org_id, no client grant, the one policy is app.is_platform_admin(), and a partner reaches their own row only through the definer functions affiliate_portal / affiliate_update_profile, keyed on auth.uid()",
+    affiliate_clicks: "visits counted for a partner's link (0047): Lucent's analytics, service-role writes, admin reads, no client grant",
+    affiliate_referrals:
+      "a client reaching checkout with a partner's code (0047). Names the office it became in referred_org_id, but the row is Lucent's record of WHO referred them, not the office's data — the office holds no role on it and never reads it; partners read a masked projection through affiliate_portal()",
+    affiliate_commissions: "what Lucent owes a partner (0047): service-role and aal2-admin writes through definer functions, admin reads, no client grant",
+    affiliate_payouts: "what Lucent paid a partner (0047): aal2-admin writes through a definer function, admin reads, no client grant",
+    affiliate_events: "the referral programme's append-only trail (0047): written only by definer functions, read only by the admin",
+    admin_notifications: "Lucent's own notification centre (0047): platform events for the founder, no org and no customer anywhere near it",
+    subscription_settlements:
+      "what a subscription payment actually netted Lucent after the processor's fee (0047). Lucent's commercial data about its OWN costs — the office never reads it, and the one policy is app.is_platform_admin()",
   }
 
   const ORG_WIDE = ["has_org_role", "can_write_shared", "max_org_role"] as const

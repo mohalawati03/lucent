@@ -150,6 +150,29 @@ export const adminNewCheckoutRequest = (input: {
  * TAP_SECRET_KEY exists, so today's callers are the billing crons, and the
  * gateway's webhook handler joins them when the keys arrive.
  */
+/**
+ * One of Lucent's own notifications (0047's admin_notifications) as an email
+ * to the founder: the title, the line beneath it, and a link straight to the
+ * admin page it concerns. English, like every founder-facing mail.
+ */
+export const adminNotificationEmail = (input: {
+  title: string
+  body: string | null
+  url: string | null
+}): EmailContent => {
+  const paragraphs = [
+    input.body ? escapeHtml(input.body) : "",
+    input.url
+      ? `<a href="${escapeHtml(input.url)}" style="color:#1f3b73">Open in the admin surface</a>`
+      : "",
+  ].filter(Boolean)
+  return {
+    subject: `Lucent · ${input.title}`,
+    html: shell("en", input.title, paragraphs),
+    text: [input.title, "", input.body ?? "", input.url ?? ""].filter((l) => l !== null).join("\n"),
+  }
+}
+
 export const adminPaymentEvent = (input: {
   orgName: string
   event: string

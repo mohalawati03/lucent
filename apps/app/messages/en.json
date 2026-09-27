@@ -2959,7 +2959,8 @@
           "status_sent": "Sent",
           "status_paid": "Paid",
           "status_overdue": "Overdue",
-          "status_void": "Void"
+          "status_void": "Void",
+          "payPayPal": "Pay with PayPal"
         },
         "chargeDescription": "Lucent subscription invoice {number}",
         "notices": {
@@ -4010,7 +4011,9 @@
       "overview": "Overview",
       "organizations": "Clients",
       "cancellations": "Cancellations",
-      "subscribers": "Subscribers"
+      "subscribers": "Subscribers",
+      "affiliates": "Partners",
+      "notifications": "Notifications"
     },
     "chrome": {
       "navLabel": "Platform navigation",
@@ -4138,7 +4141,10 @@
       "reasonRequired": "A reason is required.",
       "error": "Something went wrong. Try again.",
       "cycleMonthly": "Monthly",
-      "cycleAnnual": "Annual"
+      "cycleAnnual": "Annual",
+      "amountInvalid": "Enter an amount in OMR, e.g. 61.500.",
+      "selectionRequired": "Select at least one commission.",
+      "twoFactor": "Two-factor authentication is required for this action."
     },
     "create": {
       "title": "New organization",
@@ -4334,6 +4340,111 @@
       "working": "Working...",
       "error": "Could not mark the invoice paid. Try again.",
       "unavailable": "Marking paid is not available on this database yet (migration 0041)."
+    },
+    "affiliates": {
+      "title": "Partners",
+      "description": "The referral programme: who refers clients, what their links have done, and what Lucent owes them.",
+      "unavailable": "The referral programme isn't deployed to this database yet (migration 0047).",
+      "emptyTitle": "No partners yet",
+      "emptyBody": "Partners sign up at partners.lucentsuite.com from the website's referral page.",
+      "partner": "Partner",
+      "code": "Code",
+      "status": "Status",
+      "clicks": "Clicks",
+      "signups": "Signups",
+      "converted": "Yearly",
+      "pending": "Pending",
+      "ready": "Ready",
+      "paid": "Paid",
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "unverified": "Email not confirmed",
+      "flagged": "{count} flagged",
+      "since": "partner since",
+      "contact": "Contact",
+      "verifiedOn": "Email confirmed {date}",
+      "payoutDetails": "Payout details",
+      "idNumber": "ID",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "suspendTitle": "Suspend this partner",
+      "suspendBody": "Their link stops counting clicks and their pending commissions stop moving to ready. Nothing is deleted; reactivate at any time.",
+      "reactivateTitle": "Reactivate this partner",
+      "reactivateBody": "Their link counts again and their commissions resume their normal course.",
+      "reason": "Reason",
+      "reasonPlaceholder": "Recorded in the programme's trail",
+      "referralsTitle": "Referrals",
+      "referralsSummary": "{clicks} clicks · {count} referrals",
+      "recordPayout": "Record payout",
+      "payoutBody": "Mark the selected ready commissions paid after transferring their total to {iban}.",
+      "method": "Method",
+      "methods": {
+        "bank_transfer": "Bank transfer",
+        "cash": "Cash",
+        "other": "Other"
+      },
+      "reference": "Bank reference",
+      "selected": "Commissions selected",
+      "noReferrals": "No referrals yet.",
+      "client": "Client",
+      "referralState": "Referral",
+      "netReceived": "Net received",
+      "commission": "Commission",
+      "sources": {
+        "link": "via link",
+        "code": "via code"
+      },
+      "referralStatuses": {
+        "signed_up": "Signed up",
+        "subscribed": "Subscribed (monthly)",
+        "converted": "Yearly client",
+        "void": "Void"
+      },
+      "flags": {
+        "same_network": "Partner's network",
+        "same_device": "Partner's device",
+        "self_referral": "Self-referral"
+      },
+      "grossOf": "of {amount}",
+      "estimate": "estimate",
+      "commissionStatuses": {
+        "pending": "Pending",
+        "eligible": "Ready to pay",
+        "paid": "Paid",
+        "void": "Void"
+      },
+      "paidOn": "Paid {date}",
+      "payableFrom": "Payable from {date}",
+      "noCommission": "No yearly payment yet",
+      "approve": "Approve early",
+      "approveTitle": "Approve this commission now",
+      "approveBody": "Moves it to ready for payout before its one-month hold ends.",
+      "setNet": "Set net received",
+      "setNetBody": "Correct what the client's payment actually netted Lucent (from the gateway's settlement report). The commission becomes min(20% of it, 50 OMR).",
+      "voidCommission": "Void commission",
+      "voidCommissionTitle": "Void this commission",
+      "voidCommissionBody": "For fraud, duplication, cancellation or charge-back. The partner sees it as void.",
+      "voidReferral": "Void referral",
+      "voidReferralTitle": "Void this referral",
+      "voidReferralBody": "The referral and any unpaid commission on it become void.",
+      "payoutsTitle": "Payouts",
+      "noPayouts": "No payouts yet.",
+      "date": "Date",
+      "amount": "Amount",
+      "trailTitle": "Trail",
+      "byAdmin": "admin",
+      "bySystem": "system"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Partners, referrals, conversions, payable commissions and anything suspicious — also emailed to the founder.",
+      "unavailable": "The notification centre isn't deployed to this database yet (migration 0047).",
+      "emptyTitle": "Nothing yet",
+      "emptyBody": "Events from the referral programme will appear here.",
+      "unread": "{count} unread",
+      "markAllRead": "Mark all as read"
     }
   },
   "billing": {
@@ -5438,6 +5549,165 @@
       "gatewaysBody": "Here an office connects its own Thawani or Tap merchant account, so tenants can pay rent online straight into the office's account. The demo never holds real payment keys, so this page is switched off.",
       "securityTitle": "Two-factor sign-in",
       "securityBody": "Here each person can add an authenticator app, so signing in needs a code from their phone as well as a password. Demo accounts disappear when you close the tab, so there is nothing to protect here."
+    }
+  },
+  "partners": {
+    "brand": "Lucent Partners",
+    "nav": {
+      "dashboard": "Dashboard",
+      "profile": "Profile",
+      "signOut": "Sign out"
+    },
+    "errors": {
+      "invalidInput": "Check the highlighted fields and try again.",
+      "emailTaken": "This email already has a Lucent account. Sign in, or use a different email.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+      "invalidCredentials": "That email and password do not match.",
+      "notPartner": "This isn't a partner account. Create one to join the referral programme.",
+      "unverified": "Confirm your email first — open the link we sent you, or send it again below.",
+      "passwordMismatch": "The two passwords don't match.",
+      "server": "Something went wrong on our side. Please try again in a moment.",
+      "link": "That link has expired or was already used. Sign in, or ask for a new one."
+    },
+    "fieldErrors": {
+      "fullName": "Enter your full name.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a phone number — an Omani number, or any number with its country code.",
+      "password": "Use at least 10 characters.",
+      "idNumber": "Enter your civil ID or passport number (letters and numbers only).",
+      "bankName": "Enter your bank's name.",
+      "iban": "That IBAN doesn't check out. Copy it from your bank app or statement.",
+      "terms": "Please accept the programme terms."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm the new password",
+      "idNumber": "Civil ID or passport number",
+      "bankName": "Bank name",
+      "iban": "IBAN"
+    },
+    "hints": {
+      "phone": "An Omani number, or any number with its country code.",
+      "password": "At least 10 characters.",
+      "idNumber": "Needed to pay you. Only Lucent sees it.",
+      "iban": "Where your commissions are paid. Starts with the country code, e.g. OM."
+    },
+    "signIn": {
+      "title": "Partner sign in",
+      "body": "Your link, your referrals and your earnings.",
+      "submit": "Sign in",
+      "submitting": "Signing in",
+      "forgot": "Forgot your password?",
+      "join": "Become a partner"
+    },
+    "signUp": {
+      "title": "Become a Lucent partner",
+      "body": "Earn 20% of a referred client's first year, up to 50 OMR per client.",
+      "account": "Your account",
+      "payout": "How we pay you",
+      "terms": "I accept the <terms>programme terms</terms>.",
+      "submit": "Create my partner account",
+      "submitting": "Creating your account",
+      "haveAccount": "Already a partner?",
+      "signIn": "Sign in"
+    },
+    "verify": {
+      "title": "Check your email",
+      "body": "We sent you a link to confirm your email.",
+      "bodyEmail": "We sent a link to {email}. Open it to confirm your email and open your dashboard.",
+      "hint": "If it hasn't arrived in a minute, look in your spam folder.",
+      "resend": "Send the link again",
+      "resent": "Sent. Check your inbox.",
+      "toSignIn": "Back to sign in"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "body": "Enter your email and we'll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sentTitle": "Check your email",
+      "sentBody": "If a partner account uses that address, a reset link is on its way.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "body": "You'll use it the next time you sign in.",
+      "submit": "Save the new password"
+    },
+    "dashboard": {
+      "greeting": "Hello, {name}",
+      "subtitle": "Everything your link has done, live.",
+      "suspended": "Your partner account is paused. Your link doesn't earn new commissions for now — contact Lucent to talk it through.",
+      "link": {
+        "title": "Your referral link",
+        "body": "Share the link, or give your code — clients enter it when they subscribe.",
+        "code": "Code",
+        "copyLink": "Copy link",
+        "copyCode": "Copy code",
+        "copied": "Copied",
+        "whatsapp": "Share on WhatsApp",
+        "whatsappText": "I use Lucent to run property and rentals — contracts, cheques, collections and portals for owners and tenants, in Arabic and English. Have a look: {link} (referral code {code})"
+      },
+      "balance": {
+        "title": "Your earnings",
+        "pending": "Pending",
+        "ready": "Ready for payout",
+        "paid": "Paid",
+        "note": "A commission becomes ready one month after the client's yearly payment clears."
+      },
+      "stats": {
+        "clicks": "Clicks",
+        "signups": "Signups",
+        "converted": "Yearly clients",
+        "lifetime": "Lifetime earnings"
+      },
+      "referrals": {
+        "title": "Your referrals",
+        "client": "Client",
+        "signedUp": "Signed up",
+        "status": "Status",
+        "commission": "Commission",
+        "eligible": "Payable from"
+      },
+      "empty": {
+        "title": "No referrals yet — here's how to get your first:",
+        "s1": "Share your link on WhatsApp with property offices you know.",
+        "s2": "Or give them your code to enter when they subscribe.",
+        "s3": "When they take a yearly plan, your commission appears here — live."
+      },
+      "status": {
+        "pending": "Pending",
+        "ready": "Ready for payout",
+        "paid": "Paid",
+        "void": "Void"
+      },
+      "payouts": {
+        "title": "Payout history",
+        "empty": "No payouts yet. Ready commissions are paid to your IBAN.",
+        "date": "Date",
+        "amount": "Amount",
+        "method": "Method",
+        "reference": "Reference",
+        "methods": {
+          "bank_transfer": "Bank transfer",
+          "cash": "Cash",
+          "other": "Other"
+        }
+      }
+    },
+    "profile": {
+      "title": "Your details",
+      "body": "Keep your payout details current — this is where your commissions go.",
+      "email": "Email",
+      "idNumber": "ID number",
+      "joined": "Partner since",
+      "identityNote": "To change your email or ID number, contact Lucent.",
+      "save": "Save changes",
+      "saving": "Saving",
+      "saved": "Saved."
     }
   }
 }

@@ -5,6 +5,8 @@ import { NextResponse } from "next/server"
 import { getSessionUser, hasProductRole } from "@/lib/auth"
 import { sendAdminNotification } from "@/lib/billing/dispatch"
 import { adminPaymentEvent } from "@/lib/billing/emails"
+import { capturePayPalOrder, paypalConfigured } from "@/lib/billing/paypal"
+import { paypalSettlement, recordSettlement, tapSettlement } from "@/lib/billing/settlement"
 import {
   retrieveSubscriptionCharge,
   tapConfigured,
@@ -46,6 +48,11 @@ export const GET = async (request: Request) => {
   const origin = requestOrigin(await headers())
   const back = (notice: string) =>
     NextResponse.redirect(`${origin}/settings/subscription?notice=${notice}`, 303)
+
+  const search = new URL(request.url).searchParams
+  if (search.get("provider") === "paypal") {
+    return settlePayPal(search.get("token"), user.orgId, back)
+  }
 
   if (!tapConfigured()) return back("payUnavailable")
 
@@ -134,6 +141,65 @@ export const GET = async (request: Request) => {
     }
   }
 
+  // What the charge netted Lucent (0047): an estimate from the Tap pricing,
+  // recorded against the charge id the invoice was just marked paid with.
+  const { data: settled } = await admin
+    .from("subscription_invoices")
+    .select("total_baisa")
+    .eq("id", invoiceId)
+    .maybeSingle()
+  const total = Number((settled as { total_baisa?: unknown } | null)?.total_baisa ?? 0)
+  if (total > 0) await recordSettlement(tapId, tapSettlement(total))
+
+  revalidatePath("/settings/subscription")
+  return back("paid")
+}
+
+/**
+ * PayPal's return trip (0047). PayPal appends ?token=<order id>. The order is
+ * CAPTURED here — this is the moment the money moves — and only an order whose
+ * custom_id names an invoice of the signed-in owner's own office settles
+ * anything. Same honesty as the Tap path: money taken but not marked is
+ * "received, being confirmed", never a false failure.
+ */
+const settlePayPal = async (
+  orderId: string | null,
+  orgId: string,
+  back: (notice: string) => NextResponse
+): Promise<NextResponse> => {
+  if (!paypalConfigured()) return back("payUnavailable")
+  if (!orderId) return back("payFailed")
+
+  let order
+  try {
+    order = await capturePayPalOrder(orderId)
+  } catch (caught) {
+    console.error("[subscription:pay-return:paypal] capture failed", orderId, caught)
+    return back("payFailed")
+  }
+  if (!order.completed) return back("payFailed")
+
+  const invoiceId = order.customId?.startsWith("inv:") ? order.customId.slice(4) : null
+  const admin = createAdminClient()
+  const { data: invoiceRow } = invoiceId
+    ? await admin.from("subscription_invoices").select("id, org_id").eq("id", invoiceId).maybeSingle()
+    : { data: null }
+  if (!invoiceRow || (invoiceRow as { org_id: string }).org_id !== orgId) {
+    console.error("[subscription:pay-return:paypal] captured order names no invoice of this office", orderId, order.customId)
+    return back("paidPending")
+  }
+
+  const reference = order.captureId ?? order.orderId
+  const { error } = await admin.rpc("mark_subscription_invoice_paid", {
+    p_invoice_id: invoiceId,
+    p_reference: reference,
+  })
+  if (error) {
+    console.error(`[subscription:pay-return:paypal] captured but not marked: invoice ${invoiceId}, capture ${reference} — ${error.message}`)
+    return back("paidPending")
+  }
+
+  await recordSettlement(reference, paypalSettlement(order))
   revalidatePath("/settings/subscription")
   return back("paid")
 }

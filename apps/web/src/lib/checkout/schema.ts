@@ -108,6 +108,16 @@ export const detailsSchema = z.object({
     .transform((value) => normalizeDigits(value).replace(/[\s()-]/g, ""))
     .refine((value) => OMANI_PHONE.test(value), "phoneInvalid")
     .transform((value) => `+968${value.match(OMANI_PHONE)?.[1] ?? value}`),
+  // A partner's referral code (0047), typed at signup. Optional, and used
+  // only when no partner LINK came first — the link's cookie is the first
+  // touch, and the first touch wins.
+  ref: z
+    .string()
+    .trim()
+    .transform((value) => value.toUpperCase().replace(/\s+/g, ""))
+    .refine((value) => value === "" || /^[A-Z0-9]{6,12}$/.test(value), "referralCode")
+    .optional()
+    .transform((value) => (value ? value : undefined)),
 })
 
 /** Everything the checkout step needs, carried in its URL. */
@@ -118,6 +128,20 @@ export const checkoutRequestSchema = planSelectionSchema.extend(
 export type PlanSelection = z.infer<typeof planSelectionSchema>
 export type CheckoutDetails = z.infer<typeof detailsSchema>
 export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>
+
+/** The request as a query string's worth of fields — every step's URL. */
+export function requestQuery(request: CheckoutRequest): Record<string, string> {
+  return {
+    plan: request.plan,
+    units: String(request.units),
+    officeName: request.officeName,
+    subdomain: request.subdomain,
+    contactName: request.contactName,
+    email: request.email,
+    phone: request.phone,
+    ...(request.ref ? { ref: request.ref } : {}),
+  }
+}
 
 /** searchParams values arrive as string | string[] | undefined — take one. */
 export const firstParam = (value: string | string[] | undefined) =>

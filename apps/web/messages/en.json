@@ -58,7 +58,8 @@
       "terms": "Terms & Conditions",
       "refunds": "Refund & Cancellation Policy",
       "faq": "FAQ",
-      "demo": "Live demo"
+      "demo": "Live demo",
+      "referral": "Referral programme"
     },
     "crLine": "CR No. {number}",
     "rights": "© {year} Lucent. All rights reserved."
@@ -655,11 +656,13 @@
         "subdomain": "Workspace address",
         "contactName": "Contact person",
         "email": "Email",
-        "phone": "Phone"
+        "phone": "Phone",
+        "ref": "Referral code"
       },
       "hints": {
         "subdomain": "Where your team will sign in — yourname.lucentsuite.com, using letters, numbers and hyphens. It can be changed later by agreement.",
-        "phone": "An Omani number, with or without +968."
+        "phone": "An Omani number, with or without +968.",
+        "ref": "Referred by a Lucent partner? Enter the code they sent you."
       },
       "errors": {
         "officeName": "Please enter your office's name.",
@@ -673,7 +676,8 @@
         "phone": "Please enter a phone number so we can reach you.",
         "phoneInvalid": "That doesn't look like an Omani number. Please check it.",
         "plan": "Your plan selection didn't arrive with the form.",
-        "units": "Your plan selection didn't arrive with the form."
+        "units": "Your plan selection didn't arrive with the form.",
+        "referralCode": "That doesn't look like a referral code — it's 6 to 12 letters and numbers."
       },
       "availability": {
         "checking": "Checking availability…",
@@ -684,7 +688,11 @@
       },
       "startOver": "Start over",
       "submit": "Continue to payment",
-      "submitting": "Sending…"
+      "submitting": "Sending…",
+      "optional": "(optional)",
+      "referral": {
+        "applied": "Referral code <c>{code}</c> applied."
+      }
     },
     "summary": {
       "title": "Your order",
@@ -752,9 +760,12 @@
         "orCard": "or pay by card",
         "cta": "Pay securely with Tap",
         "processing": "Opening secure payment…",
-        "note": "Encrypted by Tap Payments. Your card details never touch Lucent."
+        "note": "Encrypted by Tap Payments. Your card details never touch Lucent.",
+        "walletPayPal": "Pay with PayPal",
+        "paypalUsd": "PayPal charges in US dollars: {usd} USD at the fixed Omani rial rate."
       },
-      "payError": "The payment could not be started and nothing was charged. Please try again in a moment, or write to us from the contact page."
+      "payError": "The payment could not be started and nothing was charged. Please try again in a moment, or write to us from the contact page.",
+      "paypalCancelled": "You left PayPal before paying, so nothing was charged. Choose any way to pay below."
     },
     "success": {
       "meta": {
@@ -1324,6 +1335,49 @@
         "q": "When are you available?",
         "a": "During Omani working hours, Sunday to Thursday, with urgent matters watched outside them. Anything that stops rent being collected is treated as urgent whenever it arrives."
       }
+    }
+  },
+  "referral": {
+    "meta": {
+      "title": "Referral programme — earn up to 50 OMR per client",
+      "description": "Refer a property office to Lucent and earn 20% of its first year, up to 50 OMR per client."
+    },
+    "hero": {
+      "eyebrow": "Lucent partners",
+      "title": "Earn up to 50 OMR for every client",
+      "lede": "Know a property office that should run on Lucent? Send them your link. When they take a yearly plan, you earn 20% of their first year.",
+      "cta": "Become a partner",
+      "signIn": "Partner sign in"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, no paperwork.",
+      "s1": {
+        "title": "Sign up",
+        "body": "Create your partner account and get your own link and code in a minute."
+      },
+      "s2": {
+        "title": "Share it",
+        "body": "Send your link on WhatsApp, or give your code — they enter it when they subscribe."
+      },
+      "s3": {
+        "title": "Get paid",
+        "body": "Follow every referral live. When a client pays for a year, your commission is paid a month later."
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "t1": "Yearly subscriptions only. Monthly subscriptions do not earn a commission.",
+      "t2": "A commission becomes payable one month after the client's yearly payment clears — once the refund window has closed and the contract is final.",
+      "t3": "The commission is 20% of the net amount Lucent receives, after payment-processor fees and any currency conversion, capped at 50 OMR per client. If a client pays with a higher-fee method, the commission follows what actually reaches the account.",
+      "t4": "Payouts are made in Omani rial, inclusive of any transfer fees, at prevailing conversion rates.",
+      "t5": "No self-referrals. The programme cannot be combined with founding-customer discounts.",
+      "t6": "Lucent may void a commission where a referral is fraudulent or duplicated, or where the client cancels or charges back."
+    },
+    "closing": {
+      "eyebrow": "Start today",
+      "title": "Your first referral could pay you this month.",
+      "body": "Signing up is free and takes a minute. Your dashboard shows every click, signup and payout as it happens."
     }
   }
 }

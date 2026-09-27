@@ -280,6 +280,14 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
     return { status: "error", code: "invalidCredentials" }
   }
 
+  // A referral partner's account (0047) is never a door into an office, even
+  // one that would otherwise let it in: it is signed straight back out with
+  // the same words a stranger's account gets.
+  if (data.user.app_metadata?.affiliate === true) {
+    await supabase.auth.signOut()
+    return { status: "error", code: "wrongWorkspace" }
+  }
+
   const { data: profile } = await supabase
     .from("users")
     .select("org_id, is_active")

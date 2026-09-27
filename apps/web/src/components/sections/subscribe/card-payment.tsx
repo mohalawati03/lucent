@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { PayForm, RequestFields } from "@/components/sections/subscribe/pay-form"
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
-import { beginCharge, chargeWithToken } from "@/lib/checkout/actions"
+import { beginCharge, beginPayPal, chargeWithToken } from "@/lib/checkout/actions"
 import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
 import type { CheckoutRequest } from "@/lib/checkout/schema"
 
@@ -104,11 +104,46 @@ const SamsungMark = () => (
   </span>
 )
 
+/* PayPal's monogram, two-toned as PayPal draws it (the silhouette is the
+   CC0 simple-icons path). The dark half turns white in the dark theme, the
+   treatment PayPal's own guidelines give a dark background. */
+const PayPalMark = () => (
+  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+    <path
+      className="fill-[#003087] dark:fill-white"
+      d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z"
+    />
+    <path
+      className="fill-[#009cde]"
+      d="M21.222 6.917a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"
+    />
+  </svg>
+)
+
 const WALLETS = [
   { key: "apple", label: "walletApple", Mark: AppleMark },
   { key: "google", label: "walletGoogle", Mark: GoogleMark },
   { key: "samsung", label: "walletSamsung", Mark: SamsungMark },
 ] as const
+
+/** PayPal's own tile: its own form, to its own action, the wallets' dress. */
+function PayPalTile({ request, wide = false }: { request: CheckoutRequest; wide?: boolean }) {
+  const t = useTranslations("subscribe.checkout.pay")
+  return (
+    <form action={beginPayPal} className={wide ? "block" : "contents"}>
+      <RequestFields request={request} />
+      <Button
+        type="submit"
+        variant="outline"
+        className={wide ? "h-14 w-full gap-2 rounded-xl px-3" : "h-14 gap-1.5 rounded-xl px-2"}
+        aria-label={t("walletPayPal")}
+      >
+        <PayPalMark />
+        <span className="text-sm font-medium">PayPal</span>
+      </Button>
+    </form>
+  )
+}
 
 type Phase = "loading" | "ready" | "tokenizing" | "submitting" | "hosted"
 
@@ -129,7 +164,14 @@ type Phase = "loading" | "ready" | "tokenizing" | "submitting" | "hosted"
  * serve — each one falls back to PayForm and Tap's hosted page rather than
  * stranding somebody at the last step of the funnel with money in hand.
  */
-export function CardPayment({ request }: { request: CheckoutRequest }) {
+export function CardPayment({
+  request,
+  paypal = null,
+}: {
+  request: CheckoutRequest
+  /** PayPal's dollar figure at the peg, or null when PayPal is not configured. */
+  paypal?: { usd: string } | null
+}) {
   const t = useTranslations("subscribe.checkout.pay")
   const locale = useLocale()
   /* The SDK paints its own iframe and cannot read our palette, so the theme
@@ -261,6 +303,14 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
           {t("hostedNote")}
         </p>
         <PayForm request={request} />
+        {paypal ? (
+          <div className="mt-5">
+            <PayPalTile request={request} wide />
+            <p className="text-muted-foreground mt-2 text-center text-xs" dir="auto">
+              {t("paypalUsd", { usd: paypal.usd })}
+            </p>
+          </div>
+        ) : null}
       </>
     )
   }
@@ -291,9 +341,13 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
           and Samsung Pay are live on this account today; the card below
           is the one that never leaves. When Tap enables the wallet SDKs
           these buttons become native and this form retires. */}
-      <form action={beginCharge}>
-        <RequestFields request={request} />
-        <div className="grid grid-cols-3 gap-2">
+      {/* One grid, two forms: the three wallets share Tap's hosted page and
+          PayPal has its own door, so each form is `display: contents` and
+          its buttons sit in the SAME row — two by two on a phone, four
+          across from sm. */}
+      <div className={paypal ? "grid grid-cols-2 gap-2 sm:grid-cols-4" : "grid grid-cols-3 gap-2"}>
+        <form action={beginCharge} className="contents">
+          <RequestFields request={request} />
           {WALLETS.map((wallet) => (
             <Button
               key={wallet.key}
@@ -307,8 +361,14 @@ export function CardPayment({ request }: { request: CheckoutRequest }) {
               <span className="sr-only">{t(wallet.label)}</span>
             </Button>
           ))}
-        </div>
-      </form>
+        </form>
+        {paypal ? <PayPalTile request={request} /> : null}
+      </div>
+      {paypal ? (
+        <p className="text-muted-foreground mt-2 text-center text-xs" dir="auto">
+          {t("paypalUsd", { usd: paypal.usd })}
+        </p>
+      ) : null}
 
       {/* the rule that divides the two ways to pay */}
       <div className="my-5 flex items-center gap-3" aria-hidden="true">
