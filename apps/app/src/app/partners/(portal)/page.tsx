@@ -1,31 +1,35 @@
+import { BadgeCheckIcon, MousePointerClickIcon, UserPlusIcon, WalletIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
-import { StatusChip, type StatusTone } from "@/components/ui/status-chip"
+import { OverviewDonut } from "@/components/admin/overview-donut"
+import { StatCard } from "@/components/property/dashboard/kpi/stat-card"
+import { DashCard, DashCardHeader, SeeAll } from "@/components/property/dashboard/shell/card"
 import { resolveLocale } from "@/i18n/locale"
-import { formatDate, formatMoney, formatNumber } from "@/lib/format"
-import { marketingSiteUrl, requirePartner, type PartnerStatus } from "@/lib/partners"
+import { formatMoney, formatNumber } from "@/lib/format"
+import { marketingSiteUrl, requirePartner } from "@/lib/partners"
 
 import { LinkCard } from "./link-card"
 import { LiveRefresh } from "./live-refresh"
+import { ReferralsTable } from "./registers"
 
-const TONE: Record<PartnerStatus, StatusTone> = {
-  pending: "pending",
-  ready: "cleared",
-  paid: "neutral",
-  void: "bounced",
-}
+/** How many referrals the dashboard's card shows before "See all". */
+const RECENT = 5
 
 /**
- * THE PARTNER'S DASHBOARD (0047) — the core screen of the referral programme.
- * Their link and code to share, what the link has done (clicks, signups,
- * clients who went yearly, lifetime earnings), what is owed split three ways
- * (pending, ready for payout, paid), every referral as it happened and every
- * payout Lucent made. Live: the page refreshes itself while it is open, so a
- * referral appears the moment the client reaches checkout.
+ * THE PARTNER'S DASHBOARD (0047), drawn as the office's own dashboard draws
+ * itself (founder, 2026-09-27): the greeting lives in the shell's header, and
+ * the page is bands of dashboard cards on the canvas at its 12px gutter —
  *
- * Everything here comes from public.affiliate_portal(), masked by the
- * database: a client is a first name and an office, never an email, a phone,
- * a unit count or what they pay.
+ *   1. four stat cards in the dashboard's anatomy (tinted circle, title,
+ *      figure, the line saying what the figure counts);
+ *   2. the link card beside the earnings ring (the platform's donut, the
+ *      same one the command centre and the reports draw);
+ *   3. the latest referrals, with "See all" into the full register.
+ *
+ * Live: the page re-reads itself while it is open, so a referral appears the
+ * moment the client reaches checkout. Everything comes from
+ * public.affiliate_portal(), masked by the database: a client is a first name
+ * and an office, never an email, a phone, a unit count or what they pay.
  */
 export default async function PartnerDashboardPage() {
   const [portal, locale, t] = await Promise.all([
@@ -33,28 +37,20 @@ export default async function PartnerDashboardPage() {
     resolveLocale(),
     getTranslations("partners.dashboard"),
   ])
-  const { profile, stats, balances, referrals, payouts } = portal
+  const { profile, stats, balances, referrals } = portal
 
   const link = `${marketingSiteUrl()}/?ref=${profile.code}`
-  const firstName = profile.full_name.trim().split(/\s+/)[0]
-  const owed = balances.pending_baisa + balances.eligible_baisa + balances.paid_baisa
-  const share = (value: number) => (owed > 0 ? `${(value / owed) * 100}%` : "0%")
-
-  const stat = (label: string, value: string) => (
-    <div className="flex flex-col gap-1 rounded-card bg-card px-5 py-4">
-      <span className="label-caps text-muted-foreground">{label}</span>
-      <span className="numeric heading text-2xl tabular-nums">{value}</span>
-    </div>
-  )
+  const money = (baisa: number) => formatMoney(baisa, locale)
+  const numberTag = locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
+  const compact = (baisa: number) =>
+    new Intl.NumberFormat(numberTag, { notation: "compact", maximumFractionDigits: 1 }).format(baisa / 1000)
+  const earned = balances.pending_baisa + balances.eligible_baisa + balances.paid_baisa
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-8 sm:px-8 sm:py-10">
+    <div className="flex w-full flex-col gap-3">
       <LiveRefresh />
-
-      <div className="flex flex-col gap-1.5">
-        <h1 className="heading text-2xl sm:text-3xl">{t("greeting", { name: `⁨${firstName}⁩` })}</h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-      </div>
+      {/* The chrome prints the greeting; the document keeps its heading. */}
+      <h1 className="sr-only">{t("title")}</h1>
 
       {profile.status === "suspended" ? (
         <p role="status" className="rounded-card bg-overdue-surface px-5 py-3 text-sm text-overdue">
@@ -62,140 +58,153 @@ export default async function PartnerDashboardPage() {
         </p>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* ── 1 · the four figures ─────────────────────────────────────────── */}
+      <section aria-labelledby="partner-stats-heading">
+        <h2 id="partner-stats-heading" className="sr-only">
+          {t("stats.heading")}
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            label={t("stats.clicks")}
+            value={formatNumber(stats.clicks, locale)}
+            Icon={MousePointerClickIcon}
+            tone="tosca"
+            caption={t("stats.clicksCaption")}
+          />
+          <StatCard
+            label={t("stats.signups")}
+            value={formatNumber(stats.signups, locale)}
+            href="/partners/referrals"
+            Icon={UserPlusIcon}
+            tone="purple"
+            caption={t("stats.signupsCaption")}
+          />
+          <StatCard
+            label={t("stats.converted")}
+            value={formatNumber(stats.converted, locale)}
+            href="/partners/referrals"
+            Icon={BadgeCheckIcon}
+            tone="green"
+            caption={t("stats.convertedCaption")}
+          />
+          <StatCard
+            label={t("stats.lifetime")}
+            value={money(stats.lifetime_baisa)}
+            href="/partners/payouts"
+            Icon={WalletIcon}
+            tone="beige"
+            caption={t("stats.lifetimeCaption")}
+          />
+        </div>
+      </section>
+
+      {/* ── 2 · the link, beside the earnings ring ───────────────────────── */}
+      <div className="grid grid-cols-1 items-stretch gap-3 xl:grid-cols-3">
         <LinkCard
-          className="lg:col-span-2"
+          className="xl:col-span-2"
           link={link}
           code={profile.code}
           labels={{
             title: t("link.title"),
             body: t("link.body"),
+            link: t("link.linkLabel"),
             code: t("link.code"),
             copyLink: t("link.copyLink"),
             copyCode: t("link.copyCode"),
             copied: t("link.copied"),
             whatsapp: t("link.whatsapp"),
             whatsappText: t("link.whatsappText", { link, code: profile.code }),
+            window: t("link.window"),
           }}
         />
 
-        <section className="flex flex-col gap-4 rounded-card bg-card p-5">
-          <h2 className="heading text-base">{t("balance.title")}</h2>
-          <div className="flex h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-            <span className="h-full bg-primary" style={{ width: share(balances.paid_baisa) }} />
-            <span className="h-full bg-primary/55" style={{ width: share(balances.eligible_baisa) }} />
-            <span className="h-full bg-primary/25" style={{ width: share(balances.pending_baisa) }} />
+        <DashCard as="section" aria-labelledby="partner-earnings-heading" className="gap-3 p-5">
+          <DashCardHeader
+            id="partner-earnings-heading"
+            title={t("balance.title")}
+            action={
+              portal.payouts.length > 0 ? (
+                <SeeAll href="/partners/payouts" label={t("balance.seePayouts")} />
+              ) : undefined
+            }
+          />
+          {/* The legend keeps a wider floor here than the house ring asks for
+              (176px, not 136), so on a narrow card it drops under the ring
+              with the full width to spend instead of truncating its names —
+              the same wrap the ring already makes, one step sooner. */}
+          <div className="[&_ul]:min-w-44">
+            <OverviewDonut
+              slices={[
+              {
+                key: "pending",
+                label: t("balance.pending"),
+                value: balances.pending_baisa,
+                valueText: money(balances.pending_baisa),
+              },
+              {
+                key: "ready",
+                /* the legend is a narrow column beside the ring: the short word */
+                label: t("balance.readyShort"),
+                value: balances.eligible_baisa,
+                valueText: money(balances.eligible_baisa),
+              },
+              {
+                key: "paid",
+                label: t("balance.paid"),
+                value: balances.paid_baisa,
+                valueText: money(balances.paid_baisa),
+              },
+            ]}
+            total={compact(earned)}
+            totalExact={money(earned)}
+            totalUnit="OMR"
+            totalLabel={t("balance.total")}
+            summaryLabel={t("balance.aria", {
+              pending: money(balances.pending_baisa),
+              ready: money(balances.eligible_baisa),
+              paid: money(balances.paid_baisa),
+            })}
+            emptyCenter={formatNumber(0, locale)}
+            emptyAria={t("balance.emptyAria")}
+            emptyCaption={t("balance.empty")}
+            />
           </div>
-          <dl className="flex flex-col gap-2.5 text-sm">
-            {(
-              [
-                ["pending", balances.pending_baisa, "bg-primary/25"],
-                ["ready", balances.eligible_baisa, "bg-primary/55"],
-                ["paid", balances.paid_baisa, "bg-primary"],
-              ] as const
-            ).map(([key, value, swatch]) => (
-              <div key={key} className="flex items-center justify-between gap-3">
-                <dt className="flex items-center gap-2 text-muted-foreground">
-                  <span aria-hidden className={`size-2.5 rounded-[3px] ${swatch}`} />
-                  {t(`balance.${key}`)}
-                </dt>
-                <dd className="numeric font-medium tabular-nums" dir="ltr">
-                  {formatMoney(value, locale)}
-                </dd>
-              </div>
-            ))}
-          </dl>
           <p className="text-xs text-muted-foreground">{t("balance.note")}</p>
-        </section>
+        </DashCard>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stat(t("stats.clicks"), formatNumber(stats.clicks, locale))}
-        {stat(t("stats.signups"), formatNumber(stats.signups, locale))}
-        {stat(t("stats.converted"), formatNumber(stats.converted, locale))}
-        {stat(t("stats.lifetime"), formatMoney(stats.lifetime_baisa, locale))}
-      </div>
-
-      <section className="flex flex-col gap-4 rounded-card bg-card p-5">
-        <h2 className="heading text-base">{t("referrals.title")}</h2>
+      {/* ── 3 · the latest referrals ─────────────────────────────────────── */}
+      <DashCard as="section" aria-labelledby="partner-recent-heading" className="gap-3 p-5">
+        <DashCardHeader
+          id="partner-recent-heading"
+          title={t("recent.title")}
+          action={
+            referrals.length > 0 ? (
+              <SeeAll href="/partners/referrals" label={t("recent.seeAll")} />
+            ) : undefined
+          }
+        />
         {referrals.length === 0 ? (
-          <div className="flex flex-col gap-3 py-4">
-            <p className="font-medium">{t("empty.title")}</p>
-            <ol className="flex list-decimal flex-col gap-1.5 ps-5 text-sm text-muted-foreground">
-              <li>{t("empty.s1")}</li>
-              <li>{t("empty.s2")}</li>
-              <li>{t("empty.s3")}</li>
+          <div className="flex flex-col gap-3 py-2">
+            <p className="text-base text-foreground">{t("empty.title")}</p>
+            <ol className="flex flex-col gap-2.5">
+              {(["s1", "s2", "s3"] as const).map((step, index) => (
+                <li key={step} className="flex items-start gap-3 text-sm text-muted-foreground">
+                  <span
+                    aria-hidden
+                    className="numeric flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-wash text-xs font-medium text-brand-ink"
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="pt-0.5">{t(`empty.${step}`)}</span>
+                </li>
+              ))}
             </ol>
           </div>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-hairline text-start text-xs text-muted-foreground">
-                <th className="py-2 pe-3 text-start font-medium">{t("referrals.client")}</th>
-                <th className="hidden py-2 pe-3 text-start font-medium sm:table-cell">{t("referrals.signedUp")}</th>
-                <th className="py-2 pe-3 text-start font-medium">{t("referrals.status")}</th>
-                <th className="py-2 pe-3 text-end font-medium">{t("referrals.commission")}</th>
-                <th className="hidden py-2 text-end font-medium md:table-cell">{t("referrals.eligible")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {referrals.map((referral) => (
-                <tr key={referral.id} className="border-b border-hairline last:border-0">
-                  <td className="max-w-48 truncate py-3 pe-3">
-                    {[referral.first_name, referral.office].filter(Boolean).join(" · ") || "—"}
-                  </td>
-                  <td className="hidden py-3 pe-3 text-muted-foreground sm:table-cell">
-                    {formatDate(referral.signed_up_at, locale)}
-                  </td>
-                  <td className="py-3 pe-3">
-                    <StatusChip status={TONE[referral.status]} label={t(`status.${referral.status}`)} />
-                  </td>
-                  <td className="numeric py-3 pe-3 text-end tabular-nums" dir="ltr">
-                    {referral.commission_baisa === null ? "—" : formatMoney(referral.commission_baisa, locale)}
-                  </td>
-                  <td className="hidden py-3 text-end text-muted-foreground md:table-cell">
-                    {referral.eligible_at ? formatDate(referral.eligible_at, locale) : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ReferralsTable referrals={referrals.slice(0, RECENT)} locale={locale} inCard />
         )}
-      </section>
-
-      <section className="flex flex-col gap-4 rounded-card bg-card p-5">
-        <h2 className="heading text-base">{t("payouts.title")}</h2>
-        {payouts.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("payouts.empty")}</p>
-        ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-hairline text-xs text-muted-foreground">
-                <th className="py-2 pe-3 text-start font-medium">{t("payouts.date")}</th>
-                <th className="py-2 pe-3 text-end font-medium">{t("payouts.amount")}</th>
-                <th className="hidden py-2 pe-3 text-start font-medium sm:table-cell">{t("payouts.method")}</th>
-                <th className="py-2 text-start font-medium">{t("payouts.reference")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {payouts.map((payout) => (
-                <tr key={payout.id} className="border-b border-hairline last:border-0">
-                  <td className="py-3 pe-3">{formatDate(payout.paid_at, locale)}</td>
-                  <td className="numeric py-3 pe-3 text-end tabular-nums" dir="ltr">
-                    {formatMoney(payout.amount_baisa, locale)}
-                  </td>
-                  <td className="hidden py-3 pe-3 text-muted-foreground sm:table-cell">
-                    {t(`payouts.methods.${payout.method}`)}
-                  </td>
-                  <td className="max-w-40 truncate py-3 text-muted-foreground" dir="ltr">
-                    {payout.reference ?? "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
+      </DashCard>
     </div>
   )
 }

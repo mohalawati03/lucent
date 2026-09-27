@@ -81,6 +81,7 @@ export const UserMenu = ({
   avatar,
   tooltipSide = "right",
   profileHref = "/profile",
+  signOutAction = signOut,
 }: {
   name: string | null
   /** Already translated: the rail and this menu must not disagree. */
@@ -99,6 +100,12 @@ export const UserMenu = ({
    * menu item leading nowhere is worse than a menu item that is not there.
    */
   profileHref?: string | null
+  /**
+   * The server action behind "Sign out". The workspace's own by default; the
+   * partner portal brings its own, which ends only this browser's session and
+   * lands on the partner sign-in rather than an office's.
+   */
+  signOutAction?: () => Promise<void>
 }) => {
   const t = useTranslations("chrome")
   const tProfile = useTranslations("property.profile")
@@ -251,7 +258,7 @@ export const UserMenu = ({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <form ref={formRef} action={signOut} className="hidden" />
+      <form ref={formRef} action={signOutAction} className="hidden" />
     </>
   )
 }

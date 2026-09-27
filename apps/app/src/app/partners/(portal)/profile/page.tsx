@@ -1,12 +1,27 @@
+import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
+import { PageHeader } from "@/components/shared/page-header"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { resolveLocale } from "@/i18n/locale"
 import { formatDate } from "@/lib/format"
 import { requirePartner } from "@/lib/partners"
 
 import { ProfileForm } from "./profile-form"
 
-/** The partner's own details: what they may change, and what changes through Lucent. */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("partners.nav")
+  return { title: t("profile") }
+}
+
+/**
+ * The partner's own details, laid out as the staff profile page is: the
+ * page's name and one line under it, then flat settings cards — what only
+ * Lucent can change, shown read-only in the product's muted field, and the
+ * details the partner keeps current themselves.
+ */
 export default async function PartnerProfilePage() {
   const [portal, locale, t] = await Promise.all([
     requirePartner(),
@@ -15,32 +30,40 @@ export default async function PartnerProfilePage() {
   ])
   const { profile } = portal
 
+  const readOnly = (id: string, label: string, value: string, ltr = false, wide = false) => (
+    <div className={wide ? "flex flex-col gap-1.5 sm:col-span-2" : "flex flex-col gap-1.5"}>
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        value={value}
+        readOnly
+        aria-readonly="true"
+        tabIndex={-1}
+        dir={ltr ? "ltr" : undefined}
+        className="pointer-events-none bg-muted text-muted-foreground"
+      />
+    </div>
+  )
+
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 py-8 sm:px-8 sm:py-10">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="heading text-2xl">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("body")}</p>
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <PageHeader title={t("title")} description={t("description")} titleHidden />
 
-      <section className="grid gap-3 rounded-card bg-card p-5 text-sm sm:grid-cols-3">
-        <div className="flex flex-col gap-0.5">
-          <span className="label-caps text-muted-foreground">{t("email")}</span>
-          <span dir="ltr" className="truncate">{profile.email}</span>
-        </div>
-        <div className="flex flex-col gap-0.5">
-          <span className="label-caps text-muted-foreground">{t("idNumber")}</span>
-          <span dir="ltr">•••• {profile.id_number_last4}</span>
-        </div>
-        <div className="flex flex-col gap-0.5">
-          <span className="label-caps text-muted-foreground">{t("joined")}</span>
-          <span>{formatDate(profile.joined_at, locale)}</span>
-        </div>
-        <p className="text-xs text-muted-foreground sm:col-span-3">{t("identityNote")}</p>
-      </section>
+      <div className="flex flex-col gap-6">
+        <Card className="[--card-spacing:--spacing(6)] shadow-none">
+          <CardHeader>
+            <CardTitle className="text-sm">{t("identityTitle")}</CardTitle>
+            <p className="text-xs text-muted-foreground">{t("identityNote")}</p>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {readOnly("profile-email", t("email"), profile.email, true, true)}
+            {readOnly("profile-id", t("idNumber"), `•••• ${profile.id_number_last4}`, true)}
+            {readOnly("profile-joined", t("joined"), formatDate(profile.joined_at, locale))}
+          </CardContent>
+        </Card>
 
-      <section className="rounded-card bg-card p-5">
         <ProfileForm profile={profile} />
-      </section>
+      </div>
     </div>
   )
 }

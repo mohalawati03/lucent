@@ -113,7 +113,12 @@ export const StatCard = ({
 }: {
   label: string
   value: string
-  href: string
+  /**
+   * Where the whole card leads. Optional: a figure with no list behind it
+   * (the partner portal's clicks) is a plain card — no arrow, no wash — rather
+   * than a link to nowhere.
+   */
+  href?: string
   Icon: LucideIcon
   tone: ChipTone
   /** The muted line under the figure: what the comparison is against. */
@@ -139,19 +144,21 @@ export const StatCard = ({
          its place — has-[a:focus-visible], not focus-within, or a mouse click
          would ring it as well. */
       className={cn(
-        /* The wool wash, not the cool accent (founder note 39): the whole
-           card flushing sky-grey read off-brand on the warm light palette.
-           The shared wash leans the card toward the canvas instead; dark mode
-           keeps its accent lift inside the constant. */
         /* p-4 rather than p-5 (founder, dashboard height): the stat band was
            spending 28px of the locked page on air the figures did not need,
            and the two list cards below were paying for it in sliced rows. */
         "group relative gap-2.5 p-4 transition-colors duration-200",
-        CARD_WASH_HOVER,
-        /* Keyboard parity with the pointer wash — the same mix, spelled
-           against the stretched link's focus (see CARD_WASH_HOVER's note). */
-        "has-[a:focus-visible]:bg-[color-mix(in_oklab,var(--canvas)_45%,var(--card))] dark:has-[a:focus-visible]:bg-accent",
-        "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
+        href && [
+          /* The wool wash, not the cool accent (founder note 39): the whole
+             card flushing sky-grey read off-brand on the warm light palette.
+             The shared wash leans the card toward the canvas instead; dark
+             mode keeps its accent lift inside the constant. */
+          CARD_WASH_HOVER,
+          /* Keyboard parity with the pointer wash — the same mix, spelled
+             against the stretched link's focus (see CARD_WASH_HOVER's note). */
+          "has-[a:focus-visible]:bg-[color-mix(in_oklab,var(--canvas)_45%,var(--card))] dark:has-[a:focus-visible]:bg-accent",
+          "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
+        ]
       )}
     >
       <div className="flex items-center justify-between gap-4">
@@ -169,18 +176,24 @@ export const StatCard = ({
               stretched overlay claims the card's box, so the click area is the
               card while the accessible name stays the figure's own label. */}
           <h3 className="min-w-0 text-lg font-medium text-foreground">
-            <Link
-              href={href}
-              className="before:absolute before:inset-0 before:rounded-card focus-visible:outline-none"
-            >
-              {label}
-            </Link>
+            {href ? (
+              <Link
+                href={href}
+                className="before:absolute before:inset-0 before:rounded-card focus-visible:outline-none"
+              >
+                {label}
+              </Link>
+            ) : (
+              label
+            )}
           </h3>
         </div>
-        <ArrowUpRightIcon
-          aria-hidden
-          className="size-5 shrink-0 text-tertiary-foreground transition-colors duration-200 group-hover:text-foreground rtl:-scale-x-100"
-        />
+        {href && (
+          <ArrowUpRightIcon
+            aria-hidden
+            className="size-5 shrink-0 text-tertiary-foreground transition-colors duration-200 group-hover:text-foreground rtl:-scale-x-100"
+          />
+        )}
       </div>
 
       {/* The figure over its comparison, at the design's own 8px. The card's

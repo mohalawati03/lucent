@@ -116,6 +116,7 @@ export const WorkspaceSidebar = async ({
   roleLabel,
   showGuide = true,
   profileHref = "/profile",
+  signOutAction = signOut,
 }: {
   chrome: RailChrome
   /** Omitted: the staff list, role-filtered, exactly as before. */
@@ -128,6 +129,8 @@ export const WorkspaceSidebar = async ({
   showGuide?: boolean
   /** null drops the profile item — a portal person has no profile route. */
   profileHref?: string | null
+  /** The foot's sign-out action. Omitted: the workspace's own. */
+  signOutAction?: () => Promise<void>
 }) => {
   const [locale, theme, t, tProperty, tRoles] = await Promise.all([
     resolveLocale(),
@@ -409,7 +412,7 @@ export const WorkspaceSidebar = async ({
       >
         <SidebarExpandToggle className="max-lg:hidden" />
 
-        <form action={signOut} className="flex w-full justify-center">
+        <form action={signOutAction} className="flex w-full justify-center">
           <Tooltip content={t("signOut")} side={side}>
             <button
               type="submit"
@@ -441,6 +444,7 @@ export const WorkspaceSidebar = async ({
             roleLabel ?? (chrome.propertyRole ? tRoles(chrome.propertyRole) : t("noRole"))
           }
           profileHref={profileHref}
+          signOutAction={signOutAction}
           locale={locale}
           theme={theme}
           tooltipSide={side}
