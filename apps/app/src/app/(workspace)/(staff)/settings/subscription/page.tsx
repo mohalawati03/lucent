@@ -199,12 +199,18 @@ export default async function SubscriptionSettingsPage({
       >
         {t("notices.payFailed")}
       </p>
-    ) : notice === "payUnavailable" || notice === "notPayable" ? (
+    ) : notice === "payUnavailable" || notice === "notPayable" || notice === "demoPay" ? (
       <p
         role="status"
         className="rounded-lg bg-card px-4 py-3 text-sm text-muted-foreground"
       >
-        {t(notice === "notPayable" ? "notices.notPayable" : "notices.payUnavailable")}
+        {t(
+          notice === "notPayable"
+            ? "notices.notPayable"
+            : notice === "demoPay"
+              ? "notices.demoPay"
+              : "notices.payUnavailable"
+        )}
       </p>
     ) : null
 

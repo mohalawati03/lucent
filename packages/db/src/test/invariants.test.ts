@@ -850,6 +850,8 @@ describe("the ladder each policy answers to", () => {
       "Lucent's time-boxed act-as sessions (§4, §11): admin-owned and cross-org by design. Its one policy is gated on app.is_platform_admin() and the admin's own auth.uid(); no customer holds a role on it and no product or org ladder decides its rows",
     mfa_recovery_codes:
       "single-use two-factor backup codes (§16, 0029), keyed to auth.users rather than to any org: self-addressed only — mfa_recovery_codes_self_select is user_id = auth.uid() — so like notifications and nps_responses above, no product or org ladder enters into it. The hash is off the client grant entirely and the codes are minted and consumed by SECURITY DEFINER functions",
+    demo_sandboxes:
+      "Lucent's registry of visitors' throwaway demo copies (0046): which sandbox, cloned from which template, which auth users it minted, when it dies. It is Lucent's bookkeeping about a visitor, not an office's records — no customer holds a role on it, its one read policy is Lucent's own app.is_platform_admin(), and every write is a service-role door (clone, touch, delete). Like impersonation_sessions above, no product or org ladder decides its rows",
   }
 
   const ORG_WIDE = ["has_org_role", "can_write_shared", "max_org_role"] as const

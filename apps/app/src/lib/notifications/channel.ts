@@ -61,6 +61,13 @@ class ResendEmailChannel implements NotificationChannel {
   ) {}
 
   async send(message: ChannelMessage) {
+    // Belt and braces for the live demo (0046): its persona accounts live at
+    // this domain, which has no mailbox behind it. Every demo sender already
+    // stands down on its own; this is the line that holds if one forgets.
+    if (/@demo\.lucentsuite\.com$/i.test(message.to.trim())) {
+      console.info("[notifications:email:resend] demo address, not sent:", message.subject)
+      return { ok: true, skipped: true }
+    }
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

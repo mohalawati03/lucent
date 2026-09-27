@@ -15,7 +15,7 @@ import {
   safeReturnPath,
 } from "@/lib/preferences"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { isAdminHost } from "@/lib/supabase/org-lookup"
+import { isAdminHost, isDemoHost } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 export type LoginErrorCode =
@@ -179,6 +179,13 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
   // this line is the customer path, byte for byte as it was.
   if (isAdminHost(requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"))) {
     return signInPlatformAdmin(ip, formData)
+  }
+
+  // The demo host has no password door at all (0046): its page renders the
+  // role picker, and a hand-made POST to this action is refused the same way
+  // a wrong password is, so it can never become a way into the demo template.
+  if (isDemoHost(requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"))) {
+    return { status: "error", code: "invalidCredentials" }
   }
 
   const org = await getOrgContext()

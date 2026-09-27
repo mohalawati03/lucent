@@ -8,7 +8,9 @@ import {
   type GatewayConnection,
   type ProviderOption,
 } from "@/components/property/settings/gateways/gateway-settings"
+import { DemoNote } from "@/components/demo/demo-note"
 import { getSessionUser, hasProductRole, requireProductRole } from "@/lib/auth"
+import { getOrgContext } from "@/lib/org"
 import { ensureOwnerStepUp } from "@/lib/auth/step-up"
 import { requestOrigin } from "@/lib/env"
 import { getProvider, registeredProviderIds } from "@/lib/payments/gateway/registry"
@@ -39,6 +41,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GatewaySettingsPage() {
   const user = await requireProductRole("property", "manager")
   if (!hasProductRole(user, "property", "owner")) notFound()
+
+  // The live demo never holds a merchant account's keys (0046): a visitor's
+  // copy says what this page is for instead of asking for real credentials.
+  if ((await getOrgContext())?.isDemo) {
+    const tDemo = await getTranslations("demo.settings")
+    return <DemoNote title={tDemo("gatewaysTitle")} body={tDemo("gatewaysBody")} />
+  }
+
   // §16: connecting a merchant account is the credentialed owner surface the
   // spec names first — the owner must hold 2FA before it opens.
   await ensureOwnerStepUp("/settings/gateways")

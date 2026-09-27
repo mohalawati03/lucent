@@ -12,6 +12,9 @@ import { Link } from "@/i18n/navigation"
 
 const NAV_ITEMS = [
   { key: "product", href: "/product" },
+  /* the live demo (founder, 2026-09-27): a private copy of the demo office,
+     opened on a role picker. /demo forwards to the platform's demo host. */
+  { key: "demo", href: "/demo" },
   /* no "Pricing" link here — the founder: pricing is part of the platform
      page, not a destination of its own. The pricing section's CTA stays the
      one door to /subscribe (the footer still deep-links the anchor). */

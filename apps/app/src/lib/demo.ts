@@ -44,6 +44,18 @@ type MaybeDemoUser = { app_metadata?: Record<string, unknown> | null } | null | 
 export const isDemoSession = (user: MaybeDemoUser): boolean =>
   user?.app_metadata?.demo === true
 
+/** A JWT's claims, decoded locally — no verification (see the note above). */
+const tokenClaims = (accessToken: string | null | undefined): MaybeDemoUser => {
+  if (!accessToken) return null
+  const payload = accessToken.split(".")[1]
+  if (!payload) return null
+  try {
+    return JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as MaybeDemoUser
+  } catch {
+    return null
+  }
+}
+
 /**
  * Whether an access token carries the demo claim. A Supabase JWT's payload is
  * the user's claims, app_metadata included, so the decoded payload is exactly
@@ -51,23 +63,32 @@ export const isDemoSession = (user: MaybeDemoUser): boolean =>
  * from server components, actions and route handlers, never from the edge
  * proxy or the browser. Anything malformed simply is not a demo token.
  */
-export const hasDemoClaim = (accessToken: string | null | undefined): boolean => {
-  if (!accessToken) return false
-  const payload = accessToken.split(".")[1]
-  if (!payload) return false
-  try {
-    return isDemoSession(
-      JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as MaybeDemoUser
-    )
-  } catch {
-    return false
-  }
+export const hasDemoClaim = (accessToken: string | null | undefined): boolean =>
+  isDemoSession(tokenClaims(accessToken))
+
+/**
+ * Whether an access token belongs to a persona inside a visitor's PRIVATE
+ * demo copy (0046). Unlike the shared read-only persona above, a sandbox
+ * persona may change anything in its copy — the copy is theirs and is thrown
+ * away with their tab — so its client keeps every data verb. What it may not
+ * touch is the AUTH ACCOUNT behind the persona: see wrapDemoSandbox below.
+ * A forged claim here buys nothing: the database only honours a signed token,
+ * and a signed sandbox token can only reach its own copy.
+ */
+export const hasSandboxClaim = (accessToken: string | null | undefined): boolean => {
+  const value = tokenClaims(accessToken)?.app_metadata?.demo_sandbox
+  return typeof value === "string" && value.length > 0
 }
 
 /** The one refusal, thrown FROM the blocked verb so the failing call site is
     named in the stack rather than some cleanup frame far away. */
 const refuse = (): never => {
   throw new Error("demo read-only")
+}
+
+/** The sandbox's refusal: the data is theirs, the account behind it is not. */
+const refuseAccount = (): never => {
+  throw new Error("not available in the demo")
 }
 
 /* The verbs, per surface. Table writes are the four the query builder exposes;
@@ -117,6 +138,44 @@ const refusing = <T extends object>(target: T, blocked: Set<string>): T =>
  * back carry no write verbs of their own, so reads chain on the raw builder at
  * full speed with no proxy riding along.
  */
+/* The account verbs a sandbox persona must never reach. updateUser would let
+   a visitor point the persona's email at a real inbox (and have Supabase mail
+   it); the mfa verbs would enrol a factor on an account that dies with the
+   tab and lock the persona out of its own copy on the next sign-in. Reading
+   the assurance level and the factor list stays open — pages ask. */
+const MFA_WRITES = new Set(["enroll", "unenroll", "challenge", "verify", "challengeAndVerify"])
+
+/**
+ * Wrap a sandbox persona's client: every table and storage verb passes
+ * through untouched (the copy is the visitor's to change), and only the auth
+ * account's own write verbs refuse. The same Proxy shape as the read-only
+ * wrapper below, so the caller's client type survives unchanged.
+ */
+export const wrapDemoSandbox = <Client extends object>(client: Client): Client =>
+  new Proxy(client, {
+    get(obj, prop) {
+      if (prop === "auth") {
+        const auth = (obj as AnyRecord).auth as object
+        return new Proxy(auth, {
+          get(authObj, authProp) {
+            if (authProp === "updateUser") return refuseAccount
+            if (authProp === "mfa") {
+              const mfa = (authObj as AnyRecord).mfa as object
+              return new Proxy(mfa, {
+                get: (mfaObj, mfaProp) =>
+                  typeof mfaProp === "string" && MFA_WRITES.has(mfaProp)
+                    ? refuseAccount
+                    : member(mfaObj, mfaProp),
+              })
+            }
+            return member(authObj, authProp)
+          },
+        })
+      }
+      return member(obj, prop)
+    },
+  })
+
 export const wrapDemoReadOnly = <Client extends object>(client: Client): Client =>
   new Proxy(client, {
     get(obj, prop) {

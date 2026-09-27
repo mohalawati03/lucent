@@ -7,11 +7,13 @@ import { HeaderLanguage } from "@/components/theme/language-switcher"
 import { HeaderThemeToggle } from "@/components/workspace/header-theme"
 import { getPlatformAdmin } from "@/lib/admin"
 import { getSessionUser } from "@/lib/auth"
+import { availablePersonas } from "@/lib/demo-sandbox"
 import { requireOrgContext } from "@/lib/org"
 import { safeReturnPath } from "@/lib/preferences"
-import { isAdminHost } from "@/lib/supabase/org-lookup"
+import { isAdminHost, isDemoHost } from "@/lib/supabase/org-lookup"
 
 import type { LoginErrorCode } from "./actions"
+import { DemoPicker } from "./demo-picker"
 import { LoginForm } from "./login-form"
 
 const ERROR_CODES = [
@@ -89,6 +91,20 @@ export default async function LoginPage({ searchParams }: Props) {
           </section>
         </main>
       </div>
+    )
+  }
+
+  /* THE DEMO HOST (0046): the same branded card, but the form is replaced by
+     the people a visitor can be. Nobody signs in here with a password — the
+     role picker is the only door, and it always leads into the visitor's own
+     private copy of the demo office, never the office itself. */
+  if (isDemoHost(requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"))) {
+    await requireOrgContext()
+    const personas = await availablePersonas()
+    return (
+      <AuthShell>
+        <DemoPicker personas={personas} ended={params.ended === "1"} />
+      </AuthShell>
     )
   }
 

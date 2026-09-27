@@ -2,6 +2,8 @@ import "server-only"
 
 import type { SupabaseClient } from "@supabase/supabase-js"
 
+import { listDemoOrgIds } from "@/lib/demo-orgs"
+
 import { resolveEmailChannel, type NotificationChannel } from "./channel"
 import { emailEnabled, type EmailPrefs } from "./types"
 
@@ -24,6 +26,7 @@ import { emailEnabled, type EmailPrefs } from "./types"
 
 type DigestRow = {
   id: string
+  org_id: string
   user_id: string
   type: string
   title_en: string
@@ -86,7 +89,7 @@ export const runDailyDigest = async (
   const { data, error } = await supabase
     .from("notifications")
     .select(
-      "id, user_id, type, title_en, title_ar, created_at, users!inner(email, language, notification_email_prefs)"
+      "id, org_id, user_id, type, title_en, title_ar, created_at, users!inner(email, language, notification_email_prefs)"
     )
     .is("emailed_at", null)
     .is("read_at", null)
@@ -98,6 +101,10 @@ export const runDailyDigest = async (
   }
 
   const rows = (data ?? []) as unknown as DigestRow[]
+  // Demo offices (the template and every visitor's copy) are fictional people
+  // at fictional addresses: their backlog is stamped as processed below, but
+  // never mailed.
+  const demoOrgIds = await listDemoOrgIds(supabase)
 
   // Group the backlog by recipient.
   const byUser = new Map<string, DigestRow[]>()
@@ -120,7 +127,7 @@ export const runDailyDigest = async (
     const emailable = userRows.filter((r) => emailEnabled(prefs, r.type))
 
     let cycleOk = true
-    if (emailable.length > 0 && user?.email) {
+    if (emailable.length > 0 && user?.email && !demoOrgIds.has(userRows[0].org_id)) {
       const { subject, html, text } = renderDigest(
         language,
         emailable.map((r) => ({

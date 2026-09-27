@@ -26,9 +26,15 @@ import {
   YEARLY_PLAN_MONTHS,
 } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
+/* Founder: "from 1 to 2000, and increments 1 → 10 → 20 … +10 each time".
+   The TRACK opens at 0 so every notch after it is a round ten, and the one
+   position below ten reads as a single unit — the smallest office there is —
+   so the scale runs 1, 10, 20 … 2000 exactly as asked. The funnel's own
+   chooser takes a typed count beyond 2000. */
 const UNITS_MIN = 1
-const UNITS_MAX = 500
-const UNITS_STEP = 50
+const SLIDER_MIN = 0
+const SLIDER_MAX = 2000
+const SLIDER_STEP = 10
 const UNITS_DEFAULT = 300
 
 const GLYPH_STEP = 0.07
@@ -147,14 +153,18 @@ export function PricingStage() {
         <span dir="ltr">{t("slider.units", { count: String(units) })}</span>
       </div>
       <Slider
-        value={[units]}
-        min={UNITS_MIN}
-        max={UNITS_MAX}
-        step={UNITS_STEP}
-        onValueChange={(value) => setUnits(value[0] ?? UNITS_DEFAULT)}
+        value={[units === UNITS_MIN ? SLIDER_MIN : units]}
+        min={SLIDER_MIN}
+        max={SLIDER_MAX}
+        step={SLIDER_STEP}
+        onValueChange={(value) => setUnits(Math.max(UNITS_MIN, value[0] ?? UNITS_DEFAULT))}
         aria-label={t("slider.label")}
         className="mt-3 [&_[data-slot=slider-range]]:bg-ice [&_[data-slot=slider-thumb]]:border-ice"
       />
+      <div className="text-muted-foreground mt-2 flex justify-between text-xs">
+        <span dir="ltr">{UNITS_MIN}</span>
+        <span dir="ltr">{SLIDER_MAX}+</span>
+      </div>
     </div>
   )
 

@@ -9,10 +9,14 @@ import {
   ORG_REVISION_MAX_AGE_S,
   REQUEST_PATH_HEADER,
   decodeOrgContext,
+  demoSandboxOf,
+  isDemoHost,
   parseOrgRevision,
+  resolveDemoOrg,
   resolveOrgByHost,
 } from "@/lib/supabase/org-lookup"
 import type { OrgContext } from "@/lib/supabase/org-lookup"
+import { createServerSupabase } from "@/lib/supabase/server"
 
 export type { OrgContext }
 
@@ -54,10 +58,22 @@ export const getOrgContext = cache(async (): Promise<OrgContext | null> => {
   // follows a save-then-redirect is exactly the render an owner is watching for
   // the new colour.
   const jar = await cookies()
-  return resolveOrgByHost(
-    forwardedHost ?? requestHeaders.get("host"),
-    parseOrgRevision(jar.get(ORG_REVISION_COOKIE)?.value)
-  )
+  const host = forwardedHost ?? requestHeaders.get("host")
+  const revision = parseOrgRevision(jar.get(ORG_REVISION_COOKIE)?.value)
+
+  // The demo host has no office of its own (0046): the same answer the proxy
+  // gives — the visitor's private copy from their verified session, or the
+  // template on the role picker — so a demo save that ends in redirect()
+  // renders the visitor's copy, not the not-found page.
+  if (isDemoHost(host)) {
+    const supabase = await createServerSupabase()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+    return resolveDemoOrg(demoSandboxOf(user), revision)
+  }
+
+  return resolveOrgByHost(host, revision)
 })
 
 /**

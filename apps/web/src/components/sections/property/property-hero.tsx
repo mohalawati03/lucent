@@ -94,6 +94,23 @@ export async function PropertyHero() {
             <a href="#pricing">{cta("seePricing")}</a>
           </Button>
         </div>
+        {/* the live demo, as a quiet line under the pair rather than a third
+            button competing with them */}
+        <p
+          className="animate-hero-enter text-muted-foreground mt-5 text-sm"
+          style={{ "--hero-delay": "0.8s" } as React.CSSProperties}
+        >
+          {t.rich("demoLine", {
+            demo: (chunks) => (
+              <Link
+                href="/demo"
+                className="text-foreground font-medium underline-offset-4 hover:underline"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </div>
       </ParallaxLayer>
     </section>

@@ -441,13 +441,17 @@ export async function inviteMember(
   }
 
   const link = await inviteLink(data[0].token as string)
-  const delivery = await sendInviteEmail({
-    to: email,
-    role,
-    orgNameEn: org?.nameEn ?? "Lucent",
-    orgNameAr: org?.nameAr ?? "لوسنت",
-    link,
-  })
+  // A demo office invites nobody by email (0046): the link is shown to copy,
+  // exactly as when no mail key is configured, and nothing leaves the building.
+  const delivery: InviteDelivery = org?.isDemo
+    ? "linkOnly"
+    : await sendInviteEmail({
+        to: email,
+        role,
+        orgNameEn: org?.nameEn ?? "Lucent",
+        orgNameAr: org?.nameAr ?? "لوسنت",
+        link,
+      })
 
   revalidatePath("/settings")
   return { ok: true, link, email, role, delivery }
@@ -523,13 +527,15 @@ export async function resendInvitation(
   }
 
   const link = await inviteLink(data[0].token as string)
-  const delivery = await sendInviteEmail({
-    to: existing.email as string,
-    role,
-    orgNameEn: org?.nameEn ?? "Lucent",
-    orgNameAr: org?.nameAr ?? "لوسنت",
-    link,
-  })
+  const delivery: InviteDelivery = org?.isDemo
+    ? "linkOnly"
+    : await sendInviteEmail({
+        to: existing.email as string,
+        role,
+        orgNameEn: org?.nameEn ?? "Lucent",
+        orgNameAr: org?.nameAr ?? "لوسنت",
+        link,
+      })
 
   revalidatePath("/settings")
   return { ok: true, link, email: existing.email as string, delivery }

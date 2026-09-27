@@ -5,10 +5,15 @@ import {
   ADMIN_PATH_PREFIX,
   ORG_CONTEXT_HEADER,
   ORG_REVISION_COOKIE,
+  PARTNERS_PATH_PREFIX,
   REQUEST_PATH_HEADER,
+  demoSandboxOf,
   encodeOrgContext,
   isAdminHost,
+  isDemoHost,
+  isPartnersHost,
   parseOrgRevision,
+  resolveDemoOrg,
   resolveOrgByHost,
 } from "@/lib/supabase/org-lookup"
 import { createProxySupabase } from "@/lib/supabase/proxy"
@@ -38,7 +43,10 @@ export default async function proxy(request: NextRequest) {
 
   // Refreshes the tokens as a side effect. Nothing may run between creating
   // the client and this call, or the refresh writes cookies nobody collects.
-  await supabase.auth.getUser()
+  // The verified user is kept: the demo host resolves its organisation from it.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   const host = request.headers.get("host")
   const path = request.nextUrl.pathname
@@ -95,10 +103,36 @@ export default async function proxy(request: NextRequest) {
     return response
   }
 
-  // A customer host may NEVER serve the admin surface: the prefix is reachable
-  // only through the rewrite above. Rewriting to an unrouted path renders the
-  // ordinary not-found page rather than revealing that the segment exists.
-  if (path === ADMIN_PATH_PREFIX || path.startsWith(`${ADMIN_PATH_PREFIX}/`)) {
+  // ── the partners portal, carved off the same way (the referral programme) ──
+  //
+  // partners.<root> is the affiliates' own surface: Lucent-branded, no office,
+  // and never a door into the property app. Unprefixed paths are REDIRECTED
+  // under PARTNERS_PATH_PREFIX for exactly the admin host's reason — one
+  // canonical spelling, so client route-matching and server renders agree.
+  // Authorisation lives in the partners layout and its actions, never here.
+  if (isPartnersHost(host)) {
+    if (!path.startsWith(PARTNERS_PATH_PREFIX) && !path.startsWith("/api/")) {
+      const url = request.nextUrl.clone()
+      url.pathname = path === "/" ? PARTNERS_PATH_PREFIX : `${PARTNERS_PATH_PREFIX}${path}`
+      const response = NextResponse.redirect(url)
+      applyCookies(response)
+      return response
+    }
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
+    applyCookies(response)
+    return response
+  }
+
+  // A customer host may NEVER serve the admin surface or the partners portal:
+  // each prefix is reachable only from its own reserved host above. Rewriting
+  // to an unrouted path renders the ordinary not-found page rather than
+  // revealing that the segment exists.
+  if (
+    path === ADMIN_PATH_PREFIX ||
+    path.startsWith(`${ADMIN_PATH_PREFIX}/`) ||
+    path === PARTNERS_PATH_PREFIX ||
+    path.startsWith(`${PARTNERS_PATH_PREFIX}/`)
+  ) {
     const blocked = request.nextUrl.clone()
     blocked.pathname = "/_lucent_admin_blocked"
     const response = NextResponse.rewrite(blocked, { request: { headers: requestHeaders } })
@@ -114,6 +148,87 @@ export default async function proxy(request: NextRequest) {
   // Unstamped requests never pay for it (see resolveOrgByHost).
   const revision = parseOrgRevision(request.cookies.get(ORG_REVISION_COOKIE)?.value)
 
+  // ── the live demo (0046) ───────────────────────────────────────────────────
+  //
+  // demo.<root> has no office of its own. A visitor who has picked a role
+  // carries their private copy's id in the verified user's app_metadata, and
+  // that copy is the organisation every page renders; a visitor who has not
+  // sees the demo template's branding on the role picker, and nothing else.
+  if (isDemoHost(host)) {
+    const sandboxId = demoSandboxOf(user)
+
+    // The marketing site's "Live demo" links carry ?lang= so the picker speaks
+    // the visitor's language. Arriving that way is a fresh visit, so the
+    // device-side preferences a PREVIOUS demo tab left behind (theme, rail,
+    // stripes) are cleared: what the founder promised is that nothing from a
+    // closed tab survives it.
+    const lang = request.nextUrl.searchParams.get("lang")
+    if (lang === "en" || lang === "ar") {
+      const url = request.nextUrl.clone()
+      url.searchParams.delete("lang")
+      const response = NextResponse.redirect(url)
+      response.cookies.set(DEMO_LANGUAGE_COOKIE, lang, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      })
+      if (!sandboxId) {
+        for (const name of DEMO_RESET_COOKIES) response.cookies.set(name, "", { path: "/", maxAge: 0 })
+      }
+      applyCookies(response)
+      return response
+    }
+
+    const toPath = (target: string) => {
+      const url = request.nextUrl.clone()
+      url.pathname = target
+      url.search = ""
+      const response = NextResponse.redirect(url)
+      applyCookies(response)
+      return response
+    }
+
+    // Doors a demo has no use for: invitations are never emailed from a demo,
+    // two-factor and onboarding belong to real accounts, and the emailed-link
+    // callback has no email behind it here.
+    if (
+      path.startsWith("/invite") ||
+      path === "/two-factor" ||
+      path.startsWith("/onboarding") ||
+      path.startsWith("/auth/")
+    ) {
+      return toPath(sandboxId ? "/" : "/login")
+    }
+
+    const org = await resolveDemoOrg(sandboxId, revision)
+
+    // A session whose copy has already been reaped (the tab was closed, or it
+    // outlived its hours): sign the stale session out and start at the picker,
+    // which says the demo ended rather than showing an empty office.
+    if (sandboxId && !org) {
+      await supabase.auth.signOut({ scope: "local" })
+      const url = request.nextUrl.clone()
+      url.pathname = "/login"
+      url.search = "?ended=1"
+      const response = NextResponse.redirect(url)
+      applyCookies(response)
+      return response
+    }
+
+    // Everyone who has not picked a role meets the picker. The API routes (the
+    // tab's heartbeat) and public share links stay reachable signed-out.
+    if (!sandboxId && path !== "/login" && !path.startsWith("/api/") && !path.startsWith("/s/")) {
+      return toPath("/login")
+    }
+
+    if (org) requestHeaders.set(ORG_CONTEXT_HEADER, encodeOrgContext(org))
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
+    applyCookies(response)
+    return response
+  }
+
   const org = await resolveOrgByHost(host, revision)
   if (org) requestHeaders.set(ORG_CONTEXT_HEADER, encodeOrgContext(org))
 
@@ -121,6 +236,14 @@ export default async function proxy(request: NextRequest) {
   applyCookies(response)
   return response
 }
+
+/**
+ * lib/preferences.ts owns these names; they are restated here because that
+ * module reads next/headers and must never be pulled into the proxy bundle.
+ * KEEP IN SYNC: LANGUAGE_COOKIE, THEME_COOKIE, SIDEBAR_COOKIE, STRIPES_COOKIE.
+ */
+const DEMO_LANGUAGE_COOKIE = "lucent_language"
+const DEMO_RESET_COOKIES = ["lucent_theme", "lucent_sidebar", "table-stripes"] as const
 
 export const config = {
   // Skip Next.js and Vercel internals and anything with a file extension.

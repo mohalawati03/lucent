@@ -64,6 +64,12 @@ describe("the table list under test", () => {
     // platform-admin queue, so the cross-org read loop below has no ladder to
     // exercise on it. Its admin gate is proven by execution in
     // audit-ladder.test.ts and founder-command-center.test.ts.
+    // demo_sandboxes (0046) is Lucent's registry of visitors' throwaway demo
+    // copies. Its key is sandbox_org_id, deliberately not org_id: the row is
+    // Lucent's bookkeeping ABOUT a copy, not the copy's own data (the copy's
+    // data lives in the ordinary customer tables, where the loop below proves
+    // it isolated). Service-role writes, platform-admin reads; exercised by
+    // demo-sandbox.test.ts.
     expect(await tableNames("all")).toEqual(
       [
         ...CUSTOMER_TABLES,
@@ -73,6 +79,7 @@ describe("the table list under test", () => {
         "platform_admins",
         "impersonation_sessions",
         "mfa_recovery_codes",
+        "demo_sandboxes",
       ].sort()
     )
   })

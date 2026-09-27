@@ -29,7 +29,8 @@
     "about": "About",
     "faq": "FAQ",
     "contact": "Contact",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "demo": "Live demo"
   },
   "footer": {
     "journey": {
@@ -56,7 +57,8 @@
       "privacy": "Privacy Policy",
       "terms": "Terms & Conditions",
       "refunds": "Refund & Cancellation Policy",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "demo": "Live demo"
     },
     "crLine": "CR No. {number}",
     "rights": "© {year} Lucent. All rights reserved."
@@ -634,7 +636,7 @@
         "hint": "From 1 to 10,000 units, with a minimum of 5.000 OMR a month. An active unit is one under your management in the current month."
       },
       "recheck": "Unit counts are re-checked on the 1st of each month, so your invoice follows what you actually manage.",
-      "srTotals": "{count} units: {monthly} OMR per month, or {annual} OMR per year.",
+      "srTotals": "{count, select, 1 {1 unit} other {{count} units}}: {monthly} OMR per month, or {annual} OMR per year.",
       "continue": "Continue"
     },
     "details": {
@@ -647,7 +649,7 @@
       "lede": "Five fields are all we need: they name your workspace, give it its address, and tell us where to send the invoice.",
       "changePlan": "Change plan",
       "customDomain": "Prefer your own domain to the free yourname.lucentsuite.com address? It comes with the yearly plan — <contact>contact us</contact> and we will arrange it.",
-        "customDomainMonthly": "Your own domain instead of the free yourname.lucentsuite.com address comes with the yearly plan. <contact>Contact us</contact> and we will arrange it.",
+      "customDomainMonthly": "Your own domain instead of the free yourname.lucentsuite.com address comes with the yearly plan. <contact>Contact us</contact> and we will arrange it.",
       "labels": {
         "officeName": "Office name",
         "subdomain": "Workspace address",
@@ -697,7 +699,7 @@
         "annual": "6.500 OMR per unit, per year"
       },
       "units": "Units",
-      "unitsValue": "{count} units",
+      "unitsValue": "{count, select, 1 {1 unit} other {{count} units}}",
       "total": "Total",
       "totalValue": {
         "monthly": "<f>{amount} OMR</f> per month",
@@ -787,7 +789,8 @@
     "heroSection": {
       "eyebrow": "The Lucent platform",
       "title": "A thousand small things, <accent>kept</accent>.",
-      "lede": "Units, leases, rent, maintenance, and tenant portals. One bilingual platform, under your company's own name and domain."
+      "lede": "Units, leases, rent, maintenance, and tenant portals. One bilingual platform, under your company's own name and domain.",
+      "demoLine": "Or <demo>try the live demo</demo> — no sign-up, nothing to install."
     },
     "audiences": {
       "managers": {
@@ -879,10 +882,10 @@
       "eyebrow": "Pricing",
       "title": "One price. Everything included.",
       "unit": "per active unit, per month",
-      "example": "<l1>A portfolio of {count} units: {monthly} per month,</l1><l2> or {yearly} per year with <free>two months free</free>.</l2>",
+      "example": "<l1>A portfolio of {count, select, 1 {1 unit} other {{count} units}}: {monthly} per month,</l1><l2> or {yearly} per year with <free>two months free</free>.</l2>",
       "slider": {
         "label": "Portfolio size",
-        "units": "{count} units"
+        "units": "{count, select, 1 {1 unit} other {{count} units}}"
       },
       "billedIn": "Prices shown are approximate conversions. Invoicing is in Omani Rial (OMR).",
       "includes": {

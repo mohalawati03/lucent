@@ -67,14 +67,16 @@ export async function SiteFooter() {
       links: [
         { label: t("links.platform"), href: "/product" },
         { label: t("links.pricing"), href: "/product#pricing" },
+        { label: t("links.demo"), href: "/demo" },
       ],
     },
     {
       heading: t("columns.company"),
+      /* founder's order: Contact, then About, then FAQ */
       links: [
+        { label: t("links.contact"), href: "/contact" },
         { label: t("links.about"), href: "/about" },
         { label: t("links.faq"), href: "/faq" },
-        { label: t("links.contact"), href: "/contact" },
       ],
     },
     {

@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config"
 import { buildInvoiceEmail } from "@/lib/billing/emails"
 import { loadBillingMessages, orgDisplayName, orgOwnerRecipients } from "@/lib/billing/dispatch"
 import { publicEnv } from "@/lib/env"
+import { listDemoOrgIds } from "@/lib/demo-orgs"
 import { resolveEmailChannel } from "@/lib/notifications/channel"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -89,7 +90,10 @@ const run = async (request: Request) => {
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 
-  const orgs = (orgData as OrgRow[] | null) ?? []
+  // A demo office is never billed (0043/0046): the template and every
+  // visitor's copy carry a subscription only so their pages look real.
+  const demoOrgIds = await listDemoOrgIds(supabase)
+  const orgs = ((orgData as OrgRow[] | null) ?? []).filter((org) => !demoOrgIds.has(org.id))
   let generated = 0
   let emailed = 0
 

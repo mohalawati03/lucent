@@ -2,8 +2,10 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
 import { EnrollmentFlow } from "@/components/auth/mfa/enrollment-flow"
+import { DemoNote } from "@/components/demo/demo-note"
 import { getAssuranceLevel, listFactors } from "@/lib/auth/mfa"
 import { requireProductRole } from "@/lib/auth"
+import { getOrgContext } from "@/lib/org"
 
 /** The browser-tab title, the tab's own name (the buildings-page pattern). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,6 +33,13 @@ export default async function SecuritySettingsPage({
   // Membership only — no owner gate and no aal2 gate. Managers may protect their
   // own account; owners are additionally required to by the sensitive surfaces.
   await requireProductRole("property", "manager")
+
+  // An authenticator belongs on a real account; a demo persona's dies with the
+  // visitor's tab (0046), so the page explains two-factor instead of enrolling.
+  if ((await getOrgContext())?.isDemo) {
+    const tDemo = await getTranslations("demo.settings")
+    return <DemoNote title={tDemo("securityTitle")} body={tDemo("securityBody")} />
+  }
 
   const params = await searchParams
   const enrolRequired = params.enrol === "required"

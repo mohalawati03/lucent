@@ -2,6 +2,7 @@ import { Suspense } from "react"
 import { getTranslations } from "next-intl/server"
 
 import { ImpersonationBanner } from "@/components/admin/impersonation-banner"
+import { DemoBar } from "@/components/demo/demo-bar"
 import { HeaderLanguage } from "@/components/theme/language-switcher"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AppFooter } from "@/components/workspace/app-footer"
@@ -285,6 +286,9 @@ export default async function StaffLayout({ children }: { children: React.ReactN
               the "n"/"?" keyboard shortcuts and the help overlay. Quick-add only
               reaches people who hold a property role on a writable org. */}
           <WorkspaceEnhancements canQuickAdd={canCreate} />
+          {/* The live demo's pill (0046): renders only inside a visitor's
+              private copy, floating so the one-screen shell never grows. */}
+          <DemoBar org={org} />
         </div>
       </SidebarProvider>
     </DrawerProvider>

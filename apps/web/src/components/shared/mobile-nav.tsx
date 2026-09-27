@@ -20,6 +20,7 @@ import { Link } from "@/i18n/navigation"
 
 const NAV_ITEMS = [
   { key: "product", href: "/product" },
+  { key: "demo", href: "/demo" },
   { key: "about", href: "/about" },
   { key: "faq", href: "/faq" },
   { key: "contact", href: "/contact" },

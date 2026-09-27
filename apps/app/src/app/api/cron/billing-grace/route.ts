@@ -7,6 +7,7 @@ import {
   type DunningStage,
 } from "@/lib/billing/emails"
 import { loadBillingMessages, orgDisplayName, orgOwnerRecipients } from "@/lib/billing/dispatch"
+import { listDemoOrgIds } from "@/lib/demo-orgs"
 import { resolveEmailChannel } from "@/lib/notifications/channel"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -73,7 +74,11 @@ const run = async (request: Request) => {
   const pastDue = (pastDueData as PastDueRow[] | null) ?? []
   let reminded = 0
 
+  // Demo offices are never dunned (0043/0046) — nobody real is behind them.
+  const demoOrgIds = await listDemoOrgIds(supabase)
+
   for (const org of pastDue) {
+    if (demoOrgIds.has(org.id)) continue
     const graceEnd = new Date(org.grace_period_ends_at).getTime()
     const graceStart = graceEnd - GRACE_DAYS * DAY
     const dayNumber = Math.floor((now - graceStart) / DAY)
@@ -129,6 +134,7 @@ const run = async (request: Request) => {
     cancelled = cancelledIds.length
 
     for (const orgId of cancelledIds) {
+      if (demoOrgIds.has(orgId)) continue
       const { data: orgRow } = await supabase
         .from("organizations")
         .select("id, name_en, name_ar, default_language, current_period_end")

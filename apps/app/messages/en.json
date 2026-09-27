@@ -2967,7 +2967,8 @@
           "paidPending": "Payment received — thank you. It will show as paid shortly, once our team confirms it.",
           "payFailed": "The payment did not go through. Nothing was charged — you can try again any time.",
           "payUnavailable": "Online payment is not available yet. Open invoices can be settled by bank transfer.",
-          "notPayable": "This invoice does not need a payment."
+          "notPayable": "This invoice does not need a payment.",
+          "demoPay": "Payments are switched off in the demo — nothing here is ever charged."
         }
       }
     },
@@ -5385,6 +5386,58 @@
           }
         }
       }
+    }
+  },
+  "demo": {
+    "picker": {
+      "title": "Explore the live demo",
+      "body": "Choose who you'd like to be. Everything is real and yours to change — it stays in this tab and is gone when you close it.",
+      "listLabel": "Roles you can explore",
+      "personas": {
+        "owner": {
+          "title": "Office owner",
+          "body": "Everything, including branding, billing and your team."
+        },
+        "manager": {
+          "title": "Manager",
+          "body": "Runs the day: leases, cheques, collections and reports."
+        },
+        "staff": {
+          "title": "Staff",
+          "body": "Records payments, tenants and maintenance."
+        },
+        "landlord": {
+          "title": "Property owner",
+          "body": "The landlord's portal: income, statements and units."
+        },
+        "tenant": {
+          "title": "Tenant",
+          "body": "The tenant's portal: rent, receipts and requests."
+        }
+      },
+      "preparing": "Preparing your private copy…",
+      "continuing": "Your changes from this tab are still here. Pick any role to continue as someone else.",
+      "startOver": "Start over",
+      "ended": "Your demo session ended. Pick a role to start a fresh one.",
+      "footnote": "Nothing you do here is saved or seen by anyone else — it is your private copy.",
+      "errors": {
+        "busy": "The demo is very busy right now. Please try again in a few minutes.",
+        "rateLimited": "You have opened several demos in a short time. Please wait a little and try again.",
+        "unavailable": "The demo is not available right now. Please try again shortly.",
+        "server": "Something went wrong opening the demo. Please try again."
+      }
+    },
+    "bar": {
+      "badge": "Live demo",
+      "note": "Your private copy — nothing here is saved.",
+      "switchRole": "Switch role",
+      "join": "Join us now"
+    },
+    "settings": {
+      "gatewaysTitle": "Online rent payments",
+      "gatewaysBody": "Here an office connects its own Thawani or Tap merchant account, so tenants can pay rent online straight into the office's account. The demo never holds real payment keys, so this page is switched off.",
+      "securityTitle": "Two-factor sign-in",
+      "securityBody": "Here each person can add an authenticator app, so signing in needs a code from their phone as well as a password. Demo accounts disappear when you close the tab, so there is nothing to protect here."
     }
   }
 }

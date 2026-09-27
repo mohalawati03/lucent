@@ -8,6 +8,7 @@ import {
   tapConfigured,
 } from "@/lib/billing/subscription-tap"
 import { requestOrigin } from "@/lib/env"
+import { getOrgContext } from "@/lib/org"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -70,6 +71,10 @@ export const GET = async (_request: Request, { params }: Params) => {
 
   const amountBaisa = Math.trunc(Number(invoice.total_baisa ?? 0))
   if (!Number.isFinite(amountBaisa) || amountBaisa <= 0) return back("notPayable")
+
+  // A demo office never reaches a real payment page (0046): everything else in
+  // the visitor's copy is theirs to try, but money is not pretend.
+  if ((await getOrgContext())?.isDemo) return back("demoPay")
 
   if (!tapConfigured()) return back("payUnavailable")
 

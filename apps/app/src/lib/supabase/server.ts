@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
 
-import { hasDemoClaim, wrapDemoReadOnly } from "@/lib/demo"
+import { hasDemoClaim, hasSandboxClaim, wrapDemoReadOnly, wrapDemoSandbox } from "@/lib/demo"
 import { publicEnv } from "@/lib/env"
 
 /**
@@ -66,7 +66,12 @@ export const createServerSupabase = async () => {
    * downstream can tell the difference until a demo session tries to write.
    */
   const { data } = await supabase.auth.getSession()
-  if (hasDemoClaim(data.session?.access_token)) return wrapDemoReadOnly(supabase)
+  const accessToken = data.session?.access_token
+  if (hasDemoClaim(accessToken)) return wrapDemoReadOnly(supabase)
+  // A persona inside a visitor's private demo copy (0046): every data verb
+  // stays open — the copy is theirs — and only the auth account's own write
+  // verbs refuse. See lib/demo.ts.
+  if (hasSandboxClaim(accessToken)) return wrapDemoSandbox(supabase)
 
   return supabase
 }

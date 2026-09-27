@@ -28,6 +28,13 @@ export type OrgContext = {
   backgroundColor: string | null
   defaultLanguage: "en" | "ar"
   isReadOnly: boolean
+  /** A demo office (0043's is_demo): the template or a visitor's copy of it.
+   *  Every outbound email, payment and billing door checks this and stands
+   *  down — a demo has fictional people and no money. */
+  isDemo: boolean
+  /** A visitor's private, throwaway copy of the demo (0046). Only ever
+   *  resolved on the demo host, from the visitor's own session. */
+  isSandbox: boolean
   /** The office's public contact, so a portal user has an honest way to reach
    *  them before in-app messaging lands (§10, step 8). Public office details,
    *  not customer data: safe to carry in the branding blob. */
@@ -94,6 +101,54 @@ export const ADMIN_SUBDOMAIN = "admin"
 export const ADMIN_PATH_PREFIX = "/admin"
 
 /**
+ * The live demo's door (0046): demo.lucentsuite.com, demo.lvh.me locally. It
+ * is reserved, so no office can own it, and it resolves no organisation by
+ * its name — the proxy resolves it from the VISITOR instead: a signed-in
+ * demo persona carries its private copy's id in app_metadata (minted by the
+ * server, signed into the JWT, never writable by the browser), and a visitor
+ * who has not picked a role yet sees the demo template's own branding on the
+ * role picker.
+ */
+export const DEMO_SUBDOMAIN = "demo"
+
+/** The referral programme's own door (partners.lucentsuite.com). Reserved so
+ *  no office can claim it; the proxy carves it onto PARTNERS_PATH_PREFIX the
+ *  same way it carves the admin host. */
+export const PARTNERS_SUBDOMAIN = "partners"
+export const PARTNERS_PATH_PREFIX = "/partners"
+
+/** The demo office every sandbox is copied from — keep in sync with the seed. */
+export const demoTemplateSlug = (): string =>
+  process.env.DEMO_TEMPLATE_SLUG?.trim().toLowerCase() || "al-manara"
+
+const bareHost = (rawHost: string | null | undefined): string | null => {
+  if (!rawHost) return null
+  const host = rawHost.toLowerCase().split(":")[0].trim()
+  return host || null
+}
+
+/** True only for the reserved demo host. */
+export const isDemoHost = (rawHost: string | null | undefined): boolean =>
+  bareHost(rawHost) === `${DEMO_SUBDOMAIN}.${publicEnv().rootDomain}`
+
+/** True only for the reserved partners host. */
+export const isPartnersHost = (rawHost: string | null | undefined): boolean =>
+  bareHost(rawHost) === `${PARTNERS_SUBDOMAIN}.${publicEnv().rootDomain}`
+
+/**
+ * The private copy a signed-in demo persona belongs to, read off the user the
+ * auth server just verified. app_metadata is Supabase's server-only half of
+ * the user: a browser can never write it, so a visitor cannot point their
+ * session at somebody else's copy. Anything malformed is simply no sandbox.
+ */
+export const demoSandboxOf = (
+  user: { app_metadata?: Record<string, unknown> | null } | null | undefined
+): string | null => {
+  const value = user?.app_metadata?.demo_sandbox
+  return typeof value === "string" && /^[0-9a-f-]{36}$/i.test(value) ? value : null
+}
+
+/**
  * True only for the reserved admin host. Kept beside parseHost() because the
  * proxy needs both and must not pull next/headers into the middleware bundle.
  */
@@ -119,13 +174,21 @@ export const RESERVED_SUBDOMAINS = new Set([
   "assets",
   "auth",
   "cdn",
+  "demo",
   "mail",
+  "partners",
   "static",
   "status",
   "www",
 ])
 
-type HostLookup = { by: "slug" | "domain"; value: string }
+/**
+ * slug/domain: an office reached by its own address. sandbox: a visitor's
+ * private demo copy, reached ONLY through the demo host from the visitor's own
+ * session — never by an address, so a copy's slug typed into a browser
+ * resolves to nothing.
+ */
+type HostLookup = { by: "slug" | "domain" | "sandbox"; value: string }
 
 /**
  * Local development uses lvh.me, which resolves *.lvh.me to 127.0.0.1 with no
@@ -255,6 +318,10 @@ type OrgRow = {
   subscription_status: string
   phone: string | null
   email: string | null
+  /** 0043 / 0046 — absent from the row until those migrations land, which
+   *  reads as "not a demo" on purpose. */
+  is_demo?: boolean | null
+  demo_sandbox?: boolean | null
 }
 
 type SubscriptionStatus = "trial" | "active" | "past_due" | "read_only" | "cancelled"
@@ -266,6 +333,8 @@ type SubscriptionStatus = "trial" | "active" | "past_due" | "read_only" | "cance
  */
 const toContext = (row: OrgRow): OrgContext => {
   const status = row.subscription_status as SubscriptionStatus
+  const isDemo = row.is_demo === true
+  const isSandbox = isDemo && row.demo_sandbox === true
 
   return {
     id: row.id,
@@ -282,10 +351,14 @@ const toContext = (row: OrgRow): OrgContext => {
     // answer: the default ground stands.
     backgroundColor: row.background_color ?? null,
     defaultLanguage: row.default_language === "ar" ? "ar" : "en",
-    // Matches app.org_is_writable() in 0006_rls.sql: a cancelled organisation
-    // keeps full read access so the §11 export stays available, but nothing in
-    // the UI may offer to write.
-    isReadOnly: status === "read_only" || status === "cancelled",
+    // Matches app.org_is_writable() (0006, 0046): a cancelled organisation
+    // keeps full read access so the §11 export stays available, and the demo
+    // TEMPLATE is frozen for every client — visitors only ever edit their own
+    // copy — so nothing in the UI may offer to write to either.
+    isReadOnly:
+      status === "read_only" || status === "cancelled" || (isDemo && !isSandbox),
+    isDemo,
+    isSandbox,
     phone: row.phone,
     email: row.email,
   }
@@ -301,7 +374,9 @@ const fetchOrg = async (
 
   const { data, error } = await (lookup.by === "slug"
     ? query.eq("slug", lookup.value)
-    : query.eq("custom_domain", lookup.value)
+    : lookup.by === "domain"
+      ? query.eq("custom_domain", lookup.value)
+      : query.eq("id", lookup.value)
   ).maybeSingle()
 
   if (error) {
@@ -310,7 +385,16 @@ const fetchOrg = async (
     return { org: null, cacheable: false }
   }
 
-  return { org: data ? toContext(data as OrgRow) : null, cacheable: true }
+  const row = data as OrgRow | null
+  // A sandbox answers only as a sandbox (from the demo host), and a sandbox
+  // lookup answers only with one: a copy's slug in the address bar resolves
+  // to nothing, and a forged id can never land a visitor on a real office.
+  const sandbox = row?.is_demo === true && row?.demo_sandbox === true
+  if (!row || sandbox !== (lookup.by === "sandbox")) {
+    return { org: null, cacheable: true }
+  }
+
+  return { org: toContext(row), cacheable: true }
 }
 
 /**
@@ -351,7 +435,28 @@ export const resolveOrgByHost = async (
 ): Promise<OrgContext | null> => {
   const lookup = parseHost(rawHost)
   if (!lookup) return null
+  return resolveLookup(lookup, revision)
+}
 
+/**
+ * The organisation the demo host shows: the visitor's own private copy when
+ * their session names one, otherwise the demo template itself (whose branding
+ * dresses the role picker). Same cache, same revision stamp as every host —
+ * a visitor who repaints their copy sees the new palette on the next page.
+ */
+export const resolveDemoOrg = async (
+  sandboxId: string | null,
+  revision?: number | null
+): Promise<OrgContext | null> =>
+  resolveLookup(
+    sandboxId ? { by: "sandbox", value: sandboxId } : { by: "slug", value: demoTemplateSlug() },
+    revision
+  )
+
+const resolveLookup = async (
+  lookup: HostLookup,
+  revision?: number | null
+): Promise<OrgContext | null> => {
   const key = `${lookup.by}:${lookup.value}`
   const now = Date.now()
   const hit = cache.get(key)

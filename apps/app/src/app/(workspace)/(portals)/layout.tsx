@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
+import { DemoBar } from "@/components/demo/demo-bar"
 import { portalChrome } from "@/components/portal/shell/chrome"
 import { PORTAL_HOME, resolvePortalShell } from "@/components/portal/shell/identity"
 import { portalTitleRoutes } from "@/components/portal/shell/nav"
@@ -186,6 +187,8 @@ export default async function PortalLayout({
               <AppFooter />
             </div>
           </div>
+          {/* The live demo's pill (0046): only inside a visitor's private copy. */}
+          <DemoBar org={org} />
         </div>
       </SidebarProvider>
     </DrawerProvider>
