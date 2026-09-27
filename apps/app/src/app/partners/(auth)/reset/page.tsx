@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 import { ResetForm } from "../auth-forms"
-import { PartnerCard } from "../card"
+import { PartnerAuthFrame } from "../shell"
 
 /** Reached only through a reset link, which signed the partner in. */
 export default async function PartnerResetPage() {
@@ -13,8 +13,8 @@ export default async function PartnerResetPage() {
   } = await supabase.auth.getUser()
   if (!user) redirect("/partners/forgot")
   return (
-    <PartnerCard>
+    <PartnerAuthFrame>
       <ResetForm />
-    </PartnerCard>
+    </PartnerAuthFrame>
   )
 }

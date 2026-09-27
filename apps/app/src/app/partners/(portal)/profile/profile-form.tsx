@@ -7,7 +7,7 @@ import { AuthField, AuthNotice } from "@/components/auth/auth-parts"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-import { partnerUpdateProfile, type PartnerFormState } from "../actions"
+import { partnerUpdateProfile, type PartnerFormState } from "../../actions"
 
 type Profile = { full_name: string; phone: string; bank_name: string; iban: string }
 

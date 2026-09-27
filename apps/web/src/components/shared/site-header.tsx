@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
 const NAV_ITEMS = [
+  /* Platform carries a dropdown (founder, 2026-09-27): its overview, and the
+     live demo — a private copy of the demo office, opened on a role picker
+     (/demo forwards to the platform's demo host). */
   { key: "product", href: "/product" },
-  /* the live demo (founder, 2026-09-27): a private copy of the demo office,
-     opened on a role picker. /demo forwards to the platform's demo host. */
-  { key: "demo", href: "/demo" },
   /* no "Pricing" link here — the founder: pricing is part of the platform
      page, not a destination of its own. The pricing section's CTA stays the
      one door to /subscribe (the footer still deep-links the anchor). */
@@ -42,7 +42,20 @@ export async function SiteHeader() {
             <LucentLogo />
           </Link>
 
-          <NavLinks items={NAV_ITEMS.map(({ key, href }) => ({ label: t(key), href }))} />
+          <NavLinks
+            items={NAV_ITEMS.map(({ key, href }) => ({
+              label: t(key),
+              href,
+              ...(key === "product"
+                ? {
+                    children: [
+                      { label: t("overview"), hint: t("overviewHint"), href: "/product" },
+                      { label: t("demo"), hint: t("demoHint"), href: "/demo" },
+                    ],
+                  }
+                : {}),
+            }))}
+          />
         </div>
 
         {/* gap-1 below sm: with all four controls beside the logo, gap-1.5 +

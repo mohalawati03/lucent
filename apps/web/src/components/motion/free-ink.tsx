@@ -4,6 +4,7 @@ import * as React from "react"
 import { motion } from "motion/react"
 
 import { EASE } from "@/lib/motion"
+import { cn } from "@/lib/utils"
 
 /* one short irregular ink stroke — a hand's pass under the words, not a
    ruler's: it dips and lifts twice across its run */
@@ -27,14 +28,21 @@ export function FreeInk({
   drawn,
   reduced,
   delay = 0.2,
+  className,
 }: {
   children: React.ReactNode
   drawn: boolean
   reduced: boolean
   delay?: number
+  className?: string
 }) {
   return (
-    <span className="text-foreground/90 relative inline-block font-medium whitespace-nowrap">
+    <span
+      className={cn(
+        "text-foreground/90 relative inline-block font-medium whitespace-nowrap",
+        className
+      )}
+    >
       {children}
       <svg
         viewBox="0 0 100 8"

@@ -20,7 +20,8 @@ import { Link } from "@/i18n/navigation"
 
 const NAV_ITEMS = [
   { key: "product", href: "/product" },
-  { key: "demo", href: "/demo" },
+  /* under Platform, as on the desktop bar's dropdown */
+  { key: "demo", href: "/demo", nested: true },
   { key: "about", href: "/about" },
   { key: "faq", href: "/faq" },
   { key: "contact", href: "/contact" },
@@ -52,14 +53,18 @@ export function MobileNav() {
           </SheetTitle>
         </SheetHeader>
         <nav className="flex flex-col gap-1 px-4">
-          {NAV_ITEMS.map(({ key, href }) => (
+          {NAV_ITEMS.map((item) => (
             <Link
-              key={key}
-              href={href}
+              key={item.key}
+              href={item.href}
               onClick={() => setOpen(false)}
-              className="text-foreground/90 hover:bg-muted focus-visible:bg-muted rounded-lg px-3 py-2.5 text-base transition-colors"
+              className={
+                "nested" in item
+                  ? "text-foreground/80 hover:bg-muted focus-visible:bg-muted ms-4 rounded-lg border-s border-border px-3 py-2 text-sm transition-colors"
+                  : "text-foreground/90 hover:bg-muted focus-visible:bg-muted rounded-lg px-3 py-2.5 text-base transition-colors"
+              }
             >
-              {t(key)}
+              {t(item.key)}
             </Link>
           ))}
         </nav>

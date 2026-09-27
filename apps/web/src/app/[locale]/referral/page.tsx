@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ParallaxLayer } from "@/components/motion/parallax"
 import { Reveal } from "@/components/motion/reveal"
 import { SilkVeil } from "@/components/motion/silk-veil"
+import { ReferralHeadline } from "@/components/sections/referral/headline"
 import { ReferralTerms } from "@/components/sections/referral/terms"
 import { HERO_SHELL } from "@/components/shared/hero-shell"
 import { Section } from "@/components/shared/section"
@@ -58,7 +59,7 @@ export default async function ReferralPage({
           <SectionHeading
             as="h1"
             eyebrow={t("hero.eyebrow")}
-            title={t("hero.title")}
+            title={<ReferralHeadline />}
             lede={t("hero.lede")}
             ledger={false}
           />

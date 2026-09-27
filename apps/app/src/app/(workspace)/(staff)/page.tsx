@@ -32,7 +32,7 @@ import { resolveLocale } from "@/i18n/locale"
 import { hasProductRole, PRODUCT, requireSessionUser } from "@/lib/auth"
 import { displayName } from "@/lib/format"
 import { readOnboarding } from "@/lib/onboarding/read-state"
-import { hasDemoClaim } from "@/lib/demo"
+import { hasDemoClaim, hasSandboxClaim } from "@/lib/demo"
 import { isNpsPromptEligible } from "@/lib/referral/eligibility"
 import { createServerSupabase } from "@/lib/supabase/server"
 
@@ -164,7 +164,10 @@ export default async function WorkspaceDashboard({
   const supabaseForClaim = await createServerSupabase()
   const { data: claimSession } = await supabaseForClaim.auth.getSession()
   const npsEligible =
-    !hasDemoClaim(claimSession.session?.access_token) && (await isNpsPromptEligible())
+    !hasDemoClaim(claimSession.session?.access_token) &&
+    // A visitor in a private demo copy (0046) is not an office Lucent can ask.
+    !hasSandboxClaim(claimSession.session?.access_token) &&
+    (await isNpsPromptEligible())
 
   // Buildings feed the global building filter, offered to managers only (§8.1:
   // the filters drive the charts and the upcoming card, which are manager+).

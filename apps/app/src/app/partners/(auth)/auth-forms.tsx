@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useId } from "react"
 import { useTranslations } from "next-intl"
 
 import {
@@ -20,7 +20,7 @@ import {
   partnerSignIn,
   partnerSignUp,
   type PartnerFormState,
-} from "./actions"
+} from "../actions"
 
 const IDLE: PartnerFormState = { status: "idle" }
 
@@ -38,6 +38,7 @@ const FieldError = ({ id, message }: { id: string; message: string | null }) =>
   ) : null
 
 export const SignInForm = ({ linkError }: { linkError: boolean }) => {
+  const uid = useId()
   const t = useTranslations("partners")
   const errorText = useErrorText()
   const [state, action, pending] = useActionState(partnerSignIn, IDLE)
@@ -50,11 +51,11 @@ export const SignInForm = ({ linkError }: { linkError: boolean }) => {
         <AuthLiveRegion message={error} />
         <AuthCardHeading title={t("signIn.title")} description={t("signIn.body")} />
         {error && <AuthNotice tone="error">{error}</AuthNotice>}
-        <AuthField id="partner-email" label={t("fields.email")}>
-          <Input id="partner-email" name="email" type="email" autoComplete="email" dir="ltr" required inputSize="xl" />
+        <AuthField id={`${uid}-email`} label={t("fields.email")}>
+          <Input id={`${uid}-email`} name="email" type="email" autoComplete="email" dir="ltr" required inputSize="xl" />
         </AuthField>
-        <AuthField id="partner-password" label={t("fields.password")}>
-          <Input id="partner-password" name="password" type="password" autoComplete="current-password" dir="ltr" required inputSize="xl" />
+        <AuthField id={`${uid}-password`} label={t("fields.password")}>
+          <Input id={`${uid}-password`} name="password" type="password" autoComplete="current-password" dir="ltr" required inputSize="xl" />
         </AuthField>
         <Button type="submit" size="xl" className="w-full" disabled={pending}>
           {pending ? t("signIn.submitting") : t("signIn.submit")}
@@ -74,19 +75,16 @@ export const SignInForm = ({ linkError }: { linkError: boolean }) => {
         </form>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <a href="/partners/forgot" className="text-muted-foreground underline-offset-4 hover:underline">
-          {t("signIn.forgot")}
-        </a>
-        <a href="/partners/signup" className="font-medium underline-offset-4 hover:underline">
-          {t("signIn.join")}
-        </a>
-      </div>
+      {/* joining is the front door's other face (the switch), not a link here */}
+      <a href="/partners/forgot" className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
+        {t("signIn.forgot")}
+      </a>
     </div>
   )
 }
 
 export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
+  const uid = useId()
   const t = useTranslations("partners")
   const errorText = useErrorText()
   const [state, action, pending] = useActionState(partnerSignUp, IDLE)
@@ -98,9 +96,9 @@ export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
     name: "fullName" | "email" | "phone" | "idNumber" | "bankName" | "iban",
     options: { type?: string; autoComplete?: string; ltr?: boolean; hint?: boolean }
   ) => (
-    <AuthField id={`partner-${name}`} label={t(`fields.${name}`)} hint={options.hint ? t(`hints.${name}`) : undefined}>
+    <AuthField id={`${uid}-${name}`} label={t(`fields.${name}`)} hint={options.hint ? t(`hints.${name}`) : undefined}>
       <Input
-        id={`partner-${name}`}
+        id={`${uid}-${name}`}
         name={name}
         type={options.type ?? "text"}
         autoComplete={options.autoComplete}
@@ -108,11 +106,11 @@ export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
         required
         inputSize="xl"
         aria-invalid={!!fieldError(name) || undefined}
-        aria-describedby={[fieldError(name) ? `partner-${name}-error` : null, options.hint ? `partner-${name}-hint` : null]
+        aria-describedby={[fieldError(name) ? `${uid}-${name}-error` : null, options.hint ? `${uid}-${name}-hint` : null]
           .filter(Boolean)
           .join(" ") || undefined}
       />
-      <FieldError id={`partner-${name}-error`} message={fieldError(name)} />
+      <FieldError id={`${uid}-${name}-error`} message={fieldError(name)} />
     </AuthField>
   )
 
@@ -127,9 +125,9 @@ export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
         {text("fullName", { autoComplete: "name" })}
         {text("email", { type: "email", autoComplete: "email", ltr: true })}
         {text("phone", { type: "tel", autoComplete: "tel", ltr: true, hint: true })}
-        <AuthField id="partner-password" label={t("fields.password")} hint={t("hints.password")}>
+        <AuthField id={`${uid}-password`} label={t("fields.password")} hint={t("hints.password")}>
           <Input
-            id="partner-password"
+            id={`${uid}-password`}
             name="password"
             type="password"
             autoComplete="new-password"
@@ -138,9 +136,9 @@ export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
             minLength={10}
             inputSize="xl"
             aria-invalid={!!fieldError("password") || undefined}
-            aria-describedby="partner-password-hint"
+            aria-describedby={`${uid}-password-hint`}
           />
-          <FieldError id="partner-password-error" message={fieldError("password")} />
+          <FieldError id={`${uid}-password-error`} message={fieldError("password")} />
         </AuthField>
       </fieldset>
 
@@ -164,18 +162,12 @@ export const SignUpForm = ({ termsUrl }: { termsUrl: string }) => {
             </a>
           ),
         })} />
-        <FieldError id="partner-terms-error" message={fieldError("terms")} />
+        <FieldError id={`${uid}-terms-error`} message={fieldError("terms")} />
       </div>
 
       <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {pending ? t("signUp.submitting") : t("signUp.submit")}
       </Button>
-      <p className="text-center text-sm text-muted-foreground">
-        {t("signUp.haveAccount")}{" "}
-        <a href="/partners/login" className="font-medium text-foreground underline-offset-4 hover:underline">
-          {t("signUp.signIn")}
-        </a>
-      </p>
     </form>
   )
 }
@@ -197,6 +189,7 @@ export const ResendForm = ({ email }: { email: string | null }) => {
 }
 
 export const ForgotForm = () => {
+  const uid = useId()
   const t = useTranslations("partners")
   const errorText = useErrorText()
   const [state, action, pending] = useActionState(partnerForgot, IDLE)
@@ -218,8 +211,8 @@ export const ForgotForm = () => {
       <AuthLiveRegion message={error} />
       <AuthCardHeading title={t("forgot.title")} description={t("forgot.body")} />
       {error && <AuthNotice tone="error">{error}</AuthNotice>}
-      <AuthField id="partner-email" label={t("fields.email")}>
-        <Input id="partner-email" name="email" type="email" autoComplete="email" dir="ltr" required inputSize="xl" />
+      <AuthField id={`${uid}-email`} label={t("fields.email")}>
+        <Input id={`${uid}-email`} name="email" type="email" autoComplete="email" dir="ltr" required inputSize="xl" />
       </AuthField>
       <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {t("forgot.submit")}
@@ -232,6 +225,7 @@ export const ForgotForm = () => {
 }
 
 export const ResetForm = () => {
+  const uid = useId()
   const t = useTranslations("partners")
   const errorText = useErrorText()
   const [state, action, pending] = useActionState(partnerReset, IDLE)
@@ -242,11 +236,11 @@ export const ResetForm = () => {
       <AuthLiveRegion message={error} />
       <AuthCardHeading title={t("reset.title")} description={t("reset.body")} />
       {error && <AuthNotice tone="error">{error}</AuthNotice>}
-      <AuthField id="partner-password" label={t("fields.newPassword")} hint={t("hints.password")}>
-        <Input id="partner-password" name="password" type="password" autoComplete="new-password" dir="ltr" required minLength={10} inputSize="xl" aria-describedby="partner-password-hint" />
+      <AuthField id={`${uid}-password`} label={t("fields.newPassword")} hint={t("hints.password")}>
+        <Input id={`${uid}-password`} name="password" type="password" autoComplete="new-password" dir="ltr" required minLength={10} inputSize="xl" aria-describedby={`${uid}-password-hint`} />
       </AuthField>
-      <AuthField id="partner-confirm" label={t("fields.confirmPassword")}>
-        <Input id="partner-confirm" name="confirm" type="password" autoComplete="new-password" dir="ltr" required inputSize="xl" />
+      <AuthField id={`${uid}-confirm`} label={t("fields.confirmPassword")}>
+        <Input id={`${uid}-confirm`} name="confirm" type="password" autoComplete="new-password" dir="ltr" required inputSize="xl" />
       </AuthField>
       <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {t("reset.submit")}

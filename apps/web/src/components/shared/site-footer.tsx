@@ -74,10 +74,10 @@ export async function SiteFooter() {
       heading: t("columns.company"),
       /* founder's order: Contact, then About, then FAQ */
       links: [
+        { label: t("links.referral"), href: "/referral" },
         { label: t("links.contact"), href: "/contact" },
         { label: t("links.about"), href: "/about" },
         { label: t("links.faq"), href: "/faq" },
-        { label: t("links.referral"), href: "/referral" },
       ],
     },
     {

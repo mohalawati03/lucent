@@ -20,6 +20,25 @@ export type Theme = "light" | "dark"
 
 const STORAGE_KEY = "theme"
 
+/* The choice shared with every lucentsuite.com host (the platform's
+   lib/preferences.ts SHARED_THEME_COOKIE — keep the name in sync). */
+const SHARED_COOKIE = "lucent_theme_shared"
+
+const systemTheme = (): Theme =>
+  window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+
+/** An explicit choice: this site's own, else one made on another Lucent host. */
+const chosenTheme = (): Theme | null => {
+  try {
+    const local = window.localStorage.getItem(STORAGE_KEY)
+    if (local === "dark" || local === "light") return local
+  } catch {
+    /* storage disabled */
+  }
+  const shared = document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/)
+  return shared ? (shared[1] as Theme) : null
+}
+
 const ThemeContext = React.createContext<{
   theme: Theme
   resolvedTheme: Theme
@@ -32,13 +51,12 @@ const ThemeContext = React.createContext<{
 
 export const useTheme = () => React.useContext(ThemeContext)
 
+/* Founder, 2026-09-27: the site follows the operating system until the
+   visitor picks, and a pick is remembered — here and on every other Lucent
+   host. */
 const storedTheme = (): Theme => {
   if (typeof window === "undefined") return "light"
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light"
-  } catch {
-    return "light"
-  }
+  return chosenTheme() ?? systemTheme()
 }
 
 /* Layout effects flush synchronously inside flushSync, which the toggle's
@@ -60,6 +78,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Private mode: the choice still applies for this visit.
     }
+    const host = window.location.hostname
+    const domain = host.endsWith("lucentsuite.com") ? "; domain=.lucentsuite.com" : ""
+    document.cookie = `${SHARED_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${domain}${
+      window.location.protocol === "https:" ? "; secure" : ""
+    }`
+  }, [])
+
+  // Until the visitor picks, the site keeps following the operating system.
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-color-scheme: dark)")
+    if (!query) return
+    const follow = () => {
+      if (!chosenTheme()) setThemeState(query.matches ? "dark" : "light")
+    }
+    query.addEventListener("change", follow)
+    return () => query.removeEventListener("change", follow)
   }, [])
 
   useIsomorphicLayoutEffect(() => {

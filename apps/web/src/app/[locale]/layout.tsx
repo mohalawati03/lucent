@@ -126,7 +126,7 @@ export default async function LocaleLayout({
           hidden
           dangerouslySetInnerHTML={{
             __html:
-              '<script>try{if(localStorage.theme==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}</script>',
+              '<script>try{var t=localStorage.theme;if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/);t=m?m[1]:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}if(t==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}</script>',
           }}
         />
         <JsonLd

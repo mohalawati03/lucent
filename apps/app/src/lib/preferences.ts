@@ -20,6 +20,17 @@ import { getRequestPath } from "@/lib/org"
 export const THEME_COOKIE = "lucent_theme"
 export const LANGUAGE_COOKIE = "lucent_language"
 
+/**
+ * The theme choice SHARED across lucentsuite.com and every subdomain (founder,
+ * 2026-09-27: "make it based on system … and save the preference"). Set on the
+ * parent domain by both the marketing site and this app whenever someone
+ * picks light or dark, so the choice made on the website carries into the
+ * partner portal, the demo and the workspaces, and back. Not httpOnly: the
+ * website applies it before paint from its inline script. Absent everywhere,
+ * both apps follow the operating system.
+ */
+export const SHARED_THEME_COOKIE = "lucent_theme_shared"
+
 /** System first as a value, last in the control: it is what everyone starts on. */
 export const themeChoices = ["system", "light", "dark"] as const
 
@@ -50,8 +61,12 @@ export const preferenceCookieOptions = {
  */
 export const readThemeChoice = cache(async (): Promise<ThemeChoice> => {
   try {
-    const value = (await cookies()).get(THEME_COOKIE)?.value
-    return isThemeChoice(value) ? value : defaultTheme
+    const jar = await cookies()
+    const value = jar.get(THEME_COOKIE)?.value
+    if (isThemeChoice(value)) return value
+    // No choice on this host yet: the one made anywhere on lucentsuite.com.
+    const shared = jar.get(SHARED_THEME_COOKIE)?.value
+    return isThemeChoice(shared) ? shared : defaultTheme
   } catch {
     return defaultTheme
   }

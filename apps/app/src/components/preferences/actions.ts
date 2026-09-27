@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 
@@ -9,12 +9,15 @@ import { locales } from "@/i18n/config"
 import { getSessionUser } from "@/lib/auth"
 import {
   LANGUAGE_COOKIE,
+  SHARED_THEME_COOKIE,
   THEME_COOKIE,
   preferenceCookieOptions,
   safeReturnPath,
   themeChoices,
 } from "@/lib/preferences"
 import { STRIPES_COOKIE } from "@/lib/stripes-preference"
+import { publicEnv } from "@/lib/env"
+import { isDemoHost } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /* §15: every server entry point is parsed before it is trusted. All of these
@@ -66,6 +69,18 @@ const persistThemeChoice = async (theme: "system" | "light" | "dark") => {
 
   const jar = await cookies()
   jar.set(THEME_COOKIE, theme, preferenceCookieOptions)
+
+  // Shared with the website and every other Lucent host (lib/preferences) —
+  // except from the live demo, whose device-side choices die with the tab.
+  const h = await headers()
+  const host = h.get("x-forwarded-host") ?? h.get("host")
+  if (!isDemoHost(host)) {
+    jar.set(SHARED_THEME_COOKIE, theme, {
+      ...preferenceCookieOptions,
+      httpOnly: false,
+      domain: `.${publicEnv().rootDomain}`,
+    })
+  }
 }
 
 export async function setThemePreference(formData: FormData) {

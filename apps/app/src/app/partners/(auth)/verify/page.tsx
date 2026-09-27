@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server"
 import { AuthCardHeading } from "@/components/auth/auth-parts"
 
 import { ResendForm } from "../auth-forms"
-import { PartnerCard } from "../card"
+import { PartnerAuthFrame } from "../shell"
 
 /** "Check your email" — where a new partner lands after signing up. */
 export default async function PartnerVerifyPage({
@@ -16,7 +16,7 @@ export default async function PartnerVerifyPage({
   const params = await searchParams
   const email = typeof params.email === "string" && params.email.includes("@") ? params.email : null
   return (
-    <PartnerCard>
+    <PartnerAuthFrame>
       <span
         aria-hidden
         className="flex size-12 items-center justify-center rounded-2xl bg-brand-wash text-brand-ink"
@@ -32,6 +32,6 @@ export default async function PartnerVerifyPage({
       <a href="/partners/login" className="text-sm font-medium underline-offset-4 hover:underline">
         {t("toSignIn")}
       </a>
-    </PartnerCard>
+    </PartnerAuthFrame>
   )
 }

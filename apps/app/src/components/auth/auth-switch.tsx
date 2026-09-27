@@ -72,11 +72,17 @@ export const AuthSwitch = ({
   signIn,
   signUp,
   labels,
+  initialSignUp = false,
+  paths,
 }: {
   field: React.ReactNode
   fieldFoot: React.ReactNode
   signIn: React.ReactNode
   signUp: React.ReactNode
+  /** Open on the second face (the partner portal's /signup route). */
+  initialSignUp?: boolean
+  /** When each face has its own address, the bar follows the switch. */
+  paths?: { signIn: string; signUp: string }
   labels: {
     toSignUpTitle: string
     toSignUpBody: string
@@ -86,12 +92,13 @@ export const AuthSwitch = ({
     toSignInCta: string
   }
 }) => {
-  const [signup, setSignup] = React.useState(false)
+  const [signup, setSignup] = React.useState(initialSignUp)
   const [phase, setPhase] = React.useState<Phase>("rest")
   const timers = React.useRef<number[]>([])
 
   const toggle = () => {
     if (phase !== "rest") return
+    if (paths) window.history.replaceState(null, "", signup ? paths.signIn : paths.signUp)
     const reduced =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -197,7 +204,7 @@ export const AuthSwitch = ({
           inert={!signup ? true : undefined}
           aria-hidden={!signup ? true : undefined}
           className={cn(
-            "relative flex w-1/2 min-w-0 flex-col transition-opacity motion-reduce:transition-none",
+            "relative flex w-1/2 min-w-0 flex-col overflow-y-auto transition-opacity motion-reduce:transition-none",
             signup && phase !== "filling" ? IN_FORM : cn(OUT, "pointer-events-none")
           )}
         >
@@ -207,7 +214,7 @@ export const AuthSwitch = ({
           inert={signup ? true : undefined}
           aria-hidden={signup ? true : undefined}
           className={cn(
-            "relative flex w-1/2 min-w-0 flex-col transition-opacity motion-reduce:transition-none",
+            "relative flex w-1/2 min-w-0 flex-col overflow-y-auto transition-opacity motion-reduce:transition-none",
             !signup && phase !== "filling" ? IN_FORM : cn(OUT, "pointer-events-none")
           )}
         >
@@ -247,12 +254,15 @@ export const AuthSwitch = ({
       {/* ── below lg: the same two faces, crossfading ───────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col lg:hidden">
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-7 py-8">
-          <div className="grid min-w-0">
+          {/* the resting face alone sets the height; the other lies over it,
+              out of flow — the partner portal's sign-up face is several
+              times taller than its sign-in face, and must not push it down */}
+          <div className="relative grid min-w-0">
             <div
               inert={signup ? true : undefined}
               className={cn(
                 "col-start-1 row-start-1 flex min-w-0 flex-col transition-opacity duration-300 motion-reduce:transition-none",
-                signup ? "pointer-events-none invisible opacity-0" : "opacity-100"
+                signup ? "pointer-events-none invisible absolute inset-x-0 top-0 opacity-0" : "opacity-100"
               )}
             >
               {signIn}
@@ -261,7 +271,7 @@ export const AuthSwitch = ({
               inert={!signup ? true : undefined}
               className={cn(
                 "col-start-1 row-start-1 flex min-w-0 flex-col transition-opacity duration-300 motion-reduce:transition-none",
-                signup ? "opacity-100" : "pointer-events-none invisible opacity-0"
+                signup ? "opacity-100" : "pointer-events-none invisible absolute inset-x-0 top-0 opacity-0"
               )}
             >
               {signUp}
