@@ -496,10 +496,26 @@ describe("Lucent's admin", () => {
     expect(paid).toHaveLength(ids.length)
 
     const portal = await asRole(world.db, { userId: partner.userId }, (tx) =>
-      tx.query<{ p: { payouts: { reference: string }[]; balances: { paid_baisa: number } } }>("select public.affiliate_portal() as p")
+      tx.query<{
+        p: {
+          payouts: { id: string; reference: string; amount_baisa: number }[]
+          balances: { paid_baisa: number }
+          referrals: { status: string; commission_baisa: number | null; payout_id: string | null }[]
+        }
+      }>("select public.affiliate_portal() as p")
     )
     expect(portal[0].p.payouts[0].reference).toBe("TRX-1")
     expect(portal[0].p.balances.paid_baisa).toBeGreaterThan(0)
+
+    // 0049: the partner can see WHICH referrals a transfer paid, and those
+    // referrals' commissions are exactly the transfer — the 50 OMR cap is per
+    // client, so a transfer covering several clients adds up to more.
+    const transfer = portal[0].p.payouts.find((p) => p.id === payout[0].id)!
+    const covered = portal[0].p.referrals.filter((r) => r.payout_id === payout[0].id)
+    expect(covered).toHaveLength(ids.length)
+    for (const r of covered) expect(r.status).toBe("paid")
+    expect(covered.reduce((sum, r) => sum + n(r.commission_baisa ?? 0), 0)).toBe(n(transfer.amount_baisa))
+    for (const r of portal[0].p.referrals.filter((x) => x.status !== "paid")) expect(r.payout_id).toBeNull()
   })
 
   it("voids a referral with its unpaid commission, and suspends a partner", async () => {

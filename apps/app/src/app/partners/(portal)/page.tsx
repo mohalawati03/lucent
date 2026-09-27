@@ -110,6 +110,7 @@ export default async function PartnerDashboardPage() {
             link: t("link.linkLabel"),
             code: t("link.code"),
             copyLink: t("link.copyLink"),
+            copy: t("link.copy"),
             copyCode: t("link.copyCode"),
             copied: t("link.copied"),
             whatsapp: t("link.whatsapp"),

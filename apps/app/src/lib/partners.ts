@@ -42,6 +42,8 @@ export type PartnerPortal = {
     status: PartnerStatus
     commission_baisa: number | null
     eligible_at: string | null
+    /** The payout that paid this commission (0049) — absent before it. */
+    payout_id?: string | null
   }[]
   payouts: {
     id: string

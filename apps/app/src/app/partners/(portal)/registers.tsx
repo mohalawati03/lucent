@@ -108,42 +108,109 @@ export const ReferralsTable = async ({
   )
 }
 
+/**
+ * What Lucent has paid, one row per bank transfer — and, since 0049, WHICH
+ * clients each transfer paid (founder, 2026-09-28). The programme's cap is
+ * 50 OMR per client, so a transfer that settles two clients at once is rightly
+ * more than 50; listing the clients under it, each with their own commission,
+ * is what keeps such a row from reading as a breach of the cap.
+ */
 export const PayoutsTable = async ({
   payouts,
+  referrals,
   locale,
 }: {
   payouts: PartnerPortal["payouts"]
+  referrals: PartnerPortal["referrals"]
   locale: Locale
 }) => {
   const t = await getTranslations("partners.dashboard.payouts")
+
+  const coveredBy = new Map<string, PartnerPortal["referrals"]>()
+  for (const referral of referrals) {
+    if (!referral.payout_id) continue
+    coveredBy.set(referral.payout_id, [...(coveredBy.get(referral.payout_id) ?? []), referral])
+  }
 
   return (
     <Table label={t("title")} surface="plane">
       <TableHeader>
         <TableRow interactive={false}>
-          <TableHead className="sm:w-44">{t("date")}</TableHead>
-          <TableHead money className="sm:w-44">
+          {/* below sm the date rides under the clients (see the row), so the
+              names keep the width a phone has to give */}
+          <TableHead className="max-sm:hidden sm:w-36">{t("date")}</TableHead>
+          <TableHead>{t("clients")}</TableHead>
+          <TableHead className="max-md:hidden md:w-36">{t("method")}</TableHead>
+          <TableHead className="max-lg:hidden lg:w-40">{t("reference")}</TableHead>
+          <TableHead money className="sm:w-36">
             {t("amount")}
           </TableHead>
-          <TableHead className="max-sm:hidden sm:w-44">{t("method")}</TableHead>
-          <TableHead>{t("reference")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {payouts.map((payout) => (
-          <TableRow key={payout.id} interactive={false}>
-            <TableCell nowrap>{formatDate(payout.paid_at, locale)}</TableCell>
-            <TableCell money>{formatMoney(payout.amount_baisa, locale)}</TableCell>
-            <TableCell muted className="max-sm:hidden">
-              {t(`methods.${payout.method}`)}
-            </TableCell>
-            <TableCell muted className="w-full max-w-0">
-              <span dir="ltr" className="block truncate" title={payout.reference ?? undefined}>
-                {payout.reference ?? "—"}
-              </span>
-            </TableCell>
-          </TableRow>
-        ))}
+        {payouts.map((payout) => {
+          const covered = coveredBy.get(payout.id) ?? []
+          return (
+            <TableRow key={payout.id} interactive={false}>
+              <TableCell nowrap className="align-top max-sm:hidden">
+                {formatDate(payout.paid_at, locale)}
+                {/* below lg the reference column steps out; it rides here */}
+                {payout.reference && (
+                  <span dir="ltr" className="block text-xs text-muted-foreground lg:hidden">
+                    {payout.reference}
+                  </span>
+                )}
+              </TableCell>
+              {/* w-full + max-w-0: the clients take what the other columns
+                  leave, and each line truncates inside it. */}
+              <TableCell className="w-full max-w-0 align-top">
+                {covered.length === 0 ? (
+                  <span className="text-muted-foreground">—</span>
+                ) : (
+                  <ul className="flex flex-col gap-1">
+                    {covered.map((referral) => (
+                      <li key={referral.id} className="flex min-w-0 items-baseline gap-2">
+                        <span dir="auto" className="min-w-0 truncate">
+                          <span className="font-medium text-foreground">{referral.first_name ?? "—"}</span>
+                          {referral.office && (
+                            <span className="text-muted-foreground"> · {referral.office}</span>
+                          )}
+                        </span>
+                        {/* each client's own share of the transfer, only when
+                            there is more than one to tell apart */}
+                        {covered.length > 1 && referral.commission_baisa !== null && (
+                          <span className="numeric ms-auto shrink-0 text-xs text-muted-foreground tabular-nums" dir="ltr">
+                            {formatMoney(referral.commission_baisa, locale)}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span className="mt-1 block text-xs text-muted-foreground sm:hidden">
+                  {formatDate(payout.paid_at, locale)}
+                  {payout.reference && (
+                    <>
+                      {" · "}
+                      <span dir="ltr">{payout.reference}</span>
+                    </>
+                  )}
+                </span>
+              </TableCell>
+              <TableCell muted nowrap className="max-md:hidden align-top">
+                {t(`methods.${payout.method}`)}
+              </TableCell>
+              <TableCell muted className="max-lg:hidden align-top">
+                <span dir="ltr" className="block truncate" title={payout.reference ?? undefined}>
+                  {payout.reference ?? "—"}
+                </span>
+              </TableCell>
+              <TableCell money className="align-top">
+                {formatMoney(payout.amount_baisa, locale)}
+              </TableCell>
+            </TableRow>
+          )
+        })}
       </TableBody>
     </Table>
   )

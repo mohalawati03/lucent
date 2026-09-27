@@ -26,7 +26,7 @@ export default async function PartnerPayoutsPage() {
       {portal.payouts.length === 0 ? (
         <PortalEmpty title={t("emptyTitle")} body={t("empty")} />
       ) : (
-        <PayoutsTable payouts={portal.payouts} locale={locale} />
+        <PayoutsTable payouts={portal.payouts} referrals={portal.referrals} locale={locale} />
       )}
       <p className="px-1 text-xs text-muted-foreground">{t("note")}</p>
     </div>

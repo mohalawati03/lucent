@@ -6,14 +6,84 @@ import { CheckIcon, CopyIcon, MessageCircleIcon } from "lucide-react"
 import { DashCard, DashCardHeader } from "@/components/property/dashboard/shell/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 
 /**
- * The partner's link and code, with the three things a partner does with
- * them: copy the link, copy the code, send it on WhatsApp (where most of
- * these introductions actually happen). Drawn as a dashboard card — the
- * DashCard plane, its 20px title, the product's own read-only field and
- * buttons — so it reads as part of the platform rather than beside it.
+ * ONE COPYABLE VALUE, in the product's own field (founder, 2026-09-28: "make
+ * it look professional similar to other fields"). The settings team page's
+ * invitation link is the model: the platform's Label over its Input, read-only
+ * and select-on-focus, with an outline Copy button of the same height beside
+ * it — so the partner's link reads as a field of the app, not a panel of its
+ * own.
+ */
+const CopyField = ({
+  id,
+  label,
+  value,
+  copyLabel,
+  copyAria,
+  copiedLabel,
+  className,
+}: {
+  id: string
+  label: string
+  value: string
+  copyLabel: string
+  /** The button's full name for a screen reader ("Copy link"). */
+  copyAria: string
+  copiedLabel: string
+  className?: string
+}) => {
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      /* clipboard refused (an old browser, an insecure origin): the field
+         selects itself on focus, so the value is still copyable by hand */
+    }
+  }
+
+  return (
+    <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
+      <Label htmlFor={id}>{label}</Label>
+      <div className="flex items-center gap-2">
+        <Input
+          id={id}
+          value={value}
+          readOnly
+          dir="ltr"
+          onFocus={(event) => event.currentTarget.select()}
+          className="min-w-0"
+        />
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={copy}
+          aria-label={copied ? copiedLabel : copyAria}
+          className="shrink-0"
+        >
+          {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
+          {copied ? copiedLabel : copyLabel}
+        </Button>
+      </div>
+      <span aria-live="polite" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
+    </div>
+  )
+}
+
+/**
+ * The partner's link and code — the two things they hand out — and the one
+ * place most of these introductions actually happen, WhatsApp. Drawn as a
+ * dashboard card: the DashCard plane and its 20px title, then two ordinary
+ * fields and one outline button.
  */
 export const LinkCard = ({
   link,
@@ -28,6 +98,7 @@ export const LinkCard = ({
     body: string
     link: string
     code: string
+    copy: string
     copyLink: string
     copyCode: string
     copied: string
@@ -37,76 +108,45 @@ export const LinkCard = ({
     window: string
   }
   className?: string
-}) => {
-  const [copied, setCopied] = useState<"link" | "code" | null>(null)
+}) => (
+  <DashCard as="section" aria-labelledby="partner-link-heading" className={cn("gap-5 p-5", className)}>
+    <div className="flex flex-col gap-1">
+      <DashCardHeader id="partner-link-heading" title={labels.title} />
+      <p className="text-sm text-muted-foreground">{labels.body}</p>
+    </div>
 
-  const copy = async (what: "link" | "code") => {
-    try {
-      await navigator.clipboard.writeText(what === "link" ? link : code)
-      setCopied(what)
-      window.setTimeout(() => setCopied((current) => (current === what ? null : current)), 1800)
-    } catch {
-      /* clipboard refused (an old browser, an insecure origin): the text is on screen to select */
-    }
-  }
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
+      <CopyField
+        id="partner-link"
+        label={labels.link}
+        value={link}
+        copyLabel={labels.copy}
+        copyAria={labels.copyLink}
+        copiedLabel={labels.copied}
+      />
+      <CopyField
+        id="partner-code"
+        label={labels.code}
+        value={code}
+        copyLabel={labels.copy}
+        copyAria={labels.copyCode}
+        copiedLabel={labels.copied}
+      />
+    </div>
 
-  return (
-    <DashCard as="section" aria-labelledby="partner-link-heading" className={cn("gap-4 p-5", className)}>
-      <div className="flex flex-col gap-1">
-        <DashCardHeader id="partner-link-heading" title={labels.title} />
-        <p className="text-sm text-muted-foreground">{labels.body}</p>
-      </div>
-
-      {/* The link and the code as the product's own read-only fields — the
-          staff profile's read-only email is the same dress. Selecting either
-          selects all of it, for anyone copying by hand. */}
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-        <label className="flex min-w-0 flex-col gap-1.5">
-          <span className="text-xs text-muted-foreground">{labels.link}</span>
-          <Input
-            value={link}
-            readOnly
-            dir="ltr"
-            onFocus={(event) => event.currentTarget.select()}
-            className="numeric bg-muted font-medium"
-          />
-        </label>
-        <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-muted-foreground">{labels.code}</span>
-          <Input
-            value={code}
-            readOnly
-            dir="ltr"
-            onFocus={(event) => event.currentTarget.select()}
-            className="numeric bg-muted font-semibold tracking-widest sm:w-36"
-          />
-        </label>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" onClick={() => copy("link")}>
-          {copied === "link" ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-          {copied === "link" ? labels.copied : labels.copyLink}
-        </Button>
-        <Button type="button" variant="outline" onClick={() => copy("code")}>
-          {copied === "code" ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-          {copied === "code" ? labels.copied : labels.copyCode}
-        </Button>
-        <Button asChild variant="outline">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(labels.whatsappText)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircleIcon aria-hidden />
-            {labels.whatsapp}
-          </a>
-        </Button>
-      </div>
-      <p className="mt-auto text-xs text-muted-foreground">{labels.window}</p>
-      <span aria-live="polite" className="sr-only">
-        {copied ? labels.copied : ""}
-      </span>
-    </DashCard>
-  )
-}
+    {/* the card's one solid action: most introductions happen on WhatsApp */}
+    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Button asChild>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(labels.whatsappText)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircleIcon aria-hidden />
+          {labels.whatsapp}
+        </a>
+      </Button>
+      <p className="min-w-0 flex-1 basis-64 text-xs text-muted-foreground">{labels.window}</p>
+    </div>
+  </DashCard>
+)
