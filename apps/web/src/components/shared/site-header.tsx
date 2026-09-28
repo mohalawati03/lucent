@@ -49,8 +49,13 @@ export async function SiteHeader() {
               ...(key === "product"
                 ? {
                     children: [
-                      { label: t("overview"), hint: t("overviewHint"), href: "/product" },
-                      { label: t("demo"), hint: t("demoHint"), href: "/demo" },
+                      {
+                        label: t("overview"),
+                        hint: t("overviewHint"),
+                        href: "/product",
+                        icon: "overview" as const,
+                      },
+                      { label: t("demo"), hint: t("demoHint"), href: "/demo", icon: "demo" as const },
                     ],
                   }
                 : {}),

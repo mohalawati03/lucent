@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, LayoutGridIcon, MonitorPlayIcon, type LucideIcon } from "lucide-react"
 
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -18,11 +18,18 @@ const navLinkClass =
   "after:bg-current after:transition-transform after:duration-300 after:ease-out " +
   "hover:after:scale-x-100 focus-visible:after:scale-x-100"
 
+/* A dropdown row's glyph, named rather than passed: the header is a server
+   component, and a component cannot cross into this client file as a prop. */
+const CHILD_ICONS = {
+  overview: LayoutGridIcon,
+  demo: MonitorPlayIcon,
+} satisfies Record<string, LucideIcon>
+
 export type NavItem = {
   label: string
   href: string
   /** A dropdown under the item (founder: "Live demo" lives under Platform). */
-  children?: { label: string; hint: string; href: string }[]
+  children?: { label: string; hint: string; href: string; icon: keyof typeof CHILD_ICONS }[]
 }
 
 /**
@@ -30,7 +37,15 @@ export type NavItem = {
  * panel opens on hover, on keyboard focus anywhere inside it, or from the
  * chevron button — and closes on leaving, on Escape, or on choosing a link.
  */
-function NavDropdown({ item, active }: { item: NavItem; active: boolean }) {
+function NavDropdown({
+  item,
+  active,
+  pathname,
+}: {
+  item: NavItem
+  active: boolean
+  pathname: string
+}) {
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
   const closeTimer = React.useRef<number | null>(null)
@@ -81,26 +96,49 @@ function NavDropdown({ item, active }: { item: NavItem; active: boolean }) {
         </button>
       </span>
 
+      {/* THE PANEL (founder, 2026-09-28: "make it more clean"). A plain card
+          on a hairline ring and one soft, low shadow — no blur, no heavy
+          border — holding one row per page: a small ice tile with the page's
+          glyph, the name, and a hint short enough to stay on one line. The
+          page you are on is marked the same way hover marks a row. pt-3 is
+          the invisible bridge the pointer crosses from the label. */}
       <div
         id={id}
         className={cn(
-          "absolute top-full start-1/2 z-50 pt-3 transition-[opacity,translate] duration-200 ltr:-translate-x-1/2 rtl:translate-x-1/2",
+          "absolute top-full start-1/2 z-50 pt-3 transition-[opacity,translate] duration-150 ease-out ltr:-translate-x-1/2 rtl:translate-x-1/2",
           open ? "visible opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0"
         )}
       >
-        <ul className="border-border bg-popover/95 text-popover-foreground w-64 rounded-2xl border p-2 shadow-lg backdrop-blur-xl">
-          {item.children?.map((child) => (
-            <li key={child.href}>
-              <Link
-                href={child.href}
-                onClick={() => setOpen(false)}
-                className="hover:bg-muted focus-visible:bg-muted flex flex-col gap-0.5 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none"
-              >
-                <span className="text-foreground text-sm font-medium">{child.label}</span>
-                <span className="text-muted-foreground text-xs">{child.hint}</span>
-              </Link>
-            </li>
-          ))}
+        <ul className="bg-popover text-popover-foreground ring-border/70 w-72 rounded-2xl p-1.5 shadow-[0_18px_40px_-20px_rgb(15_23_42/0.35)] ring-1">
+          {item.children?.map((child) => {
+            const Icon = CHILD_ICONS[child.icon]
+            const here = pathname === child.href
+            return (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={here ? "page" : undefined}
+                  className={cn(
+                    "group/row flex items-center gap-3 rounded-xl p-2.5 transition-colors focus-visible:outline-none",
+                    "hover:bg-muted/70 focus-visible:bg-muted/70",
+                    here && "bg-muted/70"
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className="bg-ice-veil text-foreground/75 group-hover/row:text-foreground flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors"
+                  >
+                    <Icon className="size-[1.125rem]" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-foreground text-sm leading-5 font-medium">{child.label}</span>
+                    <span className="text-muted-foreground truncate text-xs leading-4">{child.hint}</span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </div>
@@ -116,7 +154,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
         const active =
           pathname === item.href || (item.children ?? []).some((child) => pathname === child.href)
         if (item.children?.length) {
-          return <NavDropdown key={item.href} item={item} active={active} />
+          return <NavDropdown key={item.href} item={item} active={active} pathname={pathname} />
         }
         return (
           <Link
