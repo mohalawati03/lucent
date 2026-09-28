@@ -263,8 +263,8 @@ describe("the commission", () => {
     expect(await commissionFor(ref.id)).toBeUndefined()
   })
 
-  it("is 20% of the first annual payment's net, capped at 50 OMR, payable a month later", async () => {
-    // 10 units annual = 10 × 6.500 = 65.000 OMR → 20% = 13.000 OMR.
+  it("is 15% of the first annual payment's net, capped at 50 OMR, payable a month later", async () => {
+    // 10 units annual = 10 × 6.500 = 65.000 OMR → 15% = 9.750 OMR (0050: was 20%).
     const small = await checkoutRequest({ email: "small@office.test", cycle: "annual", units: 10, slug: "annual-small" })
     await attach(small, partner.code)
     await provision(small, "annual-small", "annual", 10, "chg_annual_small")
@@ -272,12 +272,13 @@ describe("the commission", () => {
     const smallCom = await commissionFor(smallRef.id)
     expect(smallRef.status).toBe("converted")
     expect(n(smallCom.gross_baisa)).toBe(65000)
-    expect(n(smallCom.amount_baisa)).toBe(13000)
+    expect(n(smallCom.rate_bps)).toBe(1500)
+    expect(n(smallCom.amount_baisa)).toBe(9750)
     expect(smallCom.status).toBe("pending")
     const held = new Date(String(smallCom.eligible_at)).getTime() - new Date(String(smallCom.payment_cleared_at)).getTime()
     expect(held / 86_400_000).toBeGreaterThanOrEqual(28)
 
-    // 100 units annual = 650.000 OMR → 20% = 130 OMR → capped at 50.000.
+    // 100 units annual = 650.000 OMR → 15% = 97.500 OMR → capped at 50.000.
     const big = await checkoutRequest({ email: "big@office.test", cycle: "annual", units: 100, slug: "annual-big" })
     await attach(big, partner.code)
     await provision(big, "annual-big", "annual", 100, "chg_annual_big")
@@ -297,6 +298,27 @@ describe("the commission", () => {
     )
     const com = await commissionFor((await referralFor(req)).id)
     expect(n(com.net_baisa)).toBe(61500)
+    expect(n(com.amount_baisa)).toBe(9225)
+  })
+
+  it("keeps the rate it was written with when the gateway settles after a rate change", async () => {
+    const req = await checkoutRequest({ email: "legacy@office.test", cycle: "annual", units: 10, slug: "annual-legacy" })
+    await attach(req, partner.code)
+    await provision(req, "annual-legacy", "annual", 10, "CAPTURE-LEGACY-1")
+    const ref = await referralFor(req)
+    // A commission written while the programme paid 20% (before 0050).
+    await svc((tx) =>
+      tx.query("update public.affiliate_commissions set rate_bps = 2000, amount_baisa = 13000 where referral_id = $1", [ref.id])
+    )
+    await svc((tx) =>
+      tx.query(
+        "select public.record_subscription_settlement('CAPTURE-LEGACY-1', 'paypal', 61500, false, 'USD', 16905, 15995)"
+      )
+    )
+    const com = await commissionFor(ref.id)
+    expect(n(com.net_baisa)).toBe(61500)
+    expect(n(com.rate_bps)).toBe(2000)
+    // 20% of the settled 61.500 — its own rate, not today's 15% (9.225).
     expect(n(com.amount_baisa)).toBe(12300)
   })
 
@@ -307,7 +329,7 @@ describe("the commission", () => {
     await provision(req, "annual-fallback", "annual", 10, "chg_fallback")
     const ref = await referralFor(req)
     expect(ref).toMatchObject({ status: "converted", source: "code" })
-    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(13000)
+    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(9750)
   })
 
   it("becomes payable only once its month has passed, and only for an active partner and office", async () => {
@@ -469,7 +491,7 @@ describe("Lucent's admin", () => {
       )
     )
     expect(n(row[0].net_baisa)).toBe(60000)
-    expect(n(row[0].amount_baisa)).toBe(12000)
+    expect(n(row[0].amount_baisa)).toBe(9000)
     expect(row[0].net_overridden).toBe(true)
   })
 
