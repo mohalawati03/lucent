@@ -80,7 +80,7 @@ export const SITE_ROUTES = [
   "/about",
   "/faq",
   "/contact",
-  "/referral",
+  "/affiliate",
   "/demo",
   "/live-demo",
   "/subscribe",

@@ -17,7 +17,7 @@ export default async function PartnerLoginPage({
     <PartnerAuthShell
       initial="signIn"
       signIn={<SignInForm linkError={params.error === "link"} />}
-      signUp={<SignUpForm termsUrl={`${marketingSiteUrl()}/${locale}/referral`} />}
+      signUp={<SignUpForm termsUrl={`${marketingSiteUrl()}/${locale}/affiliate`} />}
     />
   )
 }

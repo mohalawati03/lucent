@@ -39,7 +39,7 @@ const loadPieces = async () => {
     getTranslations("partners"),
     getTranslations("chrome"),
   ])
-  const programmeUrl = `${marketingSiteUrl()}/${locale}/referral`
+  const programmeUrl = `${marketingSiteUrl()}/${locale}/affiliate`
 
   const field = (
     <div className="relative flex flex-col items-center gap-6 text-center">

@@ -86,6 +86,10 @@ const nextConfig: NextConfig = {
         { source: `/:locale(en|ar)/${from}`, destination: `/:locale/legal/${to}`, permanent: true },
         { source: `/${from}`, destination: `/legal/${to}`, permanent: true },
       ]),
+      // the referral programme became the affiliate programme (same spec);
+      // ?ref= links keep working on any page, this only moves the page
+      { source: "/:locale(en|ar)/referral", destination: "/:locale/affiliate", permanent: true },
+      { source: "/referral", destination: "/affiliate", permanent: true },
     ]
   },
 }

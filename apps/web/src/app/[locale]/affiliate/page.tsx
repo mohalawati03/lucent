@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { WHATSAPP_HREF, WhatsAppGlyph } from "@/components/chat/whatsapp"
 import { ParallaxLayer } from "@/components/motion/parallax"
 import { Reveal } from "@/components/motion/reveal"
 import { SilkVeil } from "@/components/motion/silk-veil"
@@ -15,7 +16,7 @@ import { partnersUrl } from "@/lib/demo"
 import { pageMetadata } from "@/lib/metadata"
 
 const STEPS = ["s1", "s2", "s3"] as const
-const TERMS = ["t1", "t2", "t3", "t4", "t5", "t6"] as const
+const TERMS = ["t1", "t7", "t2", "t3", "t4", "t5", "t6"] as const
 
 export async function generateMetadata({
   params,
@@ -23,11 +24,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return pageMetadata(locale as Locale, "referral", "/referral")
+  return pageMetadata(locale as Locale, "referral", "/affiliate")
 }
 
 /**
- * The referral programme's front page (founder, 2026-09-27). The offer is the
+ * The affiliate programme's front page (founder, 2026-09-27; at /affiliate
+ * since the Oct 2026 spec, /referral redirects here). The offer is the
  * headline — up to 50 OMR for every client — and the terms are all here,
  * stated plainly, but folded beneath it rather than shouting over it. The
  * call to action opens the partner portal on its own host, in the visitor's
@@ -41,6 +43,7 @@ export default async function ReferralPage({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("referral")
+  const closing = await getTranslations("common.closing")
 
   const signup = partnersUrl("signup", locale)
   const login = partnersUrl("login", locale)
@@ -114,10 +117,26 @@ export default async function ReferralPage({
             <p className="text-lede text-muted-foreground mx-auto mt-4 max-w-xl text-balance">
               {t("closing.body")}
             </p>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-col items-center gap-5">
               <Button variant="luminous" size="xl" asChild>
                 <a href={signup}>{t("hero.cta")}</a>
               </Button>
+              <p className="text-muted-foreground text-sm">
+                {closing.rich("whatsapp", {
+                  wa: (chunks) => (
+                    <a
+                      href={WHATSAPP_HREF}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="text-foreground inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
+                    >
+                      <WhatsAppGlyph className="size-4" />
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
             </div>
           </div>
         </Reveal>
