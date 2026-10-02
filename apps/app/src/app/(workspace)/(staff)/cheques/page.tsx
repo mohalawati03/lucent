@@ -419,7 +419,10 @@ export default async function ChequesPage({
   ])
 
   if (rowsRes.error) console.error("[cheques:list]", rowsRes.error.message)
-  if (countRes.error) console.error("[cheques:count]", countRes.error.message)
+  // a head:true count carries no body, so a failure has no message: the
+  // status is what says why
+  if (countRes.error)
+    console.error("[cheques:count]", countRes.status, countRes.error.code, countRes.error.message)
 
   const fetched = (rowsRes.data ?? []) as unknown as Row[]
   const total = countRes.count ?? 0
