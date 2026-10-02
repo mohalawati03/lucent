@@ -9,6 +9,7 @@ import {
   MoreHorizontalIcon,
   PaperclipIcon,
   PencilIcon,
+  RepeatIcon,
   SquareArrowOutUpRightIcon,
   Trash2Icon,
 } from "lucide-react"
@@ -54,6 +55,8 @@ export type ExpenseRow = {
   tax_baisa: number
   billable_to_owner: boolean
   hasInvoice: boolean
+  /** A recurring expense, or one repeat of one (0056). */
+  recurring: boolean
 }
 
 /**
@@ -201,6 +204,15 @@ export const ExpensesTable = ({
                 >
                   {formatDate(e.expense_date, locale)}
                 </Link>
+                {e.recurring && (
+                  <>
+                    <RepeatIcon
+                      className="ms-1.5 inline size-3.5 align-[-2px] text-muted-foreground"
+                      aria-hidden
+                    />
+                    <span className="sr-only">{t("recurringMark")}</span>
+                  </>
+                )}
               </TableCell>
               <TableCell>
                 <ExpenseCategoryBadge

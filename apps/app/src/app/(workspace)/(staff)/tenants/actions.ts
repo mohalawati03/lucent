@@ -60,6 +60,8 @@ export async function saveTenant(
     employer_phone: nullable(values.employer_phone),
     emergency_contact_name: nullable(values.emergency_contact_name),
     emergency_contact_phone: nullable(values.emergency_contact_phone),
+    cr_number: nullable(values.cr_number),
+    cr_expiry_date: nullable(values.cr_expiry_date),
     notes: nullable(values.notes),
   }
 

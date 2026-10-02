@@ -25,7 +25,7 @@ import { SelectMenu } from "@/components/ui/select-menu"
 import { Textarea } from "@/components/ui/textarea"
 
 import type { ExpenseFormState } from "./actions"
-import { expenseCategories, expenseSchema } from "./schema"
+import { expenseCategories, expenseRecurrences, expenseSchema } from "./schema"
 
 export type ExpenseUnit = { id: string; building_id: string; label: string }
 
@@ -39,6 +39,8 @@ export type ExpenseDefaults = {
   vendor: string
   invoice_number: string
   billable_to_owner: boolean
+  recurrence: string
+  recurs_until: string
   notes: string
 }
 
@@ -54,6 +56,8 @@ const EMPTY: ExpenseDefaults = {
   vendor: "",
   invoice_number: "",
   billable_to_owner: true,
+  recurrence: "none",
+  recurs_until: "",
   notes: "",
 }
 
@@ -69,8 +73,12 @@ const readValues = (fd: FormData) => ({
   vendor: String(fd.get("vendor") ?? ""),
   invoice_number: String(fd.get("invoice_number") ?? ""),
   billable_to_owner: String(fd.get("billable_to_owner") ?? ""),
+  recurrence: String(fd.get("recurrence") ?? "none"),
+  recurs_until: String(fd.get("recurs_until") ?? ""),
   notes: String(fd.get("notes") ?? ""),
 })
+
+const OWN_CODES = new Set(["untilBeforeStart"])
 
 type Props = {
   action: (state: ExpenseFormState, formData: FormData) => Promise<ExpenseFormState>
@@ -84,6 +92,8 @@ type Props = {
   lockedUnitId?: string
   /** The name of an invoice already attached (edit), shown with a replace hint. */
   currentInvoiceName?: string | null
+  /** Set when editing one repeat of a recurring expense: it cannot itself repeat. */
+  isOccurrence?: boolean
   cancelHref: string
 }
 
@@ -96,10 +106,12 @@ export const ExpenseForm = ({
   lockedBuildingId,
   lockedUnitId,
   currentInvoiceName,
+  isOccurrence = false,
   cancelHref,
 }: Props) => {
   const t = useTranslations("property.expenses.form")
   const tCategory = useTranslations("property.expenses.category")
+  const tRecurrence = useTranslations("property.expenses.recurrence")
   const tv = useTranslations("ui.form.validation")
   const router = useRouter()
   const [state, formAction, pending] = useActionState<ExpenseFormState, FormData>(action, {
@@ -116,11 +128,17 @@ export const ExpenseForm = ({
   const [unitId, setUnitId] = useState(values.unit_id)
   const [category, setCategory] = useState(values.category)
   const [expenseDate, setExpenseDate] = useState(values.expense_date)
+  const [recurrence, setRecurrence] = useState(values.recurrence || "none")
+  const [recursUntil, setRecursUntil] = useState(values.recurs_until)
   const [invoiceName, setInvoiceName] = useState<string | null>(null)
   const handled = useRef(false)
 
   const guard = useUnsavedChanges()
-  const validation = useFieldValidation({ schema: expenseSchema, read: readValues })
+  const validation = useFieldValidation({
+    schema: expenseSchema,
+    read: readValues,
+    ownCodes: OWN_CODES,
+  })
 
   useEffect(() => {
     if (!state.ok || handled.current) return
@@ -256,6 +274,48 @@ export const ExpenseForm = ({
             aria-invalid={fieldError("expense_date") ? true : undefined}
           />
         </FormField>
+
+        {/* How often it comes back (0056). A repeat is written on its date by
+            the daily job, an ordinary expense from then on. One repeat of a
+            series cannot itself repeat, so its form says where it came from. */}
+        {isOccurrence ? (
+          <>
+            <input type="hidden" name="recurrence" value="none" />
+            <p className="text-sm text-muted-foreground">{t("occurrenceNote")}</p>
+          </>
+        ) : (
+          <FieldPair>
+            <FormField id="recurrence" label={t("repeats")} hint={t("repeatsHint")}>
+              <SelectMenu
+                id="recurrence"
+                name="recurrence"
+                value={recurrence}
+                onValueChange={guard.track(setRecurrence)}
+                options={expenseRecurrences.map((value) => ({
+                  value,
+                  label: tRecurrence(value),
+                }))}
+              />
+            </FormField>
+            {recurrence !== "none" && (
+              <FormField
+                id="recurs_until"
+                label={t("until")}
+                hint={t("untilHint")}
+                error={fieldError("recurs_until")}
+              >
+                <DatePicker
+                  id="recurs_until"
+                  name="recurs_until"
+                  value={recursUntil}
+                  onValueChange={guard.track(setRecursUntil)}
+                  wrapperClassName="max-w-56"
+                  aria-invalid={fieldError("recurs_until") ? true : undefined}
+                />
+              </FormField>
+            )}
+          </FieldPair>
+        )}
 
         {/* A figure and its tax: one amount, stated twice. */}
         <FieldPair>

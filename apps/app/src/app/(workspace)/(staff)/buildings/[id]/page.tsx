@@ -17,6 +17,7 @@ import { FloorPlan, type FloorPlanView } from "@/components/property/buildings/f
 import { loadFloorPlanUnits } from "@/components/property/buildings/floor-plan/floor-plan-data"
 import { UnitsTable, type UnitTableRow } from "@/components/property/units/units-table"
 import { Badge } from "@/components/ui/badge"
+import { isIncomeSource } from "@/lib/units"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown"
 import {
@@ -156,6 +157,7 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
   const user = await requireProductRole("property", "staff")
   const [org, locale] = await Promise.all([getOrgContext(), resolveLocale()])
   const t = await getTranslations("property.buildings")
+  const tUnitType = await getTranslations("property.units.type")
   const tGov = await getTranslations("property.onboarding")
 
   const { supabase, building } = await loadBuilding(id)
@@ -218,12 +220,18 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
   // nor shipped to, a staff viewer (§2, 0011). The same read yields the
   // tenant-name map the units table and the Tenants section below reuse, so no
   // second contracts query is issued.
-  const { units: floorPlanUnits, tenantNames } = await loadFloorPlanUnits(
+  const { units: planUnits, tenantNames } = await loadFloorPlanUnits(
     supabase,
     units,
     canSeePayments,
     locale
   )
+  // 0056: a billboard, a parking space or an antenna earns money but is not a
+  // unit on a floor. The plan shows the building's homes and shops; the income
+  // sources get their own list, with whoever is renting each one.
+  const unitType = new Map(units.map((u) => [u.id, u.type as string]))
+  const floorPlanUnits = planUnits.filter((u) => !isIncomeSource(unitType.get(u.id)))
+  const incomeUnits = planUnits.filter((u) => isIncomeSource(unitType.get(u.id)))
 
   const view: FloorPlanView = viewParam === "payments" && canSeePayments ? "payments" : "occupancy"
   const activeFloorRaw = floorParam != null ? Number(floorParam) : NaN
@@ -369,6 +377,35 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
             canSeePayments={canSeePayments}
             activeFloor={activeFloor}
           />
+        )}
+
+        {incomeUnits.length > 0 && (
+          <RecordCard as="section">
+            <RecordCardHeader title={t("incomeTitle")} description={t("incomeBody")} />
+            <ul className="flex flex-col">
+              {incomeUnits.map((u) => (
+                <li
+                  key={u.id}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t border-hairline py-3 text-sm first:border-0 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]"
+                >
+                  <Link
+                    href={`/units/${u.id}`}
+                    className="truncate font-medium text-brand-ink hover:underline"
+                  >
+                    {tUnitType(unitType.get(u.id) ?? "billboard")}
+                    {" · "}
+                    <span className="numeric">{u.unit_number}</span>
+                  </Link>
+                  <span className="order-3 col-span-2 truncate text-muted-foreground sm:order-none sm:col-span-1">
+                    {u.tenantName ?? t("incomeUnlet")}
+                  </span>
+                  <span className="numeric text-end font-medium">
+                    {u.rentBaisa != null ? t("incomePerMonth", { amount: formatMoney(u.rentBaisa, locale) }) : "–"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </RecordCard>
         )}
 
         <div className="grid items-start gap-3 lg:grid-cols-2">

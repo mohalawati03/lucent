@@ -11,6 +11,7 @@ export { commitSchedule } from "./commit"
 export {
   generateSchedule,
   chequeNumberAt,
+  rentStartDate,
   MONTHS_PER_PERIOD,
   type PaymentFrequency,
   type GenerateInput,

@@ -16,7 +16,9 @@ import { SelectMenu } from "@/components/ui/select-menu"
 import { Textarea } from "@/components/ui/textarea"
 
 import type { UnitFormState } from "./actions"
-import { unitSchema, unitStatuses, unitTypes } from "./schema"
+import { incomeUnitTypes, spaceUnitTypes, unitSchema, unitStatuses } from "./schema"
+import { DatePicker } from "@/components/ui/date-picker"
+import { isIncomeSource } from "@/lib/units"
 
 export type UnitDefaults = {
   building_id: string
@@ -31,6 +33,8 @@ export type UnitDefaults = {
   market_rent_omr: string
   electricity_account: string
   water_account: string
+  permit_number: string
+  permit_expiry_date: string
   notes: string
 }
 
@@ -47,6 +51,8 @@ const EMPTY: UnitDefaults = {
   market_rent_omr: "",
   electricity_account: "",
   water_account: "",
+  permit_number: "",
+  permit_expiry_date: "",
   notes: "",
 }
 
@@ -65,6 +71,8 @@ const readValues = (fd: FormData) => ({
   market_rent_omr: String(fd.get("market_rent_omr") ?? ""),
   electricity_account: String(fd.get("electricity_account") ?? ""),
   water_account: String(fd.get("water_account") ?? ""),
+  permit_number: String(fd.get("permit_number") ?? ""),
+  permit_expiry_date: String(fd.get("permit_expiry_date") ?? ""),
   notes: String(fd.get("notes") ?? ""),
 })
 
@@ -106,6 +114,10 @@ export const UnitForm = ({
   const [buildingId, setBuildingId] = useState(values.building_id)
   const [type, setType] = useState(values.type)
   const [status, setStatus] = useState(values.status)
+  const [permitExpiry, setPermitExpiry] = useState(values.permit_expiry_date)
+  // A billboard or a parking space has no bedrooms; it has a permit (0056).
+  const incomeSource = isIncomeSource(type)
+  const showPermit = incomeSource || Boolean(values.permit_number || values.permit_expiry_date)
 
   const guard = useUnsavedChanges()
   const validation = useFieldValidation({ schema: unitSchema, read: readValues })
@@ -211,7 +223,16 @@ export const UnitForm = ({
               name="type"
               value={type}
               onValueChange={guard.track(setType)}
-              options={unitTypes.map((value) => ({ value, label: tType(value) }))}
+              groups={[
+                {
+                  label: t("typeGroupSpaces"),
+                  options: spaceUnitTypes.map((value) => ({ value, label: tType(value) })),
+                },
+                {
+                  label: t("typeGroupIncome"),
+                  options: incomeUnitTypes.map((value) => ({ value, label: tType(value) })),
+                },
+              ]}
             />
           </FormField>
           <FormField id="status" label={t("status")} error={fieldError("status")}>
@@ -226,6 +247,47 @@ export const UnitForm = ({
         </FieldPair>
       </FormSection>
 
+      {incomeSource && (
+        <p className="-mt-1 text-sm text-muted-foreground">{t("incomeSourceNote")}</p>
+      )}
+
+      {showPermit && (
+        <FormSection title={t("sectionPermit")}>
+          <FieldPair>
+            <FormField
+              id="permit_number"
+              label={t("permitNumber")}
+              error={fieldError("permit_number")}
+            >
+              <Input
+                id="permit_number"
+                name="permit_number"
+                defaultValue={values.permit_number}
+                maxLength={60}
+                className="numeric"
+                dir="ltr"
+                aria-invalid={fieldError("permit_number") ? true : undefined}
+              />
+            </FormField>
+            <FormField
+              id="permit_expiry_date"
+              label={t("permitExpiry")}
+              hint={t("permitExpiryHint")}
+              error={fieldError("permit_expiry_date")}
+            >
+              <DatePicker
+                id="permit_expiry_date"
+                name="permit_expiry_date"
+                value={permitExpiry}
+                onValueChange={guard.track(setPermitExpiry)}
+                aria-invalid={fieldError("permit_expiry_date") ? true : undefined}
+              />
+            </FormField>
+          </FieldPair>
+        </FormSection>
+      )}
+
+      {!incomeSource && (
       <FormSection title={t("sectionLayout")}>
         <FieldPair>
           <FormField id="bedrooms" label={t("bedrooms")} error={fieldError("bedrooms")}>
@@ -273,6 +335,7 @@ export const UnitForm = ({
           onCheckedChange={guard.markDirty}
         />
       </FormSection>
+      )}
 
       <FormSection title={t("sectionRent")}>
         <FormField

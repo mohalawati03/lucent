@@ -10,6 +10,7 @@ import {
   commitSchedule,
   generateShortTermSchedule,
   isShortTermFrequency,
+  rentStartDate,
   type ScheduleInput,
   type ShortTermSchedule,
 } from "@/lib/contracts"
@@ -67,7 +68,22 @@ const readForm = (fd: FormData) => ({
   bank_name: String(fd.get("bank_name") ?? ""),
   account_name: String(fd.get("account_name") ?? ""),
   first_cheque_number: String(fd.get("first_cheque_number") ?? ""),
+  licence_number: String(fd.get("licence_number") ?? ""),
+  licence_expiry_date: String(fd.get("licence_expiry_date") ?? ""),
+  permitted_activity: String(fd.get("permitted_activity") ?? ""),
+  signage_rights: String(fd.get("signage_rights") ?? ""),
+  fit_out_until: String(fd.get("fit_out_until") ?? ""),
   notes: String(fd.get("notes") ?? ""),
+})
+
+/** A commercial lease's own terms (0056), as the contract row stores them. A
+ *  short stay is never a shop lease, so it carries none. */
+const commercialTerms = (data: Parsed, shortTerm: boolean) => ({
+  licence_number: shortTerm ? null : (data.licence_number ?? null),
+  licence_expiry_date: shortTerm ? null : (data.licence_expiry_date ?? null),
+  permitted_activity: shortTerm ? null : (data.permitted_activity ?? null),
+  signage_rights: shortTerm ? null : (data.signage_rights ?? null),
+  fit_out_until: shortTerm ? null : (data.fit_out_until ?? null),
 })
 
 /**
@@ -99,7 +115,8 @@ const toScheduleInput = (data: Parsed, rentBaisa: number): ScheduleInput =>
       }
     : {
         kind: "recurring",
-        startDate: data.start_date,
+        // A rent-free fit-out moves the first charge to the day after it ends.
+        startDate: rentStartDate(data.start_date, data.fit_out_until),
         endDate: data.end_date,
         rentBaisa,
         paymentFrequency: data.payment_frequency,
@@ -201,6 +218,7 @@ export async function createContract(
       // A short let is simply active for its stay; "expiring" is the renewal
       // warning for recurring leases and would be noise on a 5-day booking.
       status: shortTerm ? "active" : openingStatus(parsed.data.end_date),
+      ...commercialTerms(parsed.data, shortTerm != null),
       notes: parsed.data.notes,
     })
     .select("id")
@@ -299,6 +317,7 @@ export async function renewContract(
       attested_at: parsed.data.attested_at,
       status: shortTerm ? "active" : openingStatus(parsed.data.end_date),
       renewed_from_contract_id: priorId,
+      ...commercialTerms(parsed.data, shortTerm != null),
       notes: parsed.data.notes,
     })
     .select("id")

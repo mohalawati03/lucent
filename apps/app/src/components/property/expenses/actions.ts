@@ -4,6 +4,7 @@ import { randomUUID } from "crypto"
 import { revalidatePath } from "next/cache"
 
 import { getOrgContext } from "@/lib/org"
+import { createAdminClient } from "@/lib/supabase/admin"
 import { requireProductRole } from "@/lib/auth"
 import { omrToBaisa } from "@/lib/format"
 import { createServerSupabase } from "@/lib/supabase/server"
@@ -34,14 +35,18 @@ export type ExpenseFormState = {
   fieldErrors?: ExpenseFieldErrors
 }
 
+/** The refine codes the form has its own words for; everything else is "invalid". */
+const OWN_CODES = new Set(["untilBeforeStart"])
+
 const flatten = (
-  issues: readonly { path: PropertyKey[] }[]
+  issues: readonly { path: PropertyKey[]; message?: string }[]
 ): ExpenseFieldErrors => {
   const out: ExpenseFieldErrors = {}
   for (const issue of issues) {
     const key = issue.path[0]
     if (typeof key === "string" && !(key in out)) {
-      out[key as keyof ExpenseFieldErrors] = "invalid"
+      out[key as keyof ExpenseFieldErrors] =
+        issue.message && OWN_CODES.has(issue.message) ? issue.message : "invalid"
     }
   }
   return out
@@ -57,6 +62,8 @@ const readForm = (formData: FormData) => ({
   vendor: String(formData.get("vendor") ?? ""),
   invoice_number: String(formData.get("invoice_number") ?? ""),
   billable_to_owner: String(formData.get("billable_to_owner") ?? ""),
+  recurrence: String(formData.get("recurrence") ?? "none"),
+  recurs_until: String(formData.get("recurs_until") ?? ""),
   notes: String(formData.get("notes") ?? ""),
 })
 
@@ -117,8 +124,27 @@ const toRow = (
   vendor: input.vendor,
   invoice_number: input.invoice_number,
   billable_to_owner: input.billable_to_owner,
+  recurrence: input.recurrence,
+  recurs_until: input.recurrence === "none" ? null : (input.recurs_until ?? null),
   notes: input.notes,
 })
+
+/**
+ * Write any occurrence of a recurring expense that has already come due, for
+ * this office only, straight after a save — so a template dated in the past
+ * shows its repeats now rather than after tonight's job. The generator is a
+ * service-role function (0056); a failure here is logged and left to the
+ * nightly run, which catches up on its own.
+ */
+const catchUpRecurring = async (orgId: string) => {
+  try {
+    const admin = createAdminClient()
+    const { error } = await admin.rpc("generate_recurring_expenses", { p_org_id: orgId })
+    if (error) console.error("[expenses:recurring]", error.message)
+  } catch (cause) {
+    console.error("[expenses:recurring]", (cause as Error).message)
+  }
+}
 
 /** Validate money and parse the form once, shared by create and update. */
 const parseExpense = (formData: FormData) => {
@@ -163,6 +189,7 @@ export async function createExpense(
   if (file instanceof File && file.size > 0) {
     await attachInvoice(supabase, file, user.orgId, id, user.id)
   }
+  if (data.recurrence !== "none") await catchUpRecurring(user.orgId)
 
   revalidatePath("/expenses")
   revalidatePath(`/buildings/${data.building_id}`)
@@ -209,6 +236,7 @@ export async function updateExpense(
       .is("deleted_at", null)
     await attachInvoice(supabase, file, user.orgId, id, user.id)
   }
+  if (data.recurrence !== "none") await catchUpRecurring(user.orgId)
 
   revalidatePath("/expenses")
   revalidatePath(`/expenses/${id}`)

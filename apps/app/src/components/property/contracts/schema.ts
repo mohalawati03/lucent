@@ -138,6 +138,14 @@ export const contractSchema = z
     bank_name: trimmedOptional(160),
     account_name: trimmedOptional(160),
     first_cheque_number: trimmedOptional(60),
+    // A commercial lease's own terms (0056): the municipality licence for the
+    // activity at that address, what the tenant may trade, the sign they may
+    // put up, and a rent-free fit-out from the start date to fit_out_until.
+    licence_number: trimmedOptional(60),
+    licence_expiry_date: optionalDate,
+    permitted_activity: trimmedOptional(300),
+    signage_rights: trimmedOptional(500),
+    fit_out_until: optionalDate,
     notes: trimmedOptional(4000),
   })
   .superRefine((data, ctx) => {
@@ -175,6 +183,19 @@ export const contractSchema = z
         code: z.ZodIssueCode.custom,
         path: ["end_date"],
         message: "endBeforeStart",
+      })
+    }
+    // The fit-out runs inside the lease (contracts_fit_out_within_term): it
+    // cannot start before the lease or reach its last day.
+    if (
+      data.fit_out_until &&
+      /^\d{4}-\d{2}-\d{2}$/.test(data.end_date) &&
+      (data.fit_out_until < data.start_date || data.fit_out_until >= data.end_date)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["fit_out_until"],
+        message: "fitOutOutsideTerm",
       })
     }
     if (data.pay_by_cheque && !(data.first_cheque_number && /\d/.test(data.first_cheque_number))) {

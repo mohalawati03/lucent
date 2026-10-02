@@ -17,6 +17,7 @@ import { requireProductRole } from "@/lib/auth"
 import { getOrgContext } from "@/lib/org"
 import { displayName } from "@/lib/format"
 import { createServerSupabase } from "@/lib/supabase/server"
+import { isCommercialUnitType } from "@/lib/units"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("property.contracts")
@@ -26,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 type UnitRow = {
   id: string
   unit_number: string
+  type: string
   status: string
   buildings: { name_en: string; name_ar: string | null } | null
 }
@@ -59,7 +61,7 @@ export default async function NewContractPage({
   const [unitsRes, tenantsRes] = await Promise.all([
     supabase
       .from("units")
-      .select("id, unit_number, status, buildings(name_en, name_ar)")
+      .select("id, unit_number, status, type, buildings(name_en, name_ar)")
       .is("deleted_at", null)
       .is("archived_at", null) // 0051: an archived unit takes no new lease
       .order("unit_number", { ascending: true }),
@@ -89,6 +91,7 @@ export default async function NewContractPage({
 
   const units: UnitOption[] = unitRows.map((u) => ({
     id: u.id,
+    commercial: isCommercialUnitType(u.type),
     label: u.buildings
       ? `${u.unit_number} · ${pick(u.buildings.name_en, u.buildings.name_ar)}`
       : u.unit_number,

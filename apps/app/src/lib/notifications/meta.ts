@@ -4,7 +4,10 @@ import {
   CalendarClockIcon,
   CoinsIcon,
   DoorOpenIcon,
+  FileBadgeIcon,
   FileClockIcon,
+  IdCardIcon,
+  SignpostIcon,
   WrenchIcon,
 } from "lucide-react"
 
@@ -44,6 +47,10 @@ const META: Record<string, NotificationMeta> = {
   unit_vacant: { Icon: DoorOpenIcon, plate: "bg-muted", ink: "text-muted-foreground" },
   maintenance_raised: { Icon: WrenchIcon, plate: "bg-muted", ink: "text-muted-foreground" },
   payment_received: { Icon: CoinsIcon, plate: "bg-cleared-surface", ink: "text-cleared" },
+  // 0056: a shop's CR, its licence and a permit are nudges like a contract's end.
+  cr_expiring: { Icon: IdCardIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
+  licence_expiring: { Icon: FileBadgeIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
+  permit_expiring: { Icon: SignpostIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
 }
 
 const FALLBACK: NotificationMeta = {

@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils"
 import {
   isShortTermFrequency,
   previewSchedule,
+  rentStartDate,
   type GeneratedSchedule,
   type PaymentFrequency,
   type ShortTermSchedule,
@@ -33,7 +34,9 @@ import type { ContractFormState } from "./actions"
 import { SchedulePreviewPanel } from "./schedule-preview"
 import { contractSchema, paymentFrequencies, shortTermFrequencies } from "./schema"
 
-export type UnitOption = { id: string; label: string }
+/** commercial: a shop, office, warehouse or whole building; its lease opens
+ *  with the commercial terms showing (0056). */
+export type UnitOption = { id: string; label: string; commercial?: boolean }
 export type TenantOption = { id: string; label: string }
 
 export type ContractDefaults = {
@@ -53,6 +56,11 @@ export type ContractDefaults = {
   bank_name: string
   account_name: string
   first_cheque_number: string
+  licence_number: string
+  licence_expiry_date: string
+  permitted_activity: string
+  signage_rights: string
+  fit_out_until: string
   notes: string
 }
 
@@ -73,6 +81,11 @@ const EMPTY: ContractDefaults = {
   bank_name: "",
   account_name: "",
   first_cheque_number: "",
+  licence_number: "",
+  licence_expiry_date: "",
+  permitted_activity: "",
+  signage_rights: "",
+  fit_out_until: "",
   notes: "",
 }
 
@@ -99,6 +112,7 @@ const OWN_ERROR_CODES = new Set([
   "chequeNumberRequired",
   "countRequired",
   "timeRequired",
+  "fitOutOutsideTerm",
 ])
 
 /** FormData → the schema's input shape, mirroring the server action's reader
@@ -120,6 +134,11 @@ const readValues = (fd: FormData) => ({
   bank_name: String(fd.get("bank_name") ?? ""),
   account_name: String(fd.get("account_name") ?? ""),
   first_cheque_number: String(fd.get("first_cheque_number") ?? ""),
+  licence_number: String(fd.get("licence_number") ?? ""),
+  licence_expiry_date: String(fd.get("licence_expiry_date") ?? ""),
+  permitted_activity: String(fd.get("permitted_activity") ?? ""),
+  signage_rights: String(fd.get("signage_rights") ?? ""),
+  fit_out_until: String(fd.get("fit_out_until") ?? ""),
   notes: String(fd.get("notes") ?? ""),
 })
 
@@ -160,6 +179,20 @@ export const ContractForm = ({
   const [bankName, setBankName] = useState(values.bank_name)
   const [accountName, setAccountName] = useState(values.account_name)
   const [firstCheque, setFirstCheque] = useState(values.first_cheque_number)
+  const [licenceExpiry, setLicenceExpiry] = useState(values.licence_expiry_date)
+  const [fitOutUntil, setFitOutUntil] = useState(values.fit_out_until)
+  // The commercial terms open on their own for a shop or office (or when a
+  // renewal already carries them); any lease may switch them on.
+  const hasCommercialDefaults = Boolean(
+    values.licence_number ||
+      values.licence_expiry_date ||
+      values.permitted_activity ||
+      values.signage_rights ||
+      values.fit_out_until
+  )
+  const [commercial, setCommercial] = useState(
+    hasCommercialDefaults || Boolean(lockedUnit?.commercial)
+  )
 
   const guard = useUnsavedChanges()
   /* The SAME zod schema the server action runs, on blur and again on submit
@@ -196,6 +229,12 @@ export const ContractForm = ({
 
   const isShort = isShortTermFrequency(frequency)
 
+  const onUnitChange = (next: string) => {
+    guard.markDirty()
+    setUnitId(next)
+    if (units.find((u) => u.id === next)?.commercial) setCommercial(true)
+  }
+
   const schedule: GeneratedSchedule | ShortTermSchedule | null = useMemo(() => {
     if (!isDate(startDate)) return null
     const rentBaisa = omrToBaisa(rent)
@@ -216,7 +255,8 @@ export const ContractForm = ({
     if (!isDate(endDate) || endDate <= startDate) return null
     return previewSchedule({
       kind: "recurring",
-      startDate,
+      // The same rule the action applies: rent starts after a rent-free fit-out.
+      startDate: rentStartDate(startDate, commercial && isDate(fitOutUntil) ? fitOutUntil : null),
       endDate,
       rentBaisa,
       paymentFrequency: frequency as PaymentFrequency,
@@ -229,7 +269,7 @@ export const ContractForm = ({
             }
           : null,
     })
-  }, [startDate, endDate, rent, frequency, termCount, startTime, payByCheque, firstCheque, bankName, accountName])
+  }, [startDate, endDate, rent, frequency, termCount, startTime, payByCheque, firstCheque, bankName, accountName, commercial, fitOutUntil])
 
   // The derived checkout of a short stay, shown live beside the count: the
   // engine's own end date (and, for hourly, the computed check-out time).
@@ -279,7 +319,7 @@ export const ContractForm = ({
                 id="unit_id"
                 name="unit_id"
                 value={unitId}
-                onValueChange={guard.track(setUnitId)}
+                onValueChange={onUnitChange}
                 options={units.map((u) => ({ value: u.id, label: u.label }))}
                 placeholder={t("unitPlaceholder")}
                 searchable
@@ -554,6 +594,111 @@ export const ContractForm = ({
           </FieldPair>
         )}
       </FormSection>
+
+      {/* A commercial lease (0056): the municipality licence for the activity
+          at this address and its expiry (Lucent alerts at 60 and 30 days), what
+          the tenant may trade, the sign they may put up, and a rent-free
+          fit-out. A short stay is never a shop lease. */}
+      {!isShort && (
+        <FormSection title={t("sectionCommercial")}>
+          <CheckboxField
+            id="commercial_lease"
+            label={t("commercialLease")}
+            description={t("commercialLeaseHint")}
+            checked={commercial}
+            onCheckedChange={(next) => {
+              guard.markDirty()
+              setCommercial(next === true)
+            }}
+          />
+          {commercial && (
+            <>
+              <FieldPair>
+                <FormField
+                  id="licence_number"
+                  label={t("licenceNumber")}
+                  error={fieldError("licence_number")}
+                >
+                  <Input
+                    id="licence_number"
+                    name="licence_number"
+                    defaultValue={values.licence_number}
+                    maxLength={60}
+                    className="numeric"
+                    dir="ltr"
+                    aria-invalid={fieldError("licence_number") ? true : undefined}
+                  />
+                </FormField>
+                <FormField
+                  id="licence_expiry_date"
+                  label={t("licenceExpiry")}
+                  hint={t("licenceExpiryHint")}
+                  error={fieldError("licence_expiry_date")}
+                >
+                  <DatePicker
+                    id="licence_expiry_date"
+                    name="licence_expiry_date"
+                    value={licenceExpiry}
+                    onValueChange={guard.track(setLicenceExpiry)}
+                    aria-invalid={fieldError("licence_expiry_date") ? true : undefined}
+                  />
+                </FormField>
+              </FieldPair>
+              <FormField
+                id="permitted_activity"
+                label={t("permittedActivity")}
+                hint={t("permittedActivityHint")}
+                error={fieldError("permitted_activity")}
+              >
+                <Input
+                  id="permitted_activity"
+                  name="permitted_activity"
+                  defaultValue={values.permitted_activity}
+                  maxLength={300}
+                  aria-invalid={fieldError("permitted_activity") ? true : undefined}
+                />
+              </FormField>
+              <FormField
+                id="signage_rights"
+                label={t("signageRights")}
+                hint={t("signageRightsHint")}
+                error={fieldError("signage_rights")}
+              >
+                <Textarea
+                  id="signage_rights"
+                  name="signage_rights"
+                  defaultValue={values.signage_rights}
+                  rows={2}
+                  maxLength={500}
+                  aria-invalid={fieldError("signage_rights") ? true : undefined}
+                />
+              </FormField>
+              <FormField
+                id="fit_out_until"
+                label={t("fitOutUntil")}
+                hint={
+                  isDate(fitOutUntil)
+                    ? t("fitOutRentStarts", {
+                        date: formatDate(rentStartDate(startDate || fitOutUntil, fitOutUntil), locale),
+                      })
+                    : t("fitOutHint")
+                }
+                error={fieldError("fit_out_until")}
+              >
+                <DatePicker
+                  id="fit_out_until"
+                  name="fit_out_until"
+                  value={fitOutUntil}
+                  onValueChange={guard.track(setFitOutUntil)}
+                  min={startDate || undefined}
+                  wrapperClassName="max-w-56"
+                  aria-invalid={fieldError("fit_out_until") ? true : undefined}
+                />
+              </FormField>
+            </>
+          )}
+        </FormSection>
+      )}
 
       {/* Post-dated cheques (§8.2): when the tenant pays by cheque, one cheque
           per period is generated with numbers running from the first. A short

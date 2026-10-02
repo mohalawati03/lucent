@@ -8,7 +8,8 @@ import { z } from "zod"
  * are not writable and never appear (0006). org_id comes from the session (§15).
  */
 
-export const unitTypes = [
+/** Spaces people live or trade in: what the bill and the occupancy count. */
+export const spaceUnitTypes = [
   "apartment",
   "villa",
   "shop",
@@ -16,7 +17,15 @@ export const unitTypes = [
   "warehouse",
   "room",
   "land",
+  "building",
+  "farm",
 ] as const
+
+/** Income a building earns beyond its units (0055/0056): let with contracts and
+ *  cheques like rent, but out of the unit count, occupancy and the bill. */
+export const incomeUnitTypes = ["billboard", "parking", "antenna", "atm", "vending"] as const
+
+export const unitTypes = [...spaceUnitTypes, ...incomeUnitTypes] as const
 
 export const unitStatuses = [
   "vacant",
@@ -101,6 +110,16 @@ export const unitSchema = z.object({
     }, { message: "invalid" }),
   electricity_account: trimmedOptional(120),
   water_account: trimmedOptional(120),
+  // A municipality permit (a billboard's, an antenna's): Lucent alerts at 60
+  // and 30 days before it expires (0056).
+  permit_number: trimmedOptional(60),
+  permit_expiry_date: z
+    .string()
+    .trim()
+    .transform((value) => (value === "" ? null : value))
+    .nullable()
+    .optional()
+    .refine((value) => value == null || /^\d{4}-\d{2}-\d{2}$/.test(value), { message: "invalid" }),
   notes: trimmedOptional(4000),
 })
 

@@ -34,7 +34,7 @@ export default async function EditUnitPage({ params }: Params) {
     supabase
       .from("units")
       .select(
-        "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa"
+        "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, permit_number, permit_expiry_date"
       )
       .eq("id", id)
       .is("deleted_at", null)
@@ -67,6 +67,8 @@ export default async function EditUnitPage({ params }: Params) {
     market_rent_omr: baisaToOmrInput(base.market_rent_baisa as number),
     electricity_account: asString(internal.electricity_account),
     water_account: asString(internal.water_account),
+    permit_number: asString(base.permit_number),
+    permit_expiry_date: asString(base.permit_expiry_date),
     notes: asString(internal.notes),
   }
 

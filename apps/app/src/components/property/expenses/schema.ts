@@ -15,6 +15,8 @@ import { z } from "zod"
 
 export const expenseCategories = [
   "maintenance",
+  "lifts",
+  "generator",
   "utilities",
   "municipality",
   "insurance",
@@ -25,6 +27,16 @@ export const expenseCategories = [
 ] as const
 
 export type ExpenseCategory = (typeof expenseCategories)[number]
+
+/**
+ * How often an expense repeats (0056). "none" is a one-off; anything else makes
+ * the expense a template whose later occurrences the daily job writes on their
+ * dates (public.generate_recurring_expenses), each an ordinary expense the
+ * owner statement nets like one entered by hand.
+ */
+export const expenseRecurrences = ["none", "monthly", "quarterly", "semi_annual", "annual"] as const
+
+export type ExpenseRecurrence = (typeof expenseRecurrences)[number]
 
 const trimmedOptional = (max: number) =>
   z
@@ -78,8 +90,23 @@ export const expenseSchema = z.object({
     .union([z.literal("on"), z.literal("true"), z.literal("false"), z.literal("")])
     .optional()
     .transform((value) => value === "on" || value === "true"),
+  recurrence: z.enum(expenseRecurrences).default("none"),
+  /* Blank: it repeats until the expense is removed. */
+  recurs_until: z
+    .string()
+    .trim()
+    .transform((value) => (value === "" ? null : value))
+    .nullable()
+    .optional()
+    .refine((value) => value == null || /^\d{4}-\d{2}-\d{2}$/.test(value), { message: "invalid" }),
   notes: trimmedOptional(4000),
 })
+  // The database refuses an end before the start (expenses_recurs_until_after_start);
+  // say so on the field instead of failing the save.
+  .refine(
+    (value) => value.recurrence === "none" || !value.recurs_until || value.recurs_until >= value.expense_date,
+    { message: "untilBeforeStart", path: ["recurs_until"] }
+  )
 
 export type ExpenseInput = z.infer<typeof expenseSchema>
 export type ExpenseFieldErrors = Partial<Record<keyof ExpenseInput | "invoice", string>>

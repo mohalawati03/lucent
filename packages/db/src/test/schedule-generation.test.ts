@@ -18,6 +18,7 @@ import {
   chequeNumberAt,
   generateSchedule,
   MONTHS_PER_PERIOD,
+  rentStartDate,
   type PaymentFrequency,
   type GenerateInput,
 } from "../../../../apps/app/src/lib/contracts/generate"
@@ -408,4 +409,31 @@ describe("reconciliation holds across many shapes (no baisa lost or invented)", 
       }
     }
   }
+})
+
+describe("a rent-free fit-out (0056)", () => {
+  it("starts rent the day after the fit-out ends", () => {
+    expect(rentStartDate("2026-01-01", "2026-02-28")).toBe("2026-03-01")
+    expect(rentStartDate("2026-01-15", "2026-01-31")).toBe("2026-02-01")
+  })
+
+  it("leaves the lease start alone when there is no fit-out, or a nonsense one", () => {
+    expect(rentStartDate("2026-01-01", null)).toBe("2026-01-01")
+    expect(rentStartDate("2026-01-01", "")).toBe("2026-01-01")
+    expect(rentStartDate("2026-03-01", "2026-02-01")).toBe("2026-03-01")
+    expect(rentStartDate("2026-01-01", "2026-02-31")).toBe("2026-01-01")
+  })
+
+  it("bills the lease from the rent start, so the fit-out months carry no charge", () => {
+    const schedule = generateSchedule({
+      startDate: rentStartDate("2026-01-01", "2026-03-31"),
+      endDate: "2026-12-31",
+      rentBaisa: 500_000,
+      frequency: "monthly",
+      cheque: null,
+    })
+    expect(schedule.charges[0].periodStart).toBe("2026-04-01")
+    expect(schedule.periodCount).toBe(9)
+    expect(schedule.totalBaisa).toBe(9 * 500_000)
+  })
 })

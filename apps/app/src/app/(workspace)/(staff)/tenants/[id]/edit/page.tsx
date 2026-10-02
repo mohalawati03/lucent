@@ -35,7 +35,7 @@ export default async function EditTenant({ params }: Params) {
     supabase
       .from("tenants")
       .select(
-        "id, name_en, name_ar, phone, email, nationality, employer, employer_phone, emergency_contact_name, emergency_contact_phone"
+        "id, name_en, name_ar, phone, email, nationality, employer, employer_phone, emergency_contact_name, emergency_contact_phone, cr_number, cr_expiry_date"
       )
       .eq("id", id)
       .is("deleted_at", null)
@@ -65,6 +65,8 @@ export default async function EditTenant({ params }: Params) {
     employer_phone: asText(tenant.employer_phone),
     emergency_contact_name: asText(tenant.emergency_contact_name),
     emergency_contact_phone: asText(tenant.emergency_contact_phone),
+    cr_number: asText(tenant.cr_number),
+    cr_expiry_date: asText(tenant.cr_expiry_date),
     notes: asText((internalResult.data as { notes: string | null } | null)?.notes),
   }
 

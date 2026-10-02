@@ -11,6 +11,7 @@ import { getOrgContext } from "@/lib/org"
 import { baisaToOmrInput, displayName } from "@/lib/format"
 import { isShortTermFrequency } from "@/lib/contracts"
 import { createServerSupabase } from "@/lib/supabase/server"
+import { isCommercialUnitType } from "@/lib/units"
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -25,9 +26,14 @@ type Prior = {
   tenant_id: string
   units: {
     unit_number: string
+    type: string
     buildings: { name_en: string; name_ar: string | null } | null
   } | null
   tenants: { name_en: string; name_ar: string | null } | null
+  licence_number: string | null
+  licence_expiry_date: string | null
+  permitted_activity: string | null
+  signage_rights: string | null
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -62,7 +68,7 @@ export default async function RenewContractPage({ params }: Params) {
   const { data } = await supabase
     .from("contracts")
     .select(
-      "id, end_date, rent_baisa, deposit_baisa, payment_frequency, status, unit_id, tenant_id, units(unit_number, buildings(name_en, name_ar)), tenants(name_en, name_ar)"
+      "id, end_date, rent_baisa, deposit_baisa, payment_frequency, status, unit_id, tenant_id, licence_number, licence_expiry_date, permitted_activity, signage_rights, units(unit_number, type, buildings(name_en, name_ar)), tenants(name_en, name_ar)"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -86,10 +92,17 @@ export default async function RenewContractPage({ params }: Params) {
     rent_omr: baisaToOmrInput(prior.rent_baisa),
     payment_frequency: prior.payment_frequency,
     deposit_omr: baisaToOmrInput(prior.deposit_baisa),
+    // A shop's licence, activity and signage carry over to its renewal; the
+    // fit-out does not (the shop is already fitted out).
+    licence_number: prior.licence_number ?? "",
+    licence_expiry_date: prior.licence_expiry_date ?? "",
+    permitted_activity: prior.permitted_activity ?? "",
+    signage_rights: prior.signage_rights ?? "",
   }
 
   const lockedUnit = {
     id: prior.unit_id,
+    commercial: isCommercialUnitType(prior.units?.type),
     label: prior.units
       ? prior.units.buildings
         ? `${prior.units.unit_number} · ${pick(prior.units.buildings.name_en, prior.units.buildings.name_ar)}`

@@ -310,3 +310,22 @@ export const generateSchedule = (input: GenerateInput): GeneratedSchedule => {
     chequeCount: cheques.length,
   }
 }
+
+/**
+ * The day rent starts (0056): the day after a rent-free fit-out ends, or the
+ * lease's own start when there is none. The preview and the commit both read
+ * it, so the schedule shown is the schedule written. A fit-out date that is not
+ * a real date, or falls before the start, is ignored rather than trusted (the
+ * schema and contracts_fit_out_within_term refuse it on save).
+ */
+export const rentStartDate = (
+  startDate: string,
+  fitOutUntil: string | null | undefined
+): string => {
+  if (!fitOutUntil || fitOutUntil < startDate) return startDate
+  try {
+    return toIso(addDays(parseIso(fitOutUntil), 1))
+  } catch {
+    return startDate
+  }
+}

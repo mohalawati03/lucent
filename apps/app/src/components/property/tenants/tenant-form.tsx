@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useActionState, useEffect, useRef, type FormEvent } from "react"
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 
@@ -11,6 +11,7 @@ import { FormField } from "@/components/property/form-field"
 import { useErrorFocus } from "@/components/property/use-error-focus"
 import { useFieldValidation } from "@/components/property/use-field-validation"
 import { useUnsavedChanges } from "@/components/property/use-unsaved-changes"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -30,6 +31,8 @@ export type TenantFormData = {
   employer_phone: string
   emergency_contact_name: string
   emergency_contact_phone: string
+  cr_number: string
+  cr_expiry_date: string
   notes: string
 }
 
@@ -40,7 +43,7 @@ const initial: TenantFormState = { ok: false }
 const readValues = (fd: FormData) => Object.fromEntries(fd)
 
 /** Every code this schema raises has its own sentence in `form.errors`. */
-const OWN_ERROR_CODES = new Set(["required", "tooLong", "email"])
+const OWN_ERROR_CODES = new Set(["required", "tooLong", "email", "invalid"])
 
 export const TenantForm = ({
   tenant,
@@ -56,6 +59,7 @@ export const TenantForm = ({
   const [state, action, pending] = useActionState(saveTenant, initial)
   const isEdit = tenant.id !== null
   const handled = useRef(false)
+  const [crExpiry, setCrExpiry] = useState(tenant.cr_expiry_date)
 
   const guard = useUnsavedChanges()
   const validation = useFieldValidation({
@@ -187,6 +191,36 @@ export const TenantForm = ({
             error={err("employer_phone")}
             inputMode="tel"
           />
+        </FieldPair>
+      </FormSection>
+
+      {/* A company tenant's CR (0056): the shop leases carry the rest. */}
+      <FormSection title={t("sectionCompany")}>
+        <FieldPair>
+          <TextField
+            name="cr_number"
+            label={t("crNumber")}
+            defaultValue={tenant.cr_number}
+            error={err("cr_number")}
+            maxLength={40}
+            numeric
+            dir="ltr"
+          />
+          <FormField
+            id="cr_expiry_date"
+            label={t("crExpiry")}
+            hint={t("crExpiryHint")}
+            error={err("cr_expiry_date")}
+          >
+            <DatePicker
+              id="cr_expiry_date"
+              name="cr_expiry_date"
+              value={crExpiry}
+              onValueChange={guard.track(setCrExpiry)}
+              wrapperClassName="max-w-56"
+              aria-invalid={err("cr_expiry_date") ? true : undefined}
+            />
+          </FormField>
         </FieldPair>
       </FormSection>
 

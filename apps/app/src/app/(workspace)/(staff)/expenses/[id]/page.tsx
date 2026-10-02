@@ -30,6 +30,9 @@ type Expense = {
   vendor: string | null
   invoice_number: string | null
   billable_to_owner: boolean
+  recurrence: string
+  recurs_until: string | null
+  recurrence_parent_id: string | null
   notes: string | null
 }
 
@@ -38,7 +41,7 @@ const loadExpense = async (id: string) => {
   const { data } = await supabase
     .from("expenses")
     .select(
-      "id, expense_date, category, building_id, unit_id, amount_baisa, tax_baisa, vendor, invoice_number, billable_to_owner, notes"
+      "id, expense_date, category, building_id, unit_id, amount_baisa, tax_baisa, vendor, invoice_number, billable_to_owner, recurrence, recurs_until, recurrence_parent_id, notes"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -59,6 +62,7 @@ export default async function ExpenseDetailPage({ params }: Params) {
   const [org, locale] = await Promise.all([getOrgContext(), resolveLocale()])
   const t = await getTranslations("property.expenses")
   const tCategory = await getTranslations("property.expenses.category")
+  const tRecurrence = await getTranslations("property.expenses.recurrence")
 
   const { supabase, expense } = await loadExpense(id)
   if (!expense) notFound()
@@ -143,6 +147,35 @@ export default async function ExpenseDetailPage({ params }: Params) {
       label: t("totalLabel"),
       value: <span className="font-medium">{formatMoney(gross, locale)}</span>,
     },
+    // 0056: a template says how often it comes back; a repeat says where from.
+    ...(expense.recurrence !== "none"
+      ? [
+          {
+            label: t("repeatsLabel"),
+            value: expense.recurs_until
+              ? t("repeatsUntil", {
+                  every: tRecurrence(expense.recurrence),
+                  date: formatDate(expense.recurs_until, locale),
+                })
+              : t("repeatsOpen", { every: tRecurrence(expense.recurrence) }),
+          },
+        ]
+      : []),
+    ...(expense.recurrence_parent_id
+      ? [
+          {
+            label: t("repeatOf"),
+            value: (
+              <Link
+                href={`/expenses/${expense.recurrence_parent_id}`}
+                className="text-brand-ink hover:underline"
+              >
+                {t("viewOriginal")}
+              </Link>
+            ),
+          },
+        ]
+      : []),
     {
       label: t("billable"),
       value: expense.billable_to_owner ? (

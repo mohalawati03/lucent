@@ -7,6 +7,8 @@ import {
   LockIcon,
   BriefcaseIcon,
   TagIcon,
+  ArrowUpDownIcon,
+  FuelIcon,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -24,6 +26,8 @@ type IconType = typeof WrenchIcon
  */
 const CATEGORY_ICON: Record<ExpenseCategory, IconType> = {
   maintenance: WrenchIcon,
+  lifts: ArrowUpDownIcon,
+  generator: FuelIcon,
   utilities: ZapIcon,
   municipality: Building2Icon,
   insurance: ShieldIcon,

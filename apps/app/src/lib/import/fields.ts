@@ -13,6 +13,13 @@ export const UNIT_TYPES = [
   "warehouse",
   "room",
   "land",
+  "building",
+  "farm",
+  "billboard",
+  "parking",
+  "antenna",
+  "atm",
+  "vending",
 ] as const
 
 export const UNIT_STATUSES = [

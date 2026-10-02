@@ -42,6 +42,7 @@ import { annualRentFromMonthly } from "@/lib/sales/pricing"
 import { loadUnitSales } from "@/lib/sales/data"
 import { createServerSupabase } from "@/lib/supabase/server"
 import type { UnitStatus, UnitType } from "@/components/property/units/schema"
+import { isIncomeSource } from "@/lib/units"
 
 type Params = { params: Promise<{ id: string }> }
 type PageProps = Params & { searchParams: Promise<{ tab?: string }> }
@@ -60,6 +61,8 @@ type Unit = {
   market_rent_baisa: number
   vacant_since: string | null
   archived_at: string | null
+  permit_number: string | null
+  permit_expiry_date: string | null
 }
 
 type Contract = {
@@ -141,7 +144,7 @@ const loadUnit = async (id: string) => {
   const { data } = await supabase
     .from("units")
     .select(
-      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since, archived_at"
+      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since, archived_at, permit_number, permit_expiry_date"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -322,6 +325,20 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
           : undefined,
   }))
 
+  // A billboard or a parking space (0056) has no bedrooms or meters to show;
+  // it has a permit, and the note that it is income rather than a unit.
+  const incomeSource = isIncomeSource(unit.type)
+  const permitFacts: RecordFact[] =
+    unit.permit_number || unit.permit_expiry_date || incomeSource
+      ? [
+          { label: t("form.permitNumber"), value: unit.permit_number || "–" },
+          {
+            label: t("form.permitExpiry"),
+            value: unit.permit_expiry_date ? formatDate(unit.permit_expiry_date, locale) : "–",
+          },
+        ]
+      : []
+
   const facts: RecordFact[] = [
     {
       label: t("columns.building"),
@@ -339,10 +356,15 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
       label: t("columns.area"),
       value: unit.area_sqm != null ? t("areaValue", { n: unit.area_sqm }) : "–",
     },
-    { label: t("bedsBaths"), value: `${unit.bedrooms ?? "–"} / ${unit.bathrooms ?? "–"}` },
-    { label: t("form.furnished"), value: unit.furnished ? t("yes") : t("no") },
-    { label: t("form.electricityAccount"), value: internal?.electricity_account || "–" },
-    { label: t("form.waterAccount"), value: internal?.water_account || "–" },
+    ...(incomeSource
+      ? permitFacts
+      : [
+          { label: t("bedsBaths"), value: `${unit.bedrooms ?? "–"} / ${unit.bathrooms ?? "–"}` },
+          { label: t("form.furnished"), value: unit.furnished ? t("yes") : t("no") },
+          { label: t("form.electricityAccount"), value: internal?.electricity_account || "–" },
+          { label: t("form.waterAccount"), value: internal?.water_account || "–" },
+          ...permitFacts,
+        ]),
   ]
 
   // Three figures, not four: the outstanding balance is the Money section own

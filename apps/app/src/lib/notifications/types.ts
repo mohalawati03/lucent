@@ -11,6 +11,9 @@ export const NOTIFICATION_TYPES = [
   "unit_vacant",
   "maintenance_raised",
   "payment_received",
+  "cr_expiring",
+  "licence_expiring",
+  "permit_expiring",
 ] as const
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number]
@@ -58,6 +61,8 @@ export const entityHref = (entityType: string | null, entityId: string | null): 
       return `/maintenance/${entityId}`
     case "payment":
       return `/payments/${entityId}`
+    case "tenant":
+      return `/tenants/${entityId}`
     default:
       return "/"
   }

@@ -45,6 +45,8 @@ type TenantRow = {
   employer_phone: string | null
   emergency_contact_name: string | null
   emergency_contact_phone: string | null
+  cr_number: string | null
+  cr_expiry_date: string | null
   portal_user_id: string | null
 }
 
@@ -120,7 +122,7 @@ export default async function TenantDetail({ params, searchParams }: PageProps) 
       supabase
         .from("tenants")
         .select(
-          "id, name_en, name_ar, phone, email, nationality, employer, employer_phone, emergency_contact_name, emergency_contact_phone, portal_user_id"
+          "id, name_en, name_ar, phone, email, nationality, employer, employer_phone, emergency_contact_name, emergency_contact_phone, cr_number, cr_expiry_date, portal_user_id"
         )
         .eq("id", id)
         .is("deleted_at", null)
@@ -202,6 +204,19 @@ export default async function TenantDetail({ params, searchParams }: PageProps) 
     { label: t("employer"), value: tenant.employer || tProp("notSet"), muted: !tenant.employer },
     { label: t("employerPhone"), value: tenant.employer_phone || tProp("notSet"), numeric: !!tenant.employer_phone, ltr: !!tenant.employer_phone, muted: !tenant.employer_phone },
   ]
+
+  // A company tenant's CR (0056), beside the employer it stands in for.
+  if (tenant.cr_number || tenant.cr_expiry_date) {
+    employmentFields.push(
+      { label: t("crNumber"), value: tenant.cr_number || tProp("notSet"), numeric: !!tenant.cr_number, ltr: !!tenant.cr_number, muted: !tenant.cr_number },
+      {
+        label: t("crExpiry"),
+        value: tenant.cr_expiry_date ? formatDate(tenant.cr_expiry_date, locale) : tProp("notSet"),
+        numeric: !!tenant.cr_expiry_date,
+        muted: !tenant.cr_expiry_date,
+      }
+    )
+  }
 
   const emergencyFields: Field[] = [
     { label: t("emergencyName"), value: tenant.emergency_contact_name || tProp("notSet"), muted: !tenant.emergency_contact_name },

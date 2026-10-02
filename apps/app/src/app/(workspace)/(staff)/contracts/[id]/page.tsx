@@ -69,6 +69,11 @@ type Contract = {
   terminated_at: string | null
   termination_reason: string | null
   renewed_from_contract_id: string | null
+  licence_number: string | null
+  licence_expiry_date: string | null
+  permitted_activity: string | null
+  signage_rights: string | null
+  fit_out_until: string | null
   unit_id: string
   tenant_id: string
   units: {
@@ -111,7 +116,7 @@ const loadContract = async (id: string) => {
   const { data } = await supabase
     .from("contracts")
     .select(
-      "id, contract_number, start_date, end_date, rent_baisa, payment_frequency, term_count, term_start_time, term_end_time, deposit_baisa, deposit_returned_baisa, deposit_returned_at, municipality_attested, attestation_number, attested_at, status, balance_baisa, terminated_at, termination_reason, renewed_from_contract_id, unit_id, tenant_id, units(id, unit_number, building_id, buildings(id, name_en, name_ar)), tenants(id, name_en, name_ar, phone)"
+      "id, contract_number, start_date, end_date, rent_baisa, payment_frequency, term_count, term_start_time, term_end_time, deposit_baisa, deposit_returned_baisa, deposit_returned_at, municipality_attested, attestation_number, attested_at, status, balance_baisa, terminated_at, termination_reason, renewed_from_contract_id, licence_number, licence_expiry_date, permitted_activity, signage_rights, fit_out_until, unit_id, tenant_id, units(id, unit_number, building_id, buildings(id, name_en, name_ar)), tenants(id, name_en, name_ar, phone)"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -284,6 +289,51 @@ export default async function ContractDetailPage({ params, searchParams }: PageP
     },
   ]
 
+  // A commercial lease's own terms (0056), shown only when the lease has any.
+  const hasCommercial = Boolean(
+    contract.licence_number ||
+      contract.licence_expiry_date ||
+      contract.permitted_activity ||
+      contract.signage_rights ||
+      contract.fit_out_until
+  )
+  const today = new Date().toISOString().slice(0, 10)
+  const commercialFacts: Field[] = [
+    {
+      label: t("licenceNumber"),
+      value: contract.licence_number || "–",
+      numeric: true,
+      muted: !contract.licence_number,
+    },
+    {
+      label: t("licenceExpiry"),
+      value: contract.licence_expiry_date
+        ? contract.licence_expiry_date < today
+          ? t("lapsedOn", { date: formatDate(contract.licence_expiry_date, locale) })
+          : formatDate(contract.licence_expiry_date, locale)
+        : "–",
+      numeric: true,
+      muted: !contract.licence_expiry_date,
+    },
+    {
+      label: t("permittedActivity"),
+      value: contract.permitted_activity || "–",
+      muted: !contract.permitted_activity,
+    },
+    {
+      label: t("signageRights"),
+      value: contract.signage_rights || "–",
+      muted: !contract.signage_rights,
+    },
+    {
+      label: t("fitOutUntil"),
+      value: contract.fit_out_until
+        ? t("rentFreeUntil", { date: formatDate(contract.fit_out_until, locale) })
+        : "–",
+      muted: !contract.fit_out_until,
+    },
+  ]
+
   const stats: RecordStat[] = [
     {
       label: isShortTerm ? t("rate") : t("rent"),
@@ -408,6 +458,12 @@ export default async function ContractDetailPage({ params, searchParams }: PageP
             <RecordCardHeader title={t("attestationTitle")} />
             <FieldList fields={attestationFacts} className="sm:grid-cols-1" />
           </RecordCard>
+          {hasCommercial && (
+            <RecordCard as="section" className="lg:col-span-2">
+              <RecordCardHeader title={t("commercialTitle")} />
+              <FieldList fields={commercialFacts} />
+            </RecordCard>
+          )}
         </div>
 
         {contract.status === "terminated" && contract.termination_reason && (

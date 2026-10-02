@@ -580,7 +580,14 @@
         "office": "Office",
         "warehouse": "Warehouse",
         "room": "Room",
-        "land": "Land"
+        "land": "Land",
+        "building": "Whole building",
+        "farm": "Farm",
+        "billboard": "Billboard",
+        "parking": "Parking space",
+        "antenna": "Telecom antenna",
+        "atm": "ATM space",
+        "vending": "Vending space"
       },
       "unitStatus": {
         "vacant": "Vacant",
@@ -614,7 +621,9 @@
         "cleaning": "Cleaning",
         "security": "Security",
         "management_fee": "Management fee",
-        "other": "Other"
+        "other": "Other",
+        "lifts": "Lifts",
+        "generator": "Generator"
       },
       "summary": {
         "regionLabel": "Summary report",
@@ -1749,7 +1758,8 @@
           "readOnly": "Your account is read-only. Contact your office owner.",
           "server": "Something failed on our side. Please try again.",
           "countRequired": "Enter a whole number of at least 1.",
-          "timeRequired": "Enter the check-in time."
+          "timeRequired": "Enter the check-in time.",
+          "fitOutOutsideTerm": "The fit-out must start on or after the start date and end before the lease does."
         },
         "recurringGroup": "Recurring lease",
         "shortStayGroup": "Short stay",
@@ -1766,7 +1776,20 @@
           "hourly": "In OMR per hour, e.g. 8.",
           "daily": "In OMR per day, e.g. 45.",
           "weekly": "In OMR per week, e.g. 120."
-        }
+        },
+        "sectionCommercial": "Commercial terms",
+        "commercialLease": "This is a commercial lease",
+        "commercialLeaseHint": "A shop, office or warehouse: the licence, the permitted activity, signage and a fit-out period.",
+        "licenceNumber": "Municipality licence number",
+        "licenceExpiry": "Licence expires",
+        "licenceExpiryHint": "Lucent alerts you 60 and 30 days before.",
+        "permittedActivity": "Permitted activity",
+        "permittedActivityHint": "What the tenant may trade in this unit, as on the licence.",
+        "signageRights": "Signage rights",
+        "signageRightsHint": "The sign the tenant may put up, and where. Leave empty for none.",
+        "fitOutUntil": "Fit-out until",
+        "fitOutHint": "A rent-free fit-out from the start date. Rent starts the day after.",
+        "fitOutRentStarts": "Rent-free until then. Rent starts on {date}."
       },
       "preview": {
         "empty": "Fill in the term, rent and frequency to see the schedule.",
@@ -1818,7 +1841,15 @@
         "overview": "Overview",
         "ledger": "Rent schedule",
         "cheques": "Cheques"
-      }
+      },
+      "commercialTitle": "Commercial terms",
+      "licenceNumber": "Licence number",
+      "licenceExpiry": "Licence expires",
+      "permittedActivity": "Permitted activity",
+      "signageRights": "Signage rights",
+      "fitOutUntil": "Fit-out",
+      "rentFreeUntil": "Rent-free until {date}",
+      "lapsedOn": "Lapsed on {date}"
     },
     "owners": {
       "title": "Owners",
@@ -1999,7 +2030,9 @@
           "overview": "Overview",
           "portal": "Portal",
           "documents": "Documents"
-        }
+        },
+        "crNumber": "CR number",
+        "crExpiry": "CR expires"
       },
       "form": {
         "newTitle": "Add tenant",
@@ -2028,8 +2061,13 @@
           "required": "Enter a name.",
           "tooLong": "This is too long.",
           "email": "Check the email address.",
-          "server": "That did not save. Check the fields and try again."
-        }
+          "server": "That did not save. Check the fields and try again.",
+          "invalid": "Check this field."
+        },
+        "sectionCompany": "If the tenant is a company",
+        "crNumber": "CR number",
+        "crExpiry": "CR expires",
+        "crExpiryHint": "Lucent alerts you 60 and 30 days before, while they hold a lease."
       },
       "toast": {
         "created": "Tenant added.",
@@ -2208,7 +2246,11 @@
         "locationDesc": "Location Z to A",
         "ownerAsc": "Owner A to Z",
         "ownerDesc": "Owner Z to A"
-      }
+      },
+      "incomeTitle": "Other income",
+      "incomeBody": "Billboards, parking, antennas and the like: let like units, kept out of occupancy.",
+      "incomeUnlet": "Not let",
+      "incomePerMonth": "{amount} a month"
     },
     "units": {
       "navTitle": "Units",
@@ -2285,7 +2327,14 @@
         "office": "Office",
         "warehouse": "Warehouse",
         "room": "Room",
-        "land": "Land"
+        "land": "Land",
+        "building": "Whole building",
+        "farm": "Farm",
+        "billboard": "Billboard",
+        "parking": "Parking space",
+        "antenna": "Telecom antenna",
+        "atm": "ATM space",
+        "vending": "Vending space"
       },
       "tenantTitle": "Current tenant",
       "tenantName": "Name",
@@ -2386,7 +2435,14 @@
           "exists": "A unit with this number already exists in this building.",
           "readOnly": "This workspace is read-only while the subscription is settled.",
           "server": "That did not save. Check the fields and try again."
-        }
+        },
+        "typeGroupSpaces": "Homes, shops and land",
+        "typeGroupIncome": "Other income",
+        "incomeSourceNote": "Let with a contract and cheques like any unit, but not counted as one: it stays out of occupancy and out of your Lucent bill.",
+        "sectionPermit": "Municipality permit",
+        "permitNumber": "Permit number",
+        "permitExpiry": "Permit expires",
+        "permitExpiryHint": "Lucent alerts you 60 and 30 days before."
       },
       "addExpense": "Add expense",
       "searchLabel": "Search units",
@@ -3203,7 +3259,9 @@
         "cleaning": "Cleaning",
         "security": "Security",
         "management_fee": "Management fee",
-        "other": "Other"
+        "other": "Other",
+        "lifts": "Lifts",
+        "generator": "Generator"
       },
       "totals": {
         "count": "Expenses",
@@ -3259,9 +3317,28 @@
         "errors": {
           "invalid": "Check this field.",
           "readOnly": "This workspace is read-only. Expenses cannot be recorded.",
-          "server": "That did not work. Try again."
-        }
-      }
+          "server": "That did not work. Try again.",
+          "untilBeforeStart": "The end date must be on or after the expense date."
+        },
+        "repeats": "Repeats",
+        "repeatsHint": "Each repeat is added on its date and nets in the owner statement like any other expense.",
+        "until": "Until",
+        "untilHint": "Leave empty to keep repeating until you remove it.",
+        "occurrenceNote": "This is one repeat of a recurring expense. Edit the original to change the repeats to come."
+      },
+      "recurrence": {
+        "none": "Doesn't repeat",
+        "monthly": "Every month",
+        "quarterly": "Every 3 months",
+        "semi_annual": "Every 6 months",
+        "annual": "Every year"
+      },
+      "repeatsLabel": "Repeats",
+      "repeatsUntil": "{every}, until {date}",
+      "repeatsOpen": "{every}, with no end date",
+      "repeatOf": "Repeat of",
+      "viewOriginal": "The original expense",
+      "recurringMark": "Recurring"
     },
     "profile": {
       "title": "My profile",
@@ -3774,7 +3851,9 @@
           "cleaning": "Cleaning",
           "security": "Security",
           "management_fee": "Management fee",
-          "other": "Other"
+          "other": "Other",
+          "lifts": "Lifts",
+          "generator": "Generator"
         },
         "footer": {
           "poweredBy": "Powered by Lucent · lucentsuite.com",
@@ -3985,7 +4064,7 @@
       },
       "contract_expiring": {
         "label": "Contract expiring",
-        "hint": "A contract is expiring at 60, 30 or 7 days."
+        "hint": "A contract is expiring at 90, 60, 30 or 7 days."
       },
       "unit_vacant": {
         "label": "Unit vacant",
@@ -3998,6 +4077,18 @@
       "payment_received": {
         "label": "Payment received",
         "hint": "A payment was recorded."
+      },
+      "cr_expiring": {
+        "label": "Tenant CR expiring",
+        "hint": "A current tenant's commercial registration expires within 60 days, or has lapsed."
+      },
+      "licence_expiring": {
+        "label": "Shop licence expiring",
+        "hint": "The municipality licence on a live lease expires within 60 days, or has lapsed."
+      },
+      "permit_expiring": {
+        "label": "Permit expiring",
+        "hint": "A billboard, antenna or other permit expires within 60 days, or has lapsed."
       }
     },
     "prefs": {

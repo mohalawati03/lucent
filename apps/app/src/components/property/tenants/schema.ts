@@ -20,6 +20,15 @@ export const tenantFormSchema = z.object({
   employer_phone: z.string().trim().max(50, "tooLong"),
   emergency_contact_name: z.string().trim().max(200, "tooLong"),
   emergency_contact_phone: z.string().trim().max(50, "tooLong"),
+  // A company tenant's commercial registration (0056). Lucent alerts at 60 and
+  // 30 days before it expires while the company holds a live lease.
+  cr_number: z.string().trim().max(40, "tooLong").optional().default(""),
+  cr_expiry_date: z
+    .string()
+    .trim()
+    .optional()
+    .default("")
+    .refine((value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value), "invalid"),
   notes: z.string().trim().max(4000, "tooLong"),
 })
 

@@ -28,6 +28,8 @@ const emptyTenant: TenantFormData = {
   employer_phone: "",
   emergency_contact_name: "",
   emergency_contact_phone: "",
+  cr_number: "",
+  cr_expiry_date: "",
   notes: "",
 }
 

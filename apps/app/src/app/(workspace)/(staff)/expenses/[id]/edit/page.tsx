@@ -34,7 +34,7 @@ export default async function EditExpensePage({ params }: Params) {
     supabase
       .from("expenses")
       .select(
-        "id, building_id, unit_id, category, amount_baisa, tax_baisa, expense_date, vendor, invoice_number, billable_to_owner, notes"
+        "id, building_id, unit_id, category, amount_baisa, tax_baisa, expense_date, vendor, invoice_number, billable_to_owner, recurrence, recurs_until, recurrence_parent_id, notes"
       )
       .eq("id", id)
       .is("deleted_at", null)
@@ -77,6 +77,8 @@ export default async function EditExpensePage({ params }: Params) {
     vendor: asString(expense.vendor),
     invoice_number: asString(expense.invoice_number),
     billable_to_owner: Boolean(expense.billable_to_owner),
+    recurrence: asString(expense.recurrence) || "none",
+    recurs_until: asString(expense.recurs_until),
     notes: asString(expense.notes),
   }
 
@@ -90,6 +92,7 @@ export default async function EditExpensePage({ params }: Params) {
         units={units}
         defaults={defaults}
         currentInvoiceName={currentInvoiceName}
+        isOccurrence={expense.recurrence_parent_id != null}
         cancelHref={`/expenses/${id}`}
       />
     </div>

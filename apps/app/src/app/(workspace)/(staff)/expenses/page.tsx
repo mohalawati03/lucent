@@ -146,6 +146,8 @@ type Row = {
   amount_baisa: number
   tax_baisa: number
   billable_to_owner: boolean
+  recurrence: string
+  recurrence_parent_id: string | null
 }
 
 type Search = {
@@ -243,7 +245,7 @@ export default async function ExpensesPage({
   let query = supabase
     .from("expenses")
     .select(
-      "id, expense_date, category, building_id, unit_id, vendor, amount_baisa, tax_baisa, billable_to_owner"
+      "id, expense_date, category, building_id, unit_id, vendor, amount_baisa, tax_baisa, billable_to_owner, recurrence, recurrence_parent_id"
     )
     .is("deleted_at", null)
   if (categoryFilter) query = query.eq("category", categoryFilter)
@@ -357,6 +359,7 @@ export default async function ExpensesPage({
     tax_baisa: Number(e.tax_baisa),
     billable_to_owner: e.billable_to_owner,
     hasInvoice: withInvoice.has(e.id),
+    recurring: e.recurrence !== "none" || e.recurrence_parent_id != null,
   }))
 
   /* ── links ────────────────────────────────────────────────────────────────

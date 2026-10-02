@@ -42,6 +42,8 @@ const readForm = (formData: FormData) => ({
   market_rent_omr: String(formData.get("market_rent_omr") ?? ""),
   electricity_account: String(formData.get("electricity_account") ?? ""),
   water_account: String(formData.get("water_account") ?? ""),
+  permit_number: String(formData.get("permit_number") ?? ""),
+  permit_expiry_date: String(formData.get("permit_expiry_date") ?? ""),
   notes: String(formData.get("notes") ?? ""),
 })
 
@@ -71,6 +73,8 @@ const toRow = (
     market_rent_baisa: marketRentBaisa,
     electricity_account: input.electricity_account,
     water_account: input.water_account,
+    permit_number: input.permit_number ?? null,
+    permit_expiry_date: input.permit_expiry_date ?? null,
     notes: input.notes,
   }
 

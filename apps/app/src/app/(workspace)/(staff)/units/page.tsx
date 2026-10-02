@@ -24,6 +24,7 @@ import { createServerSupabase } from "@/lib/supabase/server"
 import {
   unitStatuses,
   unitTypes,
+  spaceUnitTypes,
   type UnitStatus,
   type UnitType,
 } from "@/components/property/units/schema"
@@ -298,6 +299,7 @@ export default async function UnitsPage({
   type FilterOp =
     | { op: "is"; column: string; value: null }
     | { op: "eq" | "lte" | "ilike"; column: string; value: string }
+    | { op: "in"; column: string; value: readonly string[] }
 
   const filterOps: FilterOp[] = [{ op: "is", column: "deleted_at", value: null }]
   if (search) {
@@ -312,6 +314,8 @@ export default async function UnitsPage({
     // dashboard and the list behind it agree.
     filterOps.push({ op: "eq", column: "status", value: "vacant" })
     filterOps.push({ op: "lte", column: "vacant_since", value: over30Cutoff })
+    // 0056: a billboard or a parking space is not a vacancy (the queue's own rule).
+    filterOps.push({ op: "in", column: "type", value: spaceUnitTypes })
   } else if (statusFilter) {
     filterOps.push({ op: "eq", column: "status", value: statusFilter })
   }

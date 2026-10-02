@@ -36,7 +36,20 @@ const run = async (request: Request) => {
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 
-  return NextResponse.json({ ok: true, result: data })
+  // The same early-morning pass writes each recurring expense that has come
+  // due today (0056), before the 06:00 notification sweep and the owner
+  // statements read the day. Idempotent like the transitions: an occurrence
+  // already written is caught by its unique index.
+  const { data: recurring, error: recurringError } = await supabase.rpc(
+    "generate_recurring_expenses",
+    {}
+  )
+  if (recurringError) {
+    console.error("[cron:recurring-expenses]", recurringError.message)
+    return NextResponse.json({ ok: false, result: data }, { status: 500 })
+  }
+
+  return NextResponse.json({ ok: true, result: data, recurringExpenses: recurring })
 }
 
 export const GET = run
