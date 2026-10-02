@@ -1,7 +1,7 @@
 "use client"
 
 import { UsersRound } from "lucide-react"
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { EASE, VIEWPORT } from "@/lib/motion"
@@ -36,7 +36,7 @@ export function ProblemChat({
       </div>
       <div className="mt-4 flex flex-col gap-2.5">
         {messages.map((message, index) => (
-          <motion.span
+          <Motion.span
             key={index}
             initial={reduced ? false : { opacity: 0, y: 10, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -51,7 +51,7 @@ export function ProblemChat({
             )}
           >
             {message.text}
-          </motion.span>
+          </Motion.span>
         ))}
       </div>
     </div>

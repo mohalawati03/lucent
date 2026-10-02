@@ -1,7 +1,7 @@
 "use client"
 
 import React, { CSSProperties, useEffect, useRef } from "react"
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { cn } from "@/lib/utils"
 import { EASE } from "@/lib/motion"
@@ -96,7 +96,7 @@ export function BorderBeam({
           "![mask-composite:intersect] [mask:linear-gradient(transparent,transparent),linear-gradient(red,red)]"
         )}
       >
-        <motion.div
+        <Motion.div
           className="absolute inset-0 aspect-square bg-[radial-gradient(ellipse_at_center,var(--light-color),transparent,transparent)]"
           style={
             {
@@ -119,7 +119,7 @@ export function BorderBeam({
         />
         {/* the ring FILL: the beam's core light, full strength, at the
             beam's own thickness, around the whole border */}
-        <motion.div
+        <Motion.div
           className="absolute inset-0 rounded-[inherit]"
           style={{ background: lightColor }}
           initial={false}
@@ -130,7 +130,7 @@ export function BorderBeam({
       {/* the ring's BLOOM, outside the mask: the light breathing a few px
           past the line so the chosen border reads COVERED, dialed back a
           step at the founder's word ("less shiny a little") */}
-      <motion.div
+      <Motion.div
         className="absolute inset-0 rounded-[inherit]"
         style={{
           boxShadow: `0 0 0 1px color-mix(in oklab, ${lightColor} 80%, transparent), 0 0 8px 1px color-mix(in oklab, ${lightColor} 35%, transparent), inset 0 0 6px 0 color-mix(in oklab, ${lightColor} 22%, transparent)`,

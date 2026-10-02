@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
-import { Instrument_Serif, Inter, Jost, Tajawal } from "next/font/google"
+import { Instrument_Serif, Inter, Jost } from "next/font/google"
 import { notFound } from "next/navigation"
+import { preload } from "react-dom"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 
@@ -54,16 +55,17 @@ const instrumentSerif = Instrument_Serif({
 /* Tajawal: a geometric-humanist Arabic that carries the same calm, airy
    character as Jost, with light weights for the display type. latin too:
    on rtl pages the Arabic-first stack also serves latin runs ("LUCENT",
-   "Tap Payments", prices). */
-const tajawal = Tajawal({
-  /* "subsets" is what next/font PRELOADS: the Arabic files, which every
-     Arabic page paints with. Tajawal's latin files are still declared (and
-     load on demand for latin runs on Arabic pages); preloading them too put
-     five more files ahead of the first paint. */
-  subsets: ["arabic"],
-  weight: ["200", "300", "400", "500", "700"],
-  variable: "--font-arabic",
-})
+   "Tap Payments", prices).
+
+   Self-hosted (public/fonts/tajawal, declared in globals.css), not through
+   next/font: a next/font preload is per layout, and this layout serves both
+   languages, so its five Arabic files were preloaded on every English page
+   too. Here only an Arabic page asks for them — before its first paint, as
+   it must (measured: unpreloaded, the stylesheet discovers them late and the
+   first paint waits). */
+const TAJAWAL_ARABIC = ["200", "300", "400", "500", "700"].map(
+  (weight) => `/fonts/tajawal/tajawal-${weight}-arabic.woff2`
+)
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -113,7 +115,10 @@ export default async function LocaleLayout({
   const dir = locale === "ar" ? "rtl" : "ltr"
   /* Arabic never renders the serif accent (it takes Lumen at a lighter
      weight instead), so the Arabic pages do not carry its variable. */
-  const fonts = [inter.variable, jost.variable, tajawal.variable]
+  const fonts = [inter.variable, jost.variable]
+  if (locale === "ar") {
+    for (const href of TAJAWAL_ARABIC) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
+  }
   if (locale !== "ar") fonts.push(instrumentSerif.variable)
   const messages = await getMessages()
   const t = await getTranslations({ locale, namespace: "common" })

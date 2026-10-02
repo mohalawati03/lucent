@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { useActionState, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence } from "motion/react"
+import * as Motion from "motion/react-m"
 import { useLocale, useTranslations } from "next-intl"
 
 import { WHATSAPP_HREF, WhatsAppGlyph } from "@/components/chat/whatsapp"
@@ -160,7 +161,7 @@ export function DemoRequestForm({ liveDemoHref }: { liveDemoHref: string }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       {state.status === "success" ? (
-        <motion.div
+        <Motion.div
           key="success"
           {...swap}
           onAnimationComplete={() => successHeadingRef.current?.focus()}
@@ -182,9 +183,9 @@ export function DemoRequestForm({ liveDemoHref }: { liveDemoHref: string }) {
               <Link href="/pricing">{t("success.pricing")}</Link>
             </Button>
           </div>
-        </motion.div>
+        </Motion.div>
       ) : (
-        <motion.form
+        <Motion.form
           key="form"
           {...swap}
           noValidate
@@ -344,7 +345,7 @@ export function DemoRequestForm({ liveDemoHref }: { liveDemoHref: string }) {
               {pending ? t("form.submitting") : t("form.submit")}
             </Button>
           </FieldGroup>
-        </motion.form>
+        </Motion.form>
       )}
     </AnimatePresence>
   )

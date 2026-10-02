@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence } from "motion/react"
+import * as Motion from "motion/react-m"
 import { useTranslations } from "next-intl"
 
 import {
@@ -121,7 +122,7 @@ export function FaqBoard({ groups }: { groups: FaqGroup[] }) {
         ))}
 
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <Motion.div
             className="[grid-area:1/1]"
             key={current.key}
             id={`faq-panel-${current.key}`}
@@ -153,7 +154,7 @@ export function FaqBoard({ groups }: { groups: FaqGroup[] }) {
                 </div>
               ))}
             </Accordion>
-          </motion.div>
+          </Motion.div>
         </AnimatePresence>
       </div>
     </div>

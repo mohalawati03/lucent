@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion, useScroll, useSpring, useTransform } from "motion/react"
+import { useScroll, useSpring, useTransform } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useTranslations } from "next-intl"
 
@@ -211,14 +212,14 @@ export function JourneyBand() {
                   it. A ghost of the full route told the reader where the line
                   was going before the scroll got there, which spoils the
                   draw. */}
-              <motion.path
+              <Motion.path
                 d={loopPath(size.w, size.h)}
                 stroke="var(--lumen)"
                 strokeWidth={STROKE}
                 strokeLinecap="round"
                 style={{ pathLength: reduced ? 1 : progress }}
               />
-              <motion.path
+              <Motion.path
                 d={arrowHead()}
                 fill="none"
                 stroke="var(--lumen)"

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -41,7 +41,7 @@ export function TextBlurReveal({
   return (
     <Tag className={className} aria-label={text}>
       {words.map((word, index) => (
-        <motion.span
+        <Motion.span
           key={index}
           aria-hidden="true"
           className="inline-block"
@@ -60,7 +60,7 @@ export function TextBlurReveal({
         >
           {word}
           {index < words.length - 1 ? " " : ""}
-        </motion.span>
+        </Motion.span>
       ))}
     </Tag>
   )

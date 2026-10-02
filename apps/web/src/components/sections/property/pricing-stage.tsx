@@ -1,16 +1,8 @@
 "use client"
 
 import * as React from "react"
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "motion/react"
+import { animate, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useTranslations } from "next-intl"
 
@@ -59,12 +51,12 @@ function Glyph({
   const filter = useTransform(p, [start, end], ["blur(16px)", "blur(0px)"])
 
   return (
-    <motion.span
+    <Motion.span
       style={{ opacity, y, filter }}
       className="inline-block will-change-[filter]"
     >
       {char}
-    </motion.span>
+    </Motion.span>
   )
 }
 
@@ -267,14 +259,14 @@ export function PricingStage() {
   return (
     <div ref={ref} className="h-[125svh] w-full sm:h-[150svh]">
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center text-center">
-        <motion.div
+        <Motion.div
           style={{ opacity: headingOpacity, y: headingY }}
           className="flex flex-col items-center"
         >
           <p className="text-eyebrow text-lumen">{eyebrow}</p>
           <hr className="rule-shimmer rule-shimmer-animate mt-3 w-16" aria-hidden="true" />
           <h2 className="text-h2 mt-6">{title}</h2>
-        </motion.div>
+        </Motion.div>
 
         {/* No glow behind the figure (founder, 2026-09-05, right after the
             seam lamp finally lit): with a real light above the stage, the
@@ -292,15 +284,15 @@ export function PricingStage() {
                 <Glyph key={index} p={pv} char={char} index={index} />
               ))}
             </span>
-            <motion.span
+            <Motion.span
               style={{ opacity: unitOpacity, y: unitY }}
               className="text-h3 text-muted-foreground"
             >
               {currency}
-            </motion.span>
+            </Motion.span>
           </p>
           {/* the rule draws itself open as the figure settles */}
-          <motion.hr
+          <Motion.hr
             aria-hidden="true"
             style={{ opacity: ruleOpacity, scaleX: ruleScale }}
             className={cn(
@@ -308,15 +300,15 @@ export function PricingStage() {
               locked && "rule-shimmer rule-shimmer-once"
             )}
           />
-          <motion.p
+          <Motion.p
             style={{ opacity: unitOpacity, y: unitY }}
             className="text-muted-foreground relative mt-5"
           >
             {unit}
-          </motion.p>
+          </Motion.p>
         </div>
 
-        <motion.div
+        <Motion.div
           style={{ opacity: exampleOpacity, y: exampleY }}
           className="mt-12 w-full max-w-2xl"
         >
@@ -327,7 +319,7 @@ export function PricingStage() {
             {example}
           </p>
           {slider}
-        </motion.div>
+        </Motion.div>
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -28,7 +28,7 @@ export function SignatureDraw({ className }: { className?: string }) {
       {reduced ? (
         <path d={FLOURISH} stroke="var(--ice)" strokeWidth="1.25" strokeLinecap="round" />
       ) : (
-        <motion.path
+        <Motion.path
           d={FLOURISH}
           stroke="var(--ice)"
           strokeWidth="1.25"

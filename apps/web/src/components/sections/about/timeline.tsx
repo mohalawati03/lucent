@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
+import { useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
+import * as Motion from "motion/react-m"
 import { useLocale, useTranslations } from "next-intl"
 
 import { Reveal } from "@/components/motion/reveal"
@@ -69,7 +70,7 @@ function StepRing({
       }}
       aria-hidden="true"
     >
-      <motion.circle
+      <Motion.circle
         cx="24"
         cy="24"
         r="23"
@@ -154,7 +155,7 @@ export function AboutTimeline() {
               className="bg-border absolute start-[12.5%] end-[12.5%] top-1/2 h-0.5 -translate-y-1/2 rounded-full"
               aria-hidden="true"
             />
-            <motion.span
+            <Motion.span
               className="bg-lumen absolute start-[12.5%] end-[12.5%] top-1/2 h-0.5 -translate-y-1/2 origin-left rounded-full rtl:origin-right"
               style={{ scaleX: reduced ? 1 : rail }}
               aria-hidden="true"
@@ -198,7 +199,7 @@ export function AboutTimeline() {
             className="bg-border absolute start-[23px] top-2 bottom-2 w-0.5 rounded-full"
             aria-hidden="true"
           />
-          <motion.span
+          <Motion.span
             ref={inkRef}
             className="bg-lumen absolute start-[23px] top-2 bottom-2 w-0.5 origin-top rounded-full"
             style={{ scaleY: reduced ? 1 : rail }}

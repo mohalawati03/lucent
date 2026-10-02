@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Lock } from "lucide-react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { cn } from "@/lib/utils"
@@ -23,7 +24,7 @@ function LanguageDemo() {
   return (
     <div className="flex h-16 items-center justify-center">
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <Motion.span
           key={latin ? "latin" : "arabic"}
           initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -32,7 +33,7 @@ function LanguageDemo() {
           className="font-heading text-lumen text-4xl font-light"
         >
           {latin ? "Aa" : "أب"}
-        </motion.span>
+        </Motion.span>
       </AnimatePresence>
     </div>
   )
@@ -54,7 +55,7 @@ function OwnershipDemo() {
   return (
     <div className="flex h-16 items-center justify-center gap-2.5">
       {[0, 1, 2].map((i) => (
-        <motion.span
+        <Motion.span
           key={i}
           animate={{ scale: shown > i ? 1.08 : 1 }}
           transition={{ duration: 0.3, ease: EASE }}
@@ -70,7 +71,7 @@ function OwnershipDemo() {
           )}
         >
           <Lock className="size-4" aria-hidden="true" />
-        </motion.span>
+        </Motion.span>
       ))}
     </div>
   )
@@ -91,19 +92,19 @@ function LastingDemo() {
 
   return (
     <div className="flex h-16 items-center justify-center">
-      <motion.div
+      <Motion.div
         layout
         className={cn("grid w-full max-w-[8.5rem] gap-1.5", LAYOUTS[reduced ? 0 : layout])}
       >
         {[0, 1, 2].map((i) => (
-          <motion.div
+          <Motion.div
             key={i}
             layout
             transition={{ duration: 0.55, ease: EASE }}
             className="bg-ice-veil h-4 rounded-md"
           />
         ))}
-      </motion.div>
+      </Motion.div>
     </div>
   )
 }

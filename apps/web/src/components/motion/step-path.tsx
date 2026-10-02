@@ -1,13 +1,8 @@
 "use client"
 
 import * as React from "react"
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "motion/react"
+import { useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { SPRING_SCRUB, VIEWPORT } from "@/lib/motion"
@@ -70,7 +65,7 @@ function StationDot({
   const opacity = useTransform(progress, [at - 0.06, at + 0.04], [0, 1])
   if (reduced) return <circle cx={cx} cy={cy} r="7" fill="var(--lumen)" />
   return (
-    <motion.circle cx={cx} cy={cy} r="7" fill="var(--lumen)" style={{ opacity }} />
+    <Motion.circle cx={cx} cy={cy} r="7" fill="var(--lumen)" style={{ opacity }} />
   )
 }
 
@@ -107,12 +102,12 @@ function StationWords({
     return <div className="flex flex-col items-center text-center">{content}</div>
 
   return (
-    <motion.div
+    <Motion.div
       className="flex flex-col items-center text-center"
       style={{ opacity, y }}
     >
       {content}
-    </motion.div>
+    </Motion.div>
   )
 }
 
@@ -155,7 +150,7 @@ export function StepPath({ steps }: { steps: PathStep[] }) {
               strokeLinecap="round"
             />
           ) : (
-            <motion.path
+            <Motion.path
               d={PATH_D}
               fill="none"
               stroke="var(--lumen)"
@@ -195,7 +190,7 @@ export function StepPath({ steps }: { steps: PathStep[] }) {
         {steps.map((step, index) => (
           <div key={step.title} className="flex flex-col items-center">
             {index > 0 ? (
-              <motion.span
+              <Motion.span
                 aria-hidden="true"
                 className="bg-lumen/40 mb-2 block h-10 w-0.5 origin-top rounded-full"
                 initial={{ scaleY: reduced ? 1 : 0 }}
@@ -204,7 +199,7 @@ export function StepPath({ steps }: { steps: PathStep[] }) {
                 transition={reduced ? { duration: 0 } : { duration: 0.4, ease: "easeOut" }}
               />
             ) : null}
-            <motion.div
+            <Motion.div
               className="flex flex-col items-center text-center"
               initial={reduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -219,7 +214,7 @@ export function StepPath({ steps }: { steps: PathStep[] }) {
               <p className="text-muted-foreground mx-auto mt-1.5 max-w-2xs text-sm text-pretty">
                 {step.body}
               </p>
-            </motion.div>
+            </Motion.div>
           </div>
         ))}
       </div>

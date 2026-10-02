@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion, useMotionValueEvent, useScroll } from "motion/react"
+import { useMotionValueEvent, useScroll } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { cn } from "@/lib/utils"
@@ -143,7 +144,7 @@ export function CapabilityExpander({ items, title }: { items: Capability[]; titl
             {items.map((item, index) => {
               const isActive = index === active
               return (
-                <motion.article
+                <Motion.article
                   key={item.key}
                   onClick={() => (isActive ? undefined : jumpTo(index))}
                   layout={false}
@@ -207,7 +208,7 @@ export function CapabilityExpander({ items, title }: { items: Capability[]; titl
                       {item.vignette}
                     </div>
                   </div>
-                </motion.article>
+                </Motion.article>
               )
             })}
           </div>

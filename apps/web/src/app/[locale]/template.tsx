@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -27,12 +27,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
   if (isFirstLoad || reduced) return <>{children}</>
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </Motion.div>
   )
 }

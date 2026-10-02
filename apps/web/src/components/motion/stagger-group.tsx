@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -39,7 +39,7 @@ export function StaggerGroup({
   className?: string
 }) {
   return (
-    <motion.div
+    <Motion.div
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
@@ -47,7 +47,7 @@ export function StaggerGroup({
       className={className}
     >
       {children}
-    </motion.div>
+    </Motion.div>
   )
 }
 
@@ -63,12 +63,12 @@ export function StaggerItem({
   const reduced = useReducedMotionSafe()
 
   return (
-    <motion.div
+    <Motion.div
       variants={reduced ? presets.fade : presets[preset]}
       transition={{ duration: DUR.reveal, ease: EASE }}
       className={className}
     >
       {children}
-    </motion.div>
+    </Motion.div>
   )
 }

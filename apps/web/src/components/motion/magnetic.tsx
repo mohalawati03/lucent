@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion, useMotionValue, useSpring } from "motion/react"
+import { useMotionValue, useSpring } from "motion/react"
+import * as Motion from "motion/react-m"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -38,13 +39,13 @@ export function Magnetic({
   }
 
   return (
-    <motion.div
+    <Motion.div
       style={{ x: sx, y: sy }}
       onPointerMove={handleMove}
       onPointerLeave={reset}
       className={className}
     >
       {children}
-    </motion.div>
+    </Motion.div>
   )
 }
