@@ -42,11 +42,13 @@ const SUPABASE_BOOTSTRAP = `
   );
 
   -- The claims are set per transaction by asRole(); these read them exactly
-  -- as the real helpers do.
+  -- as the real helpers do — including the nullif: once a transaction has set
+  -- the claims, the session keeps the setting as '' after it ends, and ''::json
+  -- is an error, not an anonymous caller.
   create or replace function auth.uid() returns uuid
     language sql stable as $fn$
       select nullif(
-        current_setting('request.jwt.claims', true)::json ->> 'sub', ''
+        nullif(current_setting('request.jwt.claims', true), '')::json ->> 'sub', ''
       )::uuid
     $fn$;
 
@@ -61,14 +63,14 @@ const SUPABASE_BOOTSTRAP = `
   create or replace function auth.role() returns text
     language sql stable as $fn$
       select coalesce(
-        current_setting('request.jwt.claims', true)::json ->> 'role',
+        nullif(current_setting('request.jwt.claims', true), '')::json ->> 'role',
         current_setting('role', true)
       )
     $fn$;
 
   create or replace function auth.email() returns text
     language sql stable as $fn$
-      select current_setting('request.jwt.claims', true)::json ->> 'email'
+      select nullif(current_setting('request.jwt.claims', true), '')::json ->> 'email'
     $fn$;
 
   do $do$ begin

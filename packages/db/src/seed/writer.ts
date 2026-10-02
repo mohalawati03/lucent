@@ -16,6 +16,8 @@ export type SeedTarget = {
   count: (table: TableName, orgIds: string[]) => Promise<number>
   begin: () => Promise<void>
   commit: () => Promise<void>
+  /** Undo everything since reset(); only a transactional target has one. */
+  rollback?: () => Promise<void>
   close: () => Promise<void>
 }
 
@@ -79,28 +81,34 @@ export const writeWorld = async (
   log: (message: string) => void = () => {}
 ): Promise<WriteReport> => {
   log(`resetting ${world.slugs.join(", ")} on ${target.label}`)
-  await target.reset(world.slugs)
-
-  const identityMap = await target.ensureAuthUsers(world.authUsers)
-  const needsRemap = Object.entries(identityMap).some(([from, to]) => from !== to)
-
   const inserted: Record<string, number> = {}
 
-  await target.begin()
-  for (const table of TABLE_ORDER) {
-    let rows = world.rows[table]
-    if (rows.length === 0) continue
+  try {
+    await target.reset(world.slugs)
 
-    if (needsRemap) remapIds(rows, identityMap)
+    const identityMap = await target.ensureAuthUsers(world.authUsers)
+    const needsRemap = Object.entries(identityMap).some(([from, to]) => from !== to)
 
-    const selfReference = SELF_REFERENCES[table]
-    if (selfReference) rows = orderByDependency(rows, selfReference)
+    await target.begin()
+    for (const table of TABLE_ORDER) {
+      let rows = world.rows[table]
+      if (rows.length === 0) continue
 
-    await target.insert(table, rows)
-    inserted[table] = rows.length
-    log(`  ${table.padEnd(28)} ${rows.length}`)
+      if (needsRemap) remapIds(rows, identityMap)
+
+      const selfReference = SELF_REFERENCES[table]
+      if (selfReference) rows = orderByDependency(rows, selfReference)
+
+      await target.insert(table, rows)
+      inserted[table] = rows.length
+      log(`  ${table.padEnd(28)} ${rows.length}`)
+    }
+    await target.commit()
+  } catch (error) {
+    // A transactional target puts the old world back exactly as it was.
+    await target.rollback?.()
+    throw error
   }
-  await target.commit()
 
   const counts: Record<string, number> = {}
   for (const table of TABLE_ORDER) {

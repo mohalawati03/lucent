@@ -1,0 +1,54 @@
+# The demo office, written again around today's date every night.
+#
+# Every visitor to the live demo gets a copy of one office (al-manara). Its
+# leases, cheques and rent are generated around a "today"; left alone they age:
+# cheques pile up as overdue, nothing is collected this month, leases run out.
+# This job re-runs the seed against the live database at 00:40 Muscat time, in
+# a single transaction, so every visitor meets an office that is current to the
+# day. Visitors already mid-demo keep their copy (packages/db/src/seed/sql-target.ts).
+#
+# Dormant until the repository has a secret named DATABASE_URL: the same
+# DATABASE_URL line as in apps/app/.env.local (the session pooler connection
+# string). GitHub: Settings → Secrets and variables → Actions → New repository
+# secret. Run it by hand from the Actions tab at any time ("Run workflow").
+name: Refresh the demo office
+
+on:
+  schedule:
+    - cron: "40 20 * * *" # 00:40 in Muscat
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-demo
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Wait for the database secret
+        if: env.DATABASE_URL == ''
+        run: echo "The DATABASE_URL secret is not set yet, so there is nothing to refresh."
+
+      - uses: actions/checkout@v4
+        if: env.DATABASE_URL != ''
+
+      - uses: pnpm/action-setup@v4
+        if: env.DATABASE_URL != ''
+
+      - uses: actions/setup-node@v4
+        if: env.DATABASE_URL != ''
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install the seed's dependencies
+        if: env.DATABASE_URL != ''
+        run: pnpm install --frozen-lockfile --filter @lucent/db
+
+      - name: Write the office around today's date in Muscat
+        if: env.DATABASE_URL != ''
+        run: pnpm --dir packages/db seed --target=postgres --today="$(TZ=Asia/Muscat date +%F)"

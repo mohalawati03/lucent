@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { createPgliteTarget } from "./pglite-target"
+import { createPostgresTarget } from "./postgres-target"
 import { createSupabaseTarget, readSupabaseCredentials } from "./supabase-target"
 import { buildStressWorld } from "./stress"
 import { TABLE_ORDER, type SeedWorld } from "./types"
@@ -13,7 +14,8 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(HERE, "..", "..", "..", "..")
 
 type Flags = {
-  target: "pglite" | "supabase" | "auto"
+  target: "pglite" | "supabase" | "postgres" | "auto"
+  dryRun: boolean
   seed: string
   today?: string
   stress: boolean
@@ -27,6 +29,7 @@ type Flags = {
 const parseFlags = (argv: string[]): Flags => {
   const flags: Flags = {
     target: "auto",
+    dryRun: false,
     seed: DEFAULT_SEED,
     stress: false,
     onlyStress: false,
@@ -43,10 +46,13 @@ const parseFlags = (argv: string[]): Flags => {
         flags.onlyStress = true
         break
       case "target":
-        if (value !== "pglite" && value !== "supabase") {
-          throw new Error("--target must be pglite or supabase")
+        if (value !== "pglite" && value !== "supabase" && value !== "postgres") {
+          throw new Error("--target must be pglite, supabase or postgres")
         }
         flags.target = value
+        break
+      case "dry-run":
+        flags.dryRun = true
         break
       case "seed":
         flags.seed = value
@@ -83,7 +89,11 @@ const printHelp = (): void => {
     [
       "pnpm seed [options]",
       "",
-      "  --target=pglite|supabase  where to write (default: supabase when its env vars are set)",
+      "  --target=pglite|supabase|postgres",
+      "                            where to write (default: supabase when its env vars are set);",
+      "                            postgres writes over DATABASE_URL in one transaction — the",
+      "                            nightly demo refresh, which never shows a half-written world",
+      "  --dry-run                 with --target=postgres: do everything, then roll it all back",
       "  --seed=<string>           PRNG seed, changes the whole world (default: " + DEFAULT_SEED + ")",
       "  --today=YYYY-MM-DD        anchor date; pin it to freeze a world byte for byte",
       "  --stress                  also seed the 5,000-unit stress organisation (§13)",
@@ -125,6 +135,7 @@ const main = async (): Promise<void> => {
   await loadEnvFiles()
 
   const credentials = readSupabaseCredentials()
+  const usePostgres = flags.target === "postgres"
   const useSupabase =
     flags.target === "supabase" || (flags.target === "auto" && credentials !== null)
 
@@ -132,6 +143,12 @@ const main = async (): Promise<void> => {
     throw new Error(
       "--target=supabase needs SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY"
     )
+  }
+  if (usePostgres && !process.env.DATABASE_URL) {
+    throw new Error("--target=postgres needs DATABASE_URL (the session pooler connection string)")
+  }
+  if (flags.dryRun && !usePostgres) {
+    throw new Error("--dry-run applies to --target=postgres, the one transactional remote target")
   }
 
   const worlds: SeedWorld[] = []
@@ -150,9 +167,11 @@ const main = async (): Promise<void> => {
     )
   }
 
-  const target: SeedTarget = useSupabase
-    ? createSupabaseTarget(credentials as NonNullable<typeof credentials>)
-    : await createPgliteTarget()
+  const target: SeedTarget = usePostgres
+    ? await createPostgresTarget(process.env.DATABASE_URL as string, { dryRun: flags.dryRun })
+    : useSupabase
+      ? createSupabaseTarget(credentials as NonNullable<typeof credentials>)
+      : await createPgliteTarget()
 
   const startedAt = Date.now()
   process.stdout.write(`seeding ${target.label}\n`)
