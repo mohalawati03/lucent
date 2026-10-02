@@ -98,7 +98,9 @@ function NavDropdown({
           aria-controls={id}
           aria-label={item.label}
           onClick={() => setOpen((value) => !value)}
-          className="text-foreground/70 hover:text-foreground focus-visible:ring-ring/50 rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+          /* a 24px target around the 14px chevron (WCAG 2.5.8), pulled back by
+             the negative margin so the label and chevron keep their spacing */
+          className="text-foreground/70 hover:text-foreground focus-visible:ring-ring/50 -ms-1 -me-1 inline-flex size-6 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:outline-none"
         >
           <ChevronDown
             aria-hidden

@@ -1868,3 +1868,9 @@ body:has(main > section.band-night:first-of-type) header[data-condensed="false"]
     animation: none;
   }
 }
+
+/* the cookie banner is server-rendered; a visitor who already chose is
+   marked before paint (layout's inline script) and never sees it */
+html[data-analytics] .cookie-banner {
+  display: none;
+}

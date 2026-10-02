@@ -21,9 +21,9 @@ import { cn } from "@/lib/utils"
 type Status = "available" | "reserved" | "sold"
 
 const COLOURS: Record<Status, { cell: string; dot: string }> = {
-  available: { cell: "bg-[#5f8471] text-white", dot: "bg-[#5f8471]" },
+  available: { cell: "bg-[#587c69] text-white", dot: "bg-[#5f8471]" },
   reserved: { cell: "bg-[#b0904f] text-[#1c2229]", dot: "bg-[#b0904f]" },
-  sold: { cell: "bg-[#a5675c] text-white", dot: "bg-[#a5675c]" },
+  sold: { cell: "bg-[#a0625a] text-white", dot: "bg-[#a5675c]" },
 }
 
 const AR = {
@@ -106,16 +106,16 @@ export function AvailabilityGrid() {
 
   return (
     <div dir="rtl" lang="ar" aria-hidden="true" className="px-4 pt-11 pb-5 font-[family-name:var(--font-arabic)]">
-      <p className="text-[0.7rem] text-[#5f7d96]">{AR.office}</p>
+      <p className="text-[0.7rem] text-[#4e6a82]">{AR.office}</p>
       <p className="mt-0.5 text-lg font-medium">{AR.building}</p>
-      <p className="text-[0.7rem] text-[#5f7d96]">{AR.meta}</p>
+      <p className="text-[0.7rem] text-[#4e6a82]">{AR.meta}</p>
 
       <div className="mt-3 flex gap-3 text-[0.68rem]">
         {(["available", "reserved", "sold"] as const).map((status) => (
           <span key={status} className="flex items-center gap-1">
             <span className={cn("size-2 rounded-full", COLOURS[status].dot)} />
             {AR.status[status]}
-            <span className="text-[#5f7d96]">{counts[status]}</span>
+            <span className="text-[#4e6a82]">{counts[status]}</span>
           </span>
         ))}
       </div>
@@ -123,7 +123,7 @@ export function AvailabilityGrid() {
       <div className="mt-3 space-y-1">
         {FLOORS.map((floor) => (
           <div key={floor} className="flex items-center gap-1">
-            <span className="w-6 shrink-0 text-[0.6rem] text-[#5f7d96]">ط{floor}</span>
+            <span className="w-6 shrink-0 text-[0.6rem] text-[#4e6a82]">ط{floor}</span>
             {PATTERN[floor].split("").map((_, index) => {
               const unit = unitOf(floor, index)
               const status = statuses[unit]
@@ -154,12 +154,12 @@ export function AvailabilityGrid() {
           >
             <span className="flex items-center gap-1.5">
               <span className="font-medium">{AR.flat(entry.unit)}</span>
-              <span className="text-[#5f7d96]">
+              <span className="text-[#4e6a82]">
                 {AR.status[entry.from]} ← {AR.status[entry.to]}
               </span>
               <span className={cn("size-1.5 rounded-full", COLOURS[entry.to].dot)} />
             </span>
-            <span className="text-[#5f7d96]">
+            <span className="text-[#4e6a82]">
               {entry.who} · {entry.when}
             </span>
           </li>

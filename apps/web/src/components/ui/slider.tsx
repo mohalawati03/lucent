@@ -49,6 +49,10 @@ function Slider({
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
+          /* the thumb is the element with role="slider", so it is the one
+             that needs the name — Radix leaves the root's aria-label there */
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
           className="relative block size-3 shrink-0 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 pointer-coarse:after:-inset-4 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 disabled:pointer-events-none disabled:opacity-50"
         />
       ))}

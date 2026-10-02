@@ -6,7 +6,7 @@ import { WHATSAPP_HREF } from "@/components/chat/whatsapp"
 import { JourneyBand } from "@/components/shared/journey-band"
 import { Parallax } from "@/components/motion/parallax"
 import { Reveal } from "@/components/motion/reveal"
-import { OrbitalHeroSection } from "@/components/ui/orbital-hero-section"
+import { FooterSky } from "@/components/shared/footer-sky"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { FooterRights } from "@/components/shared/footer-rights"
 import { Button } from "@/components/ui/button"
@@ -134,7 +134,7 @@ export async function SiteFooter() {
               "overall lag" report; star cost scales linearly with the
               count and the shorter band no longer needs the density. */}
           <div className="absolute inset-x-0 bottom-0 h-[290svh] max-h-full [mask-image:linear-gradient(to_bottom,transparent,black_30%)]">
-            <OrbitalHeroSection
+            <FooterSky
               interactive={false}
               maxDpr={2}
               background="#0d1626"

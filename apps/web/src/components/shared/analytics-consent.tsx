@@ -53,6 +53,13 @@ const snapshot = (): Choice => {
 const useChoice = () =>
   React.useSyncExternalStore<Choice | "unknown">(subscribe, snapshot, () => "unknown")
 
+/* The banner is in the server HTML (as "no choice yet"), so it paints with
+   the page instead of arriving seconds later after hydration — late, it was
+   the largest thing a phone painted, and Lighthouse timed the whole page by
+   it. A visitor who already chose never sees it: the layout's pre-paint
+   script marks <html data-analytics>, and the stylesheet hides it. */
+const useBannerChoice = () => React.useSyncExternalStore<Choice>(subscribe, snapshot, () => null)
+
 /** Vercel's visit counter, unless the visitor declined it. */
 export function ConsentedAnalytics() {
   const choice = useChoice()
@@ -62,7 +69,7 @@ export function ConsentedAnalytics() {
 
 export function CookieBanner() {
   const t = useTranslations("cookies")
-  const choice = useChoice()
+  const choice = useBannerChoice()
   if (choice !== null) return null
 
   return (
@@ -71,7 +78,7 @@ export function CookieBanner() {
       aria-label={t("label")}
       /* solid, not glass: over a busy picture a translucent card leaves its
          words unreadable */
-      className="bg-card text-card-foreground border-border fixed inset-x-4 bottom-24 z-50 rounded-2xl border p-4 shadow-[0_18px_40px_-20px_rgb(15_23_42/0.45)] sm:inset-x-auto sm:start-4 sm:bottom-4 sm:max-w-sm"
+      className="cookie-banner bg-card text-card-foreground border-border fixed inset-x-4 bottom-24 z-50 rounded-2xl border p-4 shadow-[0_18px_40px_-20px_rgb(15_23_42/0.45)] sm:inset-x-auto sm:start-4 sm:bottom-4 sm:max-w-sm"
     >
       <p className="text-sm leading-relaxed">
         {t("text")}{" "}

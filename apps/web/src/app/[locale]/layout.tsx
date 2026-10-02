@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 
-import { ChatWidget } from "@/components/chat/widget"
+import { LazyChatWidget } from "@/components/chat/lazy-widget"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { IdleOffscreen } from "@/components/motion/idle-offscreen"
 import { ConsentedAnalytics, CookieBanner } from "@/components/shared/analytics-consent"
@@ -14,9 +14,10 @@ import { SiteFooter } from "@/components/shared/site-footer"
 import { SiteHeader } from "@/components/shared/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { DirectionProvider } from "@/components/ui/direction"
-import { Toaster } from "@/components/ui/sonner"
+
 import { routing } from "@/i18n/routing"
 import { company } from "@/content/company"
+import { pickClientMessages } from "@/lib/client-messages"
 import { SITE_URL } from "@/lib/metadata"
 
 import "../globals.css"
@@ -24,6 +25,11 @@ import "../globals.css"
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  /* not preloaded: body text paints in its size-matched fallback and swaps
+     when Inter arrives. Every preloaded file was weighed against the first
+     paint on a slow phone (the Oct 2026 Lighthouse target), and the body
+     face is the one whose swap nobody notices. */
+  preload: false,
 })
 
 const jost = Jost({
@@ -50,7 +56,11 @@ const instrumentSerif = Instrument_Serif({
    on rtl pages the Arabic-first stack also serves latin runs ("LUCENT",
    "Tap Payments", prices). */
 const tajawal = Tajawal({
-  subsets: ["arabic", "latin"],
+  /* "subsets" is what next/font PRELOADS: the Arabic files, which every
+     Arabic page paints with. Tajawal's latin files are still declared (and
+     load on demand for latin runs on Arabic pages); preloading them too put
+     five more files ahead of the first paint. */
+  subsets: ["arabic"],
   weight: ["200", "300", "400", "500", "700"],
   variable: "--font-arabic",
 })
@@ -127,7 +137,7 @@ export default async function LocaleLayout({
           hidden
           dangerouslySetInnerHTML={{
             __html:
-              '<script>try{var t=localStorage.theme;if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/);t=m?m[1]:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}if(t==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}</script>',
+              '<script>try{var t=localStorage.theme;if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/);t=m?m[1]:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}if(t==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}try{var a=localStorage.getItem("lucent-analytics");if(a==="granted"||a==="denied")document.documentElement.setAttribute("data-analytics",a)}catch(e){}</script>',
           }}
         />
         <JsonLd
@@ -160,7 +170,7 @@ export default async function LocaleLayout({
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={pickClientMessages(messages)}>
           <DirectionProvider dir={dir}>
             <ThemeProvider>
               <MotionProvider>
@@ -173,10 +183,9 @@ export default async function LocaleLayout({
                     z-60 — over the sticky header (z-50), under the skip link
                     and intro bloom (z-100). Fixed-position, so it neither
                     joins the page flow nor interferes with scrolling. */}
-                <ChatWidget />
+                <LazyChatWidget />
                 <CookieBanner />
                 <ConsentedAnalytics />
-                <Toaster />
               </MotionProvider>
             </ThemeProvider>
           </DirectionProvider>

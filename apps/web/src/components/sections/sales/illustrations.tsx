@@ -69,14 +69,14 @@ export async function ListingPhone() {
         </div>
         <div className="relative aspect-[16/10] w-full">
           <BuildingArt />
-          <span className="absolute start-3 top-3 rounded-full bg-[#5f8471] px-2.5 py-0.5 text-[0.65rem] font-medium text-white">
+          <span className="absolute start-3 top-3 rounded-full bg-[#587c69] px-2.5 py-0.5 text-[0.65rem] font-medium text-white">
             {t("badge")}
           </span>
         </div>
         <div className="px-4 pt-4">
           <p className="text-[0.95rem] leading-snug font-medium">{t("title")}</p>
           <p className="mt-1 text-lg font-semibold text-[#2f4156]">{t("price")}</p>
-          <p className="mt-2 flex items-center gap-3 text-[0.7rem] text-[#5f7d96]">
+          <p className="mt-2 flex items-center gap-3 text-[0.7rem] text-[#4e6a82]">
             <BedDoubleIcon className="size-3.5" />
             <BathIcon className="size-3.5" />
             <RulerIcon className="size-3.5" />
@@ -89,7 +89,7 @@ export async function ListingPhone() {
               </span>
               <span className="flex flex-col">
                 <span className="text-[0.8rem] font-medium">{t("agent")}</span>
-                <span className="text-[0.65rem] text-[#5f7d96]">{t("role")}</span>
+                <span className="text-[0.65rem] text-[#4e6a82]">{t("role")}</span>
               </span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2">
