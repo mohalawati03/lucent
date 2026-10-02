@@ -6,9 +6,10 @@ import { HomeFeatureStrip } from "@/components/sections/home/feature-strip"
 import { HomeHero } from "@/components/sections/home/hero"
 import { HomeModules } from "@/components/sections/home/modules"
 import { HomeProblem } from "@/components/sections/home/problem"
+import { JsonLd } from "@/components/shared/json-ld"
 import { PageClosing } from "@/components/shared/page-closing"
 import type { Locale } from "@/i18n/routing"
-import { localeAlternates } from "@/lib/metadata"
+import { localeAlternates, socialMetadata, softwareApplicationJsonLd } from "@/lib/metadata"
 
 export async function generateMetadata({
   params,
@@ -22,6 +23,7 @@ export async function generateMetadata({
     title: { absolute: t("title") },
     description: t("description"),
     alternates: localeAlternates(locale as Locale, "/"),
+    ...socialMetadata(locale as Locale, "/", t("title"), t("description")),
   }
 }
 
@@ -38,9 +40,11 @@ export default async function HomePage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
+  const site = await getTranslations("site")
 
   return (
     <main id="main" className="flex-1">
+      <JsonLd data={softwareApplicationJsonLd(locale as Locale, site("description"))} />
       <HomeHero />
       <HomeProblem />
       <HomeModules />

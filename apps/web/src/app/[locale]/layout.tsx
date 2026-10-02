@@ -16,6 +16,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { DirectionProvider } from "@/components/ui/direction"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
+import { company } from "@/content/company"
 import { SITE_URL } from "@/lib/metadata"
 
 import "../globals.css"
@@ -134,8 +135,23 @@ export default async function LocaleLayout({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Lucent",
+            legalName: company.legalName,
             url: SITE_URL,
             logo: `${SITE_URL}/icon.svg`,
+            email: company.email,
+            telephone: "+968 9232 9300",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Muscat",
+              addressCountry: "OM",
+            },
+            areaServed: "OM",
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+968 9232 9300",
+              contactType: "sales",
+              availableLanguage: ["ar", "en"],
+            },
           }}
         />
         <a

@@ -16,7 +16,7 @@ import { PageClosing } from "@/components/shared/page-closing"
 import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
 import type { Locale } from "@/i18n/routing"
-import { pageMetadata } from "@/lib/metadata"
+import { pageMetadata, softwareApplicationJsonLd } from "@/lib/metadata"
 
 export async function generateMetadata({
   params,
@@ -55,6 +55,7 @@ export default async function PricingPage({
   return (
     <main id="main" className="flex-1">
       <JsonLd data={faqJsonLd} />
+      <JsonLd data={softwareApplicationJsonLd(locale as Locale, t("meta.description"))} />
 
       <Section
         drift={false}
