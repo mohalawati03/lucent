@@ -77,6 +77,7 @@ export type OwnerStatementStrings = {
   }
   methods: (key: string) => string
   categories: (key: string) => string
+  incomeKinds: (key: string) => string
   shareNote: string
   footer: {
     poweredBy: string
@@ -155,6 +156,8 @@ export const buildOwnerStatementStrings = (
     methods: (key: string) => t(`methods.${key}`),
     // categories.${enum}: maintenance | utilities | municipality | insurance | ...
     categories: (key: string) => t(`categories.${key}`),
+    // incomeKinds.${type}: billboard | parking | antenna | atm | vending (0057)
+    incomeKinds: (key: string) => t(`incomeKinds.${key}`),
     shareNote: t("shareNote"),
     footer: {
       poweredBy: t("footer.poweredBy"),

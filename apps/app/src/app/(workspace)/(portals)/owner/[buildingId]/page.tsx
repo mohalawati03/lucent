@@ -75,7 +75,9 @@ export default async function OwnerBuildingPage({ params }: Params) {
      lens every money figure below was already multiplied through; units,
      occupied and vacant are facts about the BUILDING and stay whole (§9). */
   const facts: RecordFact[] = [
-    { label: t("facts.share"), value: formatPercent(header.sharePercent, locale, 2) },
+    header.unitsHeld != null
+      ? { label: t("facts.yourUnits"), value: header.unitsHeld }
+      : { label: t("facts.share"), value: formatPercent(header.sharePercent, locale, 2) },
     { label: t("facts.units"), value: header.totalUnits },
     { label: t("facts.occupied"), value: header.occupiedUnits },
     { label: t("facts.vacant"), value: header.vacantUnits },

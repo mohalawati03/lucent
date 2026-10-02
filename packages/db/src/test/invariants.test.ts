@@ -909,6 +909,10 @@ describe("the ladder each policy answers to", () => {
     // the portal ladders: a landlord and a tenant hold no product role at all
     "owner_ids_for_current_user",
     "owned_building_ids",
+    // 0057: the units a landlord holds now, and the buildings that hold them
+    "owned_unit_ids",
+    "owner_visible_unit_ids",
+    "owner_visible_building_ids",
     "tenant_ids_for_current_user",
     "tenant_contract_ids",
     "tenant_unit_ids",

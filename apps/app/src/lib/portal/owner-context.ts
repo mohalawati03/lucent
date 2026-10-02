@@ -55,6 +55,9 @@ export type PortalBuilding = {
   occupiedUnits: number
   /** The raw ownership share, 0–100. Applied to money only by the views. */
   sharePercent: number
+  /** Set when the landlord holds units here rather than the building (0057):
+   *  how many, and the unit counts above are theirs, not the building's. */
+  unitsHeld: number | null
   isPrimary: boolean
   shareStartedAt: string
   managementFeePercent: number
@@ -79,6 +82,7 @@ type BuildingRow = {
   vacant_units: number | string | null
   occupied_units: number | string | null
   share_percent: number | string | null
+  units_held: number | string | null
   is_primary: boolean
   share_started_at: string
   management_fee_percent: number | string | null
@@ -93,7 +97,7 @@ const num = (v: number | string | null | undefined): number => {
 const BUILDING_SELECT =
   "building_id, building_name_en, building_name_ar, address_en, address_ar, " +
   "area, governorate, total_units, vacant_units, occupied_units, " +
-  "share_percent, is_primary, share_started_at, management_fee_percent"
+  "share_percent, units_held, is_primary, share_started_at, management_fee_percent"
 
 /** The buildings this owner holds today, primary first. Read under the owner's
  *  own scope through owner_portal_buildings; the eq(owner_id) is belt-and-braces
@@ -121,6 +125,7 @@ const loadBuildings = async (ownerId: string): Promise<PortalBuilding[]> => {
     vacantUnits: num(row.vacant_units),
     occupiedUnits: num(row.occupied_units),
     sharePercent: num(row.share_percent),
+    unitsHeld: row.units_held == null ? null : num(row.units_held),
     isPrimary: row.is_primary,
     shareStartedAt: row.share_started_at,
     managementFeePercent: num(row.management_fee_percent),

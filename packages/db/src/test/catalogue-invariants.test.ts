@@ -506,6 +506,8 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed cancel_subscription another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller records the cancellation with a retention marker and a first-30-days refund flag",
     "public.mark_subscription_invoice_paid(uuid,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner handed mark_subscription_invoice_paid ANOTHER org's open invoice id, refused with insufficient_privilege because it asserts app.is_billing_caller() (service role or platform admin) before touching anything, so the foreign invoice stays 'sent' and no period rolls; a session with no org is refused the same way, and a billing caller settles the invoice",
+    "public.set_unit_owner(uuid,uuid,date)":
+      "unit-ownership.test.ts (0057): org B's manager handed set_unit_owner one of org A's units is refused because the unit is resolved inside app.current_org_id() before anything is written, and org A's holdings are unchanged; staff are refused by the manager ladder, a future date is refused, a manager records a new holder and can hand the unit back to its building's owners",
     "public.admin_prospect_save(uuid,jsonb)":
       "prospects.test.ts (0052): an office owner and an aal1 admin each refused admin_prospect_save by app.require_affiliate_admin (platform admin AND aal2) before anything is read or written; an aal2 admin creates a call-in by hand, moves it along its stages, and is refused an unknown stage and an id that does not exist",
     "public.admin_affiliate_set_status(uuid,text,text)":
@@ -802,6 +804,9 @@ describe("the ladder a portal code path is allowed to consult", () => {
     "owner_ids_for_current_user",
     "owner_id_for_current_user",
     "owned_building_ids",
+    "owned_unit_ids",
+    "owner_visible_unit_ids",
+    "owner_visible_building_ids",
     "tenant_ids_for_current_user",
     "tenant_id_for_current_user",
     "tenant_contract_ids",
@@ -1009,6 +1014,7 @@ describe("what a client token can read, column by column", () => {
    */
   const PORTAL_RESOLVER_PATTERN =
     "(owner_ids_for_current_user|owner_id_for_current_user|owned_building_ids|" +
+    "owned_unit_ids|owner_visible_unit_ids|owner_visible_building_ids|" +
     "tenant_ids_for_current_user|tenant_id_for_current_user|tenant_contract_ids|" +
     "tenant_unit_ids|tenant_building_ids|portal_org_ids|portal_product_is_writable|" +
     "tenant_can_read_utility_bill|document_visible_to_owner|document_visible_to_tenant|" +
@@ -1453,6 +1459,7 @@ describe("the shape of a client SELECT grant", () => {
 
   const PORTAL_RESOLVER_PATTERN =
     "(owner_ids_for_current_user|owner_id_for_current_user|owned_building_ids|" +
+    "owned_unit_ids|owner_visible_unit_ids|owner_visible_building_ids|" +
     "tenant_ids_for_current_user|tenant_id_for_current_user|tenant_contract_ids|" +
     "tenant_unit_ids|tenant_building_ids|portal_org_ids|portal_product_is_writable|" +
     "tenant_can_read_utility_bill|document_visible_to_owner|document_visible_to_tenant|" +
@@ -1738,6 +1745,10 @@ describe("the audit trail over customer data", () => {
       tier: "c",
       why: "RESIDUAL. A document's visibility flags decide who a shared file reaches, and a change to one is not recorded. The compensating control is public.guard_document_visibility(), which FREEZES entity_type, entity_id, file_url and file_name once a row is shared — so a shared document cannot be repointed at another tenancy, which is the change worth witnessing. Checked below.",
     },
+    unit_owners: {
+      tier: "c",
+      why: "RESIDUAL, building_owners' twin one level down (0057). A unit holder's share_percent decides how much of that unit's income a landlord is shown, and a holding is hard-deleted when it was mistyped. The compensating control is the same deferred sum-to-100 constraint trigger (unit_owners_shares_sum_100), and the change that matters most — a sale handing a unit to its buyer — runs only through public.complete_unit_sale(), which also stamps the holding with the listing it came from (sale_listing_id, on no client write list). Checked below.",
+    },
     building_owners: {
       tier: "c",
       why: "RESIDUAL, and the one on this list most worth closing. A share_percent decides how much of a building's income a landlord is shown, and this is the one table in the schema that HARD-deletes. The compensating control is the deferred sum-to-100 constraint trigger, which makes a share change that does not add up impossible rather than merely visible. Checked below.",
@@ -1885,6 +1896,16 @@ describe("the audit trail over customer data", () => {
           and p.proname = 'check_building_owner_shares'`
     )
     expect(Number(shares.n), "building_owners lost the share constraint its residual rests on").toBeGreaterThan(0)
+
+    // unit_owners: the same constraint trigger, one level down (0057).
+    const [unitShares] = await query<{ n: number }>(
+      `select count(*)::int as n from pg_trigger tg
+         join pg_proc p on p.oid = tg.tgfoid
+        where tg.tgrelid = 'public.unit_owners'::regclass
+          and not tg.tgisinternal
+          and p.proname = 'check_unit_owner_shares'`
+    )
+    expect(Number(unitShares.n), "unit_owners lost the share constraint its residual rests on").toBeGreaterThan(0)
 
     // rent_charges: the ledger is not watched, but the figure it feeds is. Both
     // halves are checked, because the residual is only true while both hold —

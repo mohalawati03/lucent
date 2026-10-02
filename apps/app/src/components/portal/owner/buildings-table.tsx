@@ -98,7 +98,12 @@ export const BuildingsTable = async ({
                   </span>
                 )}
               </TableCell>
-              <TableCell money>{formatPercent(building.sharePercent, locale)}</TableCell>
+              <TableCell money>
+                {/* A landlord who holds units here, not the building (0057). */}
+                {building.unitsHeld != null
+                  ? t("unitsHeld", { n: building.unitsHeld })
+                  : formatPercent(building.sharePercent, locale)}
+              </TableCell>
               <TableCell money className="max-md:hidden">
                 {`${building.occupiedUnits}/${building.totalUnits}`}
               </TableCell>

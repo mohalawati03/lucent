@@ -28,6 +28,8 @@ export type OwnerBuildingHeader = {
   occupiedUnits: number
   vacantUnits: number
   sharePercent: number
+  /** Units held here rather than the building (0057); null for a building owner. */
+  unitsHeld: number | null
   isPrimary: boolean
   managementFeePercent: number
 }
@@ -84,6 +86,7 @@ type HeaderRow = {
   occupied_units: number | string
   vacant_units: number | string
   share_percent: number | string
+  units_held: number | string | null
   is_primary: boolean
   management_fee_percent: number | string
 }
@@ -146,7 +149,7 @@ export const loadOwnerBuilding = cache(
       .select(
         "building_id, building_name_en, building_name_ar, address_en, address_ar, " +
           "area, governorate, total_units, occupied_units, vacant_units, " +
-          "share_percent, is_primary, management_fee_percent"
+          "share_percent, units_held, is_primary, management_fee_percent"
       )
       .eq("owner_id", ownerId)
       .eq("building_id", buildingId)
@@ -232,6 +235,7 @@ export const loadOwnerBuilding = cache(
         occupiedUnits: num(headerRow.occupied_units),
         vacantUnits: num(headerRow.vacant_units),
         sharePercent: num(headerRow.share_percent),
+        unitsHeld: headerRow.units_held == null ? null : num(headerRow.units_held),
         isPrimary: headerRow.is_primary,
         managementFeePercent: num(headerRow.management_fee_percent),
       },

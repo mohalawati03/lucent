@@ -2487,6 +2487,32 @@
           "charge_this_month": "This unit has a charge this month. You can archive it from next month.",
           "failed": "Something went wrong. Please try again."
         }
+      },
+      "ownerTitle": "Owner",
+      "ownerWithBuilding": "Held with the building: its owners' shares apply.",
+      "ownerSince": "Since {date}",
+      "ownerBoughtOn": "Bought on {date}",
+      "ownerEarlier": "{name} until {date}",
+      "ownerNone": "No owner recorded for the building yet.",
+      "ownerDialog": {
+        "trigger": "Record a new owner",
+        "title": "Record a new owner",
+        "subtitle": "For a change of hands outside a sale in Lucent, such as an inheritance. The tenancy and its cheques stay as they are.",
+        "owner": "New owner",
+        "ownerPlaceholder": "Choose an owner",
+        "backToBuilding": "Back to the building's owners",
+        "from": "From",
+        "fromHint": "Today or an earlier day. Rent from that day goes on the new owner's statement.",
+        "submit": "Save owner",
+        "cancel": "Cancel",
+        "savedToast": "Owner recorded.",
+        "errors": {
+          "forbidden": "Only a manager can change who owns a unit.",
+          "readOnly": "This workspace is read-only.",
+          "invalid": "Choose an owner and a date.",
+          "future": "Use today or an earlier day.",
+          "server": "That did not save. Try again."
+        }
       }
     },
     "sales": {
@@ -2614,11 +2640,11 @@
         "subtitle": "Record the final sold price and the buyer.",
         "soldPrice": "Sold price (OMR)",
         "buyer": "Buyer",
-        "buyerHint": "Pick an owner already on record, or leave blank.",
+        "buyerHint": "Pick the buyer from your owners. The unit, and its rent, pass to them from today.",
         "buyerNone": "Buyer not recorded",
         "createOwnerHint": "Buyer not on record?",
         "createOwnerLink": "Add the owner first",
-        "noCascadeNote": "The unit will be flagged Sold. Its lease and billing are not changed.",
+        "noCascadeNote": "The lease and its cheques carry on unchanged. From today, the unit's rent goes on the buyer's owner statement instead of the building owners'.",
         "submit": "Complete sale",
         "savedToast": "Sale completed."
       },
@@ -3723,7 +3749,8 @@
           "share": "Share",
           "occupancy": "Occupancy",
           "income": "Income this month"
-        }
+        },
+        "unitsHeld": "{n, plural, one {# unit} other {# units}}"
       },
       "building": {
         "title": "Building",
@@ -3775,7 +3802,8 @@
           "share": "Share",
           "units": "Units",
           "occupied": "Occupied",
-          "vacant": "Vacant"
+          "vacant": "Vacant",
+          "yourUnits": "Your units"
         }
       },
       "statement": {
@@ -3872,6 +3900,13 @@
           "from": "From",
           "to": "To",
           "download": "Download statement"
+        },
+        "incomeKinds": {
+          "billboard": "Billboard",
+          "parking": "Parking",
+          "antenna": "Telecom antenna",
+          "atm": "ATM space",
+          "vending": "Vending space"
         }
       },
       "documentCategory": {

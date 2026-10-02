@@ -2,6 +2,7 @@ import { Document, Page, Text, View, Image, StyleSheet } from "@react-pdf/render
 
 import type { Locale } from "@/i18n/config"
 import { formatBaisa, formatDate, formatMoney, formatPercent, displayName } from "@/lib/format"
+import { isIncomeSource } from "@/lib/units"
 
 import { PDF_FONT_FAMILY } from "./fonts"
 import type {
@@ -558,7 +559,17 @@ export const OwnerStatementDocument = ({ locale, strings, data, branding, page }
                       text={buildingName(l, row.buildingNameEn, row.buildingNameAr)}
                     />
                   ) : null}
-                  <BodyCell l={l} col={incomeCols.unit} text={row.unitNumber ?? "–"} muted />
+                  <BodyCell
+                    l={l}
+                    col={incomeCols.unit}
+                    text={
+                      /* "Billboard · R1": income that is not rent says what it is (0057). */
+                      isIncomeSource(row.unitType)
+                        ? `${strings.incomeKinds(row.unitType ?? "")} · ${row.unitNumber ?? ""}`
+                        : (row.unitNumber ?? "–")
+                    }
+                    muted
+                  />
                   <BodyCell l={l} col={incomeCols.receipt} text={row.receiptNumber ?? "–"} muted />
                   <BodyCell l={l} col={incomeCols.method} text={strings.methods(row.method)} muted />
                   <BodyCell l={l} col={incomeCols.amount} text={formatBaisa(row.shareBaisa, locale)} />

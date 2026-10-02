@@ -580,6 +580,7 @@ export const CUSTOMER_TABLES = [
   "payment_submissions",
   "unit_sale_listings",
   "unit_sale_offers",
+  "unit_owners",
   "unit_sale_installments",
   "expenses",
   "utility_bills",
@@ -773,6 +774,14 @@ export const createWorld = async (): Promise<World> => {
          (id, org_id, building_id, unit_number, floor, type, status, market_rent_baisa, vacant_since)
        values ($1, $2, $3, '201', 2, 'shop', 'vacant', 700000, $4)`,
       [extras.soleUnitId, orgA.id, extras.soleBuildingId, isoDate(-45)],
+    ],
+    // 0057: a unit held in an owner's own name, so unit_owners has an org A row
+    // for the isolation loop to prove against. The landlord already owns Ruwi
+    // Heights whole, so holding its shop outright moves no figure anywhere.
+    [
+      `insert into public.unit_owners (org_id, unit_id, owner_id, share_percent, started_at)
+       values ($1, $2, $3, 100, $4)`,
+      [orgA.id, extras.soleUnitId, orgA.landlord.entityId, isoDate(-365)],
     ],
     [
       `insert into public.expenses

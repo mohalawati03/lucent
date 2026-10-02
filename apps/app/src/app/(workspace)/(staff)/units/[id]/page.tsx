@@ -12,6 +12,7 @@ import { UnitUtilityBills } from "@/components/property/utilities/unit-utility-b
 import { UnitMaintenanceSection } from "@/components/property/maintenance/unit-maintenance-section"
 import { UnitStatusBadge } from "@/components/property/units/unit-status-badge"
 import { UnitSalesSection } from "@/components/property/sales/unit-sales-section"
+import { UnitOwnerDialog } from "@/components/property/units/unit-owner"
 import { Badge } from "@/components/ui/badge"
 import { StatusChip } from "@/components/ui/status-chip"
 import { Button } from "@/components/ui/button"
@@ -292,11 +293,45 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
   // fetched when the sale side is actually on for this building.
   const sales = await loadUnitSales(supabase, id, unit.building_id)
   const showSales = sales.enabled
-  const ownerRows = showSales
-    ? ((
-        await supabase.from("owners").select("id, name_en, name_ar").is("deleted_at", null)
-      ).data ?? [])
-    : []
+  // The owners list feeds the complete-sale buyer picker and, for a manager,
+  // the "record a new owner" dialog (0057).
+  const ownerRows =
+    showSales || canManage
+      ? ((
+          await supabase.from("owners").select("id, name_en, name_ar").is("deleted_at", null)
+        ).data ?? [])
+      : []
+
+  // Who holds this unit (0057): its own holders when it changed hands apart
+  // from its building, else the building's owners. Read for the overview card.
+  type HolderRow = {
+    share_percent: number | string
+    started_at: string
+    ended_at: string | null
+    sale_listing_id: string | null
+    owners: { id: string; name_en: string; name_ar: string | null } | null
+  }
+  const [unitHoldersRes, buildingHoldersRes] = await Promise.all([
+    supabase
+      .from("unit_owners")
+      .select("share_percent, started_at, ended_at, sale_listing_id, owners(id, name_en, name_ar)")
+      .eq("unit_id", id)
+      .order("started_at", { ascending: false }),
+    supabase
+      .from("building_owners")
+      .select("share_percent, started_at, ended_at, owners(id, name_en, name_ar)")
+      .eq("building_id", unit.building_id)
+      .is("ended_at", null)
+      .order("share_percent", { ascending: false }),
+  ])
+  const todayIso = new Date().toISOString().slice(0, 10)
+  const unitHolders = (unitHoldersRes.data ?? []) as unknown as HolderRow[]
+  const currentUnitHolders = unitHolders.filter(
+    (h) => h.started_at <= todayIso && (h.ended_at == null || h.ended_at > todayIso)
+  )
+  const earlierUnitHolders = unitHolders.filter((h) => h.ended_at != null && h.ended_at <= todayIso)
+  const buildingHolders = (buildingHoldersRes.data ?? []) as unknown as HolderRow[]
+  const heldApart = currentUnitHolders.length > 0
   const saleOwners = (ownerRows as { id: string; name_en: string; name_ar: string | null }[]).map(
     (o) => ({ id: o.id, nameEn: o.name_en, nameAr: o.name_ar })
   )
@@ -565,6 +600,57 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
             )}
           </RecordCard>
         </div>
+
+        {/* Who holds the unit (0057). */}
+        <RecordCard as="section">
+          <RecordCardHeader
+            title={t("ownerTitle")}
+            description={heldApart ? undefined : t("ownerWithBuilding")}
+            action={
+              canManage ? (
+                <UnitOwnerDialog unitId={id} owners={saleOwners} locale={locale} heldApart={heldApart} />
+              ) : undefined
+            }
+          />
+          <ul className="flex flex-col text-sm">
+            {(heldApart ? currentUnitHolders : buildingHolders).map((h, i) => (
+              <li
+                key={h.owners?.id ?? i}
+                className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline py-2.5 first:border-0 first:pt-0"
+              >
+                {h.owners ? (
+                  <Link href={`/owners/${h.owners.id}`} className="font-medium text-brand-ink hover:underline">
+                    {pick(h.owners.name_en, h.owners.name_ar)}
+                  </Link>
+                ) : (
+                  <span>–</span>
+                )}
+                <span className="numeric text-muted-foreground">
+                  {heldApart
+                    ? h.sale_listing_id
+                      ? t("ownerBoughtOn", { date: formatDate(h.started_at, locale) })
+                      : t("ownerSince", { date: formatDate(h.started_at, locale) })
+                    : `${Number(h.share_percent)}%`}
+                </span>
+              </li>
+            ))}
+            {!heldApart && buildingHolders.length === 0 && (
+              <li className="text-muted-foreground">{t("ownerNone")}</li>
+            )}
+          </ul>
+          {earlierUnitHolders.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              {earlierUnitHolders
+                .map((h) =>
+                  t("ownerEarlier", {
+                    name: h.owners ? pick(h.owners.name_en, h.owners.name_ar) : "–",
+                    date: formatDate(h.ended_at ?? "", locale),
+                  })
+                )
+                .join(" · ")}
+            </p>
+          )}
+        </RecordCard>
       </RecordPanel>
 
       {/* ── SALE (step: unit sales) ── office side only, shown when the building

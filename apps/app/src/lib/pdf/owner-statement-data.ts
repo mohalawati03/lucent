@@ -66,6 +66,8 @@ export type StatementIncomeRow = {
   buildingNameEn: string
   buildingNameAr: string | null
   unitNumber: string | null
+  /** The unit's type, so income from a billboard or a parking space can say so (0057). */
+  unitType: string | null
   receiptNumber: string | null
   method: string
   shareBaisa: number
@@ -133,6 +135,7 @@ type IncomeRow = {
   building_name_en: string
   building_name_ar: string | null
   unit_number: string | null
+  unit_type: string | null
   received_at: string
   receipt_number: string | null
   method: string
@@ -272,7 +275,7 @@ export const loadOwnerStatementData = async (
   // Income, outstanding and expenses for the period. Every amount read here is
   // already the owner's share for the share that applied on the row's own date.
   const incomeSelect =
-    "building_id, building_name_en, building_name_ar, unit_number, received_at, " +
+    "building_id, building_name_en, building_name_ar, unit_number, unit_type, received_at, " +
     "receipt_number, method, share_amount_baisa"
   const chargeSelect =
     "building_id, building_name_en, building_name_ar, unit_number, due_date, " +
@@ -479,6 +482,7 @@ export const assembleOwnerStatement = (
       buildingNameEn: r.building_name_en,
       buildingNameAr: r.building_name_ar,
       unitNumber: r.unit_number,
+      unitType: r.unit_type ?? null,
       receiptNumber: r.receipt_number,
       method: r.method,
       shareBaisa: num(r.share_amount_baisa),
