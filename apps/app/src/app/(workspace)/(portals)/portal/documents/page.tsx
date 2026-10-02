@@ -38,6 +38,8 @@ const KNOWN_CATEGORIES = new Set([
   "receipt",
   "invoice",
   "photo",
+  "kroki",
+  "title_deed",
   "other",
 ])
 

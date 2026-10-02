@@ -16,6 +16,10 @@ export const DOCUMENT_CATEGORIES = [
   "receipt",
   "invoice",
   "photo",
+  // 0058: a plot's kroki (the municipality sketch) and its title deed, the two
+  // papers every sale asks for.
+  "kroki",
+  "title_deed",
   "other",
 ] as const
 export type DocumentCategory = (typeof DOCUMENT_CATEGORIES)[number]
