@@ -157,7 +157,7 @@ export const BuildingsTable = ({
           >
             {t("columns.name")}
           </TableHead>
-          <TableHead className="md:w-52 max-md:hidden">{t("columns.location")}</TableHead>
+          <TableHead className="md:w-40 lg:w-52 max-md:hidden">{t("columns.location")}</TableHead>
           <TableHead
             numeric
             align="end"
@@ -193,10 +193,10 @@ export const BuildingsTable = ({
         <TableBody>
           {rows.map((b) => (
             <TableRow key={b.id}>
-              <TableCell className="truncate" title={b.name}>
+              <TableCell className="min-w-0" title={b.name}>
                 <Link
                   href={`/buildings/${b.id}`}
-                  className="font-medium text-brand-ink hover:underline"
+                  className="block truncate font-medium text-brand-ink hover:underline"
                 >
                   {b.name}
                 </Link>

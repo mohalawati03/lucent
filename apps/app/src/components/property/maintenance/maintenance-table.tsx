@@ -170,10 +170,10 @@ export const MaintenanceTable = ({
         <TableRow interactive={false}>
           {/* Column priority: what, where, how urgent, where in the process. */}
           <TableHead>{t("columns.title")}</TableHead>
-          <TableHead className="md:w-[7.5rem] max-md:hidden">{t("columns.unit")}</TableHead>
+          <TableHead className="max-lg:hidden lg:w-[7.5rem]">{t("columns.unit")}</TableHead>
           <TableHead className="md:w-[7rem]">{t("columns.priority")}</TableHead>
           <TableHead className="md:w-32">{t("columns.status")}</TableHead>
-          <TableHead className="md:w-36 max-lg:hidden">{t("columns.tenant")}</TableHead>
+          <TableHead className="max-xl:hidden xl:w-36">{t("columns.tenant")}</TableHead>
           {/* The VENDOR column is not here, and that is the deliberate part of
               "deliberate column widths": nine columns ask for more than the
               1060px this list gets at 1366, and the one they were taking it from
@@ -181,11 +181,14 @@ export const MaintenanceTable = ({
               bedroo…" on every request the office actually reads. Who is doing
               the work is a handling detail: it keeps its place on the card and
               on the record, beside the phone number you would call. */}
-          <TableHead money className="md:w-[7rem]">{t("columns.cost")}</TableHead>
+          {/* Below xl the tenant and the cost step out (both on the request
+              itself): with the rail beside it a 1024px screen leaves this
+              card ~740px, and the full set squeezed the title to nothing. */}
+          <TableHead money className="max-xl:hidden xl:w-[7rem]">{t("columns.cost")}</TableHead>
           <TableHead
             numeric
             align="end"
-            className="md:w-[7.5rem]"
+            className="md:w-[8.5rem]"
             sortDirection={dir}
             onSort={toggleCreated}
           >
@@ -207,13 +210,20 @@ export const MaintenanceTable = ({
         <TableBody>
           {rows.map((r) => (
             <TableRow key={r.id}>
-              <TableCell dir="auto" className="truncate" title={r.title}>
+              <TableCell dir="auto" className="min-w-0" title={r.title}>
                 <Link
                   href={`/maintenance/${r.id}`}
-                  className="font-medium text-brand-ink hover:underline"
+                  className="block truncate font-medium text-brand-ink hover:underline"
                 >
                   {r.title}
                 </Link>
+                {/* below lg the unit column steps out; it rides here */}
+                {r.unitNumber && (
+                  <span className="block truncate text-xs text-muted-foreground lg:hidden">
+                    <span className="numeric">{r.unitNumber}</span>
+                    {r.buildingName ? ` · ${r.buildingName}` : ""}
+                  </span>
+                )}
               </TableCell>
               {/* The one column allowed to clip. The building repeats down a run
                   of rows and the filter above states it in full, so an ellipsis
@@ -221,7 +231,7 @@ export const MaintenanceTable = ({
                   building 15px of height. */}
               <TableCell
                 muted
-                className="truncate max-md:hidden"
+                className="truncate max-lg:hidden"
                 title={[r.unitNumber, r.buildingName].filter(Boolean).join(" · ") || undefined}
               >
                 <span className="numeric">{r.unitNumber ?? "–"}</span>
@@ -242,14 +252,14 @@ export const MaintenanceTable = ({
               </TableCell>
               <TableCell
                 dir="auto"
-                className="truncate max-lg:hidden"
+                className="truncate max-xl:hidden"
                 title={r.tenantName ?? undefined}
               >
                 {r.tenantName ?? (
                   <span className="text-muted-foreground">{t("noTenant")}</span>
                 )}
               </TableCell>
-              <TableCell money>
+              <TableCell money className="max-xl:hidden">
                 {r.costBaisa > 0 ? formatMoney(r.costBaisa, locale) : "–"}
               </TableCell>
               <TableCell numeric align="end" muted nowrap>

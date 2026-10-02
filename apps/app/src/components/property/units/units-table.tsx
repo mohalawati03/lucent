@@ -266,8 +266,13 @@ export const UnitsTable = ({
             >
               {t("columns.number")}
             </TableHead>
+            {/* The steps follow the card, not the screen (founder, 2026-10-02):
+                with the rail beside it a 1024px screen leaves this card ~740px,
+                and the full set of fixed widths squeezed the tenant to nothing.
+                Below xl the building rides under the unit number and the type
+                steps out; the floor waits for 2xl — all are on the record. */}
             {showBuilding && (
-              <TableHead className="md:w-40 max-lg:hidden">
+              <TableHead className="max-xl:hidden xl:w-40">
                 {t("columns.building")}
               </TableHead>
             )}
@@ -281,10 +286,10 @@ export const UnitsTable = ({
             >
               {t("columns.rent")}
             </TableHead>
-            <TableHead numeric className="md:w-20 max-xl:hidden">
+            <TableHead numeric className="max-2xl:hidden 2xl:w-20">
               {t("columns.floor")}
             </TableHead>
-            <TableHead className="md:w-24 max-lg:hidden">{t("columns.type")}</TableHead>
+            <TableHead className="max-xl:hidden xl:w-24">{t("columns.type")}</TableHead>
             {/* Beds and baths are NOT here, and that is the deliberate part of
                 "deliberate column widths": the ten columns this list used to
                 carry ask for 1122px of a laptop that has 1060, so every row
@@ -325,13 +330,21 @@ export const UnitsTable = ({
                       onCheckedChange={() => toggleRow(unit.id)}
                     />
                   )}
-                  <TableCell>
+                  <TableCell className="min-w-0">
                     <Link
                       href={`/units/${unit.id}`}
-                      className="numeric font-medium text-brand-ink hover:underline"
+                      className="numeric block truncate font-medium text-brand-ink hover:underline"
                     >
                       {unit.unit_number}
                     </Link>
+                    {showBuilding && unit.buildingName && (
+                      <span
+                        className="block truncate text-xs text-muted-foreground xl:hidden"
+                        title={unit.buildingName}
+                      >
+                        {unit.buildingName}
+                      </span>
+                    )}
                   </TableCell>
                   {showBuilding && (
                     /* Allowed to clip: it repeats down a run of rows and the
@@ -341,7 +354,7 @@ export const UnitsTable = ({
                        hover and a screen reader away. */
                     <TableCell
                       muted
-                      className="truncate max-lg:hidden"
+                      className="truncate max-xl:hidden"
                       title={unit.buildingName}
                     >
                       {unit.buildingName ?? "–"}
@@ -364,10 +377,10 @@ export const UnitsTable = ({
                     editable={canWrite}
                     onSaved={() => router.refresh()}
                   />
-                  <TableCell numeric className="max-xl:hidden">
+                  <TableCell numeric className="max-2xl:hidden">
                     {floorLabel(unit.floor)}
                   </TableCell>
-                  <TableCell className="max-lg:hidden">{t(`type.${unit.type}`)}</TableCell>
+                  <TableCell className="max-xl:hidden">{t(`type.${unit.type}`)}</TableCell>
                   <TableCell numeric align="end" className="max-xl:hidden">
                     {unit.area_sqm != null ? t("areaValue", { n: unit.area_sqm }) : "–"}
                   </TableCell>

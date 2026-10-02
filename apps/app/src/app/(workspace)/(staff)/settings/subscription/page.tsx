@@ -283,7 +283,7 @@ export default async function SubscriptionSettingsPage({
                 <TableHead>{t("invoices.period")}</TableHead>
                 <TableHead money>{t("invoices.total")}</TableHead>
                 <TableHead>{t("invoices.status")}</TableHead>
-                <TableHead>{t("invoices.issued")}</TableHead>
+                <TableHead className="max-lg:hidden">{t("invoices.issued")}</TableHead>
                 <TableHead align="end">{t("invoices.actions")}</TableHead>
               </TableRow>
             </TableHeader>
@@ -293,10 +293,16 @@ export default async function SubscriptionSettingsPage({
                   <TableCell numeric className="font-medium">
                     {invoice.invoice_number ?? "—"}
                   </TableCell>
-                  <TableCell numeric nowrap muted>
+                  {/* The period may break between its two dates (never inside
+                      one) so the table fits an iPad without clipping. */}
+                  <TableCell numeric muted>
                     <span dir="ltr">
-                      {formatDate(invoice.period_start, locale)} –{" "}
-                      {formatDate(invoice.period_end, locale)}
+                      <span className="whitespace-nowrap">
+                        {formatDate(invoice.period_start, locale)} –
+                      </span>{" "}
+                      <span className="whitespace-nowrap">
+                        {formatDate(invoice.period_end, locale)}
+                      </span>
                     </span>
                   </TableCell>
                   <TableCell money>
@@ -310,11 +316,11 @@ export default async function SubscriptionSettingsPage({
                       label={t(`invoices.status_${invoice.status}`)}
                     />
                   </TableCell>
-                  <TableCell numeric nowrap muted>
+                  <TableCell numeric nowrap muted className="max-lg:hidden">
                     <span dir="ltr">{formatDate(invoice.issued_at, locale)}</span>
                   </TableCell>
-                  <TableCell align="end" nowrap>
-                    <div className="flex items-center justify-end gap-1">
+                  <TableCell align="end">
+                    <div className="flex flex-wrap items-center justify-end gap-1">
                       {/* A route handler, not a page: a plain anchor, opened
                           beside the workspace like every other PDF. */}
                       <Button asChild variant="ghost" size="sm">

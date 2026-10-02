@@ -190,13 +190,18 @@ export const OwnersTable = ({
           </TableHead>
           <TableHead className="md:w-36">{t("cols.portal")}</TableHead>
           <TableHead
-            className="md:w-72 max-md:hidden"
+            className="max-lg:hidden lg:w-56 xl:w-72"
             sortDirection={sortState("buildings")}
             onSort={() => applySort("buildings")}
           >
             {t("cols.buildings")}
           </TableHead>
-          <TableHead className="md:w-[9.5rem] max-lg:hidden">{t("cols.phone")}</TableHead>
+          {/* The steps follow the card, not the screen (founder, 2026-10-02):
+              with the rail beside it a 1024px screen leaves this card ~740px,
+              and the full set of fixed widths left the name nothing. Below xl
+              the phone steps out, below lg the holdings (both are on the
+              record), so the name always keeps real room. */}
+          <TableHead className="max-xl:hidden xl:w-[9.5rem]">{t("cols.phone")}</TableHead>
           <TableHead
             money
             className="md:w-40"
@@ -236,7 +241,7 @@ export const OwnersTable = ({
                   label={owner.portalActive ? t("portalActive") : t("portalNone")}
                 />
               </TableCell>
-              <TableCell className="max-md:hidden">
+              <TableCell className="max-lg:hidden">
                 {owner.held.length === 0 ? (
                   <span className="text-muted-foreground">{t("noBuildings")}</span>
                 ) : (
@@ -253,7 +258,7 @@ export const OwnersTable = ({
                   </span>
                 )}
               </TableCell>
-              <TableCell numeric muted className="max-lg:hidden">
+              <TableCell numeric muted className="max-xl:hidden">
                 {owner.phone ? <bdi dir="ltr">{owner.phone}</bdi> : "–"}
               </TableCell>
               <TableCell money>{owner.fee}</TableCell>

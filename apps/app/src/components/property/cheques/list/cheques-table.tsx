@@ -22,7 +22,7 @@ import {
   TableRow,
   TableSelectCell,
   TableSelectHead,
-  type TableColumn,
+
 } from "@/components/ui/table"
 import { formatDate, formatMoney } from "@/lib/format"
 import { THUMB_RENDER_HEIGHT, THUMB_RENDER_WIDTH } from "@/lib/storage/limits"
@@ -96,7 +96,6 @@ const MARK: Partial<
  */
 const CARD_THUMB_HEIGHT = 40
 
-const ROW_ACTION_WIDTH = "3rem"
 
 export const ChequesTable = ({
   rows,
@@ -173,27 +172,22 @@ export const ChequesTable = ({
    * place on the CARD, which has the room, and on the cheque's own page, which is
    * where the full image was always loaded (§8.2). Say the word and it comes
    * back: it costs the tenant column 72px.
+   *
+   * ── BELOW 1280px THE COLUMNS STEP OUT (founder, 2026-10-02: text spilling
+   * out of boxes on laptops and iPads) ─────────────────────────────────────
+   * Those widths add up to ~850px before the tenant gets a pixel, so on a
+   * 1024–1180px screen the tenant column collapsed to nothing and on an iPad in
+   * portrait the bank was cut off at the card's edge. So the widths now sit on
+   * the headers, per breakpoint, and the low-priority columns step out instead
+   * of squeezing: below xl the bank goes (the cheque's own page has it) and the
+   * unit rides under the tenant's name; below lg the tenant column goes too and
+   * the name rides under the cheque number, which becomes the flexible column.
+   * Nothing is lost — every value is still on the row — and nothing clips.
    */
-  const columns: TableColumn[] = [
-    { width: "2.75rem" },
-    { width: "6rem" },
-    { width: "9rem" },
-    { width: "8.75rem" },
-    { width: "7rem" },
-    {},
-    { width: "5rem" },
-    { width: "11.75rem" },
-    ...(canAct ? [{ width: ROW_ACTION_WIDTH }] : []),
-  ]
+  const colCount = 8 + (canAct ? 1 : 0)
 
   return (
-    <Table
-      label={t("title")}
-      className="table-fixed"
-      minWidth={canAct ? "66rem" : "63rem"}
-      surface="plane"
-      columns={columns}
-    >
+    <Table label={t("title")} className="table-fixed" surface="plane">
       <TableHeader>
         <TableRow interactive={false}>
           <TableSelectHead
@@ -207,25 +201,28 @@ export const ChequesTable = ({
             }
             onCheckedChange={() => toggleAll(selectable)}
           />
-          <TableHead>{t("cols.number")}</TableHead>
+          <TableHead className="lg:w-24">{t("cols.number")}</TableHead>
           <TableHead
+            className="md:w-36"
             sortDirection={sortable ? dir : undefined}
             onSort={sortable ? flipDir : undefined}
           >
             {t("cols.due")}
           </TableHead>
-          <TableHead money>{t("cols.amount")}</TableHead>
-          <TableHead>{t("cols.status")}</TableHead>
-          <TableHead>{t("cols.tenant")}</TableHead>
-          <TableHead>{t("cols.unit")}</TableHead>
-          <TableHead>{t("cols.bank")}</TableHead>
+          <TableHead money className="md:w-[8.75rem]">
+            {t("cols.amount")}
+          </TableHead>
+          <TableHead className="md:w-28">{t("cols.status")}</TableHead>
+          <TableHead className="max-lg:hidden">{t("cols.tenant")}</TableHead>
+          <TableHead className="max-xl:hidden xl:w-20">{t("cols.unit")}</TableHead>
+          <TableHead className="max-xl:hidden xl:w-[11.75rem]">{t("cols.bank")}</TableHead>
           {canAct && <TableActionsHead label={t("rowActions")} />}
         </TableRow>
       </TableHeader>
 
       {rows.length === 0 && empty ? (
         <TableEmpty
-          colSpan={columns.length}
+          colSpan={colCount}
           title={empty.title}
           body={empty.body}
           action={empty.action}
@@ -250,13 +247,21 @@ export const ChequesTable = ({
                     })
                   }
                 />
-                <TableCell>
+                <TableCell className="min-w-0">
                   <Link
                     href={"/cheques/" + c.id}
-                    className="numeric font-medium text-brand-ink hover:underline"
+                    className="numeric block truncate font-medium text-brand-ink hover:underline"
                   >
                     {c.cheque_number}
                   </Link>
+                  {/* below lg the tenant column steps out; the name rides here */}
+                  <span
+                    className="block truncate text-xs text-muted-foreground lg:hidden"
+                    title={c.tenantName || undefined}
+                  >
+                    {c.tenantName || "–"}
+                    {c.unit_number ? ` · ${c.unit_number}` : ""}
+                  </span>
                 </TableCell>
                 <TableCell numeric nowrap title={signalWord}>
                   <span
@@ -271,8 +276,17 @@ export const ChequesTable = ({
                 <TableCell>
                   <ChequeStatusBadge status={c.status} label={t(`status.${c.status}`)} />
                 </TableCell>
-                <TableCell className="truncate" title={c.tenantName || undefined}>
-                  {c.tenantName || <span className="text-muted-foreground">–</span>}
+                <TableCell className="min-w-0 max-lg:hidden" title={c.tenantName || undefined}>
+                  <span className="block truncate">
+                    {c.tenantName || <span className="text-muted-foreground">–</span>}
+                  </span>
+                  {/* below xl the unit column steps out; it rides here */}
+                  {c.unit_number && (
+                    <span className="block truncate text-xs text-muted-foreground xl:hidden">
+                      {c.unit_number}
+                      {c.buildingName ? ` · ${c.buildingName}` : ""}
+                    </span>
+                  )}
                 </TableCell>
                 {/* THE UNIT NUMBER ALONE. The building was here, and at any
                     width this table can afford it clipped to "301 · Q…", which
@@ -283,6 +297,7 @@ export const ChequesTable = ({
                     a screen reader away. */}
                 <TableCell
                   numeric
+                  className="max-xl:hidden"
                   title={
                     c.buildingName
                       ? (c.unit_number || "–") + " · " + c.buildingName
@@ -291,7 +306,7 @@ export const ChequesTable = ({
                 >
                   <span className="font-medium">{c.unit_number || "–"}</span>
                 </TableCell>
-                <TableCell muted className="truncate" title={c.bank_name || undefined}>
+                <TableCell muted className="truncate max-xl:hidden" title={c.bank_name || undefined}>
                   {c.bank_name || "–"}
                 </TableCell>
                 {canAct && (

@@ -351,24 +351,41 @@ export const HeaderSearch = () => {
             }}
             className="flex h-14 w-full cursor-text items-center gap-3 rounded-full bg-card ps-5 pe-1.5 transition-shadow duration-[250ms] ease-out focus-within:ring-1 focus-within:ring-ring/30 motion-reduce:transition-none lg:h-[4.375rem] lg:ps-[1.375rem] lg:pe-[0.4375rem]"
           >
-            <Command.Input
-              ref={inputRef}
-              value={input}
-              onValueChange={setInput}
-              onKeyDown={(event) => {
-                // Escape stands the field down; the blur is what folds the
-                // panel and lets the pill exhale back to its resting width.
-                if (event.key === "Escape") {
-                  event.preventDefault()
-                  event.currentTarget.blur()
-                }
-              }}
-              placeholder={t("placeholder")}
-              aria-label={hint}
-              aria-keyshortcuts="Meta+K Control+K"
-              title={hint}
-              className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
-            />
+            {/* THE HINT IS DRAWN, NOT NATIVE (founder, 2026-10-02: text cut
+                mid-word on laptops and iPads). A native placeholder cannot
+                change with the room it has, and on a 1024–1279px screen the
+                pill is narrower than "Search by name, phone, or number", so it
+                was sliced mid-word. The input keeps a blank placeholder only so
+                `:placeholder-shown` can tell this overlay when the field is
+                empty; the overlay says the full hint from xl up, a short one
+                below, and ends on an ellipsis if even that will not fit. */}
+            <div className="relative flex min-w-0 flex-1 items-center">
+              <Command.Input
+                ref={inputRef}
+                value={input}
+                onValueChange={setInput}
+                onKeyDown={(event) => {
+                  // Escape stands the field down; the blur is what folds the
+                  // panel and lets the pill exhale back to its resting width.
+                  if (event.key === "Escape") {
+                    event.preventDefault()
+                    event.currentTarget.blur()
+                  }
+                }}
+                placeholder=" "
+                aria-label={hint}
+                aria-keyshortcuts="Meta+K Control+K"
+                title={hint}
+                className="peer min-w-0 flex-1 bg-transparent text-base text-foreground outline-none"
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 hidden items-center text-base text-muted-foreground peer-placeholder-shown:flex"
+              >
+                <span className="truncate xl:hidden">{t("placeholderShort")}</span>
+                <span className="truncate max-xl:hidden">{t("placeholder")}</span>
+              </span>
+            </div>
             {pending && (
               <span
                 role="status"

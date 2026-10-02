@@ -663,7 +663,11 @@ export const FigureBand = ({
     {figures.map((figure, i) => (
       <div key={i} className="flex min-w-0 flex-col rounded-card bg-card p-5">
         <dt className="text-2xs font-medium text-tertiary-foreground">{figure.label}</dt>
-        <dd className="numeric pt-1 text-2xl font-medium text-foreground tabular-nums">
+        {/* 20px below 2xl (founder, 2026-10-02: figures spilling out of
+            their cards on iPads and laptops). An Omani amount like
+            "OMR 35,830.000" measures ~175px at 24px, wider than a third- or
+            fifth-width card leaves it below 1536px; at 20px it fits. */}
+        <dd className="numeric pt-1 text-xl font-medium text-foreground tabular-nums 2xl:text-2xl">
           {figure.value}
         </dd>
       </div>

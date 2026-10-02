@@ -133,7 +133,9 @@ export const KpiStrip = async ({ locale }: { locale: Locale }) => {
       <h2 id="kpi-heading" className="sr-only">
         {t("heading")}
       </h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {/* Between sm and xl the third card spans the row instead of standing
+          alone beside an empty slot. */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 sm:[&>*:last-child]:col-span-2 xl:[&>*:last-child]:col-span-1">
         <StatCard
           label={t("totalProperties")}
           /* A count, not money: Western digits in both locales, the convention

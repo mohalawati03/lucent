@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server"
 
 import { resolveLocale } from "@/i18n/locale"
 import type { Locale } from "@/i18n/config"
-import { formatMoney, formatPercent } from "@/lib/format"
+import { formatBaisa, formatMoney, formatPercent } from "@/lib/format"
 import { loadExpenseSummary } from "@/lib/reports/queries/expense-summary"
 import { createServerSupabase } from "@/lib/supabase/server"
 
@@ -116,6 +116,8 @@ const formatters = (locale: Locale) => {
 
   return {
     money: (v: number | string) => formatMoney(v, locale),
+    /** The amount without its currency, for a legend whose ring names it. */
+    figure: (v: number | string) => formatBaisa(v, locale),
     monthShort: (iso: string) => {
       const d = new Date(iso)
       if (Number.isNaN(d.getTime())) return iso
@@ -242,7 +244,9 @@ export const AnalyticsCharts = async ({ filters }: { filters: DashboardFilters }
       key: g.id,
       label: g.name,
       value: g.value,
-      valueText: f.money(g.value),
+      // bare figures: the ring states the currency, and the "OMR " on every
+      // line was what left the names no room on a laptop (founder, 2026-10-02)
+      valueText: f.figure(g.value),
     })),
     ...(tail.length > 0
       ? [
@@ -250,7 +254,7 @@ export const AnalyticsCharts = async ({ filters }: { filters: DashboardFilters }
             key: "other",
             label: t("otherCategories", { count: tail.length, n: String(tail.length) }),
             value: tailTotal,
-            valueText: f.money(tailTotal),
+            valueText: f.figure(tailTotal),
           },
         ]
       : []),
@@ -329,7 +333,7 @@ export const AnalyticsCharts = async ({ filters }: { filters: DashboardFilters }
               slices={slices}
               total={f.compactFigure(costTotal)}
               totalUnit={f.currencyUnit}
-              totalExact={f.money(costTotal)}
+              totalExact={f.figure(costTotal)}
               totalLabel={t("costTotalLabel")}
               summaryLabel={t("costSummary", { count: String(costs.length) })}
             />

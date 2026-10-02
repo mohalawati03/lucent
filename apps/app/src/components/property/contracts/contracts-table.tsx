@@ -168,6 +168,15 @@ export const ContractsTable = ({
    * rent — the BALANCE is the figure a person acts on, so of the two money
    * columns it is the one that never leaves, with the number, the status and
    * the end date this list is ordered by.
+   *
+   * THE STEPS ARE SET BY THE CARD'S REAL WIDTH, NOT THE SCREEN'S (founder,
+   * 2026-10-02: text spilling on laptops and iPads). With the rail beside it,
+   * a 1024–1279px screen leaves this card ~740–980px, and the full set of
+   * measured columns came to ~860px before the tenant got a pixel, so the
+   * tenant collapsed there. So: below xl the rent and the unit step out (the
+   * unit rides under the tenant's name), and below lg — an iPad in portrait,
+   * no rail — the number steps out too and rides under the name as the row's
+   * link. Every value stays on the row; nothing clips.
    */
   const colCount = 5 + (showFinancial ? 2 : 0) + (canAct ? 1 : 0)
 
@@ -179,8 +188,8 @@ export const ContractsTable = ({
     >
       <TableHeader>
         <TableRow interactive={false}>
-          <TableHead className="md:w-[8.25rem]">{t("cols.number")}</TableHead>
-          <TableHead className="md:w-[10.5rem] max-md:hidden">{t("cols.unit")}</TableHead>
+          <TableHead className="max-lg:hidden lg:w-[8.25rem]">{t("cols.number")}</TableHead>
+          <TableHead className="max-xl:hidden xl:w-[10.5rem]">{t("cols.unit")}</TableHead>
           <TableHead>{t("cols.tenant")}</TableHead>
           <TableHead className="md:w-[7.5rem]">{t("cols.status")}</TableHead>
           {/* THE END DATE, not the whole term, and that is the deliberate part
@@ -193,14 +202,14 @@ export const ContractsTable = ({
               title, and it keeps its place in full on the card and the record.
               PAYS went the same way, for the same reason. */}
           <TableHead
-            className="md:w-32"
+            className="md:w-[8.5rem]"
             sortDirection={sortable ? dir : undefined}
             onSort={sortable ? flipDir : undefined}
           >
             {t("cols.end")}
           </TableHead>
           {showFinancial && (
-            <TableHead money className="md:w-32 max-lg:hidden">
+            <TableHead money className="md:w-32 max-xl:hidden">
               {t("cols.rent")}
             </TableHead>
           )}
@@ -224,10 +233,10 @@ export const ContractsTable = ({
             const owed = Number(c.balance_baisa) !== 0
             return (
               <TableRow key={c.id}>
-                <TableCell>
+                <TableCell className="max-lg:hidden">
                   <Link
                     href={"/contracts/" + c.id}
-                    className="numeric font-medium text-brand-ink hover:underline"
+                    className="numeric block truncate font-medium text-brand-ink hover:underline"
                   >
                     {c.contract_number}
                   </Link>
@@ -238,7 +247,7 @@ export const ContractsTable = ({
                     every row of that building 15px of height. `title` keeps the
                     whole name a hover and a screen reader away. */}
                 <TableCell
-                  className="truncate max-md:hidden"
+                  className="truncate max-xl:hidden"
                   title={
                     c.buildingName ? c.unit_number + " · " + c.buildingName : undefined
                   }
@@ -251,8 +260,24 @@ export const ContractsTable = ({
                     </span>
                   )}
                 </TableCell>
-                <TableCell className="truncate" title={c.tenantName || undefined}>
-                  {c.tenantName || <span className="text-muted-foreground">–</span>}
+                <TableCell className="min-w-0" title={c.tenantName || undefined}>
+                  <span className="block truncate">
+                    {c.tenantName || <span className="text-muted-foreground">–</span>}
+                  </span>
+                  {/* What the hidden columns held, under the name: below lg the
+                      number (as the row's link) and the unit; from lg to xl the
+                      unit alone. */}
+                  <span className="block truncate text-xs text-muted-foreground xl:hidden">
+                    <Link
+                      href={"/contracts/" + c.id}
+                      className="numeric font-medium text-brand-ink hover:underline lg:hidden"
+                    >
+                      {c.contract_number}
+                    </Link>
+                    <span className="lg:hidden">{c.unit_number ? " · " : ""}</span>
+                    {c.unit_number && <span className="numeric">{c.unit_number}</span>}
+                    {c.buildingName ? ` · ${c.buildingName}` : ""}
+                  </span>
                 </TableCell>
                 <TableCell>
                   <ContractStatusBadge status={c.status} label={tp(c.status)} />
@@ -271,7 +296,7 @@ export const ContractsTable = ({
                   {formatDate(c.end_date, locale)}
                 </TableCell>
                 {showFinancial && (
-                  <TableCell money className="max-lg:hidden">
+                  <TableCell money className="max-xl:hidden">
                     {formatMoney(c.rent_baisa, locale)}
                   </TableCell>
                 )}

@@ -228,8 +228,13 @@ export const UtilityBillsTable = ({
       <TableHeader>
         <TableRow interactive={false}>
           <TableHead className="md:w-[6.5rem]">{t("columns.type")}</TableHead>
+          {/* The steps follow the card, not the screen (founder, 2026-10-02):
+              with the rail beside it a 1024px screen leaves this card ~740px,
+              and the full set of fixed widths squeezed the period to nothing.
+              Below lg the unit rides under the type; the due date steps out
+              below xl and the consumption below 2xl — all on the bill. */}
           {showUnit && (
-            <TableHead className="md:w-48 max-md:hidden">{t("columns.unit")}</TableHead>
+            <TableHead className="max-lg:hidden lg:w-40 xl:w-48">{t("columns.unit")}</TableHead>
           )}
           <TableHead
             sortDirection={sortable ? dir : undefined}
@@ -237,12 +242,12 @@ export const UtilityBillsTable = ({
           >
             {t("columns.period")}
           </TableHead>
-          <TableHead numeric align="end" className="md:w-[7.5rem] max-xl:hidden">
+          <TableHead numeric align="end" className="max-2xl:hidden 2xl:w-[7.5rem]">
             {t("columns.consumption")}
           </TableHead>
           <TableHead money className="md:w-32">{t("columns.amount")}</TableHead>
           <TableHead className="md:w-32">{t("columns.status")}</TableHead>
-          <TableHead numeric className="md:w-[7.5rem] max-lg:hidden">
+          <TableHead numeric className="max-xl:hidden xl:w-[7.5rem]">
             {t("columns.due")}
           </TableHead>
           {showActions && <TableActionsHead label={t("rowActions")} />}
@@ -270,7 +275,14 @@ export const UtilityBillsTable = ({
             )}`
             return (
               <TableRow key={b.id}>
-                <TableCell>{tType(b.type)}</TableCell>
+                <TableCell className="min-w-0">
+                  <span className="block truncate">{tType(b.type)}</span>
+                  {showUnit && unitLabel && (
+                    <span className="block truncate text-xs text-muted-foreground lg:hidden">
+                      {unitLabel}
+                    </span>
+                  )}
+                </TableCell>
                 {showUnit && (
                   /* THE ONE COLUMN ALLOWED TO CLIP, and it clips from the far
                      end on purpose. The unit NUMBER is what identifies the row
@@ -282,7 +294,7 @@ export const UtilityBillsTable = ({
                      leaving "Mawaleh Residen…" on every row of that building.
                      The title attribute keeps the whole label a hover and
                      a screen reader away. */
-                  <TableCell className="max-md:hidden" title={unitLabel}>
+                  <TableCell className="max-lg:hidden" title={unitLabel}>
                     <span className="flex items-baseline gap-1">
                       {b.unitHref ? (
                         <Link
@@ -310,7 +322,7 @@ export const UtilityBillsTable = ({
                 <TableCell
                   numeric
                   align="end"
-                  className="max-xl:hidden"
+                  className="max-2xl:hidden"
                   muted={consumption == null}
                   title={
                     consumption == null
@@ -328,7 +340,7 @@ export const UtilityBillsTable = ({
                     label={tStatus(b.status)}
                   />
                 </TableCell>
-                <TableCell numeric nowrap className="max-lg:hidden" muted={!b.due_date}>
+                <TableCell numeric nowrap className="max-xl:hidden" muted={!b.due_date}>
                   {formatDate(b.due_date, locale)}
                 </TableCell>
                 {showActions && (

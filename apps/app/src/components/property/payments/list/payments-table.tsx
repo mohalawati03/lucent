@@ -178,11 +178,14 @@ export const PaymentsTable = ({
           {/* Column priority: receipt, date and amount lead — the essentials
               every width keeps. */}
           <TableHead className="md:w-[7.5rem]">{t("cols.receipt")}</TableHead>
-          <TableHead className="md:w-[7.5rem]" sortDirection={dir} onSort={toggleDate}>
+          <TableHead className="md:w-[8.5rem]" sortDirection={dir} onSort={toggleDate}>
             {t("cols.date")}
           </TableHead>
           <TableHead money className="md:w-32">{t("cols.amount")}</TableHead>
-          <TableHead className="md:w-36 max-md:hidden">{t("cols.method")}</TableHead>
+          {/* Below xl the method steps out (the record and the receipt carry it):
+              with the rail beside it a 1024px screen leaves this card ~740px,
+              and the method was what squeezed the tenant to nothing there. */}
+          <TableHead className="max-xl:hidden xl:w-36">{t("cols.method")}</TableHead>
           <TableHead>{t("cols.tenant")}</TableHead>
           <TableHead className="md:w-[8.5rem] max-lg:hidden">{t("cols.unit")}</TableHead>
           <TableHead className="md:w-[6.5rem] max-xl:hidden">{t("cols.reference")}</TableHead>
@@ -214,7 +217,7 @@ export const PaymentsTable = ({
                 {formatDate(p.received_at, locale)}
               </TableCell>
               <TableCell money>{formatMoney(p.amount_baisa, locale)}</TableCell>
-              <TableCell className="max-md:hidden">
+              <TableCell className="max-xl:hidden">
                 <PaymentMethodBadge method={p.method} label={tMethod(p.method)} />
               </TableCell>
               <TableCell dir="auto" className="truncate" title={p.tenantName || undefined}>
