@@ -506,6 +506,8 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed cancel_subscription another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller records the cancellation with a retention marker and a first-30-days refund flag",
     "public.mark_subscription_invoice_paid(uuid,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner handed mark_subscription_invoice_paid ANOTHER org's open invoice id, refused with insufficient_privilege because it asserts app.is_billing_caller() (service role or platform admin) before touching anything, so the foreign invoice stays 'sent' and no period rolls; a session with no org is refused the same way, and a billing caller settles the invoice",
+    "public.admin_prospect_save(uuid,jsonb)":
+      "prospects.test.ts (0052): an office owner and an aal1 admin each refused admin_prospect_save by app.require_affiliate_admin (platform admin AND aal2) before anything is read or written; an aal2 admin creates a call-in by hand, moves it along its stages, and is refused an unknown stage and an id that does not exist",
     "public.admin_affiliate_set_status(uuid,text,text)":
       "affiliate-program.test.ts: a partner and an office owner each handed admin_affiliate_set_status a partner's id, refused with insufficient_privilege by app.require_affiliate_admin (platform admin AND aal2) before anything is read, so the partner's status and the trail are untouched; an aal2 admin suspends with a reason that lands in the trail",
     "public.admin_referral_void(uuid,text)":

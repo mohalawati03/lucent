@@ -1,0 +1,59 @@
+import "server-only"
+
+import { createServerSupabase } from "@/lib/supabase/server"
+
+/**
+ * The admin surface's read layer for the sales pipeline (0052). Like
+ * lib/admin-affiliates.ts it runs under the signed-in admin's own session —
+ * the definer function re-checks app.is_platform_admin() — and never reaches
+ * for the service key. Null when the pipeline is not deployed yet (0052
+ * unapplied), which the page turns into a quiet note.
+ */
+
+export const PROSPECT_STAGES = ["lead", "contacted", "demo", "proposal", "won", "lost"] as const
+export type ProspectStage = (typeof PROSPECT_STAGES)[number]
+
+export const PROSPECT_SOURCES = [
+  "website",
+  "instagram",
+  "call_in",
+  "whatsapp",
+  "referral",
+  "walk_in",
+  "other",
+] as const
+export type ProspectSource = (typeof PROSPECT_SOURCES)[number]
+
+export const PROSPECT_INTERESTS = ["rental", "sales", "both"] as const
+export const PROSPECT_SYSTEMS = ["excel", "notebook", "software", "nothing"] as const
+
+export type Prospect = {
+  id: string
+  created_at: string
+  updated_at: string
+  name: string
+  office_name: string | null
+  phone: string | null
+  email: string | null
+  area: string | null
+  unit_count: number | null
+  interest: (typeof PROSPECT_INTERESTS)[number] | null
+  current_system: (typeof PROSPECT_SYSTEMS)[number] | null
+  message: string | null
+  source: ProspectSource
+  stage: ProspectStage
+  next_action_date: string | null
+  notes: string | null
+  locale: "en" | "ar" | null
+  source_page: string | null
+}
+
+export const listProspects = async (): Promise<Prospect[] | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("admin_prospects_list")
+  if (error) {
+    console.error("[admin:prospects]", error.message)
+    return null
+  }
+  return (data ?? []) as Prospect[]
+}

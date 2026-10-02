@@ -15,11 +15,11 @@ const NAV_ITEMS = [
      live demo — a private copy of the demo office, opened on a role picker
      (/demo forwards to the platform's demo host). */
   { key: "product", href: "/product" },
-  /* no "Pricing" link here — the founder: pricing is part of the platform
-     page, not a destination of its own. The pricing section's CTA stays the
-     one door to /subscribe (the footer still deep-links the anchor). */
+  /* Pricing is a page of its own again (the Oct 2026 spec puts /pricing
+     first in its build order); FAQ stepped down to the footer to make the
+     room, as the spec's navigation has no FAQ. */
+  { key: "pricing", href: "/pricing" },
   { key: "about", href: "/about" },
-  { key: "faq", href: "/faq" },
   /* joined the bar 2026-09-09 (founder): with every "Join us now" pointing
      at /subscribe, the header carried no path to a human at all. */
   { key: "contact", href: "/contact" },
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
 
 export async function SiteHeader() {
   const t = await getTranslations("nav")
-  const cta = await getTranslations("common.cta")
+
 
   return (
     <ScrollHeader>
@@ -55,7 +55,7 @@ export async function SiteHeader() {
                         href: "/product",
                         icon: "overview" as const,
                       },
-                      { label: t("demo"), hint: t("demoHint"), href: "/demo", icon: "demo" as const },
+                      { label: t("demo"), hint: t("demoHint"), href: "/live-demo", icon: "demo" as const },
                     ],
                   }
                 : {}),
@@ -88,9 +88,11 @@ export async function SiteHeader() {
               lg now goes through the menu, which has carried this same action
               all along, so nothing is lost at any width and the bar is never
               a hamburger sitting next to the links it duplicates. */}
+          {/* the site's one action (the Oct 2026 spec): a demo. Subscribing
+              online stays a step away, on /pricing. */}
           <span className="cta-pulse ms-2 hidden rounded-full lg:inline-flex">
             <Button variant="luminous" className="px-4" asChild>
-              <Link href="/subscribe">{cta("requestAccess")}</Link>
+              <Link href="/demo">{t("bookDemo")}</Link>
             </Button>
           </span>
           <MobileNav />

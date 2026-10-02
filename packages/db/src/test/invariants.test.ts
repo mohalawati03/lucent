@@ -893,6 +893,8 @@ describe("the ladder each policy answers to", () => {
     affiliate_payouts: "what Lucent paid a partner (0047): aal2-admin writes through a definer function, admin reads, no client grant",
     affiliate_events: "the referral programme's append-only trail (0047): written only by definer functions, read only by the admin",
     admin_notifications: "Lucent's own notification centre (0047): platform events for the founder, no org and no customer anywhere near it",
+    prospects:
+      "Lucent's own sales pipeline (0052): offices and people who asked for a demo, before any of them is a customer — no org_id, no client grant, the one policy is app.is_platform_admin(), the website writes only through the service-role door prospect_submit, and the admin through definer functions gated on app.require_affiliate_admin. Exercised by prospects.test.ts",
     subscription_settlements:
       "what a subscription payment actually netted Lucent after the processor's fee (0047). Lucent's commercial data about its OWN costs — the office never reads it, and the one policy is app.is_platform_admin()",
   }

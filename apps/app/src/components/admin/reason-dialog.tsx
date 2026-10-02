@@ -114,7 +114,9 @@ export function ReasonDialog({
         ref={dialogRef}
         className={cn(
           "m-auto w-[min(30rem,92vw)] rounded-lg border border-border bg-card p-0",
-          "text-card-foreground shadow-lg backdrop:bg-foreground/40"
+          // text-start: these dialogs live in end-aligned table cells and
+          // would otherwise inherit that alignment for every line inside
+          "text-start text-card-foreground shadow-lg backdrop:bg-foreground/40"
         )}
         onClose={() => {
           setReason("")

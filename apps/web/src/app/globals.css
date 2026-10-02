@@ -55,6 +55,11 @@
   --color-rime-foreground: var(--rime-foreground);
   --color-comet: var(--comet);
   --color-border-subtle: var(--border-subtle);
+  /* the spec's three status colours (Oct 2026): available, reserved, sold —
+     the developer grid's cells and the comparison table's marks */
+  --color-sage: var(--sage);
+  --color-amber: var(--amber);
+  --color-rust: var(--rust);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -125,6 +130,13 @@
      rung below, never this. */
   --rime: #c8d9e6; /* SKY — the solid pill FILL, hover tints. NEVER text. */
   --comet: #a9c8da; /* Sky one step deeper — glows, highlights */
+  /* STATUS (the Oct 2026 spec): Sage = available / yes, Amber = reserved /
+     limited, Rust = sold / no. Fills and marks only — as text on Wool,
+     Sage holds 4.6:1 and Rust 4.5:1, Amber only 3:1, so Amber never sets
+     body copy. */
+  --sage: #5f8471;
+  --amber: #b0904f;
+  --rust: #a5675c;
 
   --background: var(--frost);
   /* the alternating section surface — one shaded step down the same ice,
@@ -256,6 +268,10 @@
   --ice: #93b3cc;
   --rime: #24354d; /* Sky's dark twin — the pill fill goes deep, still a fill */
   --comet: #9fc3da;
+  /* the status set lifted for navy: same hues, enough light to read */
+  --sage: #8fb5a1;
+  --amber: #d4b578;
+  --rust: #cf9286;
 
   /* the named dark itself, not a lighter navy standing in for it */
   --background: #0f1a2b;
@@ -1550,6 +1566,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* every number on the site sets in tabular figures (the Oct 2026 spec):
+       prices, counts and dates line up in columns and do not jitter while a
+       slider moves them */
+    font-variant-numeric: tabular-nums;
   }
   html {
     @apply font-sans;

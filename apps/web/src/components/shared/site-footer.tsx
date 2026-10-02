@@ -53,7 +53,8 @@ export async function SiteFooter() {
   const t = await getTranslations("footer")
   const site = await getTranslations("site")
   const closing = await getTranslations("home.closing")
-  const cta = await getTranslations("common.cta")
+  /* the night's one action is the site's one action: book a demo */
+  const closingCta = await getTranslations("common.closing")
   /* the contact line is written once, under contact.direct, and spoken both
      here and on the contact page — so the two surfaces can never drift */
   const direct = await getTranslations("contact.direct")
@@ -66,8 +67,9 @@ export async function SiteFooter() {
       heading: t("columns.product"),
       links: [
         { label: t("links.platform"), href: "/product" },
-        { label: t("links.pricing"), href: "/product#pricing" },
-        { label: t("links.demo"), href: "/demo" },
+        { label: t("links.pricing"), href: "/pricing" },
+        { label: t("links.bookDemo"), href: "/demo" },
+        { label: t("links.demo"), href: "/live-demo" },
       ],
     },
     {
@@ -237,7 +239,7 @@ export async function SiteFooter() {
             <Reveal delay={0.15}>
               <div className="mt-9 flex justify-center">
                 <Button variant="luminous" size="xl" asChild>
-                  <Link href="/subscribe">{cta("requestAccess")}</Link>
+                  <Link href="/demo">{closingCta("cta")}</Link>
                 </Button>
               </div>
             </Reveal>

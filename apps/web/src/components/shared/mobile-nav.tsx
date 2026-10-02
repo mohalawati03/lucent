@@ -21,15 +21,15 @@ import { Link } from "@/i18n/navigation"
 const NAV_ITEMS = [
   { key: "product", href: "/product" },
   /* under Platform, as on the desktop bar's dropdown */
-  { key: "demo", href: "/demo", nested: true },
+  { key: "demo", href: "/live-demo", nested: true },
+  { key: "pricing", href: "/pricing" },
   { key: "about", href: "/about" },
-  { key: "faq", href: "/faq" },
   { key: "contact", href: "/contact" },
 ] as const
 
 export function MobileNav() {
   const t = useTranslations("nav")
-  const cta = useTranslations("common.cta")
+
   const locale = useLocale()
   const [open, setOpen] = React.useState(false)
 
@@ -92,8 +92,8 @@ export function MobileNav() {
           </div>
 
           <Button variant="luminous" size="xl" className="w-full" asChild>
-            <Link href="/subscribe" onClick={() => setOpen(false)}>
-              {cta("requestAccess")}
+            <Link href="/demo" onClick={() => setOpen(false)}>
+              {t("bookDemo")}
             </Link>
           </Button>
         </div>

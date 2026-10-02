@@ -71,11 +71,13 @@ export async function legalMetadata(
 export const SITE_ROUTES = [
   "/",
   "/product",
+  "/pricing",
   "/about",
   "/faq",
   "/contact",
   "/referral",
   "/demo",
+  "/live-demo",
   "/subscribe",
   "/privacy",
   "/terms",

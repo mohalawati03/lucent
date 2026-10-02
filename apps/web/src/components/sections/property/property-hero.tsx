@@ -103,7 +103,7 @@ export async function PropertyHero() {
           {t.rich("demoLine", {
             demo: (chunks) => (
               <Link
-                href="/demo"
+                href="/live-demo"
                 className="text-foreground font-medium underline-offset-4 hover:underline"
               >
                 {chunks}

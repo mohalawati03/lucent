@@ -5,15 +5,16 @@ import * as React from "react"
 /**
  * Currency selection + live conversion for displayed prices. Base prices are
  * always OMR (the contractual billing currency); the visitor picks a display
- * currency (default USD). Live rates come from open.er-api.com (no key,
+ * currency (default OMR since the Oct 2026 spec put the site in Oman's own
+ * currency; it was USD). Live rates come from open.er-api.com (no key,
  * CORS-open, daily refresh) with pegged-rate fallbacks so prices are always
  * sensible offline. External-store pattern: hydration-safe (server snapshot
- * = USD + fallbacks) and free of setState-in-effect.
+ * = OMR + fallbacks) and free of setState-in-effect.
  */
 
 export const CURRENCIES = [
-  { code: "USD", flag: "🇺🇸", decimals: 2 },
   { code: "OMR", flag: "🇴🇲", decimals: 3 },
+  { code: "USD", flag: "🇺🇸", decimals: 2 },
   { code: "SAR", flag: "🇸🇦", decimals: 2 },
   { code: "AED", flag: "🇦🇪", decimals: 2 },
   { code: "QAR", flag: "🇶🇦", decimals: 2 },
@@ -39,7 +40,7 @@ const FALLBACK_RATES: Record<CurrencyCode, number> = {
 const STORAGE_CURRENCY = "lucent-currency"
 const STORAGE_RATES = "lucent-rates"
 const RATES_TTL_MS = 12 * 60 * 60 * 1000
-const DEFAULT_CODE: CurrencyCode = "USD"
+const DEFAULT_CODE: CurrencyCode = "OMR"
 
 let currency: CurrencyCode = DEFAULT_CODE
 let rates: Record<CurrencyCode, number> = FALLBACK_RATES

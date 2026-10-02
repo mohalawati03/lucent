@@ -72,7 +72,7 @@ export function NetDialog({
       </Button>
       <dialog
         ref={dialogRef}
-        className="m-auto w-[min(30rem,92vw)] rounded-lg border border-border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-foreground/40"
+        className="m-auto w-[min(30rem,92vw)] rounded-lg border border-border bg-card p-0 text-start text-card-foreground shadow-lg backdrop:bg-foreground/40"
       >
         <form
           method="dialog"
@@ -192,7 +192,7 @@ export function PayoutDialog({
       </Button>
       <dialog
         ref={dialogRef}
-        className="m-auto w-[min(34rem,92vw)] rounded-lg border border-border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-foreground/40"
+        className="m-auto w-[min(34rem,92vw)] rounded-lg border border-border bg-card p-0 text-start text-card-foreground shadow-lg backdrop:bg-foreground/40"
       >
         <form
           method="dialog"

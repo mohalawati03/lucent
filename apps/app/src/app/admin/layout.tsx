@@ -82,6 +82,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   // name a place the rail does not go.
   const titleRoutes = [
     { href: "/admin", label: tNav("overview"), exact: true },
+    { href: "/admin/prospects", label: tNav("prospects") },
     { href: "/admin/organizations", label: tNav("organizations") },
     { href: "/admin/cancellations", label: tNav("cancellations") },
     { href: "/admin/subscribers", label: tNav("subscribers") },

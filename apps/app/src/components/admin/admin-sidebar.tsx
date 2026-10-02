@@ -1,6 +1,7 @@
 import {
   BellIcon,
   Building2Icon,
+  ContactIcon,
   HandshakeIcon,
   InboxIcon,
   LayoutDashboardIcon,
@@ -53,6 +54,14 @@ export const AdminSidebar = async ({
       // "/admin" prefixes every route on this surface; without exact the
       // Overview circle would stay lit on all four pages.
       exact: true,
+    },
+    {
+      kind: "link",
+      href: "/admin/prospects",
+      label: t("prospects"),
+      // 0052: the sales pipeline — offices before they are clients, so it
+      // stands just above the clients themselves
+      icon: <ContactIcon className={RAIL_GLYPH} aria-hidden />,
     },
     {
       kind: "link",
