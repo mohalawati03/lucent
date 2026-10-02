@@ -93,6 +93,7 @@ export const privacyEn = {
             "Supabase: database, sign-in and file storage. https://supabase.com/privacy",
             "Vercel: hosting, and cookieless visit counts on our website. https://vercel.com/legal/privacy-policy",
             "Resend: email delivery. https://resend.com/legal/privacy-policy",
+            "WhatsApp (Meta): messages you send us on WhatsApp, and our own alerts about new enquiries. https://www.whatsapp.com/legal/privacy-policy",
             "Tap Payments: card payments of subscription fees. https://www.tap.company/en-us/privacy",
             "PayPal: subscription payments, where a client chooses it. https://www.paypal.com/myaccount/privacy/privacyHub",
           ],

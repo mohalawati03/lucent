@@ -93,6 +93,7 @@ export const privacyAr = {
             "Supabase: قاعدة البيانات وتسجيل الدخول وتخزين الملفات. https://supabase.com/privacy",
             "Vercel: الاستضافة، وإحصاء الزيارات في موقعنا دون ملفات تعريف ارتباط. https://vercel.com/legal/privacy-policy",
             "Resend: إرسال البريد الإلكتروني. https://resend.com/legal/privacy-policy",
+            "WhatsApp (Meta): الرسائل التي ترسلها إلينا عبر واتساب، وتنبيهاتنا الداخلية بالطلبات الجديدة. https://www.whatsapp.com/legal/privacy-policy",
             "Tap Payments: الدفع بالبطاقة لرسوم الاشتراك. https://www.tap.company/en-us/privacy",
             "PayPal: دفع رسوم الاشتراك، إن اختاره العميل. https://www.paypal.com/myaccount/privacy/privacyHub",
           ],

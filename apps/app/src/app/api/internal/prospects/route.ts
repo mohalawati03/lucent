@@ -1,8 +1,9 @@
 import { createHash, timingSafeEqual } from "node:crypto"
-import { NextResponse } from "next/server"
+import { after, NextResponse } from "next/server"
 
 import { flushAdminNotifications } from "@/lib/billing/admin-notify"
 import { createAdminClient } from "@/lib/supabase/admin"
+import { alertFounderOnWhatsApp } from "@/lib/whatsapp-alert"
 
 /**
  * The marketing site's demo-request form (0052), server to server, behind the
@@ -11,7 +12,8 @@ import { createAdminClient } from "@/lib/supabase/admin"
  * The enquiry is filed by public.prospect_submit — a lead due tomorrow, in the
  * admin's pipeline — and the founder is told at once: the notification row is
  * written in the same call, and flushed to email here, so a web lead reaches
- * an inbox AND the CRM in the same second.
+ * an inbox AND the CRM in the same second. A WhatsApp message follows once the
+ * visitor has their answer (lib/whatsapp-alert.ts, dormant until configured).
  */
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -68,6 +70,9 @@ export const POST = async (request: Request) => {
   }
 
   const result = data as { id: string; duplicate: boolean }
-  if (!result.duplicate) await flushAdminNotifications()
+  if (!result.duplicate) {
+    await flushAdminNotifications()
+    after(() => alertFounderOnWhatsApp(payload))
+  }
   return NextResponse.json({ ok: true, duplicate: result.duplicate })
 }
