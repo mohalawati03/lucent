@@ -33,13 +33,14 @@ const service = <T>(run: (tx: {
   query: <R = Record<string, unknown>>(sql: string, params?: unknown[]) => Promise<R[]>
 }) => Promise<T>) => asRole(world.db, { role: "service_role" }, run)
 
-/** List a unit as staff of org A and hand back the new listing id. */
+/** List a unit as staff of org A — as its own agent (0059: staff list for
+ *  themselves) — and hand back the new listing id. */
 const listUnit = async (unitId: string, askingBaisa = 30_000_000) => {
   const [row] = await asRole(world.db, staffA(), (tx) =>
     tx.query<{ id: string }>(
-      `insert into public.unit_sale_listings (org_id, unit_id, asking_price_baisa)
-       values ($1, $2, $3) returning id`,
-      [world.a.id, unitId, askingBaisa]
+      `insert into public.unit_sale_listings (org_id, unit_id, asking_price_baisa, agent_user_id)
+       values ($1, $2, $3, $4) returning id`,
+      [world.a.id, unitId, askingBaisa, world.a.staff.authId]
     )
   )
   return row.id

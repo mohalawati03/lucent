@@ -47,6 +47,8 @@ export type OrgWorld = {
   saleListingId: string
   saleOfferId: string
   saleInstallmentId: string
+  buyerId: string
+  developerId: string
   expenseId: string
   utilityBillId: string
   maintenanceId: string
@@ -103,6 +105,8 @@ const buildOrg = (spec: OrgSpec) => {
     saleListingId: id(),
     saleOfferId: id(),
     saleInstallmentId: id(),
+    buyerId: id(),
+    developerId: id(),
     expenseId: id(),
     utilityBillId: id(),
     maintenanceId: id(),
@@ -361,6 +365,51 @@ const buildOrg = (spec: OrgSpec) => {
        values ($1, $2, $3, 1, $4, 5000000, 'due')`,
       [org.saleInstallmentId, org.id, org.saleListingId, isoDate(30)],
     ],
+    // 0059: one row in each sales table, so the isolation loop has something in
+    // each org to prove against — an availability move, a photo, a commission.
+    [
+      `insert into public.unit_availability_log
+         (org_id, unit_id, from_status, to_status, changed_by_kind)
+       values ($1, $2, 'available', 'reserved', 'office')`,
+      [org.id, org.unitId],
+    ],
+    [
+      `insert into public.unit_photos (org_id, unit_id, path) values ($1, $2, $3)`,
+      [org.id, org.unitId, `${org.id}/${org.unitId}/seed-photo.jpg`],
+    ],
+    [
+      `insert into public.sale_commissions
+         (org_id, listing_id, agent_user_id, role, share_percent, amount_baisa)
+       values ($1, $2, $3, 'both', 100, 625000)`,
+      [org.id, org.saleListingId, org.staff.authId],
+    ],
+    // 0060: a customer and one line of their history.
+    [
+      `insert into public.buyers (id, org_id, name, phone, budget_max_baisa, agent_user_id)
+       values ($1, $2, 'Seed Customer', '+968 9900 0099', 90000000, $3)`,
+      [org.buyerId, org.id, org.staff.authId],
+    ],
+    [
+      `insert into public.buyer_activities (org_id, buyer_id, kind, listing_id, body)
+       values ($1, $2, 'call', $3, 'Asked about the listing')`,
+      [org.id, org.buyerId, org.saleListingId],
+    ],
+    // 0062: a developer the office sells alongside, sharing the building, with
+    // one login (the org's owner identity stands in: any auth user will do for
+    // the isolation loop, and no developer door is exercised here).
+    [
+      `insert into public.developers (id, org_id, name_en) values ($1, $2, 'Seed Developments')`,
+      [org.developerId, org.id],
+    ],
+    [
+      `insert into public.developer_buildings (org_id, developer_id, building_id) values ($1, $2, $3)`,
+      [org.id, org.developerId, org.buildingId],
+    ],
+    [
+      `insert into public.developer_members (org_id, developer_id, portal_user_id, email, name)
+       values ($1, $2, $3, $4, 'Seed developer login')`,
+      [org.id, org.developerId, org.landlord.authId, org.landlord.email],
+    ],
     [
       `insert into public.expenses
          (id, org_id, building_id, category, amount_baisa, expense_date, vendor)
@@ -581,6 +630,14 @@ export const CUSTOMER_TABLES = [
   "unit_sale_listings",
   "unit_sale_offers",
   "unit_owners",
+  "unit_availability_log",
+  "unit_photos",
+  "sale_commissions",
+  "buyers",
+  "buyer_activities",
+  "developers",
+  "developer_buildings",
+  "developer_members",
   "unit_sale_installments",
   "expenses",
   "utility_bills",

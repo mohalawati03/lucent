@@ -551,9 +551,10 @@ describe("R6-6: the write half of an update policy", () => {
     expect(policies.length).toBeGreaterThan(20)
     expect(policies.filter((p) => p.chk !== "").length).toBeGreaterThan(20)
     // The ten sites the finding names, plus 0044's unit_sale_listings_staff_update
-    // (a property-scoped staff update whose WITH CHECK carries the same ladder),
+    // and 0059's unit_photos_staff_update and 0060's buyers_staff_update
+    // (property-scoped staff updates whose WITH CHECK carries the same ladder),
     // found rather than counted from the list.
-    expect(policies.filter((p) => /_staff_update$/.test(p.polname)).length).toBe(11)
+    expect(policies.filter((p) => /_staff_update$/.test(p.polname)).length).toBe(13)
   })
 
   it("carries every ladder its USING clause carries, on every table", async () => {
@@ -583,9 +584,10 @@ describe("R6-6: the write half of an update policy", () => {
     // The population guard the rule above needs: a WITH CHECK identical to a
     // USING that names no ladder at all would satisfy the subset test.
     const staff = (await updatePolicies()).filter((p) => /_staff_update$/.test(p.polname))
-    // Ten original sites + 0044's unit_sale_listings_staff_update, each asserted
-    // below to carry the property staff ladder in its WITH CHECK.
-    expect(staff.length).toBe(11)
+    // Ten original sites + 0044's unit_sale_listings_staff_update + 0059's
+    // unit_photos_staff_update + 0060's buyers_staff_update, each asserted below
+    // to carry the property staff ladder in its WITH CHECK.
+    expect(staff.length).toBe(13)
     for (const policy of staff) {
       expect(
         policy.chk,

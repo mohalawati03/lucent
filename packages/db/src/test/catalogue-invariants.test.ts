@@ -506,6 +506,14 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed cancel_subscription another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller records the cancellation with a retention marker and a first-30-days refund flag",
     "public.mark_subscription_invoice_paid(uuid,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner handed mark_subscription_invoice_paid ANOTHER org's open invoice id, refused with insufficient_privilege because it asserts app.is_billing_caller() (service role or platform admin) before touching anything, so the foreign invoice stays 'sent' and no period rolls; a session with no org is refused the same way, and a billing caller settles the invoice",
+    "public.set_unit_availability(uuid,text,text)":
+      "sales-module.test.ts (0059): org B's manager handed set_unit_availability one of org A's units is refused because the unit is resolved inside app.current_org_id() before anything moves, and the unit's availability and log are unchanged; an unknown status is refused; a staff member of the office moves it and the move is logged",
+    "public.set_commission_status(uuid,text)":
+      "sales-module.test.ts (0059): org B's manager handed set_commission_status one of org A's commission ids is refused because the row is matched inside app.current_org_id(), leaving it pending; staff are refused by the manager ladder; an unknown status is refused; a manager marks it collected",
+    "public.complete_unit_sale(uuid,bigint,uuid,uuid)":
+      "sales-module.test.ts (0059): org B's manager handed complete_unit_sale one of org A's listings is refused because the listing is resolved inside app.current_org_id(), and a closing agent from another office is refused by app.is_colleague(); a manager completes a sale and the commission splits exactly between the listing and closing agents",
+    "public.developer_set_availability(uuid,text,text)":
+      "developer-portal.test.ts (0062): a developer login handed a unit of a building the office never shared — and a unit of another office — is refused because the unit's building is checked against app.developer_building_ids() before anything moves; an office manager who is no developer is refused the same way; an unknown status is refused; a shared unit's move is logged as the developer's and withdraws the office's listing",
     "public.set_unit_owner(uuid,uuid,date)":
       "unit-ownership.test.ts (0057): org B's manager handed set_unit_owner one of org A's units is refused because the unit is resolved inside app.current_org_id() before anything is written, and org A's holdings are unchanged; staff are refused by the manager ladder, a future date is refused, a manager records a new holder and can hand the unit back to its building's owners",
     "public.admin_prospect_save(uuid,jsonb)":
@@ -1744,6 +1752,38 @@ describe("the audit trail over customer data", () => {
     documents: {
       tier: "c",
       why: "RESIDUAL. A document's visibility flags decide who a shared file reaches, and a change to one is not recorded. The compensating control is public.guard_document_visibility(), which FREEZES entity_type, entity_id, file_url and file_name once a row is shared — so a shared document cannot be repointed at another tenancy, which is the change worth witnessing. Checked below.",
+    },
+    developers: {
+      tier: "c",
+      why: "RESIDUAL. The developers an office sells alongside (0062): a name, a contact and whether they may see asking prices. The compensating control is that every developer-facing read and write goes through the definer doors (public.developer_grid(), public.developer_set_availability() and their two siblings), each of which checks the building against app.developer_building_ids() on every call, so a change here can only narrow or widen what the office itself chose to share; removal is a soft delete whose deleted_by public.stamp_deleted_by() records.",
+    },
+    developer_buildings: {
+      tier: "c",
+      why: "RESIDUAL. Which projects a developer shares (0062), a manager's decision to add or remove. The compensating control is that the developer's reach through it is availability only — unit number, floor, type, size and status, never a tenant, a buyer or money unless show_prices is on — and every move made through it lands in the unit_availability_log trail with the developer named.",
+    },
+    developer_members: {
+      tier: "c",
+      why: "RESIDUAL. A developer's logins (0062). The compensating control is the one writer: public.accept_invitation(), which binds redemption to the invited address and requires a live, unexpired invitation that a property manager minted through public.create_invitation() — and invitations IS audited, so every login traces to the audited row that created it. portal_user_id is on no client write list.",
+    },
+    buyer_activities: {
+      tier: "a",
+      why: "it IS the trail of what the office did with a customer (0060): calls, viewings, properties shown, enquiries, outcomes, one line each. Insert-only for a client — no update or delete grant and no such policy — with created_by stamped from the session by public.stamp_actor_column(); a correction is a new line, never an edit.",
+    },
+    buyers: {
+      tier: "c",
+      why: "RESIDUAL. A customer's contact details and wants (0060). They move no money and no portal reaches them. The compensating control is that a customer is never hard-deleted — there is no delete grant; removal is a soft delete whose deleted_by public.stamp_deleted_by() records from the session — and every change to what they want is followed by the append-only buyer_activities trail of what the office did with them.",
+    },
+    unit_availability_log: {
+      tier: "a",
+      why: "it IS the trail of the availability grid (0059): one row per move, written only by app.record_availability() inside the definer doors, with no client insert, update or delete grant and no write policy — a move that could be rewritten would not be the record the office and the developer settle an argument with.",
+    },
+    sale_commissions: {
+      tier: "c",
+      why: "RESIDUAL. A commission share is money owed to an agent (0059). The compensating control is that no client grant reaches any column: amounts are written once, by public.complete_unit_sale() from the sold price and the listing's commission terms, and the only later change — pending to collected and back — runs through public.set_commission_status(), manager-only and limited to the caller's own office.",
+    },
+    unit_photos: {
+      tier: "c",
+      why: "RESIDUAL. Marketing photos for the public listings site (0059), carrying no personal data and moving no money. The compensating control is the insert policy, which pins every row's path under its own org and unit, and public.stamp_actor_column() on uploaded_by, which records who added each photo from the session and refuses a forged name.",
     },
     unit_owners: {
       tier: "c",
