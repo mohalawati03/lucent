@@ -1,7 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, LayoutGridIcon, MonitorPlayIcon, type LucideIcon } from "lucide-react"
+import {
+  Building2Icon,
+  ChevronDown,
+  Grid3x3Icon,
+  HandshakeIcon,
+  LayoutGridIcon,
+  MonitorPlayIcon,
+  type LucideIcon,
+} from "lucide-react"
 
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -21,6 +29,9 @@ const navLinkClass =
 /* A dropdown row's glyph, named rather than passed: the header is a server
    component, and a component cannot cross into this client file as a prop. */
 const CHILD_ICONS = {
+  rental: Building2Icon,
+  sales: HandshakeIcon,
+  developers: Grid3x3Icon,
   overview: LayoutGridIcon,
   demo: MonitorPlayIcon,
 } satisfies Record<string, LucideIcon>

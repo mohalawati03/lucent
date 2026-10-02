@@ -72,6 +72,9 @@ export async function legalMetadata(
  *  written for search); its children stay out - they are noindexed. */
 export const SITE_ROUTES = [
   "/",
+  "/rental",
+  "/sales",
+  "/developers",
   "/product",
   "/pricing",
   "/about",

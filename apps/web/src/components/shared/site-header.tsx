@@ -48,7 +48,18 @@ export async function SiteHeader() {
               href,
               ...(key === "product"
                 ? {
+                    /* the two modules and the developer portal first (the
+                       Oct 2026 spec's pages), then the platform overview and
+                       the live demo */
                     children: [
+                      { label: t("rental"), hint: t("rentalHint"), href: "/rental", icon: "rental" as const },
+                      { label: t("sales"), hint: t("salesHint"), href: "/sales", icon: "sales" as const },
+                      {
+                        label: t("developers"),
+                        hint: t("developersHint"),
+                        href: "/developers",
+                        icon: "developers" as const,
+                      },
                       {
                         label: t("overview"),
                         hint: t("overviewHint"),
