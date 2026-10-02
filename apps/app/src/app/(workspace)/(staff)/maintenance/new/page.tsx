@@ -39,6 +39,7 @@ export default async function NewMaintenancePage({
     .from("units")
     .select("id, unit_number, building_id, buildings(name_en, name_ar)")
     .is("deleted_at", null)
+    .is("archived_at", null) // 0051: archived units are history
     .order("unit_number", { ascending: true })
 
   const rows = (data ?? []) as unknown as UnitRow[]

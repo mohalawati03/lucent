@@ -61,6 +61,7 @@ export default async function NewContractPage({
       .from("units")
       .select("id, unit_number, status, buildings(name_en, name_ar)")
       .is("deleted_at", null)
+      .is("archived_at", null) // 0051: an archived unit takes no new lease
       .order("unit_number", { ascending: true }),
     supabase
       .from("tenants")

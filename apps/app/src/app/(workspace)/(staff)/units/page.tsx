@@ -51,6 +51,7 @@ type UnitRow = {
   area_sqm: number | null
   status: UnitStatus
   market_rent_baisa: number
+  archived_at: string | null
 }
 
 /* ── the cursor ──────────────────────────────────────────────────────────────
@@ -245,6 +246,9 @@ export default async function UnitsPage({
     params.type && (unitTypes as readonly string[]).includes(params.type)
       ? params.type
       : ""
+  // 0051: archived units (sold or ended, kept for the record) are history —
+  // out of the list unless the status filter asks for them by name.
+  const archivedView = params.status === "archived"
   // "Vacant over 30 days" (dashboard Band 2): vacant AND vacant_since <=
   // today - 30. It is the counted set behind the queue's units_vacant row, so
   // the link opens exactly it rather than every vacancy.
@@ -269,7 +273,7 @@ export default async function UnitsPage({
   const forwardCursor = decodeCursor(params.after, sort)
   const backCursor = forwardCursor ? null : decodeCursor(params.before, sort)
   const filtered = Boolean(
-    search || buildingFilter || statusFilter || typeFilter || over30
+    search || buildingFilter || statusFilter || typeFilter || over30 || archivedView
   )
 
   const supabase = await createServerSupabase()
@@ -321,6 +325,12 @@ export default async function UnitsPage({
   const applyFilters = <T,>(query: T): T => {
     let q = query as unknown as Filterable
     for (const filter of filterOps) q = q[filter.op](filter.column, filter.value as never)
+    // The archive split rides on every query, rows and count alike.
+    const archive = q as unknown as {
+      is: (column: string, value: null) => Filterable
+      not: (column: string, operator: string, value: null) => Filterable
+    }
+    q = archivedView ? archive.not("archived_at", "is", null) : archive.is("archived_at", null)
     return q as unknown as T
   }
 
@@ -335,7 +345,7 @@ export default async function UnitsPage({
     supabase
       .from("units")
       .select(
-        "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, status, market_rent_baisa"
+        "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, status, market_rent_baisa, archived_at"
       )
   )
   if (cursor) rowsQuery = rowsQuery.or(afterCursor(cursor, sort, walkAscending))
@@ -390,6 +400,7 @@ export default async function UnitsPage({
     market_rent_baisa: u.market_rent_baisa,
     buildingName: buildingName.get(u.building_id) ?? "–",
     tenantName: tenants.get(u.id) ?? null,
+    archived: Boolean(u.archived_at),
   }))
 
   /* ── saved views ──────────────────────────────────────────────────────────
@@ -426,6 +437,7 @@ export default async function UnitsPage({
     if (search) qs.set("q", search)
     if (buildingFilter) qs.set("building", buildingFilter)
     if (statusFilter && !over30) qs.set("status", statusFilter)
+    if (archivedView) qs.set("status", "archived")
     if (typeFilter) qs.set("type", typeFilter)
     if (over30) qs.set("over30", "1")
     if (sort !== "unit") qs.set("sort", sort)
@@ -523,7 +535,7 @@ export default async function UnitsPage({
         <UnitsFilterBar
           buildings={filterOptions}
           building={buildingFilter}
-          status={statusFilter}
+          status={archivedView ? "archived" : statusFilter}
           type={typeFilter}
           q={search}
           over30={over30}

@@ -266,3 +266,53 @@ export async function restoreUnit(id: string): Promise<{ ok: boolean }> {
   revalidatePath("/units")
   return { ok: true }
 }
+
+/** Why archiving was refused, in the database's own words (0051's hints). */
+export type ArchiveRefusal = "live_tenancy" | "open_listing" | "charge_this_month" | "failed"
+
+/**
+ * Archive a unit (0051): sold or ended, kept for its record and billed at
+ * 100 baisa a month instead of 650. The database enforces the spec's rule —
+ * no live tenancy, no open sale listing, no charge this month — and names the
+ * reason in the error's hint, which is handed back for the toast to say.
+ */
+export async function archiveUnit(
+  id: string
+): Promise<{ ok: true } | { ok: false; reason: ArchiveRefusal }> {
+  await requireProductRole("property", "manager")
+  const org = await getOrgContext()
+  if (org?.isReadOnly) return { ok: false, reason: "failed" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("archive_unit", { p_unit_id: id })
+  if (error) {
+    const hint = error.hint as ArchiveRefusal | undefined
+    if (hint === "live_tenancy" || hint === "open_listing" || hint === "charge_this_month") {
+      return { ok: false, reason: hint }
+    }
+    console.error("[units:archive]", error.message)
+    return { ok: false, reason: "failed" }
+  }
+
+  revalidatePath("/units")
+  revalidatePath(`/units/${id}`)
+  return { ok: true }
+}
+
+/** Bring an archived unit back into the active count (0051). */
+export async function unarchiveUnit(id: string): Promise<{ ok: boolean }> {
+  await requireProductRole("property", "manager")
+  const org = await getOrgContext()
+  if (org?.isReadOnly) return { ok: false }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("unarchive_unit", { p_unit_id: id })
+  if (error) {
+    console.error("[units:unarchive]", error.message)
+    return { ok: false }
+  }
+
+  revalidatePath("/units")
+  revalidatePath(`/units/${id}`)
+  return { ok: true }
+}

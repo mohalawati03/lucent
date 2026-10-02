@@ -87,6 +87,7 @@ export const loadVacancy = async (
       "id, building_id, unit_number, floor, type, status, market_rent_baisa, vacant_since, buildings(name_en, name_ar)"
     )
     .is("deleted_at", null)
+    .is("archived_at", null) // 0051: an archived unit is not a vacancy
   if (filters.building) unitsQuery = unitsQuery.eq("building_id", filters.building)
 
   // Two round trips, no N+1 (§13): every unit in scope, then the ids of units

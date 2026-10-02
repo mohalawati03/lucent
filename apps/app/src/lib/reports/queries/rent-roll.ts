@@ -86,6 +86,7 @@ export const loadRentRoll = async (
       "id, building_id, unit_number, floor, type, status, market_rent_baisa, buildings(name_en, name_ar)"
     )
     .is("deleted_at", null)
+    .is("archived_at", null) // 0051: archived units leave the roll
   if (filters.building) unitsQuery = unitsQuery.eq("building_id", filters.building)
 
   const [unitsRes, contractsRes] = await Promise.all([

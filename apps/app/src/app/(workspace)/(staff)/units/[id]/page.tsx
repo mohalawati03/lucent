@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import { BanknoteIcon, PencilIcon, ReceiptTextIcon, WrenchIcon } from "lucide-react"
 
+import { ArchiveUnit } from "@/components/property/units/archive-unit"
 import { DeleteUnit } from "@/components/property/units/delete-unit"
 import { DocumentsCard } from "@/components/property/documents/documents-card"
 import { PrintButton } from "@/components/property/units/print-button"
@@ -58,6 +59,7 @@ type Unit = {
   status: UnitStatus
   market_rent_baisa: number
   vacant_since: string | null
+  archived_at: string | null
 }
 
 type Contract = {
@@ -139,7 +141,7 @@ const loadUnit = async (id: string) => {
   const { data } = await supabase
     .from("units")
     .select(
-      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since"
+      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since, archived_at"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -372,7 +374,11 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
       title={<span className="numeric">{unit.unit_number}</span>}
       status={
         <span className="flex flex-wrap items-center gap-2">
-          <UnitStatusBadge status={unit.status} label={t(`status.${unit.status}`)} />
+          {unit.archived_at ? (
+            <StatusChip status="neutral" label={t("archivedChip")} />
+          ) : (
+            <UnitStatusBadge status={unit.status} label={t(`status.${unit.status}`)} />
+          )}
           {sales.soldAt && <StatusChip status="cleared" label={t("soldMarker")} />}
         </span>
       }
@@ -415,6 +421,14 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
             <DropdownMenuItem asChild icon={<WrenchIcon aria-hidden />}>
               <Link href={`/maintenance/new?unit=${id}`}>{t("raiseMaintenance")}</Link>
             </DropdownMenuItem>
+          )}
+          {canManage && canWrite && (
+            <>
+              <DropdownMenuSeparator />
+              {/* 0051: archive (sold or ended, record kept, 100 baisa a month)
+                  or bring it back into the active count. */}
+              <ArchiveUnit id={id} archived={Boolean(unit.archived_at)} />
+            </>
           )}
           {canManage && (
             <>

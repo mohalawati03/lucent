@@ -90,7 +90,12 @@ export const UnitsFilterBar = ({
       label: t("filterStatus"),
       value: status,
       allLabel: t("allStatuses"),
-      options: unitStatuses.map((value) => ({ value, label: tStatus(value) })),
+      // "Archived" is the last choice (0051): archived units leave every other
+      // view, and this is the one way back to them.
+      options: [
+        ...unitStatuses.map((value) => ({ value, label: tStatus(value) })),
+        { value: "archived", label: t("archivedFilter") },
+      ],
     },
     {
       key: "type",

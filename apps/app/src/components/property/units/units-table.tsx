@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown"
 import { inputVariants } from "@/components/ui/input"
+import { StatusChip } from "@/components/ui/status-chip"
 import {
   Table,
   TableActionsCell,
@@ -53,6 +54,8 @@ export type UnitTableRow = {
   market_rent_baisa: number
   buildingName?: string
   tenantName?: string | null
+  /** Archived (0051): sold or ended, kept for the record. */
+  archived?: boolean
 }
 
 export type UnitSortField = "unit" | "rent" | "area"
@@ -361,10 +364,14 @@ export const UnitsTable = ({
                     </TableCell>
                   )}
                   <TableCell>
-                    <UnitStatusBadge
-                      status={unit.status}
-                      label={t(`status.${unit.status}`)}
-                    />
+                    {unit.archived ? (
+                      <StatusChip status="neutral" label={t("archivedChip")} />
+                    ) : (
+                      <UnitStatusBadge
+                        status={unit.status}
+                        label={t(`status.${unit.status}`)}
+                      />
+                    )}
                   </TableCell>
                   <TableCell className="truncate" title={unit.tenantName ?? undefined}>
                     {unit.tenantName ?? (
@@ -627,7 +634,13 @@ export const UnitsCards = ({
           href={`/units/${u.id}`}
           title={u.unit_number}
           titleClassName="numeric"
-          badges={<UnitStatusBadge status={u.status} label={t(`status.${u.status}`)} />}
+          badges={
+            u.archived ? (
+              <StatusChip status="neutral" label={t("archivedChip")} />
+            ) : (
+              <UnitStatusBadge status={u.status} label={t(`status.${u.status}`)} />
+            )
+          }
         >
           {showBuilding && (
             <CardField label={t("columns.building")}>{u.buildingName ?? "–"}</CardField>

@@ -609,7 +609,7 @@
       "monthly": {
         "title": "Monthly",
         "perUnit": "0.650 OMR per unit, per month",
-        "minimum": "Minimum 5.000 OMR a month",
+        "minimum": "Minimum 25.000 OMR a month",
         "total": "<f>{amount} OMR</f> per month",
         "note": "Charged each month until you cancel. No setup fees, and cancelling keeps your access to the end of the paid month with no further charges.",
         "blurb": "Pay as you go, month by month.",
@@ -624,7 +624,7 @@
         "free": "Two months free",
         "saves": "You save {amount} OMR a year",
         "perUnit": "6.500 OMR per unit, per year",
-        "minimum": "Minimum 50.000 OMR a year",
+        "minimum": "Minimum 250.000 OMR a year",
         "total": "<f>{amount} OMR</f> per year",
         "note": "Pay for 10 months, use it for 12. Renews each year until you cancel, with one renewal date for the whole year.",
         "blurb": "Ten months' price for the whole year.",
@@ -637,7 +637,7 @@
       },
       "units": {
         "label": "Units under management",
-        "hint": "From 1 to 10,000 units, with a minimum of 5.000 OMR a month. An active unit is one under your management in the current month."
+        "hint": "From 1 to 10,000 units, with a minimum bill of 25.000 OMR a month. An active unit is one under your management in the current month."
       },
       "recheck": "Unit counts are re-checked on the 1st of each month, so your invoice follows what you actually manage.",
       "srTotals": "{count, select, 1 {1 unit} other {{count} units}}: {monthly} OMR per month, or {annual} OMR per year.",
@@ -717,8 +717,8 @@
         "annual": "<f>{amount} OMR</f> per year"
       },
       "minimum": {
-        "monthly": "A minimum of 5.000 OMR a month applies at this size.",
-        "annual": "A minimum of 50.000 OMR a year applies at this size."
+        "monthly": "A minimum of 25.000 OMR a month applies at this size.",
+        "annual": "A minimum of 250.000 OMR a year applies at this size."
       },
       "note": {
         "monthly": "Unit counts are re-checked on the 1st of each month; there is no mid-month proration.",
@@ -1120,7 +1120,7 @@
       },
       "whoForSize": {
         "q": "We manage only a few buildings",
-        "a": "That is welcome, and it costs proportionally: you pay for the units you actually manage, with no minimum plan to grow into. Smaller offices usually finish setup fastest, because there is less history to bring across."
+        "a": "That is welcome. There is no minimum unit count: you pay for the units you actually manage, with a minimum bill of 25.000 OMR a month. Smaller offices usually finish setup fastest, because there is less history to bring across."
       },
       "whoForRoles": {
         "q": "Who on our team uses it?",
@@ -1144,7 +1144,7 @@
       },
       "pricing": {
         "q": "Pricing and plans",
-        "a": "One plan with everything included: 0.650 OMR per active unit per month. There are no setup fees, no charges for staff, owner or tenant accounts, and no feature locked behind a higher tier."
+        "a": "One price with everything included: 0.650 OMR per active unit per month, and 0.100 OMR for an archived unit (sold or ended, kept for its record). The minimum bill is 25.000 OMR a month. No setup fee, no charge for staff, owner or tenant accounts, and no feature locked behind a higher tier."
       },
       "pricingUnit": {
         "q": "What counts as a unit?",
@@ -1156,7 +1156,7 @@
       },
       "pricingMore": {
         "q": "What if we add units later?",
-        "a": "On monthly billing they simply appear in the next first of month snapshot, and nothing is charged mid month. On the yearly plan an addition is invoiced only for the months left until your renewal date, and small changes under 10 units or 20 OMR are free."
+        "a": "On monthly billing they simply appear in the next first-of-month count, and nothing is charged mid-month. On the yearly plan an addition is invoiced for the months left until your renewal date, and only when it comes to more than 20 OMR."
       },
       "pricingRefund": {
         "q": "Refunds and cancellation",

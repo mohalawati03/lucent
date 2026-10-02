@@ -73,22 +73,28 @@ export const MIDTERM_CAP_MONTHS = ANNUAL_PREPAID_MONTHS
 /** Months of SERVICE an annual term covers (the charge is 10, the term is 12). */
 export const ANNUAL_MONTHS = 12
 /**
- * The floor under a MONTHLY subscription line: 5.000 OMR. Not a per-unit
- * figure — the least a month of Lucent can cost at all, so the smallest
- * office still pays for the cost of being served rather than costing more in
- * payment fees than it brings in.
+ * 100 baisa per ARCHIVED unit per month (0051): a unit sold or ended, kept
+ * for its record — searchable and exportable — at a fraction of the active
+ * rate.
  */
-export const MIN_MONTHLY_BAISA = 5_000
+export const ARCHIVED_RATE_BAISA = 100
 /**
- * The floor under an ANNUAL subscription line: 50.000 OMR — TEN monthly
- * floors, never twelve, because the annual cycle charges ten months
+ * The floor under a MONTHLY subscription: 25.000 OMR (0051, the website
+ * spec). Not a per-unit figure — the least a month of Lucent costs at all.
+ */
+export const MIN_MONTHLY_BAISA = 25_000
+/**
+ * The floor under an ANNUAL subscription: 250.000 OMR — TEN monthly floors,
+ * never twelve, because the annual cycle charges ten months
  * (ANNUAL_PREPAID_MONTHS). The floor keeps the same pay-10-use-12 deal the
  * per-unit arithmetic gives at every count above it.
  */
 export const MIN_ANNUAL_BAISA = MIN_MONTHLY_BAISA * ANNUAL_PREPAID_MONTHS
-/** A mid-term increase is invoiced only above this many units… (§11). */
-export const MIDTERM_UNIT_THRESHOLD = 10
-/** …OR above this prorated amount (20 OMR); at or below both, Lucent absorbs it. */
+/**
+ * A mid-term increase is invoiced only above this prorated amount (20 OMR);
+ * at or below it, Lucent absorbs it. 0051 retired the old "more than 10
+ * units" rule: the spec invoices an add on its amount alone.
+ */
 export const MIDTERM_AMOUNT_THRESHOLD_BAISA = 20_000
 
 /**
@@ -105,30 +111,39 @@ export const unitRateBaisa = (cycle: BillingCycle): number =>
 export const cycleMonths = (cycle: BillingCycle): number =>
   cycle === "annual" ? ANNUAL_MONTHS : 1
 
-/** The floor under one full term of a cycle: 5 OMR monthly, 50 OMR annual. */
+/** The floor under one full term of a cycle: 25 OMR monthly, 250 OMR annual. */
 export const subscriptionFloorBaisa = (cycle: BillingCycle): number =>
   cycle === "annual" ? MIN_ANNUAL_BAISA : MIN_MONTHLY_BAISA
 
 /**
- * One product line's charge for a full term: baisa, exact.
- *   monthly: max(units × 650, 5000)
- *   annual:  max(units × 6500, 50000)  (650 × 10 — pay for 10 months, get 12)
- * The floor bites below 8 units and is invisible from 8 up, where 8 × 650 =
- * 5.200 already clears it — the same boundary in both cycles, since both
- * scale by the same ten.
+ * One product line's charge for a full term, active and archived units
+ * together (0051's app.subscription_amount_baisa, digit for digit):
+ *   monthly: max(active × 650 + archived × 100, 25000)
+ *   annual:  max((active × 650 + archived × 100) × 10, 250000)
+ * With no archived units the floor bites below 39 active units (38 × 650 =
+ * 24.700) and is invisible from 39 up — the same boundary in both cycles,
+ * since both scale by the same ten.
  *
- * A non-positive unit count bills NOTHING, floor included: there is no
- * subscription line to put a minimum under. The SQL mirror agrees — 0027's
- * generate_subscription_invoice only builds a line where billed_quantity > 0
- * — and it matters here because a trial workspace carries 0 billed units and
- * must read "0.000", not a phantom 5 OMR period amount.
+ * No units of either kind bills NOTHING, floor included: there is no
+ * subscription to put a minimum under, and a trial workspace carrying 0
+ * billed units must read "0.000", not a phantom 25 OMR period amount.
  */
-export const subscriptionLineBaisa = (units: number, cycle: BillingCycle): number => {
-  const u = Math.max(0, Math.trunc(units))
-  if (u === 0) return 0
-  const perUnit = cycle === "annual" ? u * ANNUAL_UNIT_YEAR_BAISA : u * MONTHLY_RATE_BAISA
+export const subscriptionAmountBaisa = (
+  active: number,
+  archived: number,
+  cycle: BillingCycle
+): number => {
+  const a = Math.max(0, Math.trunc(active))
+  const r = Math.max(0, Math.trunc(archived))
+  if (a + r === 0) return 0
+  const months = cycle === "annual" ? ANNUAL_PREPAID_MONTHS : 1
+  const perUnit = (a * MONTHLY_RATE_BAISA + r * ARCHIVED_RATE_BAISA) * months
   return Math.max(perUnit, subscriptionFloorBaisa(cycle))
 }
+
+/** Active units only — the line every caller before 0051 priced. */
+export const subscriptionLineBaisa = (units: number, cycle: BillingCycle): number =>
+  subscriptionAmountBaisa(units, 0, cycle)
 
 /**
  * Whole months remaining from `from` to `renewal`, any partial month rounded
@@ -155,10 +170,10 @@ export const monthsRemaining = (from: Date, renewal: Date): number => {
  * with the rest of the term. Added on or after renewal, or a non-positive
  * count, charges nothing. No division, so nothing to round.
  *
- * The 5 OMR minimum deliberately does NOT apply here: a mid-term add is an
+ * The 25 OMR minimum deliberately does NOT apply here: a mid-term add is an
  * INCREMENT on a subscription that already pays the floor, not a subscription
- * line of its own, and flooring it would charge 5 OMR to add one unit. The
- * §11 threshold below is what keeps small adds off an invoice.
+ * line of its own, and flooring it would charge 25 OMR to add one unit. The
+ * 20 OMR threshold below is what keeps small adds off an invoice.
  */
 export const prorateIncreaseBaisa = (
   addedUnits: number,
@@ -175,15 +190,15 @@ export const prorateIncreaseBaisa = (
 }
 
 /**
- * The §11 threshold: bill a mid-term increase only if it exceeds 10 units OR
- * 20,000 baisa of prorated charge. Strictly exceeds — 10 units or exactly 20 OMR
- * is still absorbed.
+ * The threshold (0051, the website spec): bill a mid-term increase only if
+ * its prorated charge exceeds 20,000 baisa. Strictly exceeds — exactly 20 OMR
+ * is still absorbed. The unit count no longer decides; the parameter stays so
+ * every caller keeps its shape.
  */
 export const midtermIsBillable = (
-  addedUnits: number,
+  _addedUnits: number,
   proratedBaisa: number
-): boolean =>
-  addedUnits > MIDTERM_UNIT_THRESHOLD || proratedBaisa > MIDTERM_AMOUNT_THRESHOLD_BAISA
+): boolean => proratedBaisa > MIDTERM_AMOUNT_THRESHOLD_BAISA
 
 /**
  * What Lucent actually invoices for a mid-term increase: the month-granular

@@ -16,13 +16,15 @@ import { describe, expect, it } from "vitest"
  *     542 × 12 = 6504;
  *   • mid-term add: units × 650 × whole months remaining, partials rounded UP,
  *     capped at the annual deal's 10 months, nothing invoiced in the final
- *     month, billed only above 10 units OR 20 OMR;
- *   • a MINIMUM of 5 OMR a month / 50 OMR a year under every subscription
- *     line (0045) — and the WEB module quotes the identical figure, which is
- *     what keeps the checkout quote and the invoice from disagreeing.
+ *     month, billed only above 20 OMR (0051 retired the 10-unit rule);
+ *   • a MINIMUM of 25 OMR a month / 250 OMR a year (0051, the website spec)
+ *     — and the WEB module quotes the identical figure, which is what keeps
+ *     the checkout quote and the invoice from disagreeing;
+ *   • archived units at 100 baisa a month, the same ten months a year.
  */
 import {
   ANNUAL_PREPAID_MONTHS,
+  ARCHIVED_RATE_BAISA,
   ANNUAL_UNIT_YEAR_BAISA,
   MIDTERM_CAP_MONTHS,
   MIN_ANNUAL_BAISA,
@@ -33,6 +35,7 @@ import {
   midtermIsBillable,
   monthsRemaining,
   prorateIncreaseBaisa,
+  subscriptionAmountBaisa,
   subscriptionLineBaisa,
   subscriptionFloorBaisa,
 } from "../../../../apps/app/src/lib/billing/pricing"
@@ -44,6 +47,8 @@ import {
   MIN_ANNUAL_BAISA as WEB_MIN_ANNUAL_BAISA,
   MIN_MONTHLY_BAISA as WEB_MIN_MONTHLY_BAISA,
   isBelowMinimum as webIsBelowMinimum,
+  quoteBaisa as webQuoteBaisa,
+  quoteIsAtMinimum as webQuoteIsAtMinimum,
   totalBaisa as webTotalBaisa,
 } from "../../../../apps/web/src/lib/checkout/plan"
 
@@ -53,10 +58,10 @@ const d = (iso: string) => new Date(iso)
 describe("a full-term product line, exact to the baisa", () => {
   it("bills 650 baisa per unit per month on a monthly cycle", () => {
     expect(MONTHLY_RATE_BAISA).toBe(650)
-    expect(subscriptionLineBaisa(24, "monthly")).toBe(24 * 650) // 15,600
-    // From 8 units up the per-unit rate is the whole story; below it the
-    // 5 OMR floor is, and that boundary has its own describe at the end.
-    expect(subscriptionLineBaisa(8, "monthly")).toBe(5_200)
+    expect(subscriptionLineBaisa(60, "monthly")).toBe(60 * 650) // 39,000
+    // From 39 units up the per-unit rate is the whole story; below it the
+    // 25 OMR floor is (0051), and that boundary has its own describe below.
+    expect(subscriptionLineBaisa(39, "monthly")).toBe(25_350)
     expect(subscriptionLineBaisa(100, "monthly")).toBe(65_000)
   })
 
@@ -66,9 +71,9 @@ describe("a full-term product line, exact to the baisa", () => {
     expect(ANNUAL_PREPAID_MONTHS).toBe(10)
     expect(ANNUAL_UNIT_YEAR_BAISA).toBe(MONTHLY_RATE_BAISA * ANNUAL_PREPAID_MONTHS)
     expect(ANNUAL_UNIT_YEAR_BAISA).toBe(6_500)
-    // 8 units is the first count the per-unit year clears the floor at.
-    expect(subscriptionLineBaisa(8, "annual")).toBe(52_000)
-    expect(subscriptionLineBaisa(24, "annual")).toBe(24 * 6_500) // 156,000
+    // 39 units is the first count the per-unit year clears the floor at.
+    expect(subscriptionLineBaisa(39, "annual")).toBe(253_500)
+    expect(subscriptionLineBaisa(60, "annual")).toBe(60 * 6_500) // 390,000
     // The founder's worked example: a year for 100 units is 650 OMR flat.
     expect(subscriptionLineBaisa(100, "annual")).toBe(650_000)
   })
@@ -82,15 +87,15 @@ describe("a full-term product line, exact to the baisa", () => {
 describe("one invoice, one line per product, gross and net", () => {
   it("sums lines and keeps a tax column that computes zero", () => {
     const totals = invoiceTotals([
-      { units: 24, cycle: "monthly" }, // 15,600
+      { units: 60, cycle: "monthly" }, // 39,000
       { units: 40, cycle: "annual" }, // 40 × 6500 = 260,000
     ])
-    expect(totals.subtotalBaisa).toBe(15_600 + 260_000)
+    expect(totals.subtotalBaisa).toBe(39_000 + 260_000)
     expect(totals.taxBaisa).toBe(0)
     expect(totals.discountBaisa).toBe(0)
     // total is gross; net = total − tax = total while VAT is out of scope.
-    expect(totals.totalBaisa).toBe(275_600)
-    expect(totals.totalBaisa - totals.taxBaisa).toBe(275_600)
+    expect(totals.totalBaisa).toBe(299_000)
+    expect(totals.totalBaisa - totals.taxBaisa).toBe(299_000)
   })
 
   it("is empty-safe", () => {
@@ -166,17 +171,18 @@ describe("mid-term unit increase — 650 baisa per unit per month, month-granula
   })
 })
 
-describe("the §11 threshold — bill above 10 units OR 20 OMR, else absorb", () => {
-  it("invoices the founder's worked example on the UNIT rule", () => {
-    // 40 > 10 → billable: the whole 208,000 baisa is invoiced, not absorbed.
+describe("the threshold — bill a mid-term add above 20 OMR, else absorb (0051)", () => {
+  it("invoices the founder's worked example on its amount", () => {
+    // 208,000 > 20,000 → billable: the whole charge is invoiced, not absorbed.
     expect(midtermIsBillable(40, 208_000)).toBe(true)
     expect(midtermChargeBaisa(40, 8)).toBe(208_000)
   })
 
-  it("invoices an 11-unit increase on the UNIT rule, whatever the amount", () => {
-    // 11 > 10 → billable even though two months of it are only 14,300 baisa.
-    expect(midtermIsBillable(11, 14_300)).toBe(true)
-    expect(midtermChargeBaisa(11, 2)).toBe(14_300)
+  it("absorbs an 11-unit increase under 20 OMR — the unit rule is retired", () => {
+    // Two months of 11 units is 14,300 baisa: under 20 OMR, so absorbed,
+    // however many units it is.
+    expect(midtermIsBillable(11, 14_300)).toBe(false)
+    expect(midtermChargeBaisa(11, 2)).toBe(0)
   })
 
   it("absorbs an 8-unit increase that is also under 20 OMR", () => {
@@ -198,10 +204,10 @@ describe("the §11 threshold — bill above 10 units OR 20 OMR, else absorb", ()
     expect(midtermChargeBaisa(40, 1)).toBe(0)
   })
 
-  it("treats exactly 10 units and exactly 20 OMR as absorbed (strictly exceeds)", () => {
+  it("treats exactly 20 OMR as absorbed (strictly exceeds)", () => {
     expect(midtermIsBillable(10, 20_000)).toBe(false)
-    expect(midtermIsBillable(11, 20_000)).toBe(true)
-    expect(midtermIsBillable(10, 20_001)).toBe(true)
+    expect(midtermIsBillable(500, 20_000)).toBe(false)
+    expect(midtermIsBillable(1, 20_001)).toBe(true)
   })
 
   it("wires the calendar into the charge end to end", () => {
@@ -216,37 +222,46 @@ describe("the §11 threshold — bill above 10 units OR 20 OMR, else absorb", ()
   })
 })
 
-describe("the 5 OMR minimum — the floor under every subscription line (0045)", () => {
-  it("states the founder's two figures, the annual one derived from ten months", () => {
-    expect(MIN_MONTHLY_BAISA).toBe(5_000)
+describe("the 25 OMR minimum — the floor under every subscription (0051)", () => {
+  it("states the spec's two figures, the annual one derived from ten months", () => {
+    expect(MIN_MONTHLY_BAISA).toBe(25_000)
     // TEN monthly floors, not twelve: the annual cycle charges ten months, so
     // the floor keeps the same pay-10-use-12 deal as every count above it.
     expect(MIN_ANNUAL_BAISA).toBe(MIN_MONTHLY_BAISA * ANNUAL_PREPAID_MONTHS)
-    expect(MIN_ANNUAL_BAISA).toBe(50_000)
-    expect(subscriptionFloorBaisa("monthly")).toBe(5_000)
-    expect(subscriptionFloorBaisa("annual")).toBe(50_000)
+    expect(MIN_ANNUAL_BAISA).toBe(250_000)
+    expect(subscriptionFloorBaisa("monthly")).toBe(25_000)
+    expect(subscriptionFloorBaisa("annual")).toBe(250_000)
   })
 
-  it("pins the boundary exactly: 7 units pay the floor, 8 units pay per unit", () => {
-    // The one place the two pricing rules meet. Monthly: 7 × 650 = 4,550 is
-    // under the floor and bills 5,000; 8 × 650 = 5,200 is over it and bills
-    // itself.
-    expect(subscriptionLineBaisa(7, "monthly")).toBe(5_000)
-    expect(subscriptionLineBaisa(8, "monthly")).toBe(5_200)
-    // Annual: the same seven-and-eight, because both cycles scale by the same
-    // ten. 7 × 6,500 = 45,500 → 50,000; 8 × 6,500 = 52,000 → itself.
-    expect(subscriptionLineBaisa(7, "annual")).toBe(50_000)
-    expect(subscriptionLineBaisa(8, "annual")).toBe(52_000)
+  it("pins the boundary exactly: 38 units pay the floor, 39 units pay per unit", () => {
+    // Monthly: 38 × 650 = 24,700 is under the floor and bills 25,000;
+    // 39 × 650 = 25,350 is over it and bills itself.
+    expect(subscriptionLineBaisa(38, "monthly")).toBe(25_000)
+    expect(subscriptionLineBaisa(39, "monthly")).toBe(25_350)
+    // Annual: the same boundary, because both cycles scale by the same ten.
+    expect(subscriptionLineBaisa(38, "annual")).toBe(250_000)
+    expect(subscriptionLineBaisa(39, "annual")).toBe(253_500)
   })
 
   it("floors the smallest office in both cycles", () => {
-    // The office that started all this: one unit, 0.650 of arithmetic.
-    expect(subscriptionLineBaisa(1, "monthly")).toBe(5_000)
-    expect(subscriptionLineBaisa(1, "annual")).toBe(50_000)
-    for (let units = 1; units <= 7; units += 1) {
+    expect(subscriptionLineBaisa(1, "monthly")).toBe(25_000)
+    expect(subscriptionLineBaisa(1, "annual")).toBe(250_000)
+    for (let units = 1; units <= 38; units += 1) {
       expect(subscriptionLineBaisa(units, "monthly")).toBe(MIN_MONTHLY_BAISA)
       expect(subscriptionLineBaisa(units, "annual")).toBe(MIN_ANNUAL_BAISA)
     }
+  })
+
+  it("prices archived units at 100 baisa — the spec's worked examples", () => {
+    expect(ARCHIVED_RATE_BAISA).toBe(100)
+    expect(subscriptionAmountBaisa(20, 0, "monthly")).toBe(25_000)
+    expect(subscriptionAmountBaisa(40, 0, "monthly")).toBe(26_000)
+    expect(subscriptionAmountBaisa(60, 50, "monthly")).toBe(44_000)
+    expect(subscriptionAmountBaisa(60, 200, "monthly")).toBe(59_000)
+    expect(subscriptionAmountBaisa(150, 100, "monthly")).toBe(107_500)
+    expect(subscriptionAmountBaisa(300, 500, "monthly")).toBe(245_000)
+    expect(subscriptionAmountBaisa(300, 500, "annual")).toBe(2_450_000)
+    expect(subscriptionAmountBaisa(0, 0, "monthly")).toBe(0)
   })
 
   it("bills nothing at all for a non-positive count — no line, nothing to floor", () => {
@@ -261,8 +276,8 @@ describe("the 5 OMR minimum — the floor under every subscription line (0045)",
   it("leaves mid-term proration unfloored — an add is an increment, not a line", () => {
     // One unit added with 8 months left is 5,200 baisa, not floored: the
     // subscription it joins already pays the floor, and flooring the increment
-    // would charge 5 OMR to add a single unit. The §11 threshold absorbs it
-    // instead (1 unit, 5,200 baisa clears neither rule).
+    // would charge 25 OMR to add a single unit. The 20 OMR threshold absorbs
+    // it instead.
     expect(prorateIncreaseBaisa(1, 8)).toBe(5_200)
     expect(prorateIncreaseBaisa(1, 2)).toBe(1_300)
     expect(midtermChargeBaisa(1, 2)).toBe(0)
@@ -273,7 +288,7 @@ describe("the website's quote and the invoice are the same number", () => {
   /* apps/web quotes in BAISA through totalBaisa(cycle, units); apps/app bills
      in baisa through subscriptionLineBaisa(units, cycle). Two modules, one
      figure — this is the test that catches a floor changed in one of them. */
-  const counts = [1, 2, 7, 8, 9, 24, 100, 1_000, 10_000]
+  const counts = [1, 2, 7, 8, 9, 24, 38, 39, 40, 100, 1_000, 10_000]
 
   it("agrees on every count, in both cycles", () => {
     for (const units of counts) {
@@ -305,11 +320,26 @@ describe("the website's quote and the invoice are the same number", () => {
         )
       }
     }
-    expect(webIsBelowMinimum("monthly", 7)).toBe(true)
-    expect(webIsBelowMinimum("monthly", 8)).toBe(false)
-    expect(webIsBelowMinimum("annual", 7)).toBe(true)
-    expect(webIsBelowMinimum("annual", 8)).toBe(false)
+    expect(webIsBelowMinimum("monthly", 38)).toBe(true)
+    expect(webIsBelowMinimum("monthly", 39)).toBe(false)
+    expect(webIsBelowMinimum("annual", 38)).toBe(true)
+    expect(webIsBelowMinimum("annual", 39)).toBe(false)
     // Nothing to say when there is nothing to bill.
     expect(webIsBelowMinimum("monthly", 0)).toBe(false)
+  })
+
+  it("quotes archived units exactly as the invoice bills them", () => {
+    const pairs: [number, number][] = [
+      [0, 0], [1, 0], [20, 0], [40, 0], [60, 50], [60, 200], [150, 100], [300, 500], [0, 30],
+    ]
+    for (const [active, archived] of pairs) {
+      for (const cycle of ["monthly", "annual"] as const) {
+        expect(webQuoteBaisa(cycle, active, archived), `${cycle} ${active}/${archived}`).toBe(
+          subscriptionAmountBaisa(active, archived, cycle)
+        )
+        const raw = (active * 650 + archived * 100) * (cycle === "annual" ? 10 : 1)
+        expect(webQuoteIsAtMinimum(cycle, active, archived)).toBe(raw > 0 && raw < MIN_MONTHLY_BAISA * (cycle === "annual" ? 10 : 1))
+      }
+    }
   })
 })

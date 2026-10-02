@@ -46,6 +46,7 @@ export default async function NewUtilityBillPage({
     .from("units")
     .select("id, unit_number, buildings(name_en, name_ar)")
     .is("deleted_at", null)
+    .is("archived_at", null) // 0051: archived units are history
     .order("unit_number", { ascending: true })
 
   const units: UnitOption[] = ((data ?? []) as unknown as UnitJoined[]).map((u) => ({
