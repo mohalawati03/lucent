@@ -260,7 +260,7 @@ export function LeadForm() {
               <Link href="/">{cta("returnHome")}</Link>
             </Button>
             <Button variant="ghost" asChild>
-              <Link href="/product">{success("exploreProperty")}</Link>
+              <Link href="/features">{success("exploreProperty")}</Link>
             </Button>
           </div>
         </motion.div>

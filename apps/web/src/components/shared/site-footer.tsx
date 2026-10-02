@@ -66,7 +66,7 @@ export async function SiteFooter() {
     {
       heading: t("columns.product"),
       links: [
-        { label: t("links.platform"), href: "/product" },
+        { label: t("links.platform"), href: "/features" },
         { label: t("links.pricing"), href: "/pricing" },
         { label: t("links.bookDemo"), href: "/demo" },
         { label: t("links.demo"), href: "/live-demo" },

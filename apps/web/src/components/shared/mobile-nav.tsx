@@ -19,7 +19,7 @@ import {
 import { Link } from "@/i18n/navigation"
 
 const NAV_ITEMS = [
-  { key: "product", href: "/product" },
+  { key: "product", href: "/features" },
   /* under Platform, as on the desktop bar's dropdown */
   { key: "rental", href: "/rental", nested: true },
   { key: "sales", href: "/sales", nested: true },

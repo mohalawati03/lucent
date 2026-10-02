@@ -52,24 +52,28 @@ const nextConfig: NextConfig = {
   // through the locale middleware. Query strings are preserved by Next.
   async redirects() {
     return [
+      // /product became /features (the Oct 2026 spec): all features, both
+      // modules. The suite-era /solutions addresses follow it there directly.
+      { source: "/:locale(en|ar)/product", destination: "/:locale/features", permanent: true },
+      { source: "/product", destination: "/features", permanent: true },
       {
         source: "/:locale(en|ar)/solutions/property",
-        destination: "/:locale/product",
+        destination: "/:locale/features",
         permanent: true,
       },
       {
         source: "/:locale(en|ar)/solutions",
-        destination: "/:locale/product",
+        destination: "/:locale/features",
         permanent: true,
       },
       {
         source: "/solutions/property",
-        destination: "/en/product",
+        destination: "/features",
         permanent: true,
       },
       {
         source: "/solutions",
-        destination: "/en/product",
+        destination: "/features",
         permanent: true,
       },
       // The policies moved under /legal (the Oct 2026 spec). Old links — the

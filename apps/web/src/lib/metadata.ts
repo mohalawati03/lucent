@@ -49,7 +49,7 @@ const OG_KEYS: Record<string, string> = {
   "/affiliate": "affiliate",
   "/about": "about",
   "/contact": "contact",
-  "/product": "product",
+  "/features": "features",
   "/faq": "faq",
 }
 
@@ -130,7 +130,7 @@ export const SITE_ROUTES = [
   "/rental",
   "/sales",
   "/developers",
-  "/product",
+  "/features",
   "/pricing",
   "/about",
   "/faq",

@@ -3,6 +3,7 @@
 import { headers } from "next/headers"
 
 import { demoRequestSchema } from "@/lib/demo-request-schema"
+import { fileProspect } from "@/lib/prospects"
 import { isRateLimited } from "@/lib/rate-limit"
 
 export type DemoRequestState =
@@ -74,9 +75,8 @@ export async function submitDemoRequest(
     source_page: String(formData.get("sourcePage") ?? "/demo").slice(0, 200),
   }
 
-  const base = process.env.PLATFORM_INTERNAL_URL
-  const secret = process.env.PROVISION_WEBHOOK_SECRET
-  if (!base || !secret) {
+  const filed = await fileProspect(payload)
+  if (filed === "not-configured") {
     if (process.env.NODE_ENV !== "production") {
       console.warn("[demo-request:not-configured]", payload)
       return { status: "success", name: parsed.data.name }
@@ -84,22 +84,7 @@ export async function submitDemoRequest(
     console.error("[demo-request] PLATFORM_INTERNAL_URL or the secret is missing — request NOT filed")
     return { status: "error", error: "server" }
   }
-
-  try {
-    const response = await fetch(`${base}/api/internal/prospects`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
-    })
-    if (!response.ok) {
-      console.error("[demo-request] platform answered", response.status)
-      return { status: "error", error: "server" }
-    }
-  } catch (caught) {
-    console.error("[demo-request] platform unreachable", caught)
-    return { status: "error", error: "server" }
-  }
+  if (filed === "failed") return { status: "error", error: "server" }
 
   return { status: "success", name: parsed.data.name }
 }

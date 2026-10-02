@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   /* Platform carries a dropdown (founder, 2026-09-27): its overview, and the
      live demo — a private copy of the demo office, opened on a role picker
      (/demo forwards to the platform's demo host). */
-  { key: "product", href: "/product" },
+  { key: "product", href: "/features" },
   /* Pricing is a page of its own again (the Oct 2026 spec puts /pricing
      first in its build order); FAQ stepped down to the footer to make the
      room, as the spec's navigation has no FAQ. */
@@ -61,9 +61,9 @@ export async function SiteHeader() {
                         icon: "developers" as const,
                       },
                       {
-                        label: t("overview"),
-                        hint: t("overviewHint"),
-                        href: "/product",
+                        label: t("features"),
+                        hint: t("featuresHint"),
+                        href: "/features",
                         icon: "overview" as const,
                       },
                       { label: t("demo"), hint: t("demoHint"), href: "/live-demo", icon: "demo" as const },

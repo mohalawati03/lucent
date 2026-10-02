@@ -3,6 +3,7 @@
 import { headers } from "next/headers"
 
 import { leadSchema } from "@/lib/lead-schema"
+import { fileProspect } from "@/lib/prospects"
 import { isRateLimited } from "@/lib/rate-limit"
 import { getSupabase } from "@/lib/supabase"
 
@@ -84,6 +85,21 @@ export async function submitLead(
     console.error("[lead] insert failed:", error.code, error.message)
     return { status: "error", error: "server" }
   }
+
+  // ...and into the admin's pipeline too (0052), so the message is worked
+  // like a demo request rather than read once in a table. The lead above is
+  // already safe, so a failure here is logged, never shown to the visitor.
+  const filed = await fileProspect({
+    name: parsed.data.name,
+    office_name: parsed.data.organization,
+    phone: parsed.data.phone,
+    email: parsed.data.email,
+    message: parsed.data.message || "",
+    source: "website",
+    locale,
+    source_page: sourcePage,
+  })
+  if (filed === "failed") console.error("[lead] saved, but not filed in the pipeline")
 
   return { status: "success" }
 }

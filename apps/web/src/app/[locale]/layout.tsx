@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next"
 import { Instrument_Serif, Inter, Jost, Tajawal } from "next/font/google"
 import { notFound } from "next/navigation"
@@ -8,6 +7,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { ChatWidget } from "@/components/chat/widget"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { IdleOffscreen } from "@/components/motion/idle-offscreen"
+import { ConsentedAnalytics, CookieBanner } from "@/components/shared/analytics-consent"
 import { IntroBloom } from "@/components/shared/intro-bloom"
 import { JsonLd } from "@/components/shared/json-ld"
 import { SiteFooter } from "@/components/shared/site-footer"
@@ -174,16 +174,18 @@ export default async function LocaleLayout({
                     and intro bloom (z-100). Fixed-position, so it neither
                     joins the page flow nor interferes with scrolling. */}
                 <ChatWidget />
+                <CookieBanner />
+                <ConsentedAnalytics />
                 <Toaster />
               </MotionProvider>
             </ThemeProvider>
           </DirectionProvider>
         </NextIntlClientProvider>
-        {/* Cookieless page-view counting (Vercel Web Analytics): no cookies,
-            no cross-site identifiers, so the no-consent-banner stance holds.
-            Disclosed in the privacy policy. Needs Web Analytics switched ON
-            for the lucent-web project in the Vercel dashboard. */}
-        <Analytics />
+        {/* Cookieless page-view counting (Vercel Web Analytics) now renders
+            inside the providers as <ConsentedAnalytics />: on unless the
+            visitor declines it in the cookie banner (the Oct 2026 spec).
+            Needs Web Analytics switched ON for the lucent-web project in the
+            Vercel dashboard. */}
       </body>
     </html>
   )
