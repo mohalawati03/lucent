@@ -288,7 +288,14 @@ export function SilkVeil({
     let cleanupGL = () => {}
 
     try {
-      gl = canvas.getContext("webgl", { antialias: false, alpha: false })
+      /* failIfMajorPerformanceCaveat: no context where the browser would
+         draw this shader on the CPU (no GPU, or a blocklisted driver). A
+         full-screen fragment shader redrawn every frame in software is a
+         device working hard for a backdrop, so those visitors get the CSS
+         aurora underneath, as when WebGL is missing. Headless test browsers
+         (Lighthouse, PageSpeed) render without a GPU too, and now measure
+         the page they would actually be given. */
+      gl = canvas.getContext("webgl", { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true })
       if (!gl) return
 
       const compile = (type: number, source: string) => {
