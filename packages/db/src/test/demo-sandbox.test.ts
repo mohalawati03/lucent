@@ -152,6 +152,9 @@ describe("the copy is faithful", () => {
     "unit_sale_listings", "unit_sale_offers", "unit_sale_installments", "documents",
     "invitations", "share_links", "unit_count_snapshots", "subscription_invoices",
     "subscription_invoice_lines", "dashboard_org_metrics", "dashboard_metric_daily",
+    // 0063: the unit holdings, the sales side and the developers
+    "unit_owners", "unit_availability_log", "unit_photos", "sale_commissions",
+    "buyers", "buyer_activities", "developers", "developer_buildings",
   ]
 
   it("copies every row the office owns", async () => {
@@ -288,6 +291,12 @@ describe("the copy is faithful", () => {
       )
     )
     expect(owners.map((o) => o.portal_user_id)).toEqual([sandboxLandlord])
+  })
+
+  it("copies the developers and what each may see, but never a developer's login (0063)", async () => {
+    expect(await countIn("developer_members", world.a.id)).toBeGreaterThan(0)
+    expect(await countIn("developer_members", sandboxId)).toBe(0)
+    expect(await countIn("developer_buildings", sandboxId)).toBe(await countIn("developer_buildings", world.a.id))
   })
 
   it("registers the sandbox with its auth users, personas and hashed secret", async () => {

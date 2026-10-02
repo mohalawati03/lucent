@@ -178,6 +178,7 @@ export default async function WorkspaceDashboard({
       .from("buildings")
       .select("id, name_en, name_ar")
       .is("deleted_at", null)
+      .neq("kind", "standalone")
     buildings = ((data ?? []) as {
       id: string
       name_en: string

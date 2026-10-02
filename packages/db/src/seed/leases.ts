@@ -133,14 +133,16 @@ const addCurrentLeases = (
 
     const end = addDays(today, daysToEnd)
     const start = addDays(addMonths(end, -12), 1)
-    const frequency = rng.weighted(FREQUENCY_MIX)
-    const paysByCheque = rng.bool(0.7)
+    // An income source is let to its company on one annual cheque, the way
+    // a billboard or an antenna is (the rental page's own words).
+    const frequency: Frequency = unit.lessee ? "annual" : rng.weighted(FREQUENCY_MIX)
+    const paysByCheque = unit.lessee ? true : rng.bool(0.7)
     const status: ContractStatus = daysToEnd > 60 ? "active" : "expiring"
 
-    let tenant = nextTenant(ctx)
+    let tenant = unit.lessee ?? nextTenant(ctx)
     let renewedFrom: string | undefined
 
-    if (rng.bool(0.27)) {
+    if (!unit.lessee && rng.bool(0.27)) {
       // A renewal keeps the tenant and links back, so the unit timeline reads
       // as one tenancy rather than two strangers.
       const priorEnd = addDays(start, -1)
@@ -156,7 +158,7 @@ const addCurrentLeases = (
         paysByCheque,
         live: false,
       })
-    } else if (rng.bool(0.09)) {
+    } else if (!unit.lessee && rng.bool(0.09)) {
       // The previous tenant left early and someone else moved in.
       const priorTenant = tenant
       const priorEnd = addDays(start, -1)

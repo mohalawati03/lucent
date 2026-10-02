@@ -4,6 +4,10 @@ import { seedId, seedTokenHash } from "./ids"
 import { MAINTENANCE_CASES, VENDORS } from "./reference"
 import type { Row } from "./types"
 
+/** 0056: a billboard or a parking bay has no water bill and no leaking tap. */
+const isIncomeSource = (unit: { type: string }): boolean =>
+  ["billboard", "parking", "antenna", "atm", "vending"].includes(unit.type)
+
 export const addOperations = (ctx: DemoContext): void => {
   addExpenses(ctx)
   addUtilityBills(ctx)
@@ -41,7 +45,7 @@ const addExpenses = (ctx: DemoContext): void => {
   const { rng, today, orgId, buildings, units } = ctx
 
   buildings.forEach((building) => {
-    const buildingUnits = units.filter((unit) => unit.buildingId === building.id)
+    const buildingUnits = units.filter((unit) => unit.buildingId === building.id && !isIncomeSource(unit))
 
     for (let index = 0; index < 8; index += 1) {
       const category = rng.weighted(EXPENSE_MIX)
@@ -74,7 +78,7 @@ const addExpenses = (ctx: DemoContext): void => {
 
 const addUtilityBills = (ctx: DemoContext): void => {
   const { rng, today, orgId, units } = ctx
-  const leased = units.filter((unit) => ctx.currentLease.has(unit.id))
+  const leased = units.filter((unit) => ctx.currentLease.has(unit.id) && !isIncomeSource(unit))
   const billed = rng.shuffle(leased).slice(0, 46)
 
   billed.forEach((unit, unitIndex) => {
@@ -131,7 +135,7 @@ const MAINTENANCE_STAGES: { status: string; count: number }[] = [
 
 const addMaintenance = (ctx: DemoContext): void => {
   const { rng, today, orgId, staff, units } = ctx
-  const leased = rng.shuffle(units.filter((unit) => ctx.currentLease.has(unit.id)))
+  const leased = rng.shuffle(units.filter((unit) => ctx.currentLease.has(unit.id) && !isIncomeSource(unit)))
   const assignees = staff.filter((member) => member.role !== "owner")
 
   let cursor = 0

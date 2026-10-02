@@ -1,6 +1,7 @@
 import { utcDay } from "./dates"
 import { buildDemoBase, DEMO_SLUG } from "./demo"
 import { addLeases } from "./leases"
+import { addRentalExtras, addSalesBook, fillColumnDefaults } from "./market"
 import { addOperations } from "./operations"
 import { createRng } from "./rng"
 import type { SeedWorld } from "./types"
@@ -24,6 +25,9 @@ export const buildDemoWorld = (options: WorldOptions = {}): SeedWorld => {
   const ctx = buildDemoBase(rng, today)
   addLeases(ctx)
   addOperations(ctx)
+  addRentalExtras(ctx)
+  addSalesBook(ctx)
+  fillColumnDefaults(ctx)
 
   return {
     label: "Al Manara Property Management",

@@ -124,7 +124,10 @@ export default async function BuildingsPage({
     supabase
       .from("buildings")
       .select("id, name_en, name_ar, area, governorate, total_units")
-      .is("deleted_at", null),
+      .is("deleted_at", null)
+      // 0063: a property listed on its own is a sale site, found from its
+      // listing — not a building in the rental book.
+      .neq("kind", "standalone"),
     supabase
       .from("building_owners")
       .select("building_id, share_percent, is_primary, owners(name_en, name_ar)")

@@ -188,7 +188,14 @@ export default async function ListingPage({ params }: Params) {
 
   const contract = contractRes.data as { rent_baisa: number; payment_frequency: string } | null
   const recurring = contract && ["monthly", "quarterly", "semi_annual", "annual"].includes(contract.payment_frequency)
-  const annualRent = recurring ? annualRentFromMonthly(Number(contract.rent_baisa)) : 0
+  // 0063: a whole building sold as one property carries its own rent roll; it
+  // is the yield's basis when no single contract covers the unit.
+  const rentRoll = unit.type === "building" ? Number(unit.attributes?.annual_income_omr ?? 0) : 0
+  const annualRent = recurring
+    ? annualRentFromMonthly(Number(contract.rent_baisa))
+    : Number.isFinite(rentRoll) && rentRoll > 0
+      ? Math.round(rentRoll * 1000)
+      : 0
   const yieldPct = annualRent > 0 && listing.asking_price_baisa > 0 ? (annualRent * 100) / listing.asking_price_baisa : null
 
   const agent = agentRes.data as { name: string; name_ar: string | null; phone: string | null } | null

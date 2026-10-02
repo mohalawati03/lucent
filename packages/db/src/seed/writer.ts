@@ -51,6 +51,8 @@ export const orderByDependency = (rows: Row[], refKey: string): Row[] => {
 const SELF_REFERENCES: Partial<Record<TableName, string>> = {
   contracts: "renewed_from_contract_id",
   cheques: "replaced_by_cheque_id",
+  // 0056: a recurring expense's occurrences name their template
+  expenses: "recurrence_parent_id",
 }
 
 /**

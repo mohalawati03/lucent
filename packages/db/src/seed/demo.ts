@@ -33,6 +33,10 @@ export type UnitRef = {
   bedrooms: number | null
   marketRentBaisa: number
   status: "vacant" | "occupied" | "reserved" | "maintenance"
+  /** 0056: a company that leases an income source (a billboard, an antenna,
+   *  ATM or vending space). leases.ts lets the unit to it, on an annual
+   *  cheque, instead of drawing a resident from the tenant pool. */
+  lessee?: TenantRef
 }
 export type TenantRef = {
   id: string
@@ -87,7 +91,7 @@ const takeTenant = (ctx: DemoContext): TenantRef => {
 
 export const nextTenant = takeTenant
 
-const TENANT_POOL_SIZE = 155
+const TENANT_POOL_SIZE = 175
 
 /**
  * Vacancy ages in days. Three sit beyond 30 days, which is what populates the
@@ -121,8 +125,150 @@ export const buildDemoBase = (rng: Rng, today: Date): DemoContext => {
   addUnits(ctx)
   addOwnership(ctx)
   addTenants(ctx)
+  addIncomeSources(ctx)
 
   return ctx
+}
+
+/**
+ * 0056: what a building earns besides its flats and shops — the rooftop
+ * billboard, a telecom antenna, an ATM in the lobby, a vending corner and two
+ * parking bays let on their own. Each is let like a unit and is not one: it
+ * stays out of occupancy, the building's count and the bill. The billboard's
+ * municipality permit runs out inside 60 days, so the alert has something to
+ * say on any day the seed is run.
+ */
+const INCOME_PLAN: {
+  building: string
+  unitNumber: string
+  type: "billboard" | "antenna" | "atm" | "vending" | "parking"
+  rentOmr: number
+  areaSqm: number
+  permit?: { number: string; daysLeft: number }
+  lessee?: { key: string; nameEn: string; nameAr: string }
+}[] = [
+  {
+    building: "bausher-plaza",
+    unitNumber: "BB-1",
+    type: "billboard",
+    rentOmr: 450,
+    areaSqm: 48,
+    permit: { number: "MCT/ADV/2025/0412", daysLeft: 41 },
+    lessee: { key: "gulf-outdoor", nameEn: "Gulf Outdoor Media LLC", nameAr: "شركة الخليج للإعلانات الخارجية ش.م.م" },
+  },
+  {
+    building: "al-ghubra-heights",
+    unitNumber: "ANT-1",
+    type: "antenna",
+    rentOmr: 400,
+    areaSqm: 20,
+    permit: { number: "TRA/ANT/2024/1187", daysLeft: 214 },
+    lessee: { key: "sama-towers", nameEn: "Sama Towers Telecom LLC", nameAr: "شركة سما للأبراج والاتصالات ش.م.م" },
+  },
+  {
+    building: "al-noor",
+    unitNumber: "ATM-1",
+    type: "atm",
+    rentOmr: 300,
+    areaSqm: 4,
+    lessee: { key: "khaleej-exchange", nameEn: "Bahjat Al Khaleej Exchange LLC", nameAr: "شركة بهجة الخليج للصرافة ش.م.م" },
+  },
+  {
+    building: "mawaleh-residences",
+    unitNumber: "VM-1",
+    type: "vending",
+    rentOmr: 60,
+    areaSqm: 2,
+    lessee: { key: "fresh-corner", nameEn: "Fresh Corner Vending LLC", nameAr: "شركة الركن الطازج للبيع الآلي ش.م.م" },
+  },
+  { building: "al-noor", unitNumber: "P-01", type: "parking", rentOmr: 25, areaSqm: 13 },
+  { building: "al-noor", unitNumber: "P-02", type: "parking", rentOmr: 25, areaSqm: 13 },
+]
+
+const addIncomeSources = (ctx: DemoContext): void => {
+  const { rng, today, orgId } = ctx
+  const byKey = new Map(ctx.buildings.map((building) => [building.key, building]))
+
+  INCOME_PLAN.forEach((plan, index) => {
+    const building = byKey.get(plan.building)
+    if (!building) throw new Error(`unknown building ${plan.building}`)
+    const id = seedId("unit", building.id, plan.unitNumber)
+
+    let lessee: TenantRef | undefined
+    if (plan.lessee) {
+      const tenantId = seedId("tenant", orgId, plan.lessee.key)
+      const phone = `+968 24${rng.int(100_000, 999_999)}`
+      ctx.rows.tenants.push({
+        id: tenantId,
+        org_id: orgId,
+        name_en: plan.lessee.nameEn,
+        name_ar: plan.lessee.nameAr,
+        phone,
+        email: emailFrom(plan.lessee.nameEn.replace(/ LLC$/, ""), "example.om"),
+        civil_id: null,
+        passport_number: null,
+        nationality: "Omani",
+        employer: null,
+        employer_phone: null,
+        emergency_contact_name: null,
+        emergency_contact_phone: null,
+        portal_user_id: null,
+        cr_number: crNumber(rng),
+        cr_expiry_date: isoDate(addDays(today, rng.int(140, 520))),
+        notes: null,
+        deleted_at: null,
+        deleted_by: null,
+        created_at: isoStamp(addDays(today, -310 + index * 5), 13, 30),
+        updated_at: isoStamp(addDays(today, -310 + index * 5), 13, 30),
+      })
+      lessee = {
+        id: tenantId,
+        nameEn: plan.lessee.nameEn,
+        nameAr: plan.lessee.nameAr,
+        phone,
+        bank: rng.pick(BANKS).en,
+        nationality: "Omani",
+      }
+    }
+
+    ctx.rows.units.push({
+      id,
+      org_id: orgId,
+      building_id: building.id,
+      unit_number: plan.unitNumber,
+      floor: null,
+      type: plan.type,
+      bedrooms: null,
+      bathrooms: null,
+      area_sqm: plan.areaSqm,
+      furnished: false,
+      status: "occupied",
+      market_rent_baisa: omrToBaisa(plan.rentOmr),
+      electricity_account: null,
+      water_account: null,
+      vacant_since: null,
+      permit_number: plan.permit?.number ?? null,
+      permit_expiry_date: plan.permit ? isoDate(addDays(today, plan.permit.daysLeft)) : null,
+      notes: null,
+      deleted_at: null,
+      deleted_by: null,
+      created_at: isoStamp(addDays(today, -315), 12, 30),
+      updated_at: isoStamp(addDays(today, -315), 12, 30),
+    })
+
+    ctx.units.push({
+      id,
+      buildingId: building.id,
+      buildingKey: building.key,
+      unitNumber: plan.unitNumber,
+      floor: 0,
+      type: plan.type,
+      bedrooms: null,
+      marketRentBaisa: omrToBaisa(plan.rentOmr),
+      status: "occupied",
+      lessee,
+    })
+  })
 }
 
 const addOrganisation = (ctx: DemoContext): void => {

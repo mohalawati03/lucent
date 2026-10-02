@@ -74,6 +74,8 @@ const SANDBOX_BUCKETS = [
   "transfer-receipts",
   "org-logos",
   "user-avatars",
+  // 0059: a visitor's own listing photos; the template's stay where they are
+  "unit-photos",
 ] as const
 
 const sha256 = (value: string) => createHash("sha256").update(value, "utf8").digest("hex")

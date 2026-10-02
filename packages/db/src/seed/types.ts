@@ -17,6 +17,17 @@ export const TABLE_ORDER = [
   "buildings",
   "building_owners",
   "units",
+  // 0059-0062: the sales side, after the units and owners it names and
+  // before the contracts (nothing there points back at it)
+  "developers",
+  "developer_buildings",
+  "unit_sale_listings",
+  "unit_sale_offers",
+  "sale_commissions",
+  "unit_owners",
+  "unit_availability_log",
+  "buyers",
+  "buyer_activities",
   "contracts",
   "cheques",
   "rent_charges",
@@ -67,4 +78,4 @@ export type SeedWorld = {
  * statement. PostgREST gives each insert its own transaction, which makes
  * chunking this table a guaranteed failure rather than a slow path.
  */
-export const ATOMIC_TABLES: readonly TableName[] = ["building_owners"]
+export const ATOMIC_TABLES: readonly TableName[] = ["building_owners", "unit_owners"]
