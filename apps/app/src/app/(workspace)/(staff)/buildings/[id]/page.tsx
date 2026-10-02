@@ -16,6 +16,8 @@ import { DocumentsCard } from "@/components/property/documents/documents-card"
 import { FloorPlan, type FloorPlanView } from "@/components/property/buildings/floor-plan/floor-plan"
 import { loadFloorPlanUnits } from "@/components/property/buildings/floor-plan/floor-plan-data"
 import { UnitsTable, type UnitTableRow } from "@/components/property/units/units-table"
+import { AvailabilityGrid } from "@/components/sales/availability-grid"
+import { loadGrid } from "@/components/sales/grid-actions"
 import { Badge } from "@/components/ui/badge"
 import { isIncomeSource } from "@/lib/units"
 import { Button } from "@/components/ui/button"
@@ -63,6 +65,8 @@ type Building = {
   year_built: number | null
   total_units: number
   vacant_units: number
+  /** 0044: the office sells units here, so the availability grid applies. */
+  sale_enabled: boolean
 }
 
 type OwnerShare = {
@@ -98,7 +102,7 @@ type UnitRow = {
 
 /** The record's sections (§6.2, §9). Overview is the default and stays out of
  *  the URL, so `/buildings/{id}` is still the page it always was. */
-const TABS = ["overview", "units", "tenants", "documents"] as const
+const TABS = ["overview", "units", "tenants", "availability", "documents"] as const
 type Tab = (typeof TABS)[number]
 
 const loadBuilding = async (id: string) => {
@@ -106,7 +110,7 @@ const loadBuilding = async (id: string) => {
   const { data } = await supabase
     .from("buildings")
     .select(
-      "id, name_en, name_ar, address_en, address_ar, area, governorate, year_built, total_units, vacant_units"
+      "id, name_en, name_ar, address_en, address_ar, area, governorate, year_built, total_units, vacant_units, sale_enabled"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -236,9 +240,13 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
   const view: FloorPlanView = viewParam === "payments" && canSeePayments ? "payments" : "occupancy"
   const activeFloorRaw = floorParam != null ? Number(floorParam) : NaN
   const activeFloor = Number.isInteger(activeFloorRaw) ? activeFloorRaw : null
-  const tab: Tab = (TABS as readonly string[]).includes(tabParam ?? "")
+  const requested: Tab = (TABS as readonly string[]).includes(tabParam ?? "")
     ? (tabParam as Tab)
     : "overview"
+  // The availability grid is a sales view (0059): it exists only for a building
+  // the office sells units in, and its read runs only when it is open.
+  const tab: Tab = requested === "availability" && !building.sale_enabled ? "overview" : requested
+  const gridSnapshot = tab === "availability" ? await loadGrid(id, "office") : null
 
   const allUnitRows: UnitTableRow[] = units.map((u) => ({
     ...u,
@@ -284,6 +292,16 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
       current: tab === "tenants",
       count: tenantRows.length,
     },
+    ...(building.sale_enabled
+      ? [
+          {
+            key: "availability",
+            label: t("tabs.availability"),
+            href: tabHref("availability"),
+            current: tab === "availability",
+          },
+        ]
+      : []),
     {
       key: "documents",
       label: t("tabs.documents"),
@@ -546,6 +564,20 @@ export default async function BuildingDetailPage({ params, searchParams }: PageP
           </Table>
         )}
       </RecordPanel>
+
+      {/* ── AVAILABILITY (0059) ──────────────────────────────────────────── */}
+      {building.sale_enabled && (
+        <RecordPanel active={tab === "availability"}>
+          <div className="flex flex-col gap-3">
+            <p className="text-sm text-muted-foreground">{t("availabilityHint")}</p>
+            {gridSnapshot ? (
+              <AvailabilityGrid buildingId={id} side="office" initial={gridSnapshot} canEdit={canWrite} locale={locale} />
+            ) : (
+              tab === "availability" && <p className="text-sm text-muted-foreground">{t("availabilityFailed")}</p>
+            )}
+          </div>
+        </RecordPanel>
+      )}
 
       {/* ── DOCUMENTS ────────────────────────────────────────────────────── */}
       <RecordPanel active={tab === "documents"}>

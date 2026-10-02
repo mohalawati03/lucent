@@ -14,6 +14,10 @@ export const NOTIFICATION_TYPES = [
   "cr_expiring",
   "licence_expiring",
   "permit_expiring",
+  // 0061: a visitor asked about a listing on the office's public site.
+  "listing_enquiry",
+  // 0062: a developer moved a unit on their availability grid.
+  "availability_changed",
 ] as const
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number]
@@ -63,6 +67,8 @@ export const entityHref = (entityType: string | null, entityId: string | null): 
       return `/payments/${entityId}`
     case "tenant":
       return `/tenants/${entityId}`
+    case "buyer":
+      return `/buyers/${entityId}`
     default:
       return "/"
   }

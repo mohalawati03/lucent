@@ -114,6 +114,21 @@ export const loadUnitSales = async (
     return disabled
   }
   if (gate.data?.sale_enabled !== true) return disabled
+  return loadUnitSalesUngated(supabase, unitId, null)
+}
+
+const loadUnitSalesUngated = async (
+  supabase: ServerSupabase,
+  unitId: string,
+  listingId: string | null
+): Promise<UnitSales> => {
+  const disabled: UnitSales = {
+    enabled: false,
+    listing: null,
+    offers: [],
+    installments: [],
+    soldAt: null,
+  }
 
   // The building allows selling and the columns exist. The listing, its offers
   // and its plan are their own reads, each caught: a schema-cache lag on one of
@@ -133,7 +148,7 @@ export const loadUnitSales = async (
     .select(
       "id, sale_number, status, asking_price_baisa, sold_price_baisa, sold_at, buyer_owner_id, agent_name, agent_phone, commission_percent, notes"
     )
-    .eq("unit_id", unitId)
+    .eq(listingId ? "id" : "unit_id", listingId ?? unitId)
     .is("deleted_at", null)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -204,4 +219,17 @@ export const loadUnitSales = async (
         }))
 
   return { enabled: true, listing, offers, installments, soldAt }
+}
+
+/**
+ * The same read for the listing's own page (0059): by listing id, with no
+ * building gate — a property listed on its own, or a unit in a building whose
+ * unit page does not sell, still has its offers and plan.
+ */
+export const loadListingSales = async (supabase: ServerSupabase, listingId: string): Promise<UnitSales> => {
+  const { data } = await supabase.from("unit_sale_listings").select("unit_id").eq("id", listingId).maybeSingle()
+  const unitId = (data as { unit_id: string } | null)?.unit_id
+  if (!unitId) return { enabled: false, listing: null, offers: [], installments: [], soldAt: null }
+  // The unit read past its building gate: the listing page is its own permission.
+  return loadUnitSalesUngated(supabase, unitId, listingId)
 }

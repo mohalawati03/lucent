@@ -116,6 +116,7 @@ export async function listUnitForSale(
   }
 
   revalidatePath(`/units/${unitId}`)
+  revalidatePath("/sales")
   return { ok: true }
 }
 
@@ -371,12 +372,15 @@ export async function completeUnitSale(
   if (soldPrice === null) return { ok: false, error: "invalid" }
   const buyerRaw = String(formData.get("buyer_owner_id") ?? "").trim()
   const buyerOwnerId = buyerRaw === "" ? null : buyerRaw
+  // 0059: the agent who closed; blank leaves it to the listing's own agent.
+  const closerRaw = String(formData.get("closing_agent_id") ?? "").trim()
 
   const supabase = await createServerSupabase()
   const { error } = await supabase.rpc("complete_unit_sale", {
     p_listing_id: listingId,
     p_sold_price_baisa: soldPrice,
     p_buyer_owner_id: buyerOwnerId,
+    p_closing_agent_id: closerRaw === "" ? null : closerRaw,
   })
 
   if (error) {
@@ -387,5 +391,7 @@ export async function completeUnitSale(
   }
 
   revalidatePath(`/units/${unitId}`)
+  revalidatePath(`/sales/${listingId}`)
+  revalidatePath("/commissions")
   return { ok: true }
 }

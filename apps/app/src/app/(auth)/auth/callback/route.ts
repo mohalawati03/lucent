@@ -94,6 +94,13 @@ export async function GET(request: NextRequest) {
 
     if (tenant) return NextResponse.redirect(`${origin}/portal`)
     if (owner) return NextResponse.redirect(`${origin}/owner`)
+    // 0062: a developer's login has no row it may read directly; the door
+    // built for it answers for auth.uid() alone, and the host decides the office.
+    const { data: devHome } = await supabase.rpc("developer_portal_home")
+    const isDeveloper = Boolean(
+      (devHome as { developers?: { org_id: string }[] } | null)?.developers?.some((d) => d.org_id === org.id)
+    )
+    if (isDeveloper) return NextResponse.redirect(`${origin}/developer`)
 
     await supabase.auth.signOut()
     return fail("noAccess")

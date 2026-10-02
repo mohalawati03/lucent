@@ -422,3 +422,93 @@ export async function acceptOwnerInvitation(
 
   redirect("/owner")
 }
+
+const developerSchema = z.object({ token: z.string().min(1).max(200) })
+
+/**
+ * Redeem a DEVELOPER portal invitation (0062): the tenant path's shape, for a
+ * 'developer_portal' token of THIS host's org. Passwordless; the identity is
+ * created for the invited address alone; accept_invitation adds the login to
+ * the developer the invitation names; the person lands on the grid.
+ */
+export async function acceptDeveloperInvitation(
+  _prev: AcceptState,
+  formData: FormData
+): Promise<AcceptState> {
+  const requestHeaders = await headers()
+  const ip = (requestHeaders.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
+
+  const parsed = developerSchema.safeParse({ token: formData.get("token") })
+  if (!parsed.success) return { status: "error", code: "invalidInput" }
+  const { token } = parsed.data
+
+  if (isRateLimited(`invite:${ip}`)) return { status: "error", code: "rateLimited" }
+
+  const org = await getOrgContext()
+  if (!org) return { status: "error", code: "server" }
+
+  const tokenHash = hashToken(token)
+  const admin = createAdminClient()
+
+  const { data: invRow } = await admin
+    .from("invitations")
+    .select("email, role, product, org_id, invited_by, accepted_at, revoked_at, expires_at")
+    .eq("token_hash", tokenHash)
+    .maybeSingle()
+
+  const inv = invRow as InvitationRow | null
+  const unusable =
+    !inv ||
+    inv.org_id !== org.id ||
+    inv.accepted_at !== null ||
+    inv.revoked_at !== null ||
+    new Date(inv.expires_at).getTime() <= Date.now() ||
+    (inv.role as string) !== "developer_portal"
+  if (unusable || !inv) return { status: "error", code: "invalid" }
+
+  const { data: created, error: createErr } = await admin.auth.admin.createUser({
+    email: inv.email,
+    email_confirm: true,
+  })
+  if (createErr || !created?.user) {
+    const message = createErr?.message?.toLowerCase() ?? ""
+    if (message.includes("already") || message.includes("registered") || message.includes("exists")) {
+      return { status: "error", code: "accountExists" }
+    }
+    console.error("[developer-accept:createUser]", createErr?.message)
+    return { status: "error", code: "server" }
+  }
+  const userId = created.user.id
+
+  const { error: acceptErr } = await admin.rpc("accept_invitation", {
+    p_token_hash: tokenHash,
+    p_user_id: userId,
+  })
+  if (acceptErr) {
+    await admin.auth.admin.deleteUser(userId).catch(() => {})
+    console.error("[developer-accept:accept]", acceptErr.message)
+    return { status: "error", code: "invalid" }
+  }
+
+  const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({
+    type: "magiclink",
+    email: inv.email,
+  })
+  const hashedToken = linkData?.properties?.hashed_token
+  if (linkErr || !hashedToken) {
+    console.error("[developer-accept:generateLink]", linkErr?.message)
+    redirect("/login?next=%2Fdeveloper")
+  }
+
+  const supabase = await createServerSupabase()
+  const { error: verifyErr } = await supabase.auth.verifyOtp({
+    token_hash: hashedToken,
+    type: (linkData?.properties?.verification_type as EmailOtpType) ?? "magiclink",
+  })
+  if (verifyErr) {
+    console.error("[developer-accept:verifyOtp]", verifyErr.message)
+    redirect("/login?next=%2Fdeveloper")
+  }
+
+  redirect("/developer")
+}

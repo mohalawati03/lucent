@@ -550,12 +550,15 @@ export const CompleteSaleDialog = ({
   unitId,
   askingPriceBaisa,
   owners,
+  colleagues,
   locale,
 }: {
   listingId: string
   unitId: string
   askingPriceBaisa: number
   owners: { id: string; nameEn: string; nameAr: string | null }[]
+  /** 0059: who closed it. Blank means the listing's own agent. */
+  colleagues?: { id: string; label: string }[]
   locale: Locale
 }) => {
   const t = useTranslations("property.sales.complete")
@@ -609,6 +612,18 @@ export const CompleteSaleDialog = ({
               ))}
             </Select>
           </FormField>
+          {colleagues && colleagues.length > 0 && (
+            <FormField id="closing_agent_id" label={t("closingAgent")} hint={t("closingAgentHint")}>
+              <Select id="closing_agent_id" name="closing_agent_id" defaultValue="">
+                <option value="">{t("closingAgentListing")}</option>
+                {colleagues.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </Select>
+            </FormField>
+          )}
           <p className="text-sm text-muted-foreground">
             {t("createOwnerHint")}{" "}
             <Link href="/owners/new" className="text-brand-ink hover:underline">

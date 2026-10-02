@@ -6,7 +6,9 @@ import {
   DoorOpenIcon,
   FileBadgeIcon,
   FileClockIcon,
+  Grid3x3Icon,
   IdCardIcon,
+  MessageCircleQuestionIcon,
   SignpostIcon,
   WrenchIcon,
 } from "lucide-react"
@@ -51,6 +53,10 @@ const META: Record<string, NotificationMeta> = {
   cr_expiring: { Icon: IdCardIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
   licence_expiring: { Icon: FileBadgeIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
   permit_expiring: { Icon: SignpostIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
+  // 0061/0062: a buyer asking is a nudge to answer; a developer's grid change
+  // is operational, told apart by its icon.
+  listing_enquiry: { Icon: MessageCircleQuestionIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
+  availability_changed: { Icon: Grid3x3Icon, plate: "bg-muted", ink: "text-muted-foreground" },
 }
 
 const FALLBACK: NotificationMeta = {

@@ -324,6 +324,13 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
     // else lands at the portal root, mirroring the callback.
     if (tenant) redirect(next === "/portal" || next.startsWith("/portal/") ? next : "/portal")
     if (owner) redirect(next === "/owner" || next.startsWith("/owner/") ? next : "/owner")
+    // 0062: a developer's login has no row it may read directly; the door
+    // built for it answers for auth.uid() alone, and the host decides the office.
+    const { data: devHome } = await supabase.rpc("developer_portal_home")
+    const isDeveloper = Boolean(
+      (devHome as { developers?: { org_id: string }[] } | null)?.developers?.some((d) => d.org_id === org.id)
+    )
+    if (isDeveloper) redirect(next === "/developer" || next.startsWith("/developer?") ? next : "/developer")
 
     await supabase.auth.signOut()
     return { status: "error", code: "wrongWorkspace" }

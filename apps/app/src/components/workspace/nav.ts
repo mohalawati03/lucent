@@ -6,10 +6,15 @@ import {
   CreditCardIcon,
   DoorOpenIcon,
   FileTextIcon,
+  HandCoinsIcon,
+  HandshakeIcon,
+  HardHatIcon,
   LandmarkIcon,
   LayoutDashboardIcon,
   ReceiptIcon,
   SettingsIcon,
+  TagIcon,
+  UserSearchIcon,
   UsersIcon,
   WrenchIcon,
   ZapIcon,
@@ -96,6 +101,20 @@ export const propertyNavGroups: NavItem[][] = [
     },
   ],
   [
+    // The sales side (the website's /sales page). Every agent works the register
+    // and the buyers, and sees their own commission lines (0059's policies do the
+    // narrowing); which developers see which buildings is a manager's decision.
+    { key: "nav.sales", href: "/sales", Icon: TagIcon },
+    { key: "nav.buyers", href: "/buyers", Icon: UserSearchIcon },
+    { key: "nav.commissions", href: "/commissions", Icon: HandCoinsIcon },
+    {
+      key: "nav.developers",
+      href: "/developers",
+      roles: ["manager", "owner"],
+      Icon: HardHatIcon,
+    },
+  ],
+  [
     // Manager+ only: the financial reports suite (§8.9). Reports are financial, so
     // staff see none of them (§2); both roles are listed because navFor matches by
     // exact role, not rank, and the route guards with requireProductRole again.
@@ -156,6 +175,9 @@ const CLUSTER_PLAN: { key: string; Icon: IconType; hrefs: string[] }[] = [
   { key: "nav.groupProperties", Icon: Building2Icon, hrefs: ["/buildings", "/units", "/utilities"] },
   { key: "nav.groupPeople", Icon: UsersIcon, hrefs: ["/owners", "/tenants"] },
   { key: "nav.groupMoney", Icon: BanknoteIcon, hrefs: ["/contracts", "/payments", "/cheques", "/expenses"] },
+  // The sales module: listings, the customers looking to buy, commissions and
+  // the developers whose buildings the office sells.
+  { key: "nav.groupSales", Icon: HandshakeIcon, hrefs: ["/sales", "/buyers", "/commissions", "/developers"] },
 ]
 const SOLO_AFTER_CLUSTERS = ["/maintenance"]
 const DATA_CLUSTER = { key: "nav.groupData", Icon: ChartColumnIcon, hrefs: ["/reports", "/import"] }

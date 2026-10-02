@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { Building2Icon, KeyRoundIcon, UserPlusIcon } from "lucide-react"
+import { Building2Icon, Grid3x3Icon, KeyRoundIcon, UserPlusIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { AuthShell } from "@/components/auth/auth-shell"
@@ -14,6 +14,7 @@ import { orgDisplayName, requireOrgContext } from "@/lib/org"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 import { AcceptForm } from "./accept-form"
+import { DeveloperAcceptForm } from "./developer-accept-form"
 import { OwnerAcceptForm } from "./owner-accept-form"
 import { TenantAcceptForm } from "./tenant-accept-form"
 
@@ -23,6 +24,7 @@ type Outcome =
   | { kind: "valid"; email: string; role: "staff" | "manager" | "owner" }
   | { kind: "tenant"; email: string }
   | { kind: "owner"; email: string }
+  | { kind: "developer"; email: string }
   | { kind: "invalid" }
   | { kind: "expired" }
   | { kind: "revoked" }
@@ -64,6 +66,7 @@ export default async function InvitePage({ params }: Props) {
     // their account, a landlord in their portfolio. Both are passwordless.
     if (data.role === "tenant_portal") return { kind: "tenant", email: data.email as string }
     if (data.role === "owner_portal") return { kind: "owner", email: data.email as string }
+    if (data.role === "developer_portal") return { kind: "developer", email: data.email as string }
     // 'owner' (0041) is an OFFICE role: provisioning invites the org owner to
     // the same name-and-password form staff and managers use.
     if (data.role !== "staff" && data.role !== "manager" && data.role !== "owner") {
@@ -107,6 +110,19 @@ export default async function InvitePage({ params }: Props) {
         mark={<KeyRoundIcon className="size-6" aria-hidden />}
       >
         <TenantAcceptForm token={token} email={outcome.email} />
+      </AuthShell>
+    )
+  }
+
+  if (outcome.kind === "developer") {
+    const tDeveloper = await getTranslations("portal.developer.invite")
+    return (
+      <AuthShell
+        title={tDeveloper("title", { org: orgName })}
+        description={tDeveloper("intro")}
+        mark={<Grid3x3Icon className="size-6" aria-hidden />}
+      >
+        <DeveloperAcceptForm token={token} email={outcome.email} />
       </AuthShell>
     )
   }

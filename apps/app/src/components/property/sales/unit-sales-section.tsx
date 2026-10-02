@@ -75,6 +75,12 @@ type Props = {
   owners: Owner[]
   /** A full year of the unit's current rent, integer baisa (0 when unknown). */
   annualRentBaisa: number
+  /** The listing page (0059) draws its own summary; this then shows offers and the plan only. */
+  hideSummary?: boolean
+  /** Colleagues the closing agent may be picked from when completing (0059). */
+  colleagues?: { id: string; label: string }[]
+  /** Where the listing's own page is, for the unit page's summary to link to. */
+  listingHref?: string
 }
 
 /** The investor's two ratios: how many years of rent the price equals, and the
@@ -152,6 +158,9 @@ export const UnitSalesSection = ({
   installments,
   owners,
   annualRentBaisa,
+  hideSummary = false,
+  colleagues,
+  listingHref,
 }: Props) => {
   const t = useTranslations("property.sales")
 
@@ -233,6 +242,7 @@ export const UnitSalesSection = ({
   return (
     <div className="flex flex-col gap-3">
       {/* ── the listing / settled summary ─────────────────────────────────── */}
+      {!hideSummary && (
       <RecordCard as="section">
         <RecordCardHeader
           title={t("sectionTitle")}
@@ -242,6 +252,11 @@ export const UnitSalesSection = ({
                 status={LISTING_TONE[listing.status]}
                 label={t(`listingStatus.${listing.status}`)}
               />
+              {listingHref && (
+                <Button asChild variant="outline" size="sm">
+                  <a href={listingHref}>{t("openListing")}</a>
+                </Button>
+              )}
               {!sold && canManage && (
                 <>
                   <EditTermsDialog
@@ -260,6 +275,7 @@ export const UnitSalesSection = ({
                     unitId={unitId}
                     askingPriceBaisa={listing.askingPriceBaisa}
                     owners={owners}
+                    colleagues={colleagues}
                     locale={locale}
                   />
                 </>
@@ -288,6 +304,7 @@ export const UnitSalesSection = ({
           />
         </div>
       </RecordCard>
+      )}
 
       {/* ── offers ────────────────────────────────────────────────────────── */}
       <RecordCard as="section">

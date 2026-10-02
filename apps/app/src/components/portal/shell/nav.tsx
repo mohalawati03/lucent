@@ -1,5 +1,6 @@
 import {
   BanknoteIcon,
+  Grid3x3Icon,
   FileTextIcon,
   LayoutDashboardIcon,
   PhoneIcon,
@@ -60,6 +61,9 @@ const PORTAL_NAV: Record<PortalKind, readonly PortalNavItem[]> = {
     { key: "nav.documents", href: "/owner/documents", Icon: FileTextIcon },
     { key: "nav.contact", href: "/owner/contact", Icon: PhoneIcon },
   ],
+  // 0062: the availability grid, and nothing else — a developer sees
+  // availability, not the office.
+  developer: [{ key: "nav.availability", href: "/developer", Icon: Grid3x3Icon }],
 }
 
 /** What `getTranslations("portal.tenant" | "portal.owner")` hands back. */
@@ -104,5 +108,7 @@ export const portalTitleRoutes = (
   })),
   ...(kind === "tenant"
     ? [{ href: "/portal/pay", label: t("pay.title") }]
-    : [{ href: "/owner", label: t("nav.portfolio") }]),
+    : kind === "owner"
+      ? [{ href: "/owner", label: t("nav.portfolio") }]
+      : []),
 ]

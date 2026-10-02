@@ -392,7 +392,12 @@
       "groupPeople": "People",
       "groupMoney": "Money",
       "groupOperations": "Operations",
-      "groupData": "Reports & data"
+      "groupData": "Reports & data",
+      "sales": "Listings",
+      "buyers": "Buyers",
+      "commissions": "Commissions",
+      "developers": "Developers",
+      "groupSales": "Sales"
     },
     "reports": {
       "title": "Reports",
@@ -2213,7 +2218,8 @@
         "overview": "Overview",
         "units": "Units",
         "tenants": "Tenants",
-        "documents": "Documents"
+        "documents": "Documents",
+        "availability": "Availability"
       },
       "stats": {
         "units": "Units",
@@ -2250,7 +2256,9 @@
       "incomeTitle": "Other income",
       "incomeBody": "Billboards, parking, antennas and the like: let like units, kept out of occupancy.",
       "incomeUnlet": "Not let",
-      "incomePerMonth": "{amount} a month"
+      "incomePerMonth": "{amount} a month",
+      "availabilityHint": "Tap a unit to mark it available, reserved or sold. A developer you share this building with sees the same grid, live.",
+      "availabilityFailed": "Could not load the grid. Refresh to try again."
     },
     "units": {
       "navTitle": "Units",
@@ -2646,7 +2654,10 @@
         "createOwnerLink": "Add the owner first",
         "noCascadeNote": "The lease and its cheques carry on unchanged. From today, the unit's rent goes on the buyer's owner statement instead of the building owners'.",
         "submit": "Complete sale",
-        "savedToast": "Sale completed."
+        "savedToast": "Sale completed.",
+        "closingAgent": "Closing agent",
+        "closingAgentHint": "Who brought the buyer. They take the part of the commission the listing agent does not.",
+        "closingAgentListing": "The listing agent"
       },
       "buildingToggle": {
         "title": "Selling units",
@@ -2658,7 +2669,8 @@
         "readOnly": "This workspace is read-only while the subscription is settled.",
         "forbidden": "You do not have permission to change this.",
         "failed": "That could not be changed. Try again."
-      }
+      },
+      "openListing": "Open the listing"
     },
     "utilities": {
       "title": "Utility bills",
@@ -3966,6 +3978,28 @@
           "submitting": "Signing you in"
         }
       }
+    },
+    "developer": {
+      "nav": {
+        "label": "Developer portal",
+        "availability": "Availability"
+      },
+      "chrome": {
+        "roleLabel": "Developer",
+        "greetingSubtitle": "Your buildings' availability, live."
+      },
+      "invite": {
+        "title": "Welcome to {org}",
+        "intro": "This is your live availability grid. Enter to see the buildings the office shares with you.",
+        "submit": "Enter",
+        "submitting": "Signing you in"
+      },
+      "noneTitle": "No buildings shared yet",
+      "noneBody": "The office has not shared a building with you yet. When it does, its grid appears here.",
+      "buildings": "Your buildings",
+      "counts": "{available} available · {reserved} reserved · {sold} sold",
+      "hint": "Tap a unit to change it. The office sees every change at once.",
+      "failed": "Could not load the grid. Refresh to try again."
     }
   },
   "notFound": {
@@ -4124,6 +4158,14 @@
       "permit_expiring": {
         "label": "Permit expiring",
         "hint": "A billboard, antenna or other permit expires within 60 days, or has lapsed."
+      },
+      "listing_enquiry": {
+        "label": "Buyer enquiry",
+        "hint": "Someone asked about a listing on your public site."
+      },
+      "availability_changed": {
+        "label": "Developer update",
+        "hint": "A developer marked one of your listed units available, reserved or sold."
       }
     },
     "prefs": {
@@ -5965,6 +6007,523 @@
       "toSignInTitle": "Already a partner?",
       "toSignInBody": "Your link, referrals and balance are waiting.",
       "toSignInCta": "Sign in"
+    }
+  },
+  "sales": {
+    "listings": {
+      "title": "Listings",
+      "add": "New listing",
+      "publicSite": "Public site",
+      "filters": "Filter listings",
+      "mine": "Mine only",
+      "views": {
+        "open": "Open",
+        "sold": "Sold",
+        "withdrawn": "Withdrawn",
+        "all": "All"
+      },
+      "status": {
+        "for_sale": "For sale",
+        "under_offer": "Under offer",
+        "sold": "Sold",
+        "withdrawn": "Withdrawn"
+      },
+      "cols": {
+        "property": "Property",
+        "type": "Type",
+        "price": "Asking price",
+        "status": "Status",
+        "agent": "Agent",
+        "listed": "Listed"
+      },
+      "empty": {
+        "title": "No listings yet",
+        "filteredTitle": "No listings match",
+        "body": "List a unit from one of your buildings, or a villa, plot or farm on its own."
+      },
+      "published": "On the public site",
+      "noAgent": "Office",
+      "newTitle": "New listing",
+      "newSubtitle": "A unit you manage, or a property on its own. Add photos once it is saved."
+    },
+    "listing": {
+      "metaTitle": "Listing",
+      "back": "All listings",
+      "editTitle": "Edit listing",
+      "type": "Type",
+      "location": "Location",
+      "price": "Asking price",
+      "agent": "Agent",
+      "noAgent": "The office",
+      "commission": "Commission",
+      "splitLine": "{share}% to the listing agent, the rest to whoever closes",
+      "yes": "Yes",
+      "yield": "Yield on the asking price",
+      "upTo": "up to {amount}",
+      "onPublicSite": "View on the public site",
+      "photosTitle": "Photos",
+      "photosHint": "The cover is the first thing buyers see, on the site and in WhatsApp previews.",
+      "detailsTitle": "Details",
+      "availability": "Availability",
+      "openUnit": "Open the unit",
+      "descriptionTitle": "Description",
+      "matchesTitle": "{n, plural, one {# matching buyer} other {# matching buyers}}",
+      "matchesTitleNone": "Matching buyers",
+      "matchesHint": "Buyers on file whose budget, type and area fit this property. Send it to each on WhatsApp in one tap.",
+      "activityTitle": "Activity",
+      "activityNone": "No calls, viewings or offers recorded yet.",
+      "commissionTitle": "Commission",
+      "agentLabel": "An agent",
+      "office": "Office",
+      "notesTitle": "Internal notes",
+      "status": {
+        "for_sale": "For sale",
+        "under_offer": "Under offer",
+        "sold": "Sold",
+        "withdrawn": "Withdrawn"
+      },
+      "activity": {
+        "call": "Call",
+        "viewing": "Viewing",
+        "shown": "Sent on WhatsApp",
+        "note": "Note",
+        "enquiry": "Website enquiry",
+        "offer": "Offer",
+        "outcome": "Outcome"
+      },
+      "role": {
+        "listing": "Listing",
+        "closing": "Closing",
+        "both": "Listing and closing"
+      },
+      "commissionStatus": {
+        "pending": "Pending",
+        "collected": "Collected"
+      },
+      "notYours": "Only the listing's agent or a manager can change it.",
+      "failed": "That did not work. Please try again.",
+      "linkCopied": "Link copied.",
+      "copyLink": "Copy link",
+      "shareWhatsApp": "Share on WhatsApp",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "publishedToast": "Published on the public site.",
+      "unpublished": "Taken off the public site.",
+      "edit": "Edit",
+      "withdraw": "Withdraw",
+      "confirmWithdraw": "Withdraw this listing? It leaves the public site and stops matching buyers.",
+      "withdrawn": "Listing withdrawn."
+    },
+    "form": {
+      "errors": {
+        "invalid": "Check this field.",
+        "readOnly": "The office is read only right now.",
+        "notYours": "Only the listing's agent or a manager can change it.",
+        "server": "That did not work. Please try again.",
+        "forbidden": "You do not have permission to do that.",
+        "check": "Check the highlighted fields and try again."
+      },
+      "sectionProperty": "The property",
+      "whichKind": "What is for sale",
+      "kindUnit": "A unit you manage",
+      "kindStandalone": "A property on its own",
+      "unit": "Unit",
+      "unitHint": "Units already listed are not shown.",
+      "unitPlaceholder": "Choose a unit",
+      "type": "Type",
+      "area": "Area",
+      "areaHint": "The neighbourhood buyers search by, such as Al Mouj or Bausher.",
+      "propertyName": "Name",
+      "propertyNameHint": "How the office refers to it, such as Villa 12, Al Ansab.",
+      "propertyNameAr": "Name in Arabic",
+      "governorate": "Governorate",
+      "areaSqm": "Size (m²)",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "choose": "Choose",
+      "sectionTerms": "Price and agent",
+      "askingPrice": "Asking price (OMR)",
+      "askingPriceHint": "Shown on the public site.",
+      "agent": "Agent",
+      "agentHint": "Handles the enquiries and earns the listing share.",
+      "agentMe": "Me",
+      "agentYou": "You",
+      "commission": "Commission (%)",
+      "commissionHint": "Of the sold price.",
+      "listingShare": "Listing agent's share (%)",
+      "listingShareHint": "Of the commission. The closing agent takes the rest; one agent doing both takes all of it.",
+      "sectionPublic": "On the public site",
+      "publicHint": "What buyers read. The owner's name and contact details are never shown.",
+      "titleAr": "Title in Arabic",
+      "titleEn": "Title in English",
+      "descriptionAr": "Description in Arabic",
+      "descriptionEn": "Description in English",
+      "publish": "Publish on the public site",
+      "publishHint": "You can publish or unpublish at any time.",
+      "sectionInternal": "Internal",
+      "notes": "Notes",
+      "notesHint": "Only the office sees these.",
+      "saving": "Saving",
+      "cancel": "Cancel",
+      "create": "Create listing",
+      "save": "Save changes"
+    },
+    "attributes": {
+      "view": "View",
+      "parking_spaces": "Parking spaces",
+      "balcony": "Balcony",
+      "maid_room": "Maid's room",
+      "plot_area_sqm": "Plot area",
+      "built_area_sqm": "Built-up area",
+      "floors": "Floors",
+      "pool": "Swimming pool",
+      "zoning": "Zoning",
+      "plot_number": "Plot number",
+      "street_width_m": "Street width",
+      "corner": "Corner plot",
+      "frontage_m": "Frontage",
+      "mezzanine": "Mezzanine",
+      "main_road": "On a main road",
+      "fitted": "Fitted out",
+      "height_m": "Clear height",
+      "loading_bays": "Loading bays",
+      "units_count": "Units",
+      "lifts": "Lifts",
+      "annual_income_omr": "Annual rent today (OMR)",
+      "water_source": "Water source",
+      "palm_trees": "Palm trees",
+      "house": "House on the farm",
+      "crops": "Crops",
+      "zoning_residential": "Residential",
+      "zoning_commercial": "Commercial",
+      "zoning_agricultural": "Agricultural",
+      "zoning_industrial": "Industrial",
+      "zoning_mixed": "Mixed use",
+      "water_source_well": "Well",
+      "water_source_falaj": "Falaj",
+      "water_source_municipal": "Municipal supply",
+      "water_source_none": "None",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "area_sqm": "Size"
+    },
+    "units": {
+      "sqm": "{n} m²",
+      "m": "{n} m"
+    },
+    "photos": {
+      "add": "Add photos",
+      "added": "{n, plural, one {# photo added.} other {# photos added.}}",
+      "cover": "Cover",
+      "coverSet": "Cover photo set.",
+      "makeCover": "Make cover",
+      "failed": "That did not work. Please try again.",
+      "hint": "Up to {max} photos. Location data is removed before they are stored.",
+      "none": "No photos yet. Listings with photos get far more enquiries.",
+      "notYours": "Only the listing's agent or a manager can change its photos.",
+      "remove": "Remove photo",
+      "removed": "Photo removed."
+    },
+    "availability": {
+      "label": "Availability",
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "confirmSold": "Mark this unit sold? It stops showing as available everywhere.",
+      "saved": "Availability updated.",
+      "failed": "That did not work. Please try again."
+    },
+    "matching": {
+      "none": "No buyers on file fit this property yet.",
+      "noneForBuyer": "No open listings fit yet.",
+      "lastSent": "last sent {date}",
+      "send": "Send",
+      "sent": "Sent",
+      "sendAll": "Send to all {n}",
+      "sendAllTitle": "Send to every match",
+      "sendAllBody": "WhatsApp opens one chat at a time. Tap each buyer in turn; every send goes on their history."
+    },
+    "buyers": {
+      "title": "Buyers",
+      "add": "New buyer",
+      "anything": "Anything",
+      "mine": "Mine only",
+      "search": "Search by name or phone",
+      "views": {
+        "active": "Looking",
+        "won": "Bought",
+        "lost": "Lost",
+        "all": "All"
+      },
+      "cols": {
+        "name": "Name",
+        "wants": "Looking for",
+        "budget": "Budget",
+        "agent": "Agent",
+        "status": "Status",
+        "updated": "Updated"
+      },
+      "empty": {
+        "title": "No buyers yet",
+        "filteredTitle": "No buyers match",
+        "body": "Add the people looking to buy and what they want. Every listing is matched against them."
+      },
+      "detailTitle": "Buyer",
+      "purpose": "Buying to",
+      "purposeLive": "Live in",
+      "purposeInvest": "Invest",
+      "types": "Types",
+      "areas": "Areas",
+      "budget": "Budget",
+      "upTo": "up to {amount}",
+      "from": "from {amount}",
+      "bedrooms": "Bedrooms",
+      "atLeast": "{n} or more",
+      "source": "Came from",
+      "agent": "Agent",
+      "since": "On file since",
+      "back": "All buyers",
+      "whatsapp": "WhatsApp",
+      "edit": "Edit",
+      "wantsTitle": "What they want",
+      "matchesTitle": "{n, plural, one {# listing fits} other {# listings fit}}",
+      "matchesTitleNone": "Listings that fit",
+      "matchesHint": "Open listings within their budget, type and area.",
+      "historyTitle": "History",
+      "historyNone": "Nothing recorded yet.",
+      "newTitle": "New buyer",
+      "newSubtitle": "Who they are and what they are looking for. Listings that fit appear on their page.",
+      "editTitle": "Edit buyer"
+    },
+    "buyerForm": {
+      "errors": {
+        "invalid": "Check this field.",
+        "readOnly": "The office is read only right now.",
+        "check": "Check the highlighted fields and try again.",
+        "server": "That did not work. Please try again."
+      },
+      "sectionWho": "Who they are",
+      "name": "Name",
+      "phone": "Phone",
+      "phoneHint": "Include the country code if it is not Omani. Used for WhatsApp.",
+      "email": "Email",
+      "source": "Came from",
+      "agent": "Agent",
+      "agentMe": "Me",
+      "status": "Status",
+      "sectionWants": "What they want",
+      "wantsHint": "Leave blank anything that does not matter to them.",
+      "purpose": "Buying to",
+      "purposeLive": "Live in",
+      "purposeInvest": "Invest",
+      "types": "Types",
+      "areas": "Areas",
+      "areasHint": "Separate areas with commas.",
+      "budgetMin": "Budget from (OMR)",
+      "budgetMax": "Budget up to (OMR)",
+      "bedroomsMin": "Bedrooms, at least",
+      "sectionNotes": "Notes",
+      "notes": "Notes",
+      "saving": "Saving",
+      "cancel": "Cancel",
+      "create": "Add buyer",
+      "save": "Save changes"
+    },
+    "sources": {
+      "office": "Office",
+      "walk_in": "Walk-in",
+      "phone": "Phone call",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "referral": "Referral",
+      "instagram": "Instagram"
+    },
+    "buyerStatus": {
+      "active": "Looking",
+      "won": "Bought",
+      "lost": "Lost"
+    },
+    "outcomes": {
+      "interested": "Interested",
+      "not_interested": "Not interested",
+      "follow_up": "Follow up",
+      "offer_made": "Made an offer",
+      "bought": "Bought"
+    },
+    "activityForm": {
+      "kind": "Kind",
+      "outcome": "Outcome",
+      "noOutcome": "No outcome",
+      "body": "What happened",
+      "needSomething": "Write a line, or pick an outcome.",
+      "add": "Add to history",
+      "saved": "Added to history."
+    },
+    "commissions": {
+      "title": "Commissions",
+      "periods": {
+        "month": "This month",
+        "lastMonth": "Last month",
+        "year": "This year",
+        "all": "All time"
+      },
+      "totalsLine": "{pending} pending · {collected} collected",
+      "byAgent": "By agent",
+      "yours": "Yours",
+      "none": "No commissions in this period.",
+      "lines": "Commission lines",
+      "office": "Office",
+      "cols": {
+        "agent": "Agent",
+        "sold": "Sales",
+        "volume": "Volume",
+        "pending": "Pending",
+        "collected": "Collected",
+        "property": "Property",
+        "split": "Share",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "role": {
+        "listing": "Listing",
+        "closing": "Closing",
+        "both": "Listing and closing"
+      },
+      "status": {
+        "pending": "Pending",
+        "collected": "Collected"
+      },
+      "markCollected": "Mark collected",
+      "markPending": "Mark pending",
+      "collectedToast": "Marked collected.",
+      "reopened": "Marked pending again.",
+      "failed": "That did not work. Please try again."
+    },
+    "developers": {
+      "title": "Developers",
+      "intro": "Share a building's availability grid with its developer. They see only the buildings you share, and change only availability.",
+      "emptyTitle": "No developers yet",
+      "emptyBody": "Add a developer, choose the buildings they can see, and send them a sign-in link.",
+      "add": "Add developer",
+      "addTitle": "Add a developer",
+      "addBody": "The company whose project the office is selling.",
+      "added": "Developer added.",
+      "nameEn": "Name",
+      "nameNeeded": "Enter a name.",
+      "nameAr": "Name in Arabic",
+      "phone": "Phone",
+      "email": "Email",
+      "showPrices": "Show asking prices",
+      "showPricesHint": "Off unless you turn it on. When on, the developer sees each listed unit's asking price.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "failed": "That did not work. Please try again.",
+      "remove": "Remove",
+      "confirmRemove": "Remove this developer? Their sign-ins stop working.",
+      "removed": "Developer removed.",
+      "sharesTitle": "Buildings they can see",
+      "noBuildings": "No building is open for sale yet. Turn on sales for a building first.",
+      "loginsTitle": "Sign-ins",
+      "noLogins": "No one from this developer can sign in yet.",
+      "revoke": "Revoke",
+      "confirmRevoke": "Stop this person signing in?",
+      "revoked": "Sign-in revoked.",
+      "inviteLabel": "Their email",
+      "invite": "Create sign-in link",
+      "inviteFailed": "Could not create the link. Check the email and try again.",
+      "linkReady": "Link ready. Send it to them; it can be used once.",
+      "copy": "Copy",
+      "copied": "Link copied.",
+      "inviteMessage": "Here is your link to the live availability grid:",
+      "sendWhatsApp": "Send on WhatsApp"
+    },
+    "grid": {
+      "label": "Availability grid",
+      "live": "Updates live",
+      "empty": "No units in this building yet.",
+      "floor": "Floor {n}",
+      "ground": "Ground",
+      "noFloor": "No floor",
+      "recordTitle": "Recent changes",
+      "recordNone": "No changes yet.",
+      "fromTo": "{from} to {to}",
+      "unitTitle": "Unit {unit}",
+      "bedrooms": "{n, plural, one {# bedroom} other {# bedrooms}}",
+      "area": "{n} m²",
+      "statusLabel": "Status",
+      "note": "Note",
+      "notePlaceholder": "Optional, such as the buyer's name",
+      "close": "Close",
+      "moved": "{unit} is now {status}.",
+      "staysSold": "A sold unit cannot be moved back from here.",
+      "failed": "That did not work. Please try again.",
+      "status": {
+        "available": "Available",
+        "reserved": "Reserved",
+        "sold": "Sold"
+      },
+      "kind": {
+        "office": "Office",
+        "developer": "Developer",
+        "system": "Automatic"
+      }
+    }
+  },
+  "publicSite": {
+    "metaTitle": "{office} · Properties for sale",
+    "metaDescription": "Villas, apartments, land and buildings for sale from {office}.",
+    "listTitle": "Properties for sale",
+    "listLede": "{n, plural, =0 {No properties listed right now.} one {# property listed.} other {# properties listed.}}",
+    "filters": "Filters",
+    "type": "Type",
+    "anyType": "Any type",
+    "area": "Area",
+    "anyArea": "Any area",
+    "maxPrice": "Max price (OMR)",
+    "bedrooms": "Bedrooms",
+    "anyBeds": "Any bedrooms",
+    "bedsAtLeast": "{n}+ bedrooms",
+    "search": "Search",
+    "noneYet": "No properties are listed right now. Message us on WhatsApp and we will tell you what is coming.",
+    "noMatch": "Nothing matches these filters. Try widening them.",
+    "noPhoto": "Photos coming soon",
+    "underOffer": "Under offer",
+    "tenantedYield": "Tenanted · {yield}% yield",
+    "beds": "{n, plural, one {# bed} other {# beds}}",
+    "baths": "{n, plural, one {# bath} other {# baths}}",
+    "sqm": "{n} m²",
+    "allListings": "All properties",
+    "photos": "Photos",
+    "reference": "Ref. {number}",
+    "size": "Size",
+    "floor": "Floor",
+    "furnished": "Furnished",
+    "yes": "Yes",
+    "bathrooms": "Bathrooms",
+    "investmentNote": "This property is let. The yield is today's annual rent against the asking price.",
+    "agentTitle": "Your agent",
+    "agentRole": "Handles this property",
+    "whatsappAgent": "WhatsApp the agent",
+    "call": "Call",
+    "ownerNote": "All enquiries go through the office.",
+    "askTitle": "Ask about this property",
+    "waMessage": "Hello, I am interested in {title} (ref. {number}). {url}",
+    "whatsappOffice": "WhatsApp us",
+    "poweredBy": "Powered by Lucent",
+    "enquiry": {
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "message": "Message (optional)",
+      "messagePlaceholder": "When can I view it?",
+      "send": "Send enquiry",
+      "sending": "Sending",
+      "thanks": "Thank you. The agent will be in touch shortly.",
+      "errors": {
+        "invalid": "Check your name and phone number.",
+        "limit": "Too many enquiries from this connection. Please try again later.",
+        "closed": "This property is no longer available.",
+        "server": "That did not work. Please try again, or message us on WhatsApp."
+      }
     }
   }
 }

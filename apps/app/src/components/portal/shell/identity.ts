@@ -1,6 +1,6 @@
 import { cache } from "react"
 
-import { getPortalOwner, getPortalTenant } from "@/lib/auth"
+import { getPortalDeveloper, getPortalOwner, getPortalTenant } from "@/lib/auth"
 import { getRequestPath } from "@/lib/org"
 
 /**
@@ -27,7 +27,7 @@ import { getRequestPath } from "@/lib/org"
  * layouts and the security boundary is still RLS.
  */
 
-export type PortalKind = "tenant" | "owner"
+export type PortalKind = "tenant" | "owner" | "developer"
 
 export type PortalIdentity = {
   kind: PortalKind
@@ -41,6 +41,7 @@ export type PortalIdentity = {
 export const PORTAL_HOME: Record<PortalKind, string> = {
   tenant: "/portal",
   owner: "/owner",
+  developer: "/developer",
 }
 
 /**
@@ -56,6 +57,7 @@ const kindFromPath = (raw: string | null): PortalKind | null => {
   const path = raw.split("?")[0]
   if (path === "/owner" || path.startsWith("/owner/")) return "owner"
   if (path === "/portal" || path.startsWith("/portal/")) return "tenant"
+  if (path === "/developer" || path.startsWith("/developer/")) return "developer"
   return null
 }
 
@@ -71,6 +73,12 @@ export const resolvePortalIdentity = cache(async (): Promise<PortalIdentity | nu
   if (hint === "owner") {
     const owner = await getPortalOwner()
     if (owner) return { kind: "owner", id: owner.id, nameEn: owner.nameEn, nameAr: owner.nameAr }
+  }
+  // 0062: a developer's login. Asked only at its own door: a developer is
+  // never also a tenant or a landlord through this resolver.
+  if (hint === "developer") {
+    const developer = await getPortalDeveloper()
+    if (developer) return { kind: "developer", id: developer.id, nameEn: developer.nameEn, nameAr: developer.nameAr }
   }
 
   const [tenant, owner] = await Promise.all([getPortalTenant(), getPortalOwner()])

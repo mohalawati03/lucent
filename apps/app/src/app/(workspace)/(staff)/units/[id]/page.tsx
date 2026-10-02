@@ -40,6 +40,7 @@ import { hasProductRole, requireProductRole } from "@/lib/auth"
 import { getOrgContext } from "@/lib/org"
 import { daysSince, daysUntil, formatDate, formatMoney } from "@/lib/format"
 import { annualRentFromMonthly } from "@/lib/sales/pricing"
+import { loadColleagues } from "@/lib/sales/colleagues"
 import { loadUnitSales } from "@/lib/sales/data"
 import { createServerSupabase } from "@/lib/supabase/server"
 import type { UnitStatus, UnitType } from "@/components/property/units/schema"
@@ -293,6 +294,10 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
   // fetched when the sale side is actually on for this building.
   const sales = await loadUnitSales(supabase, id, unit.building_id)
   const showSales = sales.enabled
+  // 0059: completing a sale names the agent who closed it, so a manager on an
+  // open listing gets the team to pick from.
+  const saleColleagues =
+    showSales && canManage && sales.listing && !sales.listing.soldAt ? await loadColleagues(locale) : undefined
   // The owners list feeds the complete-sale buyer picker and, for a manager,
   // the "record a new owner" dialog (0057).
   const ownerRows =
@@ -669,6 +674,8 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
             installments={sales.installments}
             owners={saleOwners}
             annualRentBaisa={annualRentBaisa}
+            colleagues={saleColleagues}
+            listingHref={sales.listing ? `/sales/${sales.listing.id}` : undefined}
           />
         </RecordPanel>
       )}

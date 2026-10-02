@@ -460,3 +460,85 @@ export const requireProductRole = async (
   }
   return user
 }
+
+/**
+ * The signed-in DEVELOPER (0062): a login a property manager invited for one of
+ * the office's developers. A developer holds no row access to any table — not
+ * even their own membership row — so the resolver asks the one door built for
+ * it, public.developer_portal_home(), which answers from auth.uid() alone and
+ * refuses anybody who is not a developer's login. As with the other portals,
+ * the organisation is the resolved host, never the session (§15): the same
+ * person may log in for developers of several offices.
+ */
+export type PortalDeveloper = {
+  id: string
+  orgId: string
+  nameEn: string
+  nameAr: string | null
+  showPrices: boolean
+  buildings: {
+    id: string
+    nameEn: string
+    nameAr: string | null
+    area: string | null
+    units: number
+    available: number
+    reserved: number
+    sold: number
+  }[]
+}
+
+export const getPortalDeveloper = cache(async (): Promise<PortalDeveloper | null> => {
+  const supabase = await createServerSupabase()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return null
+
+  const { data, error } = await supabase.rpc("developer_portal_home")
+  if (error || !data) return null
+  const home = data as {
+    developers: { id: string; org_id: string; name_en: string; name_ar: string | null; show_prices: boolean }[]
+    buildings: {
+      id: string
+      org_id: string
+      name_en: string
+      name_ar: string | null
+      area: string | null
+      units: number
+      available: number
+      reserved: number
+      sold: number
+    }[]
+  }
+  const org = await getOrgContext()
+  if (!org) return null
+  const developer = home.developers.find((d) => d.org_id === org.id)
+  if (!developer) return null
+  return {
+    id: developer.id,
+    orgId: developer.org_id,
+    nameEn: developer.name_en,
+    nameAr: developer.name_ar,
+    showPrices: home.developers.some((d) => d.org_id === org.id && d.show_prices),
+    buildings: home.buildings
+      .filter((b) => b.org_id === org.id)
+      .map((b) => ({
+        id: b.id,
+        nameEn: b.name_en,
+        nameAr: b.name_ar,
+        area: b.area,
+        units: Number(b.units),
+        available: Number(b.available),
+        reserved: Number(b.reserved),
+        sold: Number(b.sold),
+      })),
+  }
+})
+
+/** The developer portal's guard: resolve the developer, or send the caller away. */
+export const requirePortalDeveloper = async (): Promise<PortalDeveloper> => {
+  const developer = await getPortalDeveloper()
+  if (developer) return developer
+  return redirectPortalOutsider()
+}
