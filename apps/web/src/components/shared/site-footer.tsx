@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { LucentWordmark } from "@/components/brand/logo"
 import { WHATSAPP_HREF } from "@/components/chat/whatsapp"
-import { HomeTestimonials } from "@/components/sections/home/testimonials"
+
 import { JourneyBand } from "@/components/shared/journey-band"
 import { Parallax } from "@/components/motion/parallax"
 import { Reveal } from "@/components/motion/reveal"
@@ -97,9 +97,10 @@ export async function SiteFooter() {
 
   return (
     <footer className="relative">
-      {/* every page's ending begins the same way: the voices, then the
-          journey loop, then the descent into night */}
-      <HomeTestimonials />
+      {/* every page's ending begins the same way: the journey loop, then the
+          descent into night. (The testimonials band that opened it is gone:
+          the Oct 2026 spec allows no testimonials, logos or counts until real
+          clients give them.) */}
       <JourneyBand />
 
       {/* The descent through dusk into night + the footer itself. The
