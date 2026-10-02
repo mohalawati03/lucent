@@ -144,7 +144,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
                 sitting INSIDE the canvas at the inline-start — so it mirrors to
                 the right in Arabic with no direction fix. */}
             <DrawerPanel>
-              <WorkspaceSidebar chrome={chrome} />
+              <WorkspaceSidebar chrome={chrome} support />
             </DrawerPanel>
 
             <div className="flex min-w-0 flex-1 flex-col gap-6 py-5 lg:min-h-0 [@media(min-height:1100px)]:gap-8 [@media(min-height:1100px)]:py-11">

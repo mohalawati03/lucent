@@ -117,6 +117,7 @@ export const WorkspaceSidebar = async ({
   showGuide = true,
   profileHref = "/profile",
   signOutAction = signOut,
+  support = false,
 }: {
   chrome: RailChrome
   /** Omitted: the staff list, role-filtered, exactly as before. */
@@ -131,6 +132,8 @@ export const WorkspaceSidebar = async ({
   profileHref?: string | null
   /** The foot's sign-out action. Omitted: the workspace's own. */
   signOutAction?: () => Promise<void>
+  /** Lucent's support line in the user menu — the staff workspace only. */
+  support?: boolean
 }) => {
   const [locale, theme, t, tProperty, tRoles] = await Promise.all([
     resolveLocale(),
@@ -445,6 +448,7 @@ export const WorkspaceSidebar = async ({
           }
           profileHref={profileHref}
           signOutAction={signOutAction}
+          support={support}
           locale={locale}
           theme={theme}
           tooltipSide={side}

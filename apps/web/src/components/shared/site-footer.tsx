@@ -85,9 +85,12 @@ export async function SiteFooter() {
     {
       heading: t("columns.legal"),
       links: [
-        { label: t("links.privacy"), href: "/privacy" },
-        { label: t("links.terms"), href: "/terms" },
-        { label: t("links.refunds"), href: "/refund-policy" },
+        { label: t("links.terms"), href: "/legal/terms" },
+        { label: t("links.privacy"), href: "/legal/privacy" },
+        { label: t("links.refunds"), href: "/legal/refunds" },
+        { label: t("links.sla"), href: "/legal/sla" },
+        { label: t("links.acceptableUse"), href: "/legal/acceptable-use" },
+        { label: t("links.dpa"), href: "/legal/dpa" },
       ],
     },
   ]

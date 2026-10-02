@@ -4,9 +4,10 @@ import type { LegalDoc } from "./types"
 
 export const termsEn = {
   slug: "terms",
-  title: "Terms & Conditions",
-  updated: company.effectiveDate,
-  intro: `These terms govern the subscription services provided by ${company.legalName} ("Lucent") and your use of this website. By subscribing to a Lucent service, your institution agrees to them.`,
+  title: "Terms of Service",
+  updated: "2026-10-02",
+  version: "2.0",
+  intro: `These terms govern your office's subscription to Lucent, provided by ${company.legalName} ("Lucent", "we", "us"), and your use of this website. By subscribing, your office ("the client", "you") agrees to them. The [Subscription, Cancellation & Refund Policy](/legal/refunds), the [Acceptable Use Policy](/legal/acceptable-use), the [Privacy Policy](/legal/privacy), the [Data Processing Addendum](/legal/dpa) and [Service Availability & Support](/legal/sla) form part of these terms.`,
   sections: [
     {
       id: "definitions",
@@ -15,11 +16,10 @@ export const termsEn = {
         {
           type: "list",
           items: [
-            `"Lucent" (also "we" and "us") means ${company.legalName}, Commercial Registration No. ${company.crNumber}, registered at ${company.address}.`,
-            '"Service" means the Lucent software-as-a-service systems, beginning with the Property & Rentals Management System, provided by subscription.',
-            '"Customer" (also "you") means the institution that subscribes to the Service.',
-            '"Active unit" means a unit under the Customer\'s management in the current billing month.',
-            '"Order" means the written or electronic agreement under which the Customer subscribes, including any agreed onboarding work.',
+            `"Lucent", "we" and "us" mean ${company.legalName}, Commercial Registration No. ${company.crNumber}, Sultanate of Oman.`,
+            '"The service" means the Lucent platform: its rental management and property sales modules, the owner, tenant and developer portals, the public listings website, and the emails, documents and exports it produces.',
+            '"The client" and "you" mean the office or company that subscribes. "Users" means the people you give access to: your employees, owners, tenants, developers and customers.',
+            '"Client data" means everything you and your users put into the service.',
           ],
         },
       ],
@@ -30,87 +30,21 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: "Lucent provides bilingual (Arabic and English) management systems as subscription services, delivered over the internet and branded for the Customer.",
+          text: "Lucent is one platform with two modules. Rental management covers buildings, units, tenants, contracts, post-dated cheques, operating expenses, ancillary income, owner statements and the owner and tenant portals. Property sales covers listings on a public website under your name, the agents responsible for them, customers and commissions, and the developer portal. You can use either module or both; the price is per unit and does not change with the modules you use.",
         },
         {
           type: "p",
-          text: "The Property & Rentals Management System is in active development and is being introduced through an early-access program with founding partners. Features may evolve during this period, and some capabilities described on this website may arrive in stages. Other Lucent systems described on this website are planned and not yet available.",
+          text: "We improve the service continually. Features may change, but we will not remove a core function you rely on without reasonable notice.",
         },
       ],
     },
     {
       id: "accounts",
-      heading: "Accounts and customer responsibilities",
+      heading: "Your account and credentials",
       blocks: [
         {
           type: "p",
-          text: "The Customer is responsible for the accuracy of the information it provides, for safeguarding its accounts and credentials, and for the use of the Service by the users it authorizes (staff, teachers, and families). The Customer will ensure its use of the Service complies with the laws that apply to it, including those governing the data it manages.",
-        },
-      ],
-    },
-    {
-      id: "fees-and-billing",
-      heading: "Fees and billing",
-      blocks: [
-        {
-          type: "p",
-          text: 'The Property & Rentals Management System is priced at OMR 0.650 (or its equivalent in the billing currency) per active unit per month. An "active unit" is a unit under the Customer\'s management in the current billing month. There are no setup fees and no charges per staff, owner, or tenant account.',
-        },
-        {
-          type: "p",
-          text: "Fees are invoiced monthly, or annually in advance where the Customer selects the annual plan, in which case twelve months of service are charged at the price of ten months. Invoicing is based on the number of active units, unless the Order states otherwise. Where value-added tax or other taxes apply under the laws of the Sultanate of Oman, they are stated separately on the invoice and payable in addition to the fees.",
-        },
-      ],
-    },
-    {
-      id: "custom-systems",
-      heading: "Custom systems built at no development cost",
-      blocks: [
-        {
-          type: "p",
-          text: "Where a Customer needs a system Lucent has not yet built, Lucent may agree to design and build it at no development cost to the Customer. Any such engagement is recorded in an Order that describes the system, its agreed scope, and its delivery date.",
-        },
-        {
-          type: "p",
-          text: "In consideration of Lucent bearing the development cost, the Customer commits to subscribe to the delivered system for a minimum term of two (2) years, beginning on the date of delivery. The subscription fee for that system is set out in the Order and is invoiced on the same basis as the Service generally.",
-        },
-        {
-          type: "p",
-          text: "If the Customer terminates the subscription before the end of that two-year minimum term for any reason other than Lucent's uncured material breach, the subscription fees for the remainder of the minimum term become immediately due and payable. No development fee is charged in any case. After the minimum term the subscription continues on the ordinary terms and may be cancelled in the usual way.",
-        },
-        {
-          type: "p",
-          text: "Ownership of the platform and its underlying software remains with Lucent as set out in the Intellectual property section; the Customer's data and brand remain the Customer's, and the delivered system is presented under the Customer's own name in the ordinary way.",
-        },
-      ],
-    },
-    {
-      id: "payment-processing",
-      heading: "Payment processing",
-      blocks: [
-        {
-          type: "p",
-          text: `Card payments are processed by Tap Payments. Card data is entered directly with Tap and is never stored by ${company.displayName}. If a payment fails, we will notify the Customer and retry or request payment by another agreed method; continued non-payment is handled under the term and termination section below.`,
-        },
-      ],
-    },
-    {
-      id: "white-label",
-      heading: "White-label and customer branding",
-      blocks: [
-        {
-          type: "p",
-          text: "The Service is presented under the Customer's own name, logo, and colors. Where agreed, it is also presented under the Customer's own domain. The Customer warrants that it owns or holds the rights to the marks and materials it provides, and grants Lucent a limited license to display them solely to provide the Service. Lucent remains unnamed in the Customer's user-facing experience except where the law requires otherwise.",
-        },
-      ],
-    },
-    {
-      id: "customer-data",
-      heading: "Customer data",
-      blocks: [
-        {
-          type: "p",
-          text: "The Customer owns the data it and its users enter into the Service. Lucent processes that data only to provide, secure, and improve the Service, and under the Customer's instructions. On termination, the Customer may export its data in a commonly used, machine-readable format; after a reasonable export window, Lucent deletes it except where the law requires retention.",
+          text: "You are responsible for the accuracy of the information you give us, for keeping your users' credentials secret, for the people you give access to and what they do with it, and for removing access when someone leaves. Tell us at once if you suspect an account has been compromised.",
         },
       ],
     },
@@ -120,7 +54,97 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: "The Customer will not use the Service unlawfully, attempt to gain unauthorized access to it or to other customers' data, interfere with its operation, or use it to store or transmit unlawful content. Lucent may suspend access to protect the Service or its customers, giving notice where reasonably possible.",
+          text: "You and your users must follow the [Acceptable Use Policy](/legal/acceptable-use). In short: lawful use only, no listing property you have no right to market, no misleading listings, no attempt to reach another organisation's data, and no reselling of the platform.",
+        },
+      ],
+    },
+    {
+      id: "fees",
+      heading: "Fees, billing and refunds",
+      blocks: [
+        {
+          type: "p",
+          text: "Fees are set out on the [pricing page](/pricing) and in the [Subscription, Cancellation & Refund Policy](/legal/refunds), which governs billing, how units are counted, cancellation, refunds, non-payment and price changes. Prices are in Omani rials and exclude VAT; where VAT applies under Omani law, it is shown separately on the invoice.",
+        },
+      ],
+    },
+    {
+      id: "payments",
+      heading: "Payments: Lucent never holds your money",
+      blocks: [
+        {
+          type: "p",
+          text: "Lucent never receives, holds or transmits money belonging to you, your tenants, your owners or your buyers. Where online payment is enabled in the service, you connect your own merchant account with a payment provider, and the funds settle directly to you.",
+        },
+        {
+          type: "p",
+          text: "Lucent is not a payment service provider, a payment aggregator or a money transmitter. It holds no Central Bank of Oman licence of that kind, and carries no obligation of that kind.",
+        },
+        {
+          type: "p",
+          text: "Your subscription fees to Lucent are separate: you pay them to Lucent by bank transfer, by card through our payment provider, or by PayPal. Card details are entered with the provider and never stored by Lucent.",
+        },
+      ],
+    },
+    {
+      id: "not-an-advisor",
+      heading: "A record-keeping tool, not an advisor",
+      blocks: [
+        {
+          type: "p",
+          text: "Lucent is software for keeping records. It does not provide legal, accounting, tax, valuation or brokerage services. Contracts, notices, statements and reports produced in Lucent are your documents and your responsibility.",
+        },
+        {
+          type: "p",
+          text: "You are responsible for complying with Omani tenancy law, municipality requirements, the requirements of the Ministry of Housing and Urban Planning, and any brokerage licensing that applies to your office.",
+        },
+      ],
+    },
+    {
+      id: "client-data",
+      heading: "Your data is yours",
+      blocks: [
+        {
+          type: "p",
+          text: "You own your data. Lucent does not. You give Lucent a licence to host, process, back up and display it only to provide the service to you, as described in the [Privacy Policy](/legal/privacy) and the [Data Processing Addendum](/legal/dpa). We do not sell it, and we do not use it for anyone else.",
+        },
+        {
+          type: "p",
+          text: "You can export your data at any time. What happens to it after a subscription ends is set out in the [refund policy](/legal/refunds): 90 days of read-only access and export, then permanent deletion.",
+        },
+        {
+          type: "p",
+          text: "You are responsible for having a lawful basis to enter the personal data of your tenants, owners, buyers, employees and customers.",
+        },
+      ],
+    },
+    {
+      id: "third-parties",
+      heading: "Services we rely on",
+      blocks: [
+        {
+          type: "p",
+          text: "Lucent runs on established providers: Supabase (database, sign-in and file storage), Vercel (hosting), Resend (email), and our payment providers for subscription fees (Tap Payments and PayPal). Each processes data only as far as needed to provide its part of the service. The current list, with links to each provider, is in the [Privacy Policy](/legal/privacy).",
+        },
+      ],
+    },
+    {
+      id: "listings-site",
+      heading: "Your public listings website",
+      blocks: [
+        {
+          type: "p",
+          text: "The public listings website shows the properties you choose to publish, under your name. You are responsible for the accuracy and legality of everything you publish there, including prices, availability, descriptions, photos and documents, and for having the right to market each property. Owner details are never shown on it; enquiries go to the agent responsible.",
+        },
+      ],
+    },
+    {
+      id: "brand",
+      heading: "Your name and brand",
+      blocks: [
+        {
+          type: "p",
+          text: "The service is presented under your name, logo and colours, and on your own domain where you choose. You confirm that you hold the rights to the names, marks and materials you give us, and you allow us to display them only to provide the service.",
         },
       ],
     },
@@ -130,57 +154,65 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: "Lucent owns the platform (its software, design, and documentation) and all rights in them. The subscription grants the Customer a right to use the Service for its institution during the subscription term; it transfers no other rights.",
+          text: "Lucent owns the software, its design and its documentation. Your subscription gives your office the right to use the service while it lasts and transfers no other rights. You own your content and your branding.",
         },
       ],
     },
     {
-      id: "support",
+      id: "availability",
       heading: "Availability and support",
       blocks: [
         {
           type: "p",
-          text: `We work to keep the Service available and dependable, and we maintain it with care, but we do not promise uninterrupted availability. Support is provided in Arabic and English by email at ${company.email} during business days, and founding customers have a direct line to the team building their system. Any specific service levels apply only if agreed in writing in the Order.`,
+          text: "Our availability target, maintenance windows, support hours and response times are set out in [Service Availability & Support](/legal/sla).",
         },
       ],
     },
     {
-      id: "term-and-termination",
-      heading: "Term, suspension, and termination",
+      id: "warranty",
+      heading: "No warranty of perfection",
       blocks: [
         {
           type: "p",
-          text: "The subscription runs for the period stated in the Order and renews as agreed there. Either party may terminate for material breach that remains uncured within thirty days of written notice. Lucent may suspend the Service for serious breach or continued non-payment, after notice and a reasonable opportunity to remedy. On termination, the customer data section governs export and deletion, and the Refund & Cancellation Policy governs any refund.",
+          text: "We work hard to keep Lucent accurate and available, but we do not warrant that the software is free of errors or that it will run without interruption. To the extent the law allows, the service is provided as it is. Nothing in these terms limits a liability that cannot be limited under Omani law.",
         },
       ],
     },
     {
-      id: "warranty-disclaimer",
-      heading: "Warranty disclaimer",
-      blocks: [
-        {
-          type: "p",
-          text: 'To the extent the law allows, the Service is provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a particular purpose or error-free operation. Nothing in these terms excludes liability that cannot be excluded under the laws of the Sultanate of Oman.',
-        },
-      ],
-    },
-    {
-      id: "limitation-of-liability",
+      id: "liability",
       heading: "Limitation of liability",
       blocks: [
         {
           type: "p",
-          text: "To the extent the law allows, neither party is liable for indirect or consequential losses, and Lucent's total liability arising out of or in connection with the Service is capped at the fees the Customer paid for the Service in the twelve months before the event giving rise to the claim.",
+          text: "To the extent the law allows, neither party is liable for indirect or consequential loss, including lost profit or lost business, and Lucent's total liability arising from the service is limited to the fees you paid Lucent in the 12 months before the event that gave rise to the claim.",
         },
       ],
     },
     {
-      id: "governing-law",
+      id: "suspension",
+      heading: "Suspension and termination",
+      blocks: [
+        {
+          type: "p",
+          text: "You can cancel at any time, as set out in the [refund policy](/legal/refunds).",
+        },
+        {
+          type: "p",
+          text: "We may suspend or end the service for a serious breach of these terms or of the Acceptable Use Policy, for use that puts the service, other clients or their data at risk, for unlawful use, or for non-payment, which follows the read-only process in the refund policy and never locks you out of your records. Unless the risk is immediate, we give you written notice and a reasonable chance to put things right first.",
+        },
+        {
+          type: "p",
+          text: "Either party may end the subscription for a material breach that is not remedied within 30 days of written notice.",
+        },
+      ],
+    },
+    {
+      id: "law",
       heading: "Governing law and language",
       blocks: [
         {
           type: "p",
-          text: "These terms are governed by the laws of the Sultanate of Oman, and the courts of Muscat have jurisdiction over disputes arising from them. These terms are published in English and Arabic; in case of conflict between the two versions, the English version prevails.",
+          text: "These terms are governed by the laws of the Sultanate of Oman, and the Omani courts have jurisdiction over any dispute arising from them. They are published in Arabic and English; if the two differ, the Arabic version governs.",
         },
       ],
     },
@@ -190,7 +222,7 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: "We may update these terms from time to time. The date above shows when they were last revised; material changes will be notified to subscribed Customers before they take effect, and continued use of the Service after that constitutes acceptance.",
+          text: "We may update these terms. The date and version above show the current text. We tell subscribed clients about a material change at least 30 days before it takes effect.",
         },
       ],
     },
@@ -200,7 +232,7 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: `Questions about these terms are welcome at ${company.email}, or by post to ${company.address}.`,
+          text: `Questions about these terms: ${company.email}, or WhatsApp 9232 9300.`,
         },
       ],
     },

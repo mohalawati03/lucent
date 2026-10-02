@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 
+import { getLegalDoc, type LegalSlug } from "@/content/legal"
 import { getPathname } from "@/i18n/navigation"
 import { routing, type Locale } from "@/i18n/routing"
 
@@ -50,17 +51,18 @@ export async function pageMetadata(
   }
 }
 
-/** Legal pages keep title/description directly under legal.<slug>. */
+/** A policy page: its title is the document's own, its description is
+ *  written under legal.descriptions.<slug>. */
 export async function legalMetadata(
   locale: Locale,
-  slug: "privacy" | "terms" | "refunds",
+  slug: LegalSlug,
   href: string
 ): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: `legal.${slug}` })
+  const t = await getTranslations({ locale, namespace: "legal.descriptions" })
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title: getLegalDoc(slug, locale).title,
+    description: t(slug),
     alternates: localeAlternates(locale, href),
   }
 }
@@ -79,7 +81,10 @@ export const SITE_ROUTES = [
   "/demo",
   "/live-demo",
   "/subscribe",
-  "/privacy",
-  "/terms",
-  "/refund-policy",
+  "/legal/terms",
+  "/legal/privacy",
+  "/legal/refunds",
+  "/legal/sla",
+  "/legal/acceptable-use",
+  "/legal/dpa",
 ] as const

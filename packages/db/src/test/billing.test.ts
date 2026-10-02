@@ -295,6 +295,32 @@ describe("take_unit_snapshot", () => {
     )
     expect(second).toBe(0)
   })
+
+  it("counts by the client's month: midnight in Muscat opens the new one (0053)", async () => {
+    const take = (at: string) =>
+      svc((tx) =>
+        tx
+          .query<{ v: string }>("select public.take_unit_snapshot($1::timestamptz) as v", [at])
+          .then((r) => n(r[0].v))
+      )
+    // 20:30 UTC on 30 April is 00:30 on 1 May in Muscat — May's count, taken
+    // where the refund policy says: at the start of the 1st, Muscat time.
+    const may = await take("2035-04-30T20:30:00Z")
+    expect(may).toBeGreaterThan(0)
+    // 19:00 UTC that same evening is still 30 April in Muscat: April's month,
+    // which had no count yet, so it writes April's — a different month.
+    expect(await take("2035-04-30T19:00:00Z")).toBe(may)
+    // Mid-May writes nothing: May was counted at its Muscat midnight.
+    expect(await take("2035-05-15T09:00:00Z")).toBe(0)
+
+    // The admin's growth chart files the same rows under the same months.
+    const growth = await asRole(world.db, { userId: world.platformAdmin.authId }, (tx) =>
+      tx.query<{ bucket_month: string }>(
+        "select bucket_month::text from public.admin_units_growth(12) where bucket_month >= '2035-04-01'"
+      )
+    )
+    expect(growth.map((g) => g.bucket_month)).toEqual(["2035-04-01", "2035-05-01"])
+  })
 })
 
 // ═══════════════════════════════════════════════════════════════════════════

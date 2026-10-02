@@ -72,6 +72,20 @@ const nextConfig: NextConfig = {
         destination: "/en/product",
         permanent: true,
       },
+      // The policies moved under /legal (the Oct 2026 spec). Old links — the
+      // footer's, the checkout's, anything already shared — land on the new
+      // page. A bare path keeps no locale, so the middleware picks the
+      // visitor's language after the hop.
+      ...(
+        [
+          ["terms", "terms"],
+          ["privacy", "privacy"],
+          ["refund-policy", "refunds"],
+        ] as const
+      ).flatMap(([from, to]) => [
+        { source: `/:locale(en|ar)/${from}`, destination: `/:locale/legal/${to}`, permanent: true },
+        { source: `/${from}`, destination: `/legal/${to}`, permanent: true },
+      ]),
     ]
   },
 }

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { LogOutIcon, UserRoundIcon } from "lucide-react"
+import { LifeBuoyIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { signOut } from "@/app/(auth)/actions"
@@ -82,6 +82,7 @@ export const UserMenu = ({
   tooltipSide = "right",
   profileHref = "/profile",
   signOutAction = signOut,
+  support = false,
 }: {
   name: string | null
   /** Already translated: the rail and this menu must not disagree. */
@@ -106,6 +107,12 @@ export const UserMenu = ({
    * lands on the partner sign-in rather than an office's.
    */
   signOutAction?: () => Promise<void>
+  /**
+   * Lucent's own support line (WhatsApp) — for the office's STAFF only, who
+   * are Lucent's clients. Never in a portal: tenants and owners see the
+   * office, not Lucent (white-label).
+   */
+  support?: boolean
 }) => {
   const t = useTranslations("chrome")
   const tProfile = useTranslations("property.profile")
@@ -248,6 +255,18 @@ export const UserMenu = ({
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
+
+          {support && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                icon={<LifeBuoyIcon aria-hidden />}
+                onSelect={() => window.open("https://wa.me/96892329300", "_blank", "noopener,noreferrer")}
+              >
+                {t("support")}
+              </DropdownMenuItem>
+            </>
+          )}
 
           <DropdownMenuSeparator />
           <DropdownMenuItem

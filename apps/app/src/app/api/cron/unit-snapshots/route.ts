@@ -13,16 +13,31 @@ import { createAdminClient } from "@/lib/supabase/admin"
  * bearer token and without a match the endpoint refuses. It runs estate-wide, so
  * it uses the service role (take_unit_snapshot is revoked from every client role).
  *
+ * WHEN (0053, the refund policy's promise): at 00:00 on the 1st, Muscat time.
+ * Vercel's cron speaks UTC, so it runs every day at 20:00 UTC — midnight in
+ * Muscat — and acts only when that midnight opens the 1st, 2nd or 3rd of a
+ * Muscat month. The 1st is the count; the next two are a catch-up for any
+ * office the 1st missed (a failed run), and cannot double-count, because the
+ * function writes each office's row once per Muscat month.
+ *
  * Configure in apps/app/vercel.json:
- *   { "path": "/api/cron/unit-snapshots", "schedule": "0 1 1 * *" }  // 01:00, 1st
+ *   { "path": "/api/cron/unit-snapshots", "schedule": "0 20 * * *" }  // 00:00 Muscat
  */
 export const dynamic = "force-dynamic"
+
+/** The day of the month in Muscat at this instant (UTC+4, no daylight saving). */
+const muscatDay = (now: Date) =>
+  Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Muscat", day: "numeric" }).format(now))
 
 const run = async (request: Request) => {
   const secret = process.env.CRON_SECRET
   const auth = request.headers.get("authorization")
   if (!secret || auth !== `Bearer ${secret}`) {
     return NextResponse.json({ ok: false }, { status: 401 })
+  }
+
+  if (muscatDay(new Date()) > 3) {
+    return NextResponse.json({ ok: true, skipped: "not the start of a Muscat month" })
   }
 
   const supabase = createAdminClient()
