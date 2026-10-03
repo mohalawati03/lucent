@@ -5,22 +5,25 @@ import { createWorld, n, type World } from "./world"
 
 /**
  * Step 13 — the subscription BILLING ENGINE (spec §11, §7, §14), migration 0027
- * as re-priced by 0038 to the founder's locked terms.
+ * as re-priced by 0064 to the October 2026 price list.
  *
  * What this file pins:
- *   1. Money is exact to the baisa — monthly 650 per unit, annual 6500 per unit
- *      per YEAR (pay for 10 months, get 12; never 542 × 12 = 6504) — and the
- *      invoice is one row per active product, gross-and-net-capable.
- *   2. The §11 mid-term threshold bills above 10 units OR 20 OMR and absorbs
- *      otherwise, at 650 baisa per unit per whole MONTH remaining to renewal,
- *      partial months rounded up, capped at the annual deal's 10 months — and
- *      a final-month add is not invoiced mid-term at all.
- *   3. take_unit_snapshot() is idempotent per org per month.
- *   4. The 14-day grace machine sets read_only — the exact state the customer app
+ *   1. Money is exact to the baisa — 950 baisa per active unit a month, an
+ *      annual term ten months for twelve — and the invoice is one row per
+ *      active product, gross-and-net-capable, each line carrying its working.
+ *   2. take_unit_snapshot() is idempotent per org per month.
+ *   3. The 14-day grace machine sets read_only — the exact state the customer app
  *      already refuses writes for — and never locks out or deletes.
- *   5. Invoice numbers are race-safe unique (sequence-backed trigger).
- *   6. RLS holds: an org owner reads only THEIR subscription invoices; a platform
+ *   4. Invoice numbers are race-safe unique (sequence-backed trigger).
+ *   5. RLS holds: an org owner reads only THEIR subscription invoices; a platform
  *      admin reads across; a non-billing caller cannot run any engine RPC.
+ *   6. The 25 OMR monthly minimum and the 250 OMR monthly maximum.
+ *   7. Archived units are free, and the archive keeps them that way only when
+ *      nothing is happening in them.
+ *
+ * The private brackets, negotiated rates, the archive's guards and automatic
+ * rules, restored units, annual mid-term additions and the rate-rise warning
+ * are pinned in price-list.test.ts.
  */
 
 let world: World
@@ -49,7 +52,21 @@ type Invoice = {
   total_baisa: unknown
   status: string
 }
-type Line = { product: string; quantity: unknown; unit_rate_baisa: unknown; amount_baisa: unknown }
+type Line = {
+  product: string
+  quantity: unknown
+  unit_rate_baisa: unknown
+  amount_baisa: unknown
+  active_units: unknown
+  archived_units: unknown
+  bracket_rate_baisa: unknown
+  rate_source: string | null
+  monthly_subtotal_baisa: unknown
+  floor_applied: boolean
+  cap_applied: boolean
+  paid_months: unknown
+  description: string
+}
 
 const invoiceById = (id: string) =>
   svc((tx) =>
@@ -59,7 +76,10 @@ const invoiceById = (id: string) =>
 const linesFor = (id: string) =>
   svc((tx) =>
     tx.query<Line>(
-      "select product, quantity, unit_rate_baisa, amount_baisa from public.subscription_invoice_lines where invoice_id = $1 order by product",
+      `select product, quantity, unit_rate_baisa, amount_baisa, active_units,
+              archived_units, bracket_rate_baisa, rate_source, monthly_subtotal_baisa,
+              floor_applied, cap_applied, paid_months, description
+         from public.subscription_invoice_lines where invoice_id = $1 order by product`,
       [id]
     )
   )
@@ -81,9 +101,9 @@ describe("invoice totals, exact to the baisa", () => {
     )
   })
 
-  it("bills a monthly product at 650 baisa per unit per month", async () => {
+  it("bills a monthly product at 950 baisa per active unit per month", async () => {
     // Org A: property, monthly (the world default), at 60 units — above the
-    // 25 OMR minimum (0051), so the per-unit arithmetic is what decides.
+    // 25 OMR minimum, inside the first bracket.
     await svc((tx) =>
       tx.query(
         "update public.org_products set billed_quantity = 60 where org_id = $1 and product = 'property'",
@@ -104,14 +124,23 @@ describe("invoice totals, exact to the baisa", () => {
     expect(lines).toHaveLength(1)
     expect(lines[0].product).toBe("property")
     expect(n(lines[0].quantity)).toBe(60)
-    expect(n(lines[0].unit_rate_baisa)).toBe(650)
-    expect(n(lines[0].amount_baisa)).toBe(60 * 650) // 39,000
-    expect(n(invoice.subtotal_baisa)).toBe(39_000)
-    expect(n(invoice.total_baisa)).toBe(39_000)
+    expect(n(lines[0].unit_rate_baisa)).toBe(950)
+    expect(n(lines[0].amount_baisa)).toBe(60 * 950) // 57,000
+    expect(n(invoice.subtotal_baisa)).toBe(57_000)
+    expect(n(invoice.total_baisa)).toBe(57_000)
     // gross-and-net-capable: the tax column exists and computes zero.
     expect(n(invoice.tax_baisa)).toBe(0)
-    expect(n(invoice.total_baisa) - n(invoice.tax_baisa)).toBe(39_000)
+    expect(n(invoice.total_baisa) - n(invoice.tax_baisa)).toBe(57_000)
     expect(invoice.invoice_number).toMatch(/^LC-\d{4}-\d{5}$/)
+
+    // The line carries its working, so the invoice can explain itself.
+    expect(n(lines[0].active_units)).toBe(60)
+    expect(n(lines[0].bracket_rate_baisa)).toBe(950)
+    expect(lines[0].rate_source).toBe("bracket")
+    expect(n(lines[0].monthly_subtotal_baisa)).toBe(57_000)
+    expect(lines[0].floor_applied).toBe(false)
+    expect(lines[0].cap_applied).toBe(false)
+    expect(n(lines[0].paid_months)).toBe(1)
 
     await svc((tx) =>
       tx.query(
@@ -121,9 +150,9 @@ describe("invoice totals, exact to the baisa", () => {
     )
   })
 
-  it("bills an annual product at the founder's 6500 baisa per unit per YEAR", async () => {
-    // Move org B's property product to annual at 60 units. Pay for 10 months,
-    // get 12: 60 × 6500 = 390,000 — never 60 × 542 × 12 = 390,240.
+  it("bills an annual product at ten months for twelve", async () => {
+    // Move org B's property product to annual at 60 units: the month is
+    // 60 × 950 = 57,000 and the year charges ten of them — 570,000.
     await svc((tx) =>
       tx.query(
         "update public.org_products set billing_cycle = 'annual', billed_quantity = 60 where org_id = $1 and product = 'property'",
@@ -142,16 +171,17 @@ describe("invoice totals, exact to the baisa", () => {
     const invoice = await invoiceById(id)
 
     expect(lines).toHaveLength(1)
-    // The line's rate column records the ONE customer-facing rate — 650 for
-    // both cycles, never 0.542; the AMOUNT is the founder's flat year, so the
-    // annual advantage on paper is months 11 and 12 free, not a lower rate.
-    expect(n(lines[0].unit_rate_baisa)).toBe(650)
-    expect(n(lines[0].amount_baisa)).toBe(60 * 6_500) // 390,000
-    expect(n(invoice.total_baisa)).toBe(390_000)
+    // The rate column records the ONE customer-facing rate — 950 for both
+    // cycles; the annual advantage is two months free, not a lower rate.
+    expect(n(lines[0].unit_rate_baisa)).toBe(950)
+    expect(n(lines[0].paid_months)).toBe(10)
+    expect(n(lines[0].amount_baisa)).toBe(60 * 950 * 10) // 570,000
+    expect(n(invoice.total_baisa)).toBe(570_000)
+    expect(lines[0].description).toMatch(/10 months paid for 12/)
   })
 
   it("puts one line per active product on a single invoice", async () => {
-    // Give org B a second active product (daycare, 10 units, monthly) and bill a
+    // Give org B a second active product (daycare, 50 units, monthly) and bill a
     // fresh period: property (annual) + daycare (monthly) = two lines.
     await svc((tx) =>
       tx.query(
@@ -174,10 +204,10 @@ describe("invoice totals, exact to the baisa", () => {
 
     expect(lines).toHaveLength(2)
     expect([...lines.map((l) => l.product)].sort()).toEqual(["daycare", "property"])
-    // daycare: 50 × 650 = 32,500 (monthly). property: 60 × 6500 = 390,000 (annual).
-    expect(n(lines.find((l) => l.product === "daycare")!.amount_baisa)).toBe(32_500)
-    expect(n(lines.find((l) => l.product === "property")!.amount_baisa)).toBe(390_000)
-    expect(n(invoice.subtotal_baisa)).toBe(32_500 + 390_000)
+    // daycare: 50 × 950 = 47,500 (monthly). property: 570,000 (annual).
+    expect(n(lines.find((l) => l.product === "daycare")!.amount_baisa)).toBe(47_500)
+    expect(n(lines.find((l) => l.product === "property")!.amount_baisa)).toBe(570_000)
+    expect(n(invoice.subtotal_baisa)).toBe(47_500 + 570_000)
   })
 
   it("is idempotent per org per period — a second call returns the same invoice", async () => {
@@ -209,72 +239,7 @@ describe("invoice totals, exact to the baisa", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 2. Mid-term proration threshold — both sides (§11)
-// ═══════════════════════════════════════════════════════════════════════════
-
-describe("mid-term unit increase, 650 per unit per whole month remaining, capped at 10", () => {
-  beforeAll(async () => {
-    // A renewal on a month boundary, so both exact and rounded-up month counts
-    // can be pinned from plain add dates.
-    await svc((tx) =>
-      tx.query(
-        "update public.organizations set current_period_end = '2027-01-01' where id = $1",
-        [world.a.id]
-      )
-    )
-  })
-
-  const prorate = (units: number, addedOn: string) =>
-    svc((tx) =>
-      tx
-        .query<{ v: string }>("select public.prorate_unit_increase($1, $2, $3::date) as v", [
-          world.a.id,
-          units,
-          addedOn,
-        ])
-        .then((r) => n(r[0].v))
-    )
-
-  it("invoices the founder's worked example: 40 units, 8 months left", async () => {
-    // 2026-05-01 → 2027-01-01 is exactly 8 months: 40 × 650 × 8 = 208,000.
-    expect(await prorate(40, "2026-05-01")).toBe(208_000)
-  })
-
-  it("absorbs an 11-unit increase under 20 OMR — the unit rule is retired (0051)", async () => {
-    // Nov 2 → Jan 1 spans a part-month, billed as 2: 11 × 650 × 2 = 14,300,
-    // under the 20 OMR threshold. Before 0051 more than ten units was enough
-    // to invoice it; the spec invoices a mid-term add only above 20 OMR.
-    expect(await prorate(11, "2026-11-02")).toBe(0)
-    // 16 units over the same two months: 20,800 > 20,000 → invoiced.
-    expect(await prorate(16, "2026-11-02")).toBe(20_800)
-  })
-
-  it("absorbs an 8-unit increase that is also under 20 OMR", async () => {
-    // Two months: 8 × 650 × 2 = 10,400; 8 ≤ 10 AND ≤ 20,000 → absorbed.
-    expect(await prorate(8, "2026-11-02")).toBe(0)
-  })
-
-  it("invoices an 8-unit increase on the AMOUNT rule when it exceeds 20 OMR", async () => {
-    // A full year of months is capped at the annual deal's 10:
-    // 8 × 650 × 10 = 52,000 > 20,000 → billed on the OR.
-    expect(await prorate(8, "2026-01-01")).toBe(52_000)
-  })
-
-  it("caps a month-1 add at exactly the annual deal", async () => {
-    // 12 months left bills 10: 40 × 650 × 10 = 260,000 — the same 40 × 6500
-    // the year costs from day one, so adding early is never the worse deal.
-    expect(await prorate(40, "2026-01-01")).toBe(260_000)
-  })
-
-  it("invoices nothing in the final month, whatever the unit count", async () => {
-    // Dec 2 → Jan 1 is one month or less: 40 units clear the unit rule, and
-    // still nothing is billed mid-term — the renewal invoice counts them.
-    expect(await prorate(40, "2026-12-02")).toBe(0)
-  })
-})
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 3. Snapshot idempotency
+// 2. Snapshot idempotency
 // ═══════════════════════════════════════════════════════════════════════════
 
 describe("take_unit_snapshot", () => {
@@ -324,7 +289,7 @@ describe("take_unit_snapshot", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 4. The 14-day grace machine → read_only (the state the app already enforces)
+// 3. The 14-day grace machine → read_only (the state the app already enforces)
 // ═══════════════════════════════════════════════════════════════════════════
 
 describe("the grace-period state machine", () => {
@@ -403,7 +368,7 @@ describe("the grace-period state machine", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 5. Race-safe unique invoice numbers under concurrent generation
+// 4. Race-safe unique invoice numbers under concurrent generation
 // ═══════════════════════════════════════════════════════════════════════════
 
 describe("invoice numbering", () => {
@@ -449,7 +414,7 @@ describe("invoice numbering", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 6. RLS — owner reads only their own; admin reads across; others cannot run
+// 5. RLS — owner reads only their own; admin reads across; others cannot run
 // ═══════════════════════════════════════════════════════════════════════════
 
 describe("billing authorisation and isolation", () => {
@@ -480,7 +445,9 @@ describe("billing authorisation and isolation", () => {
     for (const rpc of [
       ["select public.generate_subscription_invoice($1, '2032-01-01')", [world.a.id]],
       ["select public.take_unit_snapshot()", []],
-      ["select public.prorate_unit_increase($1, 5, '2026-06-01'::date)", [world.a.id]],
+      ["select public.run_midterm_billing()", []],
+      ["select public.run_unit_archive_rules()", []],
+      ["select public.generate_billing_notices()", []],
       ["select public.mark_subscription_past_due($1, 'x')", [world.a.id]],
       ["select public.run_billing_grace_sweep()", []],
       ["select public.cancel_subscription($1, 'x')", [world.a.id]],
@@ -494,111 +461,92 @@ describe("billing authorisation and isolation", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 7. The 5 OMR minimum monthly charge (0045)
+// 6. The 25 OMR monthly minimum, and the 250 OMR monthly maximum (0064)
 // ═══════════════════════════════════════════════════════════════════════════
 //
-// The unit range opened to a single unit, and at 650 baisa a one-unit office
-// billed 0.650 a month — less than the fees on collecting it. 0045 puts a
-// floor under every subscription line: 5 OMR a month, and 50 OMR a year
-// (TEN monthly floors, because the annual cycle charges ten months — twelve
-// would quietly withdraw the two free months from the smallest customers).
-//
-// The boundary is the same in both cycles because both scale by the same ten:
-// SEVEN units pay the floor, EIGHT units pay per unit. These tests pin that
-// boundary from both sides, in both cycles, because it is the one place the
-// two pricing rules meet — and apps/web/src/lib/checkout/plan.ts and
-// apps/app/src/lib/billing/pricing.ts have to land on the same figures, which
-// pricing.test.ts proves against these same numbers.
+// The floor keeps the smallest office's bill above the cost of collecting it;
+// the cap means no office ever pays more than 250 OMR a month, whatever its
+// count. An annual term charges ten months, so both scale by ten — never
+// twelve, which would quietly withdraw the two free months. The two TS mirrors
+// (apps/web/src/lib/checkout/plan.ts, apps/app/src/lib/billing/pricing.ts)
+// land on these same figures, which pricing.test.ts proves.
 
-describe("the 25 OMR minimum monthly charge (0051)", () => {
-  const floorBaisa = (cycle: "monthly" | "annual") =>
-    svc((tx) =>
-      tx
-        .query<{ v: string }>(
-          "select app.subscription_floor_baisa($1::public.billing_cycle) as v",
-          [cycle]
-        )
-        .then((r) => n(r[0].v))
-    )
+describe("the 25 OMR minimum and the 250 OMR maximum (0064)", () => {
+  const scalar = (sql: string, params: unknown[] = []) =>
+    svc((tx) => tx.query<{ v: string }>(sql, params).then((r) => n(r[0].v)))
 
   const lineBaisa = (units: number, cycle: "monthly" | "annual") =>
-    svc((tx) =>
-      tx
-        .query<{ v: string }>(
-          "select app.subscription_line_baisa($1::integer, $2::public.billing_cycle) as v",
-          [units, cycle]
-        )
-        .then((r) => n(r[0].v))
-    )
+    scalar("select app.subscription_line_baisa($1::integer, $2::public.billing_cycle) as v", [
+      units,
+      cycle,
+    ])
 
-  it("states the spec's two figures: 25 OMR a month, 250 OMR a year", async () => {
-    expect(await floorBaisa("monthly")).toBe(25_000)
-    // Ten monthly floors, not twelve — the same pay-10-use-12 deal the
-    // per-unit arithmetic gives at every count above the floor.
-    expect(await floorBaisa("annual")).toBe(250_000)
-    expect(await floorBaisa("annual")).toBe((await floorBaisa("monthly")) * 10)
+  it("states the figures: 25 OMR / 250 OMR a month, ten months a year", async () => {
+    expect(await scalar("select app.subscription_floor_baisa('monthly') as v")).toBe(25_000)
+    expect(await scalar("select app.subscription_floor_baisa('annual') as v")).toBe(250_000)
+    expect(await scalar("select app.subscription_cap_baisa('monthly') as v")).toBe(250_000)
+    expect(await scalar("select app.subscription_cap_baisa('annual') as v")).toBe(2_500_000)
+    expect(await scalar("select app.subscription_unit_rate_baisa('monthly') as v")).toBe(950)
+    expect(await scalar("select app.subscription_unit_rate_baisa('annual') as v")).toBe(950)
   })
 
-  it("floors a MONTHLY line at 38 units and prices per unit from 39", async () => {
-    // A one-unit office: 650 baisa of arithmetic, 25,000 baisa of invoice.
+  it("floors a MONTHLY line up to 26 units and prices per unit from 27", async () => {
+    // A one-unit office: 950 baisa of arithmetic, 25,000 baisa of invoice.
     expect(await lineBaisa(1, "monthly")).toBe(25_000)
-    // The boundary, from below: 38 × 650 = 24,700 → still the floor.
-    expect(await lineBaisa(38, "monthly")).toBe(25_000)
-    // The boundary, from above: 39 × 650 = 25,350 → the floor is invisible.
-    expect(await lineBaisa(39, "monthly")).toBe(25_350)
-    // The spec's worked example: 40 units, 26.000 a month.
-    expect(await lineBaisa(40, "monthly")).toBe(26_000)
+    // The boundary, from below: 26 × 950 = 24,700 → still the floor.
+    expect(await lineBaisa(26, "monthly")).toBe(25_000)
+    // The boundary, from above: 27 × 950 = 25,650 → the floor is invisible.
+    expect(await lineBaisa(27, "monthly")).toBe(25_650)
+    expect(await lineBaisa(40, "monthly")).toBe(38_000)
   })
 
-  it("floors an ANNUAL line at 38 units and prices per unit from 39", async () => {
+  it("floors an ANNUAL line up to 26 units and prices per unit from 27", async () => {
     expect(await lineBaisa(1, "annual")).toBe(250_000)
-    expect(await lineBaisa(38, "annual")).toBe(250_000)
-    expect(await lineBaisa(39, "annual")).toBe(253_500)
-    // The spec's worked example: 40 units, 260.000 a year.
-    expect(await lineBaisa(40, "annual")).toBe(260_000)
+    expect(await lineBaisa(26, "annual")).toBe(250_000)
+    expect(await lineBaisa(27, "annual")).toBe(256_500)
+    expect(await lineBaisa(40, "annual")).toBe(380_000)
   })
 
-  it("still bills nothing for a non-positive unit count", async () => {
-    // There is no subscription line to put a minimum under: 0027's invoice
-    // builder filters billed_quantity > 0, and the app's period-amount
-    // display reads a trial workspace's 0 billed units, which must show
-    // 0.000 rather than a phantom 5 OMR.
-    expect(await lineBaisa(0, "monthly")).toBe(0)
-    expect(await lineBaisa(0, "annual")).toBe(0)
-    expect(await lineBaisa(-5, "monthly")).toBe(0)
+  it("bills the floor even with no active unit — an all-archived office keeps its record", async () => {
+    // The update's own worked example: 0 active, 100 archived → 15.000 in the
+    // document, 25.000 since the founder kept the minimum at 25. A negative
+    // count is no count.
+    expect(await lineBaisa(0, "monthly")).toBe(25_000)
+    expect(await lineBaisa(0, "annual")).toBe(250_000)
+    expect(await lineBaisa(-5, "monthly")).toBe(25_000)
   })
 
-  it("leaves mid-term proration unfloored — an add is an increment, not a line", async () => {
-    // A single unit added with 8 months left is 1 × 650 × 8 = 5,200 baisa,
-    // NOT floored to 5,000-a-month: the subscription it joins already pays
-    // the floor, and flooring the increment would charge 25 OMR to add one
-    // unit. The §11 threshold is what keeps small adds off an invoice.
-    const prorated = await svc((tx) =>
-      tx
-        .query<{ v: string }>("select app.prorate_increase_baisa($1, $2) as v", [1, 8])
-        .then((r) => n(r[0].v))
-    )
-    expect(prorated).toBe(5_200)
-    // Two months of one unit is 1,300 baisa — far under the floor, and it
-    // stays there.
-    const small = await svc((tx) =>
-      tx
-        .query<{ v: string }>("select app.prorate_increase_baisa($1, $2) as v", [1, 2])
-        .then((r) => n(r[0].v))
-    )
-    expect(small).toBe(1_300)
+  it("caps a month at 250 OMR whatever the count", async () => {
+    // The update's very large office: 600 active at 650 would be 390.000.
+    expect(await lineBaisa(600, "monthly")).toBe(250_000)
+    expect(await lineBaisa(600, "annual")).toBe(2_500_000)
+    expect(await lineBaisa(10_000, "monthly")).toBe(250_000)
   })
 
-  it("carries the floor onto a real invoice line", async () => {
-    // End to end through generate_subscription_invoice, which prices every
-    // line through app.subscription_line_baisa: org B's daycare product
-    // shrinks to 2 units for one period, and the invoice bills the floor.
-    await svc((tx) =>
-      tx.query(
+  it("binds the cap above 263 units at 0.950 and from 385 at 0.650", async () => {
+    // The bare meter, at a flat rate — the negotiated rate a client keeps
+    // regardless of the brackets (§8's 0.650 clients among them).
+    const month = (units: number, rate: number) =>
+      scalar("select app.subscription_month_baisa($1, $2, 25000, 250000) as v", [units, rate])
+    expect(await month(263, 950)).toBe(249_850) // 263 × 950, under the cap
+    expect(await month(264, 950)).toBe(250_000) // 250,800 → capped
+    expect(await month(384, 650)).toBe(249_600) // 384 × 650, under the cap
+    expect(await month(385, 650)).toBe(250_000) // 250,250 → capped
+  })
+
+  it("carries the floor and the cap onto real invoice lines, and says so", async () => {
+    // Org B's daycare product shrinks to 2 units (the floor), and its property
+    // product grows to 600 (the cap), for one period.
+    await svc(async (tx) => {
+      await tx.query(
         "update public.org_products set billed_quantity = 2 where org_id = $1 and product = 'daycare'",
         [world.b.id]
       )
-    )
+      await tx.query(
+        "update public.org_products set billed_quantity = 600, billing_cycle = 'monthly' where org_id = $1 and product = 'property'",
+        [world.b.id]
+      )
+    })
     const id = await svc((tx) =>
       tx
         .query<{ id: string }>("select public.generate_subscription_invoice($1, $2) as id", [
@@ -609,29 +557,60 @@ describe("the 25 OMR minimum monthly charge (0051)", () => {
     )
     const lines = await linesFor(id)
     const daycare = lines.find((l) => l.product === "daycare")!
+    const property = lines.find((l) => l.product === "property")!
 
-    // The quantity and the rate on the line still say what they always said —
-    // 2 units at 650 baisa — and the AMOUNT is the floor. A customer reading
-    // the invoice sees the minimum applied, not a fabricated unit count.
+    // The quantity and the rate say what they always said — 2 units at 950 —
+    // and the AMOUNT is the floor, flagged, so the reader sees why.
     expect(n(daycare.quantity)).toBe(2)
-    expect(n(daycare.unit_rate_baisa)).toBe(650)
+    expect(n(daycare.unit_rate_baisa)).toBe(950)
+    expect(n(daycare.monthly_subtotal_baisa)).toBe(1_900)
     expect(n(daycare.amount_baisa)).toBe(25_000)
+    expect(daycare.floor_applied).toBe(true)
+    expect(daycare.cap_applied).toBe(false)
+    expect(daycare.description).toMatch(/monthly minimum applied: 25\.000 OMR/)
+
+    // 600 units fall in the private 501+ bracket: 600 × 650 = 390,000 before
+    // the cap, 250,000 billed.
+    expect(n(property.unit_rate_baisa)).toBe(650)
+    expect(n(property.bracket_rate_baisa)).toBe(650)
+    expect(n(property.monthly_subtotal_baisa)).toBe(390_000)
+    expect(n(property.amount_baisa)).toBe(250_000)
+    expect(property.cap_applied).toBe(true)
+    expect(property.floor_applied).toBe(false)
+    expect(property.description).toMatch(/monthly maximum applied: 250\.000 OMR/)
 
     // Restore the world for anything that runs after this.
-    await svc((tx) =>
-      tx.query(
+    await svc(async (tx) => {
+      await tx.query(
         "update public.org_products set billed_quantity = 50 where org_id = $1 and product = 'daycare'",
         [world.b.id]
       )
+      await tx.query(
+        "update public.org_products set billed_quantity = 60, billing_cycle = 'annual' where org_id = $1 and product = 'property'",
+        [world.b.id]
+      )
+    })
+  })
+
+  it("retired the old rules rather than leaving them beside the new ones", async () => {
+    const [{ c }] = await svc((tx) =>
+      tx.query<{ c: string }>(
+        `select count(*)::text as c from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
+          where (ns.nspname, p.proname) in (('app', 'subscription_archived_rate_baisa'),
+                                            ('app', 'subscription_amount_baisa'),
+                                            ('app', 'prorate_increase_baisa'),
+                                            ('public', 'prorate_unit_increase'))`
+      )
     )
+    expect(c).toBe("0")
   })
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Archived units at 100 baisa, and the invoice that bills the count (0051)
+// 7. Archived units are free (0064), and the invoice bills the count (0051)
 // ═══════════════════════════════════════════════════════════════════════════
 
-describe("archived units — 100 baisa a month, history kept (0051)", () => {
+describe("archived units — free, counted, history kept", () => {
   beforeAll(async () => {
     // The grace and cancellation tests above leave both offices unable to
     // write; archiving is an office write, so give them their subscriptions back.
@@ -643,34 +622,33 @@ describe("archived units — 100 baisa a month, history kept (0051)", () => {
     )
   })
 
-  const amount = (active: number, archived: number, cycle: "monthly" | "annual") =>
+  const month = (active: number) =>
     svc((tx) =>
       tx
         .query<{ v: string }>(
-          "select app.subscription_amount_baisa($1::integer, $2::integer, $3::public.billing_cycle) as v",
-          [active, archived, cycle]
+          "select app.subscription_line_baisa($1::integer, 'monthly') as v",
+          [active]
         )
         .then((r) => n(r[0].v))
     )
 
-  it("prices the spec's worked examples exactly", async () => {
-    // spec 7.2 — active, archived → monthly, yearly (two months free)
-    expect(await amount(20, 0, "monthly")).toBe(25_000) // the minimum
-    expect(await amount(20, 0, "annual")).toBe(250_000)
-    expect(await amount(40, 0, "monthly")).toBe(26_000)
-    expect(await amount(60, 50, "monthly")).toBe(44_000)
-    expect(await amount(60, 50, "annual")).toBe(440_000)
-    expect(await amount(60, 200, "monthly")).toBe(59_000)
-    expect(await amount(150, 100, "monthly")).toBe(107_500)
-    expect(await amount(150, 100, "annual")).toBe(1_075_000)
-    expect(await amount(300, 500, "monthly")).toBe(245_000)
-    expect(await amount(300, 500, "annual")).toBe(2_450_000)
-  })
-
-  it("bills nothing at all when there are no units of either kind", async () => {
-    expect(await amount(0, 0, "monthly")).toBe(0)
-    // archived-only is still a subscription: floored like any other
-    expect(await amount(0, 10, "monthly")).toBe(25_000)
+  it("prices the update's worked examples exactly — archived units never move the bill", async () => {
+    // [active, archived, monthly]: the archived count is in the table because
+    // it is on the invoice; it is free, so the meter never reads it.
+    const examples: [number, number, number][] = [
+      [8, 0, 25_000], // a small landlord: the minimum
+      [0, 100, 25_000], // a fully sold building, all paid: the minimum
+      [40, 60, 38_000], // 40 still paying instalments
+      [20, 80, 25_000], // 20 rented, 80 sold and paid: 19.000, so the minimum
+      [50, 50, 47_500], // 20 rented, 30 on instalments
+      [50, 500, 47_500], // an old office with a long history
+      [150, 100, 127_500], // mid-size: the 0.850 bracket
+      [300, 200, 225_000], // large: the 0.750 bracket
+      [600, 400, 250_000], // very large: the cap (would be 390.000)
+    ]
+    for (const [active, archived, expected] of examples) {
+      expect(await month(active), `${active} active / ${archived} archived`).toBe(expected)
+    }
   })
 
   const freshUnit = async (orgId: string, buildingId: string, number: string) => {
@@ -684,24 +662,33 @@ describe("archived units — 100 baisa a month, history kept (0051)", () => {
     return rows[0].id
   }
 
-  it("archives a free unit, and refuses one with a live tenancy", async () => {
+  it("archives a free unit with a reason, and refuses one with a live tenancy", async () => {
     const free = await freshUnit(world.a.id, world.a.buildingId, "ARC-1")
-    await asRole(world.db, orgAOwner(), (tx) => tx.query("select public.archive_unit($1)", [free]))
+    await asRole(world.db, orgAOwner(), (tx) =>
+      tx.query("select public.archive_unit($1, $2)", [free, "withdrawn by the owner"])
+    )
     const row = await svc((tx) =>
-      tx.query<{ archived_at: unknown }>("select archived_at from public.units where id = $1", [free])
+      tx.query<{ archived_at: unknown; archive_reason: string }>(
+        "select archived_at, archive_reason from public.units where id = $1",
+        [free]
+      )
     )
     expect(row[0].archived_at).not.toBeNull()
+    expect(row[0].archive_reason).toBe("withdrawn by the owner")
 
     // the world's unit 101 carries a live contract
-    const refused = await expectDenied(world.db, orgAOwner(), "select public.archive_unit($1)", [
+    const refused = await expectDenied(world.db, orgAOwner(), "select public.archive_unit($1, $2)", [
       world.a.unitId,
+      "no longer managed",
     ])
     expect(refused).toMatch(/live tenancy/)
   })
 
   it("refuses a contract on an archived unit until it is restored", async () => {
     const unit = await freshUnit(world.a.id, world.a.buildingId, "ARC-2")
-    await asRole(world.db, orgAOwner(), (tx) => tx.query("select public.archive_unit($1)", [unit]))
+    await asRole(world.db, orgAOwner(), (tx) =>
+      tx.query("select public.archive_unit($1, $2)", [unit, "exclusivity lapsed"])
+    )
     const insert = `insert into public.contracts
          (org_id, unit_id, tenant_id, start_date, end_date, rent_baisa, payment_frequency, status)
        values ($1, $2, $3, current_date, current_date + 365, 300000, 'monthly', 'draft')`
@@ -722,10 +709,13 @@ describe("archived units — 100 baisa a month, history kept (0051)", () => {
 
   it("is refused to a caller outside the org", async () => {
     const unit = await freshUnit(world.a.id, world.a.buildingId, "ARC-3")
-    await expectDenied(world.db, orgBOwner(), "select public.archive_unit($1)", [unit])
+    await expectDenied(world.db, orgBOwner(), "select public.archive_unit($1, $2)", [
+      unit,
+      "not ours",
+    ])
   })
 
-  it("counts archived apart, leaves them out of building totals, and invoices the count", async () => {
+  it("counts archived apart, leaves them out of building totals, and invoices them as free", async () => {
     const before = await svc((tx) =>
       tx.query<{ total_units: number }>("select total_units from public.buildings where id = $1", [
         world.b.buildingId,
@@ -757,7 +747,8 @@ describe("archived units — 100 baisa a month, history kept (0051)", () => {
     )
     expect(n(snap[0].archived_count)).toBe(1)
 
-    // … and the next invoice bills exactly that count, not the checkout figure.
+    // … and the next invoice bills exactly that count, not the checkout
+    // figure, with the archived unit on the line and free.
     await svc((tx) =>
       tx.query(
         "update public.org_products set activated_at = now() - interval '40 days' where org_id = $1",
@@ -772,14 +763,13 @@ describe("archived units — 100 baisa a month, history kept (0051)", () => {
         ])
         .then((r) => r[0].id)
     )
-    const lines = await svc((tx) =>
-      tx.query<{ quantity: number; description: string }>(
-        "select quantity, description from public.subscription_invoice_lines where invoice_id = $1",
-        [id]
-      )
-    )
-    const property = lines.find((l) => /Property/.test(l.description))!
+    const lines = await linesFor(id)
+    const property = lines.find((l) => l.product === "property")!
     expect(n(property.quantity)).toBe(n(snap[0].unit_count))
-    expect(property.description).toMatch(/1 archived units × 100 baisa/)
+    expect(n(property.active_units)).toBe(n(snap[0].unit_count))
+    expect(n(property.archived_units)).toBe(1)
+    expect(property.description).toMatch(/1 archived units free/)
+    // a handful of active units: the annual minimum, whatever is archived
+    expect(n(property.amount_baisa)).toBe(250_000)
   })
 })

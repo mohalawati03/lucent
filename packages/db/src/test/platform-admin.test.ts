@@ -162,10 +162,11 @@ describe("the metrics an admin may read", () => {
 
     // The money now comes from public.org_products (the §4 billing source of
     // truth), not organizations.billed_units: each of the three world orgs holds
-    // one ACTIVE 'property' product billing 24 units on the monthly cycle (650
-    // baisa/unit/month), so MRR = 3 × 24 × 650 and units under management = 3 × 24.
+    // one ACTIVE 'property' product billing 24 units on the monthly cycle.
+    // 24 × 950 = 22.800 sits under the 25 OMR monthly minimum (0064), so each
+    // bills 25.000 and MRR = 3 × 25,000; units under management = 3 × 24.
     // Sourcing it here is what makes it reconcile with what invoicing prices.
-    expect(n(row.mrr_baisa)).toBe(3 * 24 * 650)
+    expect(n(row.mrr_baisa)).toBe(3 * 25_000)
     expect(n(row.arr_baisa)).toBe(n(row.mrr_baisa) * 12)
     expect(n(row.units_under_management)).toBe(72)
     expect(n(row.orgs_total)).toBe(3)
@@ -189,10 +190,11 @@ describe("the metrics an admin may read", () => {
     // The proof the money is now sourced from public.org_products (what
     // generate_subscription_invoice prices from) and NOT organizations.billed_units,
     // which nothing keeps in sync: move one active property row's billed_quantity
-    // under service_role and the headline figures move by exactly the delta at the
-    // per-unit monthly rate the invoice charges — 650 baisa on the monthly cycle.
-    const monthlyRate = 650 // app.subscription_unit_rate_baisa('monthly')
+    // under service_role and the headline figures move by exactly what the
+    // invoice would: 24 units bill the 25 OMR minimum, 30 bill 30 × 950 = 28.500
+    // (0064), so the month moves by 3.500.
     const addedUnits = 6
+    const monthDelta = 30 * 950 - 25_000
 
     const before = await asRole(world.db, admin(), (tx) =>
       tx.query<Record<string, unknown>>("select * from public.admin_metrics_summary()")
@@ -209,9 +211,9 @@ describe("the metrics an admin may read", () => {
         tx.query<Record<string, unknown>>("select * from public.admin_metrics_summary()")
       ).then((r) => r[0])
 
-      // MRR up by addedUnits × monthly rate, ARR by 12× that, units 1-for-1.
-      expect(n(after.mrr_baisa) - n(before.mrr_baisa)).toBe(addedUnits * monthlyRate)
-      expect(n(after.arr_baisa) - n(before.arr_baisa)).toBe(addedUnits * monthlyRate * 12)
+      // MRR up by the month's delta, ARR by 12× that, units 1-for-1.
+      expect(n(after.mrr_baisa) - n(before.mrr_baisa)).toBe(monthDelta)
+      expect(n(after.arr_baisa) - n(before.arr_baisa)).toBe(monthDelta * 12)
       expect(n(after.units_under_management) - n(before.units_under_management)).toBe(addedUnits)
     } finally {
       // Restore the fixture so later suites see the untouched world.

@@ -76,14 +76,14 @@ const createCleanOrg = async (): Promise<CleanOrg> => {
     await tx.query(
       `insert into public.organizations
          (id, name_en, name_ar, slug, subscription_status, billed_units, unit_rate_baisa)
-       values ($1, 'Clean Estates', 'نظيف العقارية', $2, 'active', 0, 650)`,
+       values ($1, 'Clean Estates', 'نظيف العقارية', $2, 'active', 0, 950)`,
       [orgId, `clean-${tag}`]
     )
     await tx.query("insert into public.org_settings (org_id) values ($1)", [orgId])
     await tx.query(
       `insert into public.org_products
          (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-       values ($1, 'property', 'active', 0, 650, now())`,
+       values ($1, 'property', 'active', 0, 950, now())`,
       [orgId]
     )
 

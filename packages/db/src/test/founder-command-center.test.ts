@@ -217,9 +217,10 @@ describe("admin_revenue_summary", () => {
     )
 
     // The year's payment landed this month, and the term it bought locks in
-    // its monthly equivalent: 24 units × 650 baisa = 15 600.
+    // its monthly equivalent: 24 units bill the 25 OMR minimum, ten paid
+    // months spread over twelve — 25,000 × 10 / 12 = 20 833 (0064).
     expect(n(summary.collected_month_baisa)).toBe(156_000)
-    expect(n(summary.locked_in_month_baisa)).toBe(156_000 + 15_600)
+    expect(n(summary.locked_in_month_baisa)).toBe(156_000 + 20_833)
     expect(n(summary.monthly_orgs)).toBe(2)
     expect(n(summary.annual_orgs)).toBe(1)
     expect(n(summary.monthly_units)).toBe(48)
@@ -258,7 +259,7 @@ describe("admin_revenue_summary", () => {
     // which is why at_risk is intersected per organisation instead.
     expect(n(summary.collected_month_baisa)).toBe(0)
     expect(n(summary.due_month_baisa)).toBe(15_600)
-    expect(n(summary.locked_in_month_baisa)).toBe(15_600)
+    expect(n(summary.locked_in_month_baisa)).toBe(20_833)
     expect(n(summary.at_risk_month_baisa)).toBe(15_600)
   })
 

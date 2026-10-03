@@ -870,6 +870,8 @@ describe("the ladder each policy answers to", () => {
     subscription_invoices: "Lucent's billing of the office (§11), owner-only",
     subscription_invoice_lines: "as above",
     unit_count_snapshots: "as above: what Lucent bills on",
+    subscription_adjustments:
+      "as above: what the office owes Lucent between two invoices (0064) — a unit restored from the archive mid-month, units added to an annual term — owner-only, written only by Lucent's billing functions",
     payment_gateway_connections:
       "the office's merchant account (§8.5.1), owner-only — one account, not one per product",
     payment_webhook_events: "the raw callbacks from that one account",

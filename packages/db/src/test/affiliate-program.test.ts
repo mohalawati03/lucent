@@ -278,7 +278,7 @@ describe("the commission", () => {
     const held = new Date(String(smallCom.eligible_at)).getTime() - new Date(String(smallCom.payment_cleared_at)).getTime()
     expect(held / 86_400_000).toBeGreaterThanOrEqual(28)
 
-    // 100 units annual = 650.000 OMR → 15% = 97.500 OMR → capped at 50.000.
+    // 100 units annual = 950.000 OMR (0064) → 15% = 142.500 OMR → capped at 50.000.
     const big = await checkoutRequest({ email: "big@office.test", cycle: "annual", units: 100, slug: "annual-big" })
     await attach(big, partner.code)
     await provision(big, "annual-big", "annual", 100, "chg_annual_big")

@@ -109,13 +109,13 @@ const seedTwoOrganisations = async () => {
         `insert into public.organizations
            (id, name_en, name_ar, slug, cr_number, phone, email, governorate,
             subscription_status, billed_units, unit_rate_baisa)
-         values ($1, $2, 'منظمة', $3, $4, '+968 2400 0000', $5, 'Muscat', 'active', 10, 650)`,
+         values ($1, $2, 'منظمة', $3, $4, '+968 2400 0000', $5, 'Muscat', 'active', 10, 950)`,
         [org.id, org.slug, org.slug, `CR-${org.slug}`, `office@${org.slug}.test`]
       )
       await tx.query(
         `insert into public.org_products
            (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-         values ($1, 'property', 'active', 10, 650, now())`,
+         values ($1, 'property', 'active', 10, 950, now())`,
         [org.id]
       )
       await tx.query(
@@ -498,8 +498,10 @@ describe("a function a client token can call that takes an id", () => {
       "platform-admin.test.ts: a non-admin handed admin_set_product_status another org's product, refused with insufficient_privilege because it asserts app.is_platform_admin() first, leaving org_products.status untouched; an admin toggles a product on and off",
     "public.generate_subscription_invoice(uuid,date)":
       "billing.test.ts (billing authorisation and isolation): an org owner handed generate_subscription_invoice another org's id, refused because it asserts app.is_billing_caller() (service role or platform admin) first, so no invoice or line is written; a service-role/admin caller builds one invoice with one line per active product at exact baisa",
-    "public.prorate_unit_increase(uuid,integer,date)":
-      "billing.test.ts (billing authorisation and isolation): an org owner handed prorate_unit_increase another org's id, refused because it asserts app.is_billing_caller() first; a billing caller gets the annual-rate proration, zero when the §11 10-unit/20-OMR threshold absorbs it",
+    "public.archive_unit(uuid,text)":
+      "price-list.test.ts (0064): org B's manager handed archive_unit one of org A's units with a reason is refused because the unit is resolved inside app.current_org_id() before anything is written, so org A's unit stays active; a missing reason is refused, staff are refused by the manager ladder, and every guard names its reason",
+    "public.admin_set_custom_rate(uuid,bigint,text,date)":
+      "price-list.test.ts (0064): an org owner handed admin_set_custom_rate their own and another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() before reading anything, leaving the negotiated rate untouched; an admin without a reason is refused, and an admin with one sets the rate the next invoice bills",
     "public.mark_subscription_past_due(uuid,text)":
       "billing.test.ts (billing authorisation and isolation): an org owner handed mark_subscription_past_due another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller opens the 14-day grace window",
     "public.cancel_subscription(uuid,text,timestamp with time zone)":
@@ -510,6 +512,8 @@ describe("a function a client token can call that takes an id", () => {
       "sales-module.test.ts (0059): org B's manager handed set_unit_availability one of org A's units is refused because the unit is resolved inside app.current_org_id() before anything moves, and the unit's availability and log are unchanged; an unknown status is refused; a staff member of the office moves it and the move is logged",
     "public.set_commission_status(uuid,text)":
       "sales-module.test.ts (0059): org B's manager handed set_commission_status one of org A's commission ids is refused because the row is matched inside app.current_org_id(), leaving it pending; staff are refused by the manager ladder; an unknown status is refused; a manager marks it collected",
+    "public.complete_unit_sale(uuid,bigint,uuid,uuid,boolean)":
+      "price-list.test.ts (0064): org B's manager handed complete_unit_sale one of org A's listings with the keep-managing answer is refused because the listing is resolved inside app.current_org_id(), so the listing stays open and no answer is written; a manager of the office completes a sale and the answer lands on the listing",
     "public.complete_unit_sale(uuid,bigint,uuid,uuid)":
       "sales-module.test.ts (0059): org B's manager handed complete_unit_sale one of org A's listings is refused because the listing is resolved inside app.current_org_id(), and a closing agent from another office is refused by app.is_colleague(); a manager completes a sale and the commission splits exactly between the listing and closing agents",
     "public.developer_set_availability(uuid,text,text)":
@@ -1716,6 +1720,10 @@ describe("the audit trail over customer data", () => {
       why: "Lucent's billing of the office (§11): written by the platform, read by the office's owner.",
     },
     subscription_invoice_lines: { tier: "b", why: "as subscription_invoices above." },
+    subscription_adjustments: {
+      tier: "b",
+      why: "as subscription_invoices above (0064): money the office owes Lucent between two invoices, written only by the billing functions (unarchive_unit, run_midterm_billing, the invoice core) under definer rights — no client write grant reaches it — and read by the office's owner.",
+    },
     org_settings: {
       tier: "b",
       why: "the numbering counters, protected by something stronger than a trail: public.guard_org_numbering() refuses a rewind onto issued numbers from ANY role, service_role and the migration owner included.",

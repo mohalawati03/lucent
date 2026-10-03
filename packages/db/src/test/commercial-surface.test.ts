@@ -206,7 +206,7 @@ describe("the gated billing views", () => {
       )
     )
     expect(products).toHaveLength(1)
-    expect(Number(products[0].unit_rate_baisa)).toBe(650)
+    expect(Number(products[0].unit_rate_baisa)).toBe(950)
   })
 
   it("give a manager and a staff member nothing", async () => {

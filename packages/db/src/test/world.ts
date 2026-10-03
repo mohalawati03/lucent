@@ -139,7 +139,7 @@ const buildOrg = (spec: OrgSpec) => {
       `insert into public.organizations
          (id, name_en, name_ar, slug, cr_number, phone, email, governorate,
           subscription_status, billed_units, unit_rate_baisa)
-       values ($1, $2, $3, $4, $5, '+968 2400 0000', $6, 'Muscat', $7, 24, 650)`,
+       values ($1, $2, $3, $4, $5, '+968 2400 0000', $6, 'Muscat', $7, 24, 950)`,
       [org.id, spec.nameEn, spec.nameAr, spec.slug, `CR-${p}-1001`, `office@${p}.test`, spec.subscriptionStatus],
     ],
     [
@@ -149,7 +149,7 @@ const buildOrg = (spec: OrgSpec) => {
     [
       `insert into public.org_products
          (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-       values ($1, 'property', 'active', 24, 650, now())`,
+       values ($1, 'property', 'active', 24, 950, now())`,
       [org.id],
     ],
 
@@ -237,6 +237,14 @@ const buildOrg = (spec: OrgSpec) => {
     [
       "insert into public.unit_count_snapshots (org_id, unit_count, note) values ($1, 24, 'seed')",
       [org.id],
+    ],
+    // 0064: a unit restored from the archive mid-month, already billed on the
+    // seed invoice (so no later invoice in the suite picks it up again).
+    [
+      `insert into public.subscription_adjustments
+         (org_id, kind, units, rate_baisa, amount_baisa, period_from, period_to, invoice_id)
+       values ($1, 'restored', 1, 950, 475, $2, $3, $4)`,
+      [org.id, isoDate(-15), isoDate(0), org.invoiceId],
     ],
 
     // The step-6 dashboard precompute (0015). One summary row per org and one
@@ -609,6 +617,7 @@ export const CUSTOMER_TABLES = [
   "org_settings",
   "subscription_invoices",
   "subscription_invoice_lines",
+  "subscription_adjustments",
   "unit_count_snapshots",
   "users",
   "user_product_roles",

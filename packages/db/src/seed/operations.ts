@@ -395,6 +395,24 @@ const addInvitations = (ctx: DemoContext): void => {
   ctx.rows.invitations.push(...rows)
 }
 
+/**
+ * One month of the demo office's subscription at list terms — 0064's meter:
+ * the bracket of the whole active count, within the 25 OMR minimum and the
+ * 250 OMR maximum. Restated rather than imported: the seed is a database
+ * package and stays free of the app's sources.
+ */
+const listMonth = (active: number) => {
+  const rate = active <= 100 ? 950 : active <= 250 ? 850 : active <= 500 ? 750 : 650
+  const subtotal = active * rate
+  return {
+    rate,
+    subtotal,
+    amount: Math.min(Math.max(subtotal, 25_000), 250_000),
+    floorApplied: subtotal < 25_000,
+    capApplied: subtotal > 250_000,
+  }
+}
+
 const addSubscription = (ctx: DemoContext): void => {
   const { today, orgId, units } = ctx
   const unitCount = units.length
@@ -418,7 +436,8 @@ const addSubscription = (ctx: DemoContext): void => {
     const periodStart = startOfMonth(addMonths(today, -monthsAgo))
     const periodEnd = addMonths(periodStart, 1)
     const quantity = Math.max(24, unitCount - monthsAgo * 9)
-    const amount = quantity * 650
+    const month = listMonth(quantity)
+    const amount = month.amount
     const invoiceId = seedId("subscription_invoice", orgId, monthsAgo)
     const paid = monthsAgo > 0
 
@@ -451,12 +470,24 @@ const addSubscription = (ctx: DemoContext): void => {
       invoice_id: invoiceId,
       product: "property",
       quantity,
-      unit_rate_baisa: 650,
+      unit_rate_baisa: month.rate,
       period_start: isoDate(periodStart),
       period_end: isoDate(periodEnd),
       amount_baisa: amount,
       tax_baisa: 0,
-      description: "Lucent Property, per unit under management",
+      description: `Lucent Property - ${quantity} active units × ${month.rate} baisa/mo`,
+      line_kind: "subscription",
+      active_units: quantity,
+      archived_units: 0,
+      counted_at: isoStamp(periodStart, 0, 5),
+      bracket_rate_baisa: month.rate,
+      rate_source: "bracket",
+      monthly_subtotal_baisa: month.subtotal,
+      floor_baisa: 25_000,
+      cap_baisa: 250_000,
+      floor_applied: month.floorApplied,
+      cap_applied: month.capApplied,
+      paid_months: 1,
       created_at: isoStamp(periodStart, 6, 0),
       updated_at: isoStamp(periodStart, 6, 0),
     })
