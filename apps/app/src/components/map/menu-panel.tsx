@@ -1,0 +1,165 @@
+"use client"
+
+import { useState } from "react"
+import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import {
+  ClipboardCheckIcon,
+  DownloadIcon,
+  FlameIcon,
+  LayoutDashboardIcon,
+  PhoneCallIcon,
+  RouteIcon,
+  TableIcon,
+} from "lucide-react"
+import { toast } from "./map-toast"
+
+import { Button } from "@/components/ui/button"
+import type { Locale } from "@/i18n/config"
+import { formatNumber } from "@/lib/format"
+import { MAP_STATUSES, STATUS_COLORS, type Bounds } from "@/lib/map/types"
+
+import type { LayerMode } from "./map-provider"
+import { MapSheet } from "./map-sheet"
+import { MAX_OFFLINE_TILES, planOfflineArea, saveOfflineArea } from "./offline-area"
+import { ChoiceChip, StatusDot } from "./status-ui"
+
+/** The map's own menu: the layers, the heat map, the legend, the desk pages, and saving an area for offline use. */
+export function MenuPanel({
+  onClose,
+  layer,
+  onLayer,
+  heat,
+  onHeat,
+  bounds,
+  transcription,
+}: {
+  onClose: () => void
+  layer: LayerMode
+  onLayer: (mode: LayerMode) => void
+  heat: boolean
+  onHeat: (on: boolean) => void
+  bounds: Bounds | null
+  transcription: boolean
+}) {
+  const t = useTranslations("admin.map")
+  const locale = useLocale() as Locale
+  const [imagery, setImagery] = useState(false)
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
+
+  const saveArea = async () => {
+    if (!bounds) return
+    try {
+      const urls = await planOfflineArea(bounds, imagery)
+      if (urls.length > MAX_OFFLINE_TILES) {
+        toast.error(t("offlineArea.tooBig", { n: urls.length }))
+        return
+      }
+      setProgress({ done: 0, total: urls.length })
+      const ok = await saveOfflineArea(urls, (done) => setProgress({ done, total: urls.length }))
+      toast.success(t("offlineArea.saved", { n: ok }))
+    } catch {
+      toast.error(t("offlineArea.failed"))
+    } finally {
+      setProgress(null)
+    }
+  }
+
+  const links = [
+    { href: "/admin/map/review", icon: ClipboardCheckIcon, label: t("menu.review") },
+    { href: "/admin/map/research", icon: PhoneCallIcon, label: t("menu.research") },
+    { href: "/admin/map/route", icon: RouteIcon, label: t("menu.route") },
+    { href: "/admin/map/coverage", icon: TableIcon, label: t("menu.coverage") },
+    { href: "/admin", icon: LayoutDashboardIcon, label: t("menu.admin") },
+  ]
+
+  return (
+    <MapSheet open tall onClose={onClose} title={t("menu.title")}>
+      <div className="flex flex-col gap-5 pt-1">
+        <section className="flex flex-col gap-2">
+          <h3 className="text-sm font-semibold">{t("menu.layers")}</h3>
+          <div className="flex flex-wrap gap-2">
+            {(["map", "satellite", "hybrid"] as const).map((m) => (
+              <ChoiceChip key={m} selected={layer === m} onClick={() => onLayer(m)}>
+                {t(`layers.${m}`)}
+              </ChoiceChip>
+            ))}
+            <ChoiceChip selected={heat} onClick={() => onHeat(!heat)}>
+              <FlameIcon className="size-4" aria-hidden />
+              {t("layers.heat")}
+            </ChoiceChip>
+          </div>
+        </section>
+
+        <nav className="grid grid-cols-2 gap-2">
+          {links.map(({ href, icon: Icon, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-14 items-center gap-3 rounded-2xl border border-border px-4 text-[15px] font-medium hover:bg-muted"
+            >
+              <Icon className="size-5 text-brand-ink" aria-hidden />
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        {!transcription && (
+          <p className="rounded-2xl bg-muted/70 p-3 text-sm text-muted-foreground">{t("voice.noTranscription")}</p>
+        )}
+
+        <section className="flex flex-col gap-2">
+          <h3 className="text-sm font-semibold">{t("offlineArea.title")}</h3>
+          <p className="text-sm text-muted-foreground">{t("offlineArea.body")}</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={imagery} onChange={(e) => setImagery(e.target.checked)} className="size-4" />
+            {t("offlineArea.imagery")}
+          </label>
+          <Button type="button" variant="secondary" onClick={saveArea} disabled={!bounds || progress !== null}>
+            <DownloadIcon aria-hidden />
+            {progress
+              ? t("offlineArea.progress", {
+                  done: formatNumber(progress.done, locale, 0),
+                  total: formatNumber(progress.total, locale, 0),
+                })
+              : t("offlineArea.save")}
+          </Button>
+        </section>
+
+        <section className="flex flex-col gap-2">
+          <h3 className="text-sm font-semibold">{t("legend.title")}</h3>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            {MAP_STATUSES.map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                <StatusDot status={s} />
+                {t(`status.${s}`)}
+              </li>
+            ))}
+          </ul>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 pt-2 text-sm text-muted-foreground">
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-3 rounded-full" style={{ backgroundColor: STATUS_COLORS.not_contacted }} aria-hidden />
+              {t("legend.building")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span
+                className="inline-block size-3 rounded-full"
+                style={{ backgroundColor: STATUS_COLORS.not_contacted, boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${STATUS_COLORS.not_contacted}` }}
+                aria-hidden
+              />
+              {t("legend.phone")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-3 rounded-full" style={{ boxShadow: `inset 0 0 0 2px ${STATUS_COLORS.not_contacted}` }} aria-hidden />
+              {t("legend.noSign")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-3 rounded-[3px]" style={{ backgroundColor: STATUS_COLORS.not_contacted }} aria-hidden />
+              {t("legend.office")}
+            </li>
+          </ul>
+        </section>
+      </div>
+    </MapSheet>
+  )
+}

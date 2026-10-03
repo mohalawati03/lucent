@@ -21,6 +21,8 @@ export const PROSPECT_SOURCES = [
   "whatsapp",
   "referral",
   "walk_in",
+  // 0067: a pin on the Oman buildings map, turned into a lead
+  "field_map",
   "other",
 ] as const
 export type ProspectSource = (typeof PROSPECT_SOURCES)[number]

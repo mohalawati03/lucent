@@ -66,6 +66,17 @@ const config = (phase: string): NextConfig => {
             },
           ],
         },
+        // The field map (0067) is the one page that locates the phone and
+        // records a voice note. Listed after the rule above so its policy is
+        // the one that wins on these paths (a later match overrides a key).
+        {
+          source: "/admin/map",
+          headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self)" }],
+        },
+        {
+          source: "/admin/map/:path*",
+          headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self)" }],
+        },
       ]
     },
     // The single-product flatten moved /property/* to the workspace root.

@@ -5,6 +5,7 @@ import {
   HandshakeIcon,
   InboxIcon,
   LayoutDashboardIcon,
+  MapPinnedIcon,
   ScanSearchIcon,
   UserMinusIcon,
 } from "lucide-react"
@@ -63,6 +64,13 @@ export const AdminSidebar = async ({
       // 0052: the sales pipeline — offices before they are clients, so it
       // stands just above the clients themselves
       icon: <ContactIcon className={RAIL_GLYPH} aria-hidden />,
+    },
+    {
+      kind: "link",
+      href: "/admin/map",
+      label: t("map"),
+      // 0067: the field survey of Oman's buildings — where prospects come from
+      icon: <MapPinnedIcon className={RAIL_GLYPH} aria-hidden />,
     },
     {
       kind: "link",

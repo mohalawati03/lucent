@@ -1,0 +1,52 @@
+/*
+ * The field map's own few rules (0067). Motion breathes in place — the
+ * recording halo swells and settles, nothing travels across the screen — and
+ * all of it stops for a reader who asked for less motion.
+ */
+
+@keyframes map-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.2;
+  }
+}
+
+@keyframes map-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.map-breathe {
+  animation: map-breathe 1.8s ease-in-out infinite;
+}
+
+.map-sheet {
+  animation: map-sheet-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-breathe,
+  .map-sheet {
+    animation: none;
+  }
+}
+
+/* the library's attribution stays legible and out of the thumb's way */
+.map-root .maplibregl-ctrl-bottom-left,
+.map-root .maplibregl-ctrl-bottom-right {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 9.5rem);
+}
+.map-root .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}

@@ -19,7 +19,7 @@ import { deleteProspect, saveProspect, type ProspectFields } from "./prospect-ac
  */
 
 const STAGES = ["lead", "contacted", "demo", "proposal", "won", "lost"] as const
-const SOURCES = ["website", "instagram", "call_in", "whatsapp", "referral", "walk_in", "other"] as const
+const SOURCES = ["website", "instagram", "call_in", "whatsapp", "referral", "walk_in", "field_map", "other"] as const
 const INTERESTS = ["rental", "sales", "both"] as const
 const SYSTEMS = ["excel", "notebook", "software", "nothing"] as const
 

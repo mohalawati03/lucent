@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server"
 
 import {
   getAdminMetrics,
+  getMapSummary,
   getRevenueSummary,
   getUnitsGrowth,
   listAccountFlags,
@@ -74,13 +75,14 @@ export default async function AdminOverviewPage() {
   const tStatus = await getTranslations("admin.status")
   const tRevenue = await getTranslations("admin.revenue")
 
-  const [metrics, growth, revenue, requests, prospects, flags] = await Promise.all([
+  const [metrics, growth, revenue, requests, prospects, flags, map] = await Promise.all([
     getAdminMetrics(),
     getUnitsGrowth(12),
     getRevenueSummary(),
     listCheckoutRequests(),
     listProspects(),
     listAccountFlags(),
+    getMapSummary(),
   ])
   // 0064: the open pipeline at today's list price (0.950 a unit, minimum and
   // maximum applied) — the fifth figure beside MRR, in the band's empty slot.
@@ -169,6 +171,21 @@ export default async function AdminOverviewPage() {
       key: "review",
       label: tRevenue("toReview", { count: accounts, n: nf.format(accounts) }),
       href: "/admin/review",
+    })
+  }
+  // 0067: the field map's two desk jobs, only when there is one to do
+  if (map && map.review > 0) {
+    attention.push({
+      key: "mapReview",
+      label: tRevenue("mapReview", { count: map.review, n: nf.format(map.review) }),
+      href: "/admin/map/review",
+    })
+  }
+  if (map && map.research > 0) {
+    attention.push({
+      key: "mapResearch",
+      label: tRevenue("mapResearch", { count: map.research, n: nf.format(map.research) }),
+      href: "/admin/map/research",
     })
   }
   if (revenue) {

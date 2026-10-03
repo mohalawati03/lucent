@@ -4274,7 +4274,8 @@
       "affiliates": "Partners",
       "notifications": "Notifications",
       "prospects": "Prospects",
-      "review": "Review"
+      "review": "Review",
+      "map": "Map"
     },
     "chrome": {
       "navLabel": "Platform navigation",
@@ -4349,7 +4350,9 @@
       "pendingCancellations": "{count, plural, one {# pending cancellation} other {# pending cancellations}}",
       "newRequests": "{count, plural, one {# new checkout request} other {# new checkout requests}}",
       "newOrgs": "{count, plural, one {# new client this month} other {# new clients this month}}",
-      "toReview": "{count, plural, one {{n} account to review} other {{n} accounts to review}}"
+      "toReview": "{count, plural, one {{n} account to review} other {{n} accounts to review}}",
+      "mapReview": "{count, plural, one {{n} map capture to review} other {{n} map captures to review}}",
+      "mapResearch": "{count, plural, one {{n} building needs a number} other {{n} buildings need a number}}"
     },
     "status": {
       "trial": "Trial",
@@ -4766,7 +4769,8 @@
         "whatsapp": "WhatsApp",
         "referral": "Referral",
         "walk_in": "Walk-in",
-        "other": "Other"
+        "other": "Other",
+        "field_map": "Field map"
       },
       "interest": {
         "rental": "Rental",
@@ -4920,6 +4924,394 @@
         "sign_ins_30d": "Sign-ins in 30 days",
         "units": "Units"
       }
+    },
+    "map": {
+      "title": "Field map",
+      "close": "Close",
+      "loadingMap": "Loading the map…",
+      "mapFailed": "The map could not load. Check the connection and try again.",
+      "reload": "Reload",
+      "loading": "Loading…",
+      "truncated": "Over 500 here — zoom in",
+      "pending": "{count} waiting",
+      "failedCount": "{count} not sent",
+      "offline": "Offline — saved on the phone",
+      "authBlocked": "Sign in again to send",
+      "metres": "m",
+      "gps": {
+        "accuracy": "GPS ±{m} m",
+        "weak": "Weak GPS ±{m} m",
+        "waiting": "Finding GPS…",
+        "denied": "Location is off — allow it for this site in the browser's settings",
+        "deniedShort": "Location off",
+        "none": "No GPS fix — pinned at the centre of the map and sent to review",
+        "poor": "Weak GPS (±{m} m) — sent to review"
+      },
+      "voice": {
+        "tap": "Tap and speak",
+        "stop": "Tap to finish",
+        "saved": "Pinned — speak now",
+        "done": "Voice note saved",
+        "denied": "Pinned — the microphone is off, so no voice note",
+        "noTranscription": "Voice notes are kept as audio for now: transcription is not switched on yet (it needs OPENAI_API_KEY on the server)."
+      },
+      "photo": {
+        "take": "Take a photo",
+        "short": "Photo",
+        "saved": "Photo pinned at your location",
+        "savedExif": "Photo pinned where it was taken",
+        "added": "Photo added",
+        "failed": "That photo could not be read"
+      },
+      "quick": {
+        "open": "Quick capture",
+        "short": "Quick",
+        "back": "Back",
+        "locate": "Record my location",
+        "office": "Real estate office",
+        "hasNumber": "There's a number",
+        "save": "Save",
+        "saved": "Saved",
+        "steps": {
+          "locate": "Where",
+          "kind": "What is it?",
+          "offers": "For",
+          "finish": "Save"
+        }
+      },
+      "keypad": {
+        "number": "Number on the sign",
+        "clear": "Clear",
+        "backspace": "Delete a digit"
+      },
+      "status": {
+        "no_contact_info": "No number yet",
+        "not_contacted": "Not contacted",
+        "contacted_no_answer": "No answer",
+        "contacted_refused": "Refused",
+        "contacted_interested": "Interested",
+        "meeting_booked": "Meeting booked",
+        "client": "Client",
+        "not_relevant": "Not relevant"
+      },
+      "quality": {
+        "hot": "Hot",
+        "warm": "Warm",
+        "cold": "Cold",
+        "unqualified": "Unqualified"
+      },
+      "kind": {
+        "residential": "Residential",
+        "commercial": "Commercial",
+        "mixed": "Mixed",
+        "villa_compound": "Villas",
+        "office_building": "Office building",
+        "standalone_shops": "Shops",
+        "under_construction": "Under construction",
+        "unknown": "Not known"
+      },
+      "offers": {
+        "rent": "For rent",
+        "sale": "For sale",
+        "both": "Rent and sale",
+        "unknown": "Not known"
+      },
+      "business": {
+        "rental": "Rentals",
+        "sales": "Sales",
+        "both": "Both",
+        "unknown": "Not known"
+      },
+      "role": {
+        "owner": "Owner",
+        "office": "Office",
+        "caretaker": "Caretaker",
+        "unknown": "Not known"
+      },
+      "visit": {
+        "drive_by": "Pinned",
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "walk_in": "Visit",
+        "meeting": "Meeting",
+        "note": "Note",
+        "status": "Status"
+      },
+      "outcome": {
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative",
+        "no_answer": "No answer",
+        "closed": "Closed"
+      },
+      "method": {
+        "voice": "Voice",
+        "quick": "Quick",
+        "manual": "Manual",
+        "import": "Import",
+        "photo": "Photo"
+      },
+      "dup": {
+        "question": "A building is pinned {m} m away — the same building?",
+        "same": "Same building",
+        "different": "Different building",
+        "merged": "Kept the building already pinned"
+      },
+      "samePhone": {
+        "toast": "This number is on {count, plural, one {one other building} other {# other buildings}} — one owner"
+      },
+      "follow": {
+        "on": "Follow my location",
+        "off": "Stop following"
+      },
+      "move": {
+        "hint": "Move the map until the crosshair sits on the building.",
+        "cancel": "Cancel",
+        "confirm": "Put it here",
+        "done": "Pin moved"
+      },
+      "search": {
+        "title": "Search",
+        "placeholder": "Name, number or area",
+        "empty": "Nothing found"
+      },
+      "filters": {
+        "title": "Filters",
+        "clear": "Clear all",
+        "done": "Done",
+        "status": "Status",
+        "quick": "Quick filters",
+        "hasPhone": "Has a number",
+        "hasShops": "Has shops",
+        "needsReview": "Needs review",
+        "overdue": "Overdue",
+        "hideOffices": "Hide offices",
+        "quality": "Quality",
+        "offers": "Offers",
+        "kind": "Kind",
+        "place": "Place",
+        "anyGovernorate": "Any governorate",
+        "anyWilayat": "Any wilayat",
+        "anyArea": "Any area",
+        "units": "Units",
+        "min": "From",
+        "max": "To"
+      },
+      "fields": {
+        "name": "Name",
+        "kind": "Kind",
+        "offers": "Offers",
+        "units_estimate": "Units (estimate)",
+        "shops_estimate": "Shops (estimate)",
+        "floors": "Floors",
+        "has_apartments": "Apartments",
+        "has_shops": "Shops",
+        "has_offices": "Offices",
+        "sign_present": "Sign on the building",
+        "sign_phone": "Number on the sign",
+        "sign_phone_2": "Second number",
+        "sign_text": "What the sign says",
+        "contact_name": "Contact",
+        "contact_role": "Who they are",
+        "company_name": "Company",
+        "cr_number": "CR number",
+        "next_action": "Next step",
+        "next_action_date": "When",
+        "governorate": "Governorate",
+        "wilayat": "Wilayat",
+        "area": "Area",
+        "address_note": "How to find it",
+        "notes": "Notes",
+        "phone": "Phone",
+        "phone_2": "Second phone",
+        "business_type": "Business",
+        "buildings_claimed": "Buildings they manage"
+      },
+      "detail": {
+        "unnamed": "Unnamed building",
+        "office": "Real estate office",
+        "loading": "Loading…",
+        "offline": "Offline — the details open when there is signal",
+        "missing": "This pin is no longer on the map",
+        "pendingTitle": "Waiting to send",
+        "pendingBody": "This pin is saved on the phone and goes when there is signal. Its details open once it has arrived.",
+        "discard": "Discard it",
+        "unitsShort": "{n} units",
+        "shopsShort": "{n} shops",
+        "floorsShort": "{n} floors",
+        "roughLocation": "Rough location (±{m} m) — move the pin onto the building",
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "directions": "Directions",
+        "howDidItGo": "How did it go?",
+        "needsReview": "Captured on the road — check it and confirm",
+        "confirm": "Confirm",
+        "statusTitle": "Status",
+        "nextTitle": "Next step",
+        "buildingTitle": "The building",
+        "signTitle": "Sign and contact",
+        "officeTitle": "The office",
+        "placeTitle": "Place and notes",
+        "samePhoneTitle": "Same number on {count, plural, one {one more building} other {# more buildings}}",
+        "samePhoneBody": "One number on several buildings is usually one owner — worth more than the pins apart.",
+        "mediaTitle": "Photos and voice",
+        "transcript": {
+          "none": "No transcript",
+          "pending": "Transcribing…",
+          "done": "Transcribed",
+          "failed": "Transcription failed",
+          "unavailable": "Transcription is not switched on"
+        },
+        "retry": "Try again",
+        "transcribed": "Transcribed",
+        "transcriptUnavailable": "Transcription is not switched on yet",
+        "transcriptFailed": "Transcription failed — try again later",
+        "addPhoto": "Add a photo",
+        "visitsTitle": "History",
+        "notePlaceholder": "Add a note",
+        "addNote": "Add",
+        "convert": "Turn into a prospect",
+        "converted": "Added to prospects",
+        "convertLinked": "Joined the prospect with the same number",
+        "convertNeedsPhone": "A prospect needs a number — add the one on the sign first",
+        "convertFailed": "Could not create the prospect",
+        "openProspect": "Open the prospect",
+        "move": "Move pin",
+        "delete": "Delete",
+        "deleteConfirm": "Tap again to delete",
+        "deleted": "Pin deleted",
+        "pinnedOn": "Pinned {date}",
+        "empty": "Add",
+        "yes": "Yes",
+        "no": "No",
+        "unknown": "Not known"
+      },
+      "outbox": {
+        "title": "Waiting to send",
+        "retry": "Send now",
+        "blocked": "The session needs you: sign in again (with two-factor) and everything here is sent.",
+        "signIn": "Sign in",
+        "offline": "No signal — everything is safe on the phone and goes when the network is back.",
+        "empty": "Everything has been sent.",
+        "waiting": "These go in order as soon as they can.",
+        "refused": "Refused: {reason}",
+        "attempts": "{n, plural, one {Tried once} other {Tried # times}}",
+        "discard": "Discard",
+        "refusedNote": "A refused item will not succeed by retrying (the pin may have been deleted). Discard it once you have checked.",
+        "op": {
+          "capture": "Pin",
+          "update": "Edit",
+          "visit": "Call or note",
+          "voice": "Voice note",
+          "photo": "Photo",
+          "delete": "Delete",
+          "convert": "Prospect"
+        }
+      },
+      "menu": {
+        "title": "Map",
+        "layers": "Layers",
+        "review": "Review captures",
+        "research": "Find a number",
+        "route": "Plan a route",
+        "coverage": "Coverage",
+        "admin": "Admin desk"
+      },
+      "layers": {
+        "map": "Map",
+        "satellite": "Satellite",
+        "hybrid": "Hybrid",
+        "heat": "Heat map"
+      },
+      "offlineArea": {
+        "title": "Offline area",
+        "body": "Keep the streets of what is on screen now on this phone, for driving without signal.",
+        "imagery": "Include satellite imagery (heavier)",
+        "save": "Save this area",
+        "progress": "Saving {done} of {total}",
+        "saved": "Saved {n} tiles for offline use",
+        "tooBig": "That is {n} tiles — zoom in to a wilayat first",
+        "failed": "Could not save the area"
+      },
+      "legend": {
+        "title": "Legend",
+        "building": "Building",
+        "phone": "Number on the sign",
+        "noSign": "No sign",
+        "office": "Real estate office"
+      }
+    },
+    "mapReview": {
+      "title": "Review captures",
+      "description": "Pins captured by voice or photo, or with weak GPS. Check what was heard and seen against the fields it filled, then confirm, correct or delete.",
+      "unavailable": "The review queue could not be read. Has migration 0067 been applied?",
+      "emptyTitle": "Nothing to review",
+      "emptyBody": "Every capture has been checked.",
+      "listLabel": "Captures waiting",
+      "noPlace": "Place not filed yet",
+      "position": "{n} of {total}",
+      "transcript": "What was said",
+      "openOnMap": "Open on the map",
+      "confirm": "Confirm",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Press again to delete",
+      "keys": "J / K to move",
+      "confirmed": "Confirmed",
+      "deleted": "Deleted",
+      "failed": "That did not save — try again"
+    },
+    "mapResearch": {
+      "title": "Find a number",
+      "description": "Pinned buildings with no number and no contact yet, biggest first. Type a number once you find it and the building moves to the call list.",
+      "unavailable": "The list could not be read. Has migration 0067 been applied?",
+      "emptyTitle": "No building is waiting for a number",
+      "emptyBody": "Every pinned building has a number or a contact.",
+      "summary": "{count} buildings · about {units} units between them",
+      "unitsUnknown": "Units not known",
+      "add": "Add",
+      "openOnMap": "Open on the map",
+      "tooShort": "An Omani number has eight digits",
+      "saved": "Number saved — on the call list now",
+      "failed": "That did not save — try again"
+    },
+    "mapCoverage": {
+      "title": "Coverage",
+      "description": "Per wilayat and area: what is pinned, what still needs a number found, what is waiting to be called, and how far the calling has got.",
+      "unavailable": "Coverage could not be read. Has migration 0067 been applied?",
+      "place": "Place",
+      "unplaced": "Not filed yet",
+      "figures": {
+        "pinned": "Pinned",
+        "no_number": "No number",
+        "with_phone": "With a number",
+        "not_contacted": "To call",
+        "contacted": "Contacted",
+        "clients": "Clients",
+        "units": "Units"
+      },
+      "fill": "Name places ({count} pins)",
+      "filled": "Named {filled} — {remaining} still without a place",
+      "fillFailed": "Could not name the places — try again"
+    },
+    "mapRoute": {
+      "title": "Plan a route",
+      "description": "Choose an area and who to see; the stops come back in driving order from where you are.",
+      "stops": "Stops",
+      "build": "Build the route",
+      "hint": "Pick an area and the statuses to visit, then build the route.",
+      "none": "No pins match — widen the area or the statuses.",
+      "noGps": "No GPS here — the route starts at the first stop.",
+      "failed": "The route could not be built",
+      "summary": "{count, plural, one {# stop} other {# stops}} · about {km} km",
+      "openMaps": "Open in Google Maps",
+      "openLeg": "Leg {n}",
+      "copy": "Copy for WhatsApp",
+      "copied": "Copied",
+      "whatsapp": "Send on WhatsApp",
+      "kmAway": "{km} km",
+      "allAreas": "all areas",
+      "whatsappTitle": "Today's route — {place} — {count} stops"
     }
   },
   "billing": {

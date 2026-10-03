@@ -1,0 +1,809 @@
+"use client"
+
+import "maplibre-gl/dist/maplibre-gl.css"
+import "./map.css"
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
+import { useLocale, useTranslations } from "next-intl"
+import {
+  CameraIcon,
+  CloudOffIcon,
+  CrosshairIcon,
+  LocateFixedIcon,
+  LocateIcon,
+  MenuIcon,
+  MicIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  SquareIcon,
+  ZapIcon,
+} from "lucide-react"
+import { toast } from "./map-toast"
+
+import { Button } from "@/components/ui/button"
+import type { Locale } from "@/i18n/config"
+import { formatNumber } from "@/lib/format"
+import { distanceM } from "@/lib/map/geo"
+import {
+  DUPLICATE_RADIUS_M,
+  PIN_ZOOM,
+  POOR_ACCURACY_M,
+  VOICE_MAX_SECONDS,
+  type Bounds,
+  type CaptureMethod,
+  type CaptureResult,
+  type MapFilters,
+  type MapStatus,
+  type PinItem,
+  type ViewportResponse,
+} from "@/lib/map/types"
+import { cn } from "@/lib/utils"
+
+import { DetailPanel, type Selection } from "./detail-panel"
+import { activeFilterCount, FiltersPanel } from "./filters-panel"
+import type { LayerMode, MapHandle, MapView } from "./map-provider"
+import { MenuPanel } from "./menu-panel"
+import { discard, enqueue, newId, onOutboxSent, rewrite, subscribeOutbox, type OutboxState } from "./outbox"
+import { OutboxPanel } from "./outbox-panel"
+import { audioExtension, preparePhoto } from "./photo"
+import { QuickCapture, type QuickDraft } from "./quick-capture"
+import { SearchPanel } from "./search-panel"
+import { useGps, type GpsFix } from "./use-gps"
+import { useRecorder } from "./use-recorder"
+
+/**
+ * THE FIELD MAP (founder brief, 0067) — for one hand, in a moving car, with
+ * the phone in a cradle. The screen is the map; the one thing that matters is
+ * the enormous button in the lower third: tap it, and the building is pinned
+ * where the car is and a voice note starts; tap again (or let thirty seconds
+ * pass) and it is done. Everything else — quick capture, a photo, search,
+ * filters, the detail sheet — is one tap from the edges.
+ *
+ * Nothing waits for the network. Captures, edits, calls and media go to the
+ * outbox on the phone first (outbox.ts) and are sent when there is signal;
+ * the header says how many are waiting.
+ *
+ * The map never asks for every pin: it asks for what is in view, padded a
+ * quarter screen each way, 300 ms after the map stops moving, cancelling any
+ * request still in flight — clusters below zoom 15, at most 500 pins above.
+ */
+
+type Panel = null | "quick" | "filters" | "search" | "menu" | "outbox"
+
+type DupPrompt = { newId: string; existing: { t: "b" | "o"; id: string; name: string | null }; distance: number }
+
+const MUSCAT = { lat: 23.588, lng: 58.3829 }
+
+const readPref = <T,>(key: string, fallback: T): T => {
+  try {
+    const raw = window.localStorage.getItem(key)
+    return raw === null ? fallback : (JSON.parse(raw) as T)
+  } catch {
+    return fallback
+  }
+}
+const writePref = (key: string, value: unknown) => {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    /* private window: the preference simply is not remembered */
+  }
+}
+
+const padBounds = (b: Bounds, f: number): Bounds => {
+  const dx = (b.east - b.west) * f
+  const dy = (b.north - b.south) * f
+  return { west: b.west - dx, south: b.south - dy, east: b.east + dx, north: b.north + dy }
+}
+const contains = (outer: Bounds, inner: Bounds) =>
+  inner.west >= outer.west && inner.east <= outer.east && inner.south >= outer.south && inner.north <= outer.north
+
+export default function MapScreen({ transcription }: { transcription: boolean }) {
+  const t = useTranslations("admin.map")
+  const locale = useLocale() as Locale
+  const containerRef = useRef<HTMLDivElement>(null)
+  const handleRef = useRef<MapHandle | null>(null)
+  const [mapState, setMapState] = useState<"loading" | "ready" | "failed">("loading")
+  const [view, setView] = useState<MapView | null>(null)
+  const [filters, setFiltersState] = useState<MapFilters>(() => readPref("lucent-map-filters", {}))
+  const [layer, setLayerState] = useState<LayerMode>(() => readPref("lucent-map-layer", "map"))
+  const [heat, setHeatState] = useState<boolean>(() => readPref("lucent-map-heat", false))
+  const [data, setData] = useState<ViewportResponse | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [outbox, setOutbox] = useState<OutboxState>({ entries: [], online: true, syncing: false, blocked: null })
+  // arriving from the review queue, the research list or the route: that pin, opened
+  const [arrival] = useState(() => {
+    const q = new URLSearchParams(window.location.search)
+    const id = q.get("pin")
+    const lat = Number(q.get("lat"))
+    const lng = Number(q.get("lng"))
+    if (!id || !q.get("lat") || !Number.isFinite(lat) || !Number.isFinite(lng)) return null
+    return { id, lat, lng, kind: (q.get("kind") === "office" ? "office" : "building") as Selection["kind"] }
+  })
+  const [selection, setSelection] = useState<Selection | null>(() => (arrival ? { kind: arrival.kind, id: arrival.id } : null))
+  const [detailRefresh, setDetailRefresh] = useState(0)
+  const [panel, setPanel] = useState<Panel>(null)
+  const [follow, setFollow] = useState(false)
+  const [dup, setDup] = useState<DupPrompt | null>(null)
+  const [moving, setMoving] = useState<Selection | null>(null)
+  const gps = useGps()
+  const recorder = useRecorder()
+  const photoInput = useRef<HTMLInputElement>(null)
+  /** pins the duplicate guard has already asked about */
+  const askedAbout = useRef(new Set<string>())
+  /** a new pin the founder said was "the same building": its media goes to the old one */
+  const retarget = useRef(new Map<string, string>())
+
+  const setFilters = (f: MapFilters) => {
+    setFiltersState(f)
+    writePref("lucent-map-filters", f)
+  }
+  const setLayer = (m: LayerMode) => {
+    setLayerState(m)
+    writePref("lucent-map-layer", m)
+    handleRef.current?.setLayer(m)
+  }
+  const setHeat = (on: boolean) => {
+    setHeatState(on)
+    writePref("lucent-map-heat", on)
+    handleRef.current?.setHeat(on)
+  }
+
+  // ── the map itself ──────────────────────────────────────────────────────
+  useEffect(() => {
+    let cancelled = false
+    let handle: MapHandle | null = null
+    const saved = readPref<{ lat: number; lng: number; zoom: number } | null>("lucent-map-view", null)
+    import("./maplibre-map")
+      .then(({ createMapLibreMap }) =>
+        createMapLibreMap(containerRef.current!, {
+          locale: locale === "ar" ? "ar" : "en",
+          center: arrival ?? saved ?? MUSCAT,
+          zoom: arrival ? 17 : (saved?.zoom ?? 12),
+          layer: readPref("lucent-map-layer", "map"),
+        })
+      )
+      .then((h) => {
+        if (cancelled) {
+          h.destroy()
+          return
+        }
+        handle = h
+        handleRef.current = h
+        h.setHeat(readPref("lucent-map-heat", false))
+        setMapState("ready")
+        setView(h.view())
+      })
+      .catch((error) => {
+        console.error("[map]", error)
+        if (!cancelled) setMapState("failed")
+      })
+    return () => {
+      cancelled = true
+      handle?.destroy()
+      handleRef.current = null
+    }
+  }, [locale, arrival])
+
+  // the page is the map: nothing behind it scrolls
+  useEffect(() => {
+    const html = document.documentElement
+    const prev = html.style.overflow
+    html.style.overflow = "hidden"
+    return () => {
+      html.style.overflow = prev
+    }
+  }, [])
+
+  // the service worker keeps the map, its tiles and the page for the road
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return
+    navigator.serviceWorker.register("/map-sw.js", { scope: "/admin/map" }).catch(() => undefined)
+  }, [])
+
+  useEffect(() => subscribeOutbox(setOutbox), [])
+
+  // the arrival link has done its job: a reload should not reopen it
+  useEffect(() => {
+    if (arrival) window.history.replaceState(null, "", window.location.pathname)
+  }, [arrival])
+
+  // ── reading the view ────────────────────────────────────────────────────
+  const lastFetch = useRef<{ key: string; bounds: Bounds; at: number } | null>(null)
+  const inflight = useRef<AbortController | null>(null)
+  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const filtersKey = JSON.stringify(filters)
+
+  const loadView = useCallback(
+    (v: MapView, force = false) => {
+      const z = Math.floor(v.zoom)
+      const zKey = z >= PIN_ZOOM ? PIN_ZOOM : z
+      const key = `${zKey}|${filtersKey}`
+      const last = lastFetch.current
+      if (!force && last && last.key === key && contains(last.bounds, v.bounds) && Date.now() - last.at < 90_000) return
+      if (debounce.current) clearTimeout(debounce.current)
+      debounce.current = setTimeout(
+        async () => {
+          inflight.current?.abort()
+          const ctrl = new AbortController()
+          inflight.current = ctrl
+          const padded = padBounds(v.bounds, 0.25)
+          const qs = new URLSearchParams({
+            w: padded.west.toFixed(5),
+            s: padded.south.toFixed(5),
+            e: padded.east.toFixed(5),
+            n: padded.north.toFixed(5),
+            z: String(z),
+            f: filtersKey,
+          })
+          setLoading(true)
+          try {
+            const res = await fetch(`/admin/map/api/viewport?${qs.toString()}`, { signal: ctrl.signal })
+            if (!res.ok) throw new Error(String(res.status))
+            const json = (await res.json()) as ViewportResponse
+            lastFetch.current = { key, bounds: padded, at: Date.now() }
+            setData(json)
+          } catch {
+            /* offline, or superseded: the last answer stays on screen */
+          } finally {
+            if (inflight.current === ctrl) {
+              inflight.current = null
+              setLoading(false)
+            }
+          }
+        },
+        force ? 0 : 300
+      )
+    },
+    [filtersKey]
+  )
+
+  useEffect(() => {
+    const h = handleRef.current
+    if (!h || mapState !== "ready") return
+    const offView = h.onView((v) => {
+      setView(v)
+      writePref("lucent-map-view", { lat: v.center.lat, lng: v.center.lng, zoom: v.zoom })
+      loadView(v)
+    })
+    loadView(h.view(), true)
+    return () => {
+      offView()
+    }
+  }, [mapState, loadView])
+
+  // after anything is sent, the view is read again so colours and pins catch up
+  useEffect(
+    () =>
+      onOutboxSent(({ entry, response }) => {
+        const v = handleRef.current?.view()
+        if (v) setTimeout(() => loadView(v, true), 600)
+        const pinId =
+          entry.op === "capture"
+            ? String((entry.body.payload as { id?: string })?.id ?? "")
+            : String(entry.body.id ?? (entry.body.payload as { building_id?: string; office_id?: string })?.building_id ?? "")
+        if (selection && pinId === selection.id) setDetailRefresh((n) => n + 1)
+        if (entry.op === "capture") {
+          const r = response as (CaptureResult & { same_phone?: number }) | null
+          if (r?.same_phone && r.same_phone > 0) toast(t("samePhone.toast", { count: r.same_phone }))
+          // the server's duplicate check, for a pin the screen could not see
+          if (r?.created && r.nearby?.length > 0 && !askedAbout.current.has(r.id)) {
+            askedAbout.current.add(r.id)
+            const near = r.nearby[0]
+            setDup({ newId: r.id, existing: { t: near.t, id: near.id, name: near.name }, distance: near.distance_m })
+          }
+        }
+      }),
+    [loadView, selection, t]
+  )
+
+  // ── what goes on the map ────────────────────────────────────────────────
+  const pending: PinItem[] = useMemo(
+    () =>
+      outbox.entries
+        .filter((e) => e.op === "capture" && !e.failed)
+        .map((e) => {
+          const p = (e.body.payload ?? {}) as Record<string, unknown>
+          return {
+            t: e.body.kind === "office" ? "o" : "b",
+            id: String(p.id),
+            lat: Number(p.lat),
+            lng: Number(p.lng),
+            s: (p.sign_phone || p.phone ? "not_contacted" : "no_contact_info") as MapStatus,
+          } satisfies PinItem
+        }),
+    [outbox.entries]
+  )
+  const pendingIds = useMemo(() => new Set(pending.map((p) => p.id)), [pending])
+
+  useEffect(() => {
+    handleRef.current?.setItems(data?.items ?? [], pending)
+  }, [data, pending, mapState])
+
+  useEffect(() => {
+    handleRef.current?.setSelected(selection?.id ?? null)
+  }, [selection, mapState])
+
+  // where I am, and following it while driving
+  useEffect(() => {
+    const h = handleRef.current
+    if (!h) return
+    h.setMe(gps.fix)
+    if (follow && gps.fix) h.jumpTo(gps.fix.lat, gps.fix.lng, Math.max(h.view().zoom, 16))
+  }, [gps.fix, follow, mapState])
+
+  useEffect(() => {
+    const h = handleRef.current
+    if (!h) return
+    return h.onUserMove(() => setFollow(false))
+  }, [mapState])
+
+  useEffect(() => {
+    const h = handleRef.current
+    if (!h) return
+    return h.onPick((item) => {
+      if (item.t === "c") return
+      setPanel(null)
+      setSelection({ kind: item.t === "o" ? "office" : "building", id: item.id, pending: pendingIds.has(item.id) })
+    })
+  }, [mapState, pendingIds])
+
+  const statusCounts = useMemo(() => {
+    const counts: Partial<Record<MapStatus, number>> = {}
+    for (const it of data?.items ?? []) {
+      if (it.t === "c") for (const [s, n] of Object.entries(it.st)) counts[s as MapStatus] = (counts[s as MapStatus] ?? 0) + (n ?? 0)
+      else counts[it.s] = (counts[it.s] ?? 0) + 1
+    }
+    return counts
+  }, [data])
+
+  // ── capture ─────────────────────────────────────────────────────────────
+
+  /** The nearest pin already on screen within the duplicate radius. */
+  const nearestOnScreen = (at: { lat: number; lng: number }, except: string) => {
+    let best: DupPrompt["existing"] | null = null
+    let bestD = Infinity
+    for (const it of [...(data?.items ?? []), ...pending]) {
+      if (it.t === "c" || it.id === except) continue
+      const d = distanceM(at, it)
+      if (d <= DUPLICATE_RADIUS_M && d < bestD) {
+        bestD = d
+        best = { t: it.t === "o" ? "o" : "b", id: it.id, name: it.n ?? null }
+      }
+    }
+    return best ? { existing: best, distance: Math.round(bestD) } : null
+  }
+
+  const captureBuilding = async (
+    method: CaptureMethod,
+    fields: Record<string, unknown> = {},
+    given?: GpsFix | { lat: number; lng: number; accuracy: number | null } | null
+  ): Promise<{ id: string } | null> => {
+    const fix = given ?? (await gps.fixNow())
+    const center = handleRef.current?.view().center
+    const where = fix ?? center ?? null
+    if (!where) {
+      toast.error(t("gps.none"))
+      return null
+    }
+    const accuracy = fix?.accuracy ?? null
+    const poor = !fix || (accuracy !== null && accuracy > POOR_ACCURACY_M)
+    const id = newId()
+    const payload = {
+      id,
+      lat: where.lat,
+      lng: where.lng,
+      gps_accuracy_m: accuracy,
+      capture_method: method,
+      needs_review: method === "voice" || method === "photo" || poor,
+      captured_at: new Date().toISOString(),
+      ...fields,
+    }
+    await enqueue("capture", { kind: "building", payload })
+    if (!fix) toast(t("gps.none"))
+    else if (poor) toast(t("gps.poor", { m: Math.round(accuracy ?? 0) }))
+    const near = nearestOnScreen(where, id)
+    if (near) {
+      askedAbout.current.add(id)
+      setDup({ newId: id, ...near })
+    }
+    return { id }
+  }
+
+  const attachMedia = async (pinId: string, kind: "voice" | "photo" | "office_photo", blob: Blob, name: string) => {
+    const target = retarget.current.get(pinId) ?? pinId
+    await enqueue("media", { kind, id: target, mediaId: newId(), name }, blob)
+  }
+
+  const onVoice = async () => {
+    if (recorder.recording) {
+      recorder.stop()
+      return
+    }
+    const pin = captureBuilding("voice")
+    const started = await recorder.start((blob, seconds) => {
+      void pin.then((p) => {
+        if (!p || !blob || seconds < 1) return
+        void attachMedia(p.id, "voice", blob, `voice.${audioExtension(blob.type)}`).then(() => toast.success(t("voice.done")))
+      })
+    })
+    const p = await pin
+    if (p) toast.success(started ? t("voice.saved") : t("voice.denied"))
+  }
+
+  const onPhotoFile = async (file: File) => {
+    try {
+      const { blob, fix } = await preparePhoto(file)
+      const pin = await captureBuilding("photo", {}, fix ? { lat: fix.lat, lng: fix.lng, accuracy: fix.accuracy } : undefined)
+      if (!pin) return
+      await attachMedia(pin.id, "photo", blob, "photo.jpg")
+      toast.success(fix ? t("photo.savedExif") : t("photo.saved"))
+    } catch {
+      toast.error(t("photo.failed"))
+    }
+  }
+
+  const onQuickSave = async (draft: QuickDraft) => {
+    const phone = draft.phone && draft.phone.length >= 8 ? draft.phone : undefined
+    if (draft.target === "office") {
+      const fix = draft.fix ?? (await gps.fixNow())
+      const where = fix ?? handleRef.current?.view().center
+      if (!where) {
+        toast.error(t("gps.none"))
+        return
+      }
+      await enqueue("capture", {
+        kind: "office",
+        payload: {
+          id: newId(),
+          lat: where.lat,
+          lng: where.lng,
+          gps_accuracy_m: fix?.accuracy ?? null,
+          business_type: draft.businessType ?? "unknown",
+          phone,
+          captured_at: new Date().toISOString(),
+        },
+      })
+    } else {
+      const pin = await captureBuilding(
+        "quick",
+        { kind: draft.kind ?? "unknown", offers: draft.offers ?? "unknown", sign_phone: phone, sign_present: phone ? true : undefined },
+        draft.fix
+      )
+      if (!pin) return
+    }
+    toast.success(t("quick.saved"))
+  }
+
+  // ── the duplicate guard's answer ────────────────────────────────────────
+  const answerDup = async (same: boolean) => {
+    const d = dup
+    setDup(null)
+    if (!d || !same) return
+    retarget.current.set(d.newId, d.existing.id)
+    // queued media for the new pin goes to the one already there
+    await rewrite(
+      (e) => e.op === "media" && e.body.id === d.newId,
+      (e) => ({ ...e, body: { ...e.body, id: d.existing.id, kind: d.existing.t === "o" ? "office_photo" : e.body.kind } })
+    )
+    const queued = outbox.entries.find((e) => e.op === "capture" && (e.body.payload as { id?: string })?.id === d.newId)
+    if (queued) await discard(queued.key)
+    else await enqueue("delete", { kind: "building", id: d.newId })
+    setSelection({ kind: d.existing.t === "o" ? "office" : "building", id: d.existing.id })
+    toast(t("dup.merged"))
+  }
+
+  useEffect(() => {
+    if (!dup) return
+    const timer = setTimeout(() => setDup(null), 15_000)
+    return () => clearTimeout(timer)
+  }, [dup])
+
+  // ── the detail sheet's writes ───────────────────────────────────────────
+  const onEdit = (sel: Selection, patch: Record<string, unknown>) =>
+    void enqueue("update", { kind: sel.kind, id: sel.id, patch })
+  const onVisit = (sel: Selection, visit: { kind: string; outcome?: string | null; note?: string | null }) =>
+    void enqueue("visit", {
+      payload: {
+        id: newId(),
+        [sel.kind === "office" ? "office_id" : "building_id"]: sel.id,
+        kind: visit.kind,
+        outcome: visit.outcome ?? null,
+        note: visit.note ?? null,
+        occurred_at: new Date().toISOString(),
+      },
+    })
+  const onDelete = (sel: Selection) => {
+    void enqueue("delete", { kind: sel.kind, id: sel.id })
+    setSelection(null)
+    toast(t("detail.deleted"))
+  }
+  const onDiscardPending = async (sel: Selection) => {
+    const queued = outbox.entries.filter(
+      (e) => (e.op === "capture" && (e.body.payload as { id?: string })?.id === sel.id) || (e.op === "media" && e.body.id === sel.id)
+    )
+    for (const e of queued) await discard(e.key)
+    setSelection(null)
+  }
+  const confirmMove = () => {
+    const h = handleRef.current
+    if (!moving || !h) return
+    const c = h.view().center
+    void enqueue("update", { kind: moving.kind, id: moving.id, patch: { lat: c.lat, lng: c.lng } })
+    toast.success(t("move.done"))
+    setSelection(moving)
+    setMoving(null)
+  }
+
+  // ── chrome ──────────────────────────────────────────────────────────────
+  const waiting = outbox.entries.filter((e) => !e.failed).length
+  const failedCount = outbox.entries.filter((e) => e.failed).length
+  const filterCount = activeFilterCount(filters)
+  const accuracy = gps.fix?.accuracy ?? null
+  const remaining = VOICE_MAX_SECONDS - recorder.seconds
+
+  const locateMe = () => {
+    const h = handleRef.current
+    if (!h) return
+    if (gps.fix) {
+      if (follow) setFollow(false)
+      else {
+        setFollow(true)
+        h.flyTo(gps.fix.lat, gps.fix.lng, Math.max(h.view().zoom, 16))
+      }
+    } else toast(gps.error === "denied" ? t("gps.denied") : t("gps.waiting"))
+  }
+
+  const roundBtn =
+    "pointer-events-auto inline-flex items-center justify-center rounded-full bg-card text-foreground shadow-[0_4px_16px_-4px_rgba(15,23,42,0.35)] active:scale-95"
+
+  // Portalled to <body>: a page-entrance transform on any ancestor would
+  // otherwise become the containing block and trap "fixed" inside the page.
+  return createPortal(
+    <div className="map-root fixed inset-0 z-[60] bg-page">
+      <div ref={containerRef} className="absolute inset-0" aria-label={t("title")} role="application" />
+
+      {mapState === "loading" && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+          {t("loadingMap")}
+        </div>
+      )}
+      {mapState === "failed" && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+          <p className="max-w-sm text-sm text-muted-foreground">{t("mapFailed")}</p>
+          <Button type="button" onClick={() => window.location.reload()}>
+            {t("reload")}
+          </Button>
+        </div>
+      )}
+
+      {/* ── top: menu, search, filters; the outbox and GPS beneath ── */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 px-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
+        <div className="flex items-center gap-2 lg:max-w-xl">
+          <button type="button" className={cn(roundBtn, "size-12")} onClick={() => setPanel("menu")} aria-label={t("menu.title")}>
+            <MenuIcon className="size-5" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => setPanel("search")}
+            className={cn(roundBtn, "h-12 min-w-0 flex-1 justify-start gap-2 px-4 text-[15px] text-muted-foreground")}
+          >
+            <SearchIcon className="size-5 shrink-0" aria-hidden />
+            <span className="truncate">{t("search.placeholder")}</span>
+          </button>
+          <button type="button" className={cn(roundBtn, "relative size-12")} onClick={() => setPanel("filters")} aria-label={t("filters.title")}>
+            <SlidersHorizontalIcon className="size-5" aria-hidden />
+            {filterCount > 0 && (
+              <span className="absolute -top-1 -end-1 flex size-5 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-ink-foreground">
+                {filterCount}
+              </span>
+            )}
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {(waiting > 0 || failedCount > 0 || !outbox.online || outbox.blocked) && (
+            <button
+              type="button"
+              onClick={() => setPanel("outbox")}
+              className={cn(roundBtn, "h-9 gap-2 px-3 text-sm font-medium", (failedCount > 0 || outbox.blocked) && "text-destructive-ink")}
+            >
+              {!outbox.online && <CloudOffIcon className="size-4" aria-hidden />}
+              {outbox.blocked
+                ? t("authBlocked")
+                : waiting > 0
+                  ? t("pending", { count: formatNumber(waiting, locale, 0) })
+                  : failedCount > 0
+                    ? t("failedCount", { count: failedCount })
+                    : t("offline")}
+            </button>
+          )}
+          <span className={cn(roundBtn, "pointer-events-none h-9 px-3 text-sm text-muted-foreground")}>
+            {gps.error === "denied"
+              ? t("gps.deniedShort")
+              : accuracy === null
+                ? t("gps.waiting")
+                : t("gps.accuracy", { m: formatNumber(accuracy, locale, 0) })}
+          </span>
+          {loading && <span className={cn(roundBtn, "pointer-events-none h-9 px-3 text-sm text-muted-foreground")}>{t("loading")}</span>}
+          {data?.truncated && (
+            <span className={cn(roundBtn, "pointer-events-none h-9 px-3 text-sm text-muted-foreground")}>{t("truncated")}</span>
+          )}
+        </div>
+      </div>
+
+      {/* ── moving a pin: the crosshair is where it will land ── */}
+      {moving && (
+        <>
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <CrosshairIcon className="size-10 text-ink drop-shadow" aria-hidden />
+          </div>
+          <div className="absolute inset-x-3 bottom-[max(env(safe-area-inset-bottom),1rem)] z-[65] flex flex-col gap-3 rounded-[1.5rem] bg-card p-4 shadow-xl">
+            <p className="text-sm">{t("move.hint")}</p>
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="secondary" onClick={() => setMoving(null)}>
+                {t("move.cancel")}
+              </Button>
+              <Button type="button" onClick={confirmMove}>
+                {t("move.confirm")}
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* ── the duplicate guard: asked, never blocking ── */}
+      {dup && !moving && (
+        <div className="absolute inset-x-3 bottom-[calc(max(env(safe-area-inset-bottom),1rem)+9rem)] z-[66] mx-auto flex max-w-md flex-col gap-3 rounded-[1.5rem] bg-card p-4 shadow-xl" role="alertdialog">
+          <p className="text-[15px] font-medium">{t("dup.question", { m: formatNumber(dup.distance, locale, 0) })}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="secondary" onClick={() => void answerDup(true)}>
+              {t("dup.same")}
+            </Button>
+            <Button type="button" onClick={() => void answerDup(false)}>
+              {t("dup.different")}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* ── the lower third: capture ── */}
+      {!moving && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-4 pb-[max(env(safe-area-inset-bottom),1rem)]">
+          <div className="flex w-full max-w-md items-end justify-between">
+            <span className="w-16" />
+            <span className="w-16" />
+            <button
+              type="button"
+              onClick={locateMe}
+              className={cn(roundBtn, "mb-2 size-14", follow && "bg-ink text-ink-foreground")}
+              aria-label={follow ? t("follow.off") : t("follow.on")}
+              aria-pressed={follow}
+            >
+              {follow ? <LocateFixedIcon className="size-6" aria-hidden /> : <LocateIcon className="size-6" aria-hidden />}
+            </button>
+          </div>
+          <div className="flex w-full max-w-md items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => setPanel("quick")}
+              className={cn(roundBtn, "size-16 flex-col gap-0.5 text-xs font-medium")}
+              aria-label={t("quick.open")}
+            >
+              <ZapIcon className="size-6" aria-hidden />
+              {t("quick.short")}
+            </button>
+
+            <div className="relative flex flex-col items-center">
+              {recorder.recording && <span className="map-breathe absolute top-0 size-28 rounded-full bg-brand-accent" aria-hidden />}
+              <button
+                type="button"
+                onClick={() => void onVoice()}
+                className={cn(
+                  "pointer-events-auto relative flex size-28 items-center justify-center rounded-full bg-ink text-ink-foreground shadow-[0_10px_30px_-8px_rgba(15,23,42,0.55)] active:scale-95",
+                  recorder.recording && "ring-4 ring-brand-accent"
+                )}
+                aria-label={recorder.recording ? t("voice.stop") : t("voice.tap")}
+              >
+                {recorder.recording ? (
+                  <span className="flex flex-col items-center gap-1">
+                    <SquareIcon className="size-8 fill-current" aria-hidden />
+                    <span className="text-sm tabular-nums">{remaining}</span>
+                  </span>
+                ) : (
+                  <MicIcon className="size-11" aria-hidden />
+                )}
+              </button>
+              <span className="pointer-events-none mt-1.5 rounded-full bg-card/90 px-2.5 py-0.5 text-xs font-medium text-foreground shadow-sm">
+                {recorder.recording ? t("voice.stop") : t("voice.tap")}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => photoInput.current?.click()}
+              className={cn(roundBtn, "size-16 flex-col gap-0.5 text-xs font-medium")}
+              aria-label={t("photo.take")}
+            >
+              <CameraIcon className="size-6" aria-hidden />
+              {t("photo.short")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <input
+        ref={photoInput}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ""
+          if (file) void onPhotoFile(file)
+        }}
+      />
+
+      {panel === "quick" && (
+        <QuickCapture onClose={() => setPanel(null)} gpsFix={gps.fix} gpsError={gps.error} fixNow={gps.fixNow} onSave={onQuickSave} />
+      )}
+      {panel === "filters" && (
+        <FiltersPanel filters={filters} onChange={setFilters} onClose={() => setPanel(null)} statusCounts={statusCounts} />
+      )}
+      {panel === "search" && (
+        <SearchPanel
+          onClose={() => setPanel(null)}
+          onPick={(hit) => {
+            setPanel(null)
+            setFollow(false)
+            handleRef.current?.flyTo(hit.lat, hit.lng, 17)
+            setSelection({ kind: hit.t === "o" ? "office" : "building", id: hit.id })
+          }}
+        />
+      )}
+      {panel === "menu" && (
+        <MenuPanel
+          onClose={() => setPanel(null)}
+          layer={layer}
+          onLayer={setLayer}
+          heat={heat}
+          onHeat={setHeat}
+          bounds={view?.bounds ?? null}
+          transcription={transcription}
+        />
+      )}
+      {panel === "outbox" && <OutboxPanel state={outbox} onClose={() => setPanel(null)} />}
+
+      {selection && !panel && !moving && (
+        <DetailPanel
+          key={`${selection.kind}-${selection.id}`}
+          selection={selection}
+          refreshKey={detailRefresh}
+          online={outbox.online}
+          onClose={() => setSelection(null)}
+          onEdit={onEdit}
+          onVisit={onVisit}
+          onDelete={onDelete}
+          onMove={(sel, at) => {
+            setMoving(sel)
+            setFollow(false)
+            handleRef.current?.flyTo(at.lat, at.lng, Math.max(handleRef.current.view().zoom, 18))
+          }}
+          onAddPhoto={(sel, file) =>
+            void preparePhoto(file)
+              .then(({ blob }) => attachMedia(sel.id, sel.kind === "office" ? "office_photo" : "photo", blob, "photo.jpg"))
+              .then(() => toast.success(t("photo.added")))
+              .catch(() => toast.error(t("photo.failed")))
+          }
+          onSelect={(sel, at) => {
+            handleRef.current?.flyTo(at.lat, at.lng, 17)
+            setSelection(sel)
+          }}
+          onDiscardPending={(sel) => void onDiscardPending(sel)}
+        />
+      )}
+    </div>,
+    document.body
+  )
+}

@@ -974,3 +974,24 @@ export const listAccountFlags = async (): Promise<AccountFlag[] | null> => {
       detail: Object.fromEntries(Object.entries(row.detail ?? {}).map(([k, v]) => [k, num(v)])),
     }))
 }
+
+export type MapSummary = { pinned: number; review: number; research: number; toCall: number; overdue: number }
+
+/**
+ * The field map's counts for the overview's needs-attention strip (0067):
+ * captures waiting for review and buildings waiting for a number. Null before
+ * 0067 is applied, which keeps both pills away.
+ */
+export const getMapSummary = async (): Promise<MapSummary | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("map_summary")
+  if (error || !data) return null
+  const row = data as Record<string, unknown>
+  return {
+    pinned: num(row.pinned),
+    review: num(row.review),
+    research: num(row.research),
+    toCall: num(row.to_call),
+    overdue: num(row.overdue),
+  }
+}
