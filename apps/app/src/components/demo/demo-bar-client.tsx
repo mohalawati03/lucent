@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation"
 import { PaletteIcon, RefreshCwIcon, XIcon } from "lucide-react"
 
 import { signOut } from "@/app/(auth)/actions"
+import { morphTheme, snapshotThemeVars, themeVarsFor } from "@/components/onboarding/theme-morph"
+import { useReducedMotion } from "@/components/onboarding/use-reduced-motion"
 
 import { applyDemoBrand } from "./demo-brand-actions"
 
@@ -85,6 +87,7 @@ export const DemoBarClient = ({ sandboxId, joinUrl, colours, presets, labels }: 
   const [accent, setAccent] = useState(colours.current.accent)
   const [brandFailed, setBrandFailed] = useState(false)
   const [applying, startApplying] = useTransition()
+  const reduced = useReducedMotion()
 
   /* "Your colours" (founder, 3 Oct 2026): the white label is the point of the
      product, so a visitor tries it from wherever they are in the demo, as any
@@ -99,6 +102,11 @@ export const DemoBarClient = ({ sandboxId, joinUrl, colours, presets, labels }: 
         return
       }
       setBrandOpen(false)
+      // Repaint the page in place, exactly as the Branding tab does: the same
+      // --org-* set the root layout writes, morphed over 400ms (instant under
+      // reduced motion). A soft refresh alone does not touch <html>'s style.
+      const to = themeVarsFor(next.primary, next.accent)
+      morphTheme(snapshotThemeVars(Object.keys(to)), to, { reduced })
       router.refresh()
     })
 
