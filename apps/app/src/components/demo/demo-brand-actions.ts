@@ -1,7 +1,7 @@
 "use server"
 
 import { brandingSchema } from "@/components/settings/schema"
-import { getOrgContext, stampOrgRevision } from "@/lib/org"
+import { getOrgContext } from "@/lib/org"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { demoSandboxOf, forgetOrg } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
@@ -52,12 +52,11 @@ export async function applyDemoBrand(primary: string, accent: string): Promise<D
   }
 
   // The page in front of the visitor is repainted by the panel itself (the
-  // Branding tab's morph). What follows makes every NEXT page agree: this
-  // runtime's copy of the org is dropped, and the revision cookie makes the
-  // proxy refetch its own on the next request. No revalidatePath: that would
-  // make this action wait for a full re-render of the page behind the panel
-  // (seconds, on the demo's dashboard) before the visitor could tap again.
+  // Branding tab's morph), and the PANEL sets the revision cookie that makes
+  // the proxy refetch on the next request. This action deliberately touches
+  // neither the cache paths nor a cookie: Next answers an action that does
+  // with a full re-render of the page behind it — seconds, on the demo's
+  // dashboard — and the visitor could not tap again until it finished.
   forgetOrg(sandboxId)
-  await stampOrgRevision()
   return { ok: true }
 }

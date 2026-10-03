@@ -106,6 +106,10 @@ export const DemoBarClient = ({ sandboxId, joinUrl, colours, presets, labels }: 
       // server, which the action's revision cookie keeps current.
       const to = themeVarsFor(next.primary, next.accent)
       morphTheme(snapshotThemeVars(Object.keys(to)), to, { reduced })
+      // The revision stamp stampOrgRevision() would set (ORG_REVISION_COOKIE in
+      // lib/supabase/org-lookup.ts: "lucent_org_rev", 5 minutes, readable on
+      // purpose), set here so the save itself stays a plain, fast action.
+      document.cookie = `lucent_org_rev=${Date.now()}; path=/; max-age=300; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`
     })
 
   useEffect(() => {
