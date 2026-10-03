@@ -60,6 +60,10 @@ export const termsEn = {
           type: "p",
           text: "Fees are invoiced monthly, or annually in advance where the Customer selects the annual plan, in which case twelve months of service are charged at the price of ten months. Invoicing is based on the number of active units, unless the Order states otherwise. Where value-added tax or other taxes apply under the laws of the Sultanate of Oman, they are stated separately on the invoice and payable in addition to the fees.",
         },
+        {
+          type: "p",
+          text: "Billing is based on the status of units recorded in the system. Lucent may review unit status and correct invoices retroactively for up to 3 months where records are found to be inaccurate. The client receives written notice before any correction.",
+        },
       ],
     },
     {

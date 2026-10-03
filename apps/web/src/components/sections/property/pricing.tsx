@@ -72,7 +72,12 @@ export async function PropertyPricing() {
         </StaggerItem>
 
         <StaggerItem className="w-full">
-          <p className="text-muted-foreground mx-auto mt-8 w-full max-w-2xl text-sm text-balance">
+          {/* the vacancy reframe (founder, 2026-10-04): an empty unit is the
+              one costing money, which is what the platform watches */}
+          <p className="text-foreground/85 mx-auto mt-8 w-full max-w-2xl text-sm text-balance">
+            {t("vacancy")}
+          </p>
+          <p className="text-muted-foreground mx-auto mt-3 w-full max-w-2xl text-sm text-balance">
             {/* the founder's quiet emphasis on "two months free": a medium-
                 weight ink span, one shade brighter than the fine print it
                 sits in — nothing louder */}
