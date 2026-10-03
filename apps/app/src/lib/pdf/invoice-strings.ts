@@ -40,8 +40,10 @@ export type InvoicePdfStrings = {
     annual: (paid: string) => string
     restored: string
     midterm: (months: string) => string
+    rampUnits: (earning: string, total: string) => string
+    rampSaving: (amount: string) => string
   }
-  totals: { subtotal: string; discount: string; tax: string; total: string }
+  totals: { subtotal: string; discount: string; rampCredit: string; tax: string; total: string }
   vatNote: string
   statusLabel: (status: string) => string
   productLabel: (product: string) => string
@@ -90,10 +92,13 @@ export const buildInvoicePdfStrings = (locale: Locale, messages: Messages): Invo
       annual: (paid) => t("working.annual", { paid }),
       restored: t("working.restored"),
       midterm: (months) => t("working.midterm", { months }),
+      rampUnits: (earning, total) => t("working.rampUnits", { earning, total }),
+      rampSaving: (amount) => t("working.rampSaving", { amount }),
     },
     totals: {
       subtotal: t("totals.subtotal"),
       discount: t("totals.discount"),
+      rampCredit: t("totals.rampCredit"),
       tax: t("totals.tax"),
       total: t("totals.total"),
     },

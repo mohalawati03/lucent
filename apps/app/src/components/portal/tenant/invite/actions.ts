@@ -150,3 +150,25 @@ export async function revokeTenantPortalInvite(
   revalidate(tenantId)
   return { ok: true }
 }
+
+/**
+ * Remove a tenant's portal access (0066): the tenant can no longer sign in to
+ * read their tenancy, and a unit whose tenancy has ended can then be archived
+ * (an active portal login is one of the archive's hard blocks). Manager only;
+ * the database checks again, and the tenants audit trail records it. A fresh
+ * invitation restores access.
+ */
+export async function removeTenantPortalAccess(tenantId: string): Promise<{ ok: boolean }> {
+  await requireProductRole("property", "manager")
+  const org = await getOrgContext()
+  if (org?.isReadOnly) return { ok: false }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("revoke_tenant_portal", { p_tenant_id: tenantId })
+  if (error) {
+    console.error("[tenant-invite:remove-access]", error.message)
+    return { ok: false }
+  }
+  revalidate(tenantId)
+  return { ok: true }
+}

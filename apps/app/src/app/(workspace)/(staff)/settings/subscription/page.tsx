@@ -90,6 +90,14 @@ type MeterRow = {
   paid_months: number
   next_count_on: string
   rate_rise: boolean
+  // 0066: the ramp-up offer
+  counted_active?: number | null
+  ramp_active?: boolean
+  ramp_full_price_from?: string | null
+  ramp_days_left?: number | null
+  ramp_month_now?: number | null
+  ramp_month_after?: number | null
+  ramp_saving_baisa?: number | null
 }
 
 const num = (v: number | string | null | undefined): number => {
@@ -189,9 +197,14 @@ export default async function SubscriptionSettingsPage({
     {
       label: t("facts.activeUnits"),
       value:
-        meter && num(meter.live_active) !== units
-          ? t("facts.activeUnitsToday", { counted: String(units), today: String(num(meter.live_active)) })
-          : String(units),
+        meter?.ramp_active && cycle === "monthly"
+          ? t("facts.rampUnits", {
+              earning: String(units),
+              total: String(num(meter.counted_active ?? meter.live_active)),
+            })
+          : meter && num(meter.live_active) !== units
+            ? t("facts.activeUnitsToday", { counted: String(units), today: String(num(meter.live_active)) })
+            : String(units),
     },
     { label: t("facts.archivedUnits"), value: t("facts.archivedFree", { count: String(archivedUnits) }) },
     {
@@ -313,6 +326,23 @@ export default async function SubscriptionSettingsPage({
               fallen into a dearer bracket, so the next 1st's count prices every
               unit higher. Said in the brand's wash, the cancellation band's
               register: a fact to act on, not an alarm. */}
+          {/* 0066: the ramp-up while it runs — and, in its last 30 days, the
+              warning that keeps a bill that doubles from surprising anyone. */}
+          {meter?.ramp_active && meter.ramp_full_price_from && (
+            <p role="status" className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-brand-ink">
+              {num(meter.ramp_days_left) <= 30
+                ? t("rampEnding", {
+                    date: formatDate(meter.ramp_full_price_from, locale),
+                    after: formatSubscriptionMoney(num(meter.ramp_month_after), locale),
+                    now: formatSubscriptionMoney(num(meter.ramp_month_now), locale),
+                  })
+                : t(cycle === "annual" ? "rampActiveAnnual" : "rampActive", {
+                    date: formatDate(meter.ramp_full_price_from, locale),
+                    saving: formatSubscriptionMoney(num(meter.ramp_saving_baisa), locale),
+                  })}
+            </p>
+          )}
+
           {meter?.rate_rise && (
             <p role="status" className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-brand-ink">
               {t("rateRise", {

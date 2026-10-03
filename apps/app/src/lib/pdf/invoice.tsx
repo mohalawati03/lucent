@@ -134,6 +134,11 @@ const workingLines = (line: InvoicePdfLine, strings: InvoicePdfStrings, locale: 
   if (line.capApplied && line.capBaisa !== null)
     out.push(strings.working.maximumApplied(money(line.capBaisa, locale)))
   if ((line.paidMonths ?? 1) > 1) out.push(strings.working.annual(String(line.paidMonths)))
+  if (line.rampActive) {
+    if (line.earningUnits !== null && line.totalActiveUnits !== null)
+      out.push(strings.working.rampUnits(String(line.earningUnits), String(line.totalActiveUnits)))
+    out.push(strings.working.rampSaving(money(line.rampSavingBaisa ?? 0, locale)))
+  }
   return out
 }
 
@@ -284,7 +289,8 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
             </View>
             {data.discountBaisa > 0 ? (
               <View style={[styles.totalLine, { flexDirection: rowDir }]}>
-                <Text style={styles.totalLabel}>{strings.totals.discount}</Text>
+                {/* 0066: the only discount Lucent issues is an annual ramp-up's credit */}
+                <Text style={styles.totalLabel}>{strings.totals.rampCredit}</Text>
                 <Text style={styles.totalValue}>−{money(data.discountBaisa, locale)}</Text>
               </View>
             ) : null}

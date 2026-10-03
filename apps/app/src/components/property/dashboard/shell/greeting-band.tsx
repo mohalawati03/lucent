@@ -86,7 +86,11 @@ export const GreetingBand = async ({
   const leadLabel = lead
     ? tQueue(
         `item.${QUEUE_META[lead.key].msg}`,
-        queueMessageValues(lead, (iso) => formatDate(iso, locale))
+        queueMessageValues(
+          lead,
+          (iso) => formatDate(iso, locale),
+          (baisa) => formatMoney(baisa, locale)
+        )
       )
     : null
   /* What the lead item does NOT cover. The chip used to open with the bare

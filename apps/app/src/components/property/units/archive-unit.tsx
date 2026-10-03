@@ -103,7 +103,7 @@ export const ArchiveUnitDialog = ({ id }: { id: string }) => {
         code === "other" ? trimmed : trimmed ? `${t(`reasons.${code}`)} — ${trimmed}` : t(`reasons.${code}`)
       const result = await archiveUnit(id, reason)
       if (!result.ok) {
-        setError(t(`refused.${result.reason}`))
+        setError(t(`refused.${result.reason}`, { count: result.count, n: String(result.count) }))
         return
       }
       setOpen(false)

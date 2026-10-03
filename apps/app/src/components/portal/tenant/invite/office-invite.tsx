@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   inviteTenantToPortal,
+  removeTenantPortalAccess,
   resendTenantPortalInvite,
   revokeTenantPortalInvite,
   type TenantInviteState,
@@ -57,6 +58,19 @@ export const OfficeInvite = ({
       toast.success(t("sent", { email: result.email }))
     })
 
+  // 0066: removing access is two taps — the first only arms the button.
+  const [confirmRemove, setConfirmRemove] = useState(false)
+  const onRemoveAccess = () =>
+    start(async () => {
+      const result = await removeTenantPortalAccess(tenantId)
+      if (!result.ok) {
+        toast.error(t("errors.server"))
+        return
+      }
+      setConfirmRemove(false)
+      toast.success(t("accessRemoved"))
+    })
+
   const onRevoke = () =>
     start(async () => {
       const result = await revokeTenantPortalInvite(pending!.id, tenantId)
@@ -75,10 +89,26 @@ export const OfficeInvite = ({
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         {portalActive ? (
-          <p className="flex items-center gap-2 text-sm text-cleared">
-            <CheckCircle2Icon className="size-4 shrink-0" aria-hidden />
-            {t("active")}
-          </p>
+          <>
+            <p className="flex items-center gap-2 text-sm text-cleared">
+              <CheckCircle2Icon className="size-4 shrink-0" aria-hidden />
+              {t("active")}
+            </p>
+            {canWrite && (
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs text-muted-foreground">{t("removeHint")}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={confirmRemove ? "destructive" : "outline"}
+                  onClick={() => (confirmRemove ? onRemoveAccess() : setConfirmRemove(true))}
+                  disabled={busy}
+                >
+                  {confirmRemove ? t("removeConfirm") : t("remove")}
+                </Button>
+              </div>
+            )}
+          </>
         ) : (
           <>
             <p className="text-sm text-muted-foreground">{t("description")}</p>

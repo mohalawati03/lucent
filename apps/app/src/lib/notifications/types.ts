@@ -21,6 +21,8 @@ export const NOTIFICATION_TYPES = [
   // 0064: the owner's active units fell into a dearer bracket; the next 1st's
   // count will raise the per-unit rate.
   "billing_rate_rise",
+  // 0066: the ramp-up offer ends within 30 / 14 / 3 days.
+  "billing_ramp_ending",
 ] as const
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number]

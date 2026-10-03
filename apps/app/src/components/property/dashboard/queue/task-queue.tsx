@@ -111,7 +111,11 @@ export const TaskQueue = async ({
                   tone={meta.tone}
                   problem={t(
                     `item.${meta.msg}`,
-                    queueMessageValues(row, (iso) => formatDate(iso, locale))
+                    queueMessageValues(
+                      row,
+                      (iso) => formatDate(iso, locale),
+                      (baisa) => formatMoney(baisa, locale)
+                    )
                   )}
                   verb={t(`verb.${meta.msg}`)}
                   money={total !== null ? formatMoney(total, locale) : null}

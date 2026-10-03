@@ -4,9 +4,11 @@ import { getTranslations } from "next-intl/server"
 import {
   listCheckoutRequests,
   listOrganizations,
+  listRampUps,
   listSubscriptionMeters,
   type CheckoutRequestRecord,
 } from "@/components/admin/data"
+import { RampUpsSection } from "@/components/admin/ramp-ups-section"
 import { RevenueBrackets } from "@/components/admin/revenue-brackets"
 import { DismissRequestDialog } from "@/components/admin/dismiss-request-dialog"
 import { ProvisionRequestDialog } from "@/components/admin/provision-request-dialog"
@@ -65,10 +67,11 @@ export default async function AdminSubscribersPage() {
   const t = await getTranslations("admin.subscribers")
   const tStatus = await getTranslations("admin.status")
 
-  const [requests, orgs, meters] = await Promise.all([
+  const [requests, orgs, meters, rampUps] = await Promise.all([
     listCheckoutRequests(),
     listOrganizations(),
     listSubscriptionMeters(),
+    listRampUps(),
   ])
 
   // The address a requested slug would resolve to, shown whole so the founder
@@ -109,6 +112,9 @@ export default async function AdminSubscribersPage() {
       <div className="flex flex-col gap-10">
         {/* 0064: MRR against the goals, and the private rate ladder */}
         {meters && <RevenueBrackets meters={[...meters.values()]} locale={locale} />}
+
+        {/* 0066: the ramp-up offers and whether they keep clients */}
+        {rampUps && <RampUpsSection rampUps={rampUps} locale={locale} />}
 
         {/* ── checkout requests ────────────────────────────────────────────── */}
         <section className="flex flex-col gap-3" aria-labelledby="checkout-requests">

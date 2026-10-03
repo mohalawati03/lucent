@@ -23,6 +23,9 @@ import { createAdminClient } from "@/lib/supabase/admin"
  *      whose count rose owes the increase for the months left; over 20 OMR it
  *      is invoiced now (idempotent per office per month), and the owners are
  *      told the same way a renewal invoice tells them.
+ *   4. Then public.run_ramp_credits() (0066) — an annual term in a ramp-up
+ *      month banks that month's saving, credited at its renewal (once per
+ *      office per month).
  *
  * Protected by CRON_SECRET exactly as the other cron routes. It runs estate-wide,
  * so it uses the service role (every one of these is a billing job).
@@ -85,6 +88,11 @@ const run = async (request: Request) => {
     return NextResponse.json({ ok: false, archived, inserted }, { status: 500 })
   }
 
+  // 4. An annual ramp-up's monthly saving, banked for the renewal. Reported,
+  //    never fatal: the credit is idempotent and the next morning retries it.
+  const { data: credits, error: creditError } = await supabase.rpc("run_ramp_credits")
+  if (creditError) console.error("[cron:unit-snapshots:ramp-credits]", creditError.message)
+
   const invoices = (raised as { invoice_id: string; org_id: string }[] | null) ?? []
   const channel = resolveEmailChannel()
   let emailed = 0
@@ -126,6 +134,7 @@ const run = async (request: Request) => {
     archived: archived ?? null,
     inserted,
     midtermInvoices: invoices.length,
+    rampCredits: credits ?? null,
     emailed,
   })
 }

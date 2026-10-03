@@ -5,6 +5,7 @@ import {
   HandshakeIcon,
   InboxIcon,
   LayoutDashboardIcon,
+  ScanSearchIcon,
   UserMinusIcon,
 } from "lucide-react"
 import { getTranslations } from "next-intl/server"
@@ -74,6 +75,13 @@ export const AdminSidebar = async ({
       href: "/admin/cancellations",
       label: t("cancellations"),
       icon: <UserMinusIcon className={RAIL_GLYPH} aria-hidden />,
+    },
+    {
+      kind: "link",
+      href: "/admin/review",
+      label: t("review"),
+      // 0066: the quiet account-review flags — questions, never accusations
+      icon: <ScanSearchIcon className={RAIL_GLYPH} aria-hidden />,
     },
     {
       kind: "link",

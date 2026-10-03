@@ -430,3 +430,62 @@ export async function setCustomRate(
   revalidatePath("/admin/subscribers")
   return { ok: true }
 }
+
+/**
+ * Grant the ramp-up offer (0066): 1–6 months from a start day, with the reason
+ * required. Once per office, ever — the database refuses a second grant.
+ */
+export async function grantRampUp(
+  orgId: string,
+  months: number,
+  start: string,
+  reason: string
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const why = reason.trim()
+  if (why === "") return { ok: false, error: "reason" }
+  if (!Number.isInteger(months) || months < 1 || months > 6) return { ok: false, error: "months" }
+  const day = start.trim()
+  if (day !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, error: "start" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_grant_ramp_up", {
+    p_org_id: orgId,
+    p_months: months,
+    p_reason: why,
+    p_start: day === "" ? null : day,
+  })
+  if (error) {
+    if (error.hint === "already_granted") return { ok: false, error: "already" }
+    if (error.hint === "reason_required") return { ok: false, error: "reason" }
+    if (error.hint === "months") return { ok: false, error: "months" }
+    return { ok: false, error: error.message }
+  }
+
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
+  return { ok: true }
+}
+
+/** "Reviewed": the flag goes quiet at today's number, until it doubles (0066). */
+export async function reviewAccountFlag(
+  orgId: string,
+  flag: string,
+  metric: number
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_review_account_flag", {
+    p_org_id: orgId,
+    p_flag: flag,
+    p_metric: metric,
+  })
+  if (error) return { ok: false, error: error.message }
+  revalidatePath("/admin/review")
+  revalidatePath("/admin")
+  return { ok: true }
+}

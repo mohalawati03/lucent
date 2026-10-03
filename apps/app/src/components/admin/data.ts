@@ -869,3 +869,108 @@ export const getSubscriptionTerms = async (orgId: string): Promise<SubscriptionT
     capBaisa: num(row.cap_baisa),
   }
 }
+
+// ── the ramp-up offer (0066) ─────────────────────────────────────────────────
+
+export type RampUp = {
+  orgId: string
+  slug: string
+  nameEn: string
+  nameAr: string
+  cycle: "monthly" | "annual"
+  months: number
+  startedAt: string
+  fullPriceFrom: string
+  reason: string
+  state: "upcoming" | "active" | "ended"
+  /** What the ramp defers this month (active only). */
+  savingBaisa: number | null
+  /** Ended only: still subscribed, with a paid full-price invoice since. */
+  retained: boolean | null
+}
+
+type RampUpRow = {
+  org_id: string
+  slug: string
+  name_en: string
+  name_ar: string
+  cycle: string
+  months: number | string
+  started_at: string
+  full_price_from: string
+  reason: string | null
+  state: string
+  saving_baisa: number | string | null
+  retained: boolean | null
+}
+
+/** Every ramp-up ever granted; null when the RPC is not on this database. */
+export const listRampUps = async (): Promise<RampUp[] | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("admin_ramp_ups")
+  if (error) return null
+  return ((data ?? []) as RampUpRow[]).map((row) => ({
+    orgId: row.org_id,
+    slug: row.slug,
+    nameEn: row.name_en,
+    nameAr: row.name_ar,
+    cycle: cycleOf(row.cycle),
+    months: num(row.months),
+    startedAt: row.started_at,
+    fullPriceFrom: row.full_price_from,
+    reason: row.reason ?? "",
+    state: row.state === "ended" ? "ended" : row.state === "upcoming" ? "upcoming" : "active",
+    savingBaisa: row.saving_baisa === null ? null : num(row.saving_baisa),
+    retained: row.retained,
+  }))
+}
+
+// ── the quiet review flags (0066) ────────────────────────────────────────────
+
+export const ACCOUNT_FLAGS = [
+  "archive_ratio",
+  "bulk_archive",
+  "archived_activity",
+  "dormant_heavy_use",
+  "floor_with_scale",
+  "relisting",
+] as const
+export type AccountFlagKey = (typeof ACCOUNT_FLAGS)[number]
+
+export type AccountFlag = {
+  orgId: string
+  slug: string
+  nameEn: string
+  nameAr: string
+  flag: AccountFlagKey
+  metric: number
+  detail: Record<string, number>
+}
+
+type AccountFlagRow = {
+  org_id: string
+  slug: string
+  name_en: string
+  name_ar: string
+  flag: string
+  metric: number | string
+  detail: Record<string, number | string> | null
+}
+
+/** Raised, unreviewed flags; null when the RPC is not on this database. */
+export const listAccountFlags = async (): Promise<AccountFlag[] | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("admin_account_flags")
+  if (error) return null
+  return ((data ?? []) as AccountFlagRow[])
+    .filter((row) => (ACCOUNT_FLAGS as readonly string[]).includes(row.flag))
+    .map((row) => ({
+      orgId: row.org_id,
+      slug: row.slug,
+      nameEn: row.name_en,
+      nameAr: row.name_ar,
+      flag: row.flag as AccountFlagKey,
+      metric: num(row.metric),
+      detail: Object.fromEntries(Object.entries(row.detail ?? {}).map(([k, v]) => [k, num(v)])),
+    }))
+}

@@ -324,7 +324,8 @@
           "expiringContracts": "{count, plural, one {# contract expiring within 30 days} other {# contracts expiring within 30 days}}",
           "maintenanceOpen": "{count, plural, one {# maintenance request open} other {# maintenance requests open}}",
           "vacantUnits": "{count, plural, one {# unit vacant over 30 days} other {# units vacant over 30 days}}",
-          "rateRise": "Heads-up: active units fell to {units}. Your rate is recalculated to {rate} baisa on {date}"
+          "rateRise": "Heads-up: active units fell to {units}. Your rate is recalculated to {rate} baisa on {date}",
+          "rampEnding": "Your ramp-up offer ends on {date}: your bill becomes {after} instead of {now}"
         },
         "verb": {
           "bouncedCheques": "Follow up",
@@ -333,7 +334,8 @@
           "expiringContracts": "Renew",
           "maintenanceOpen": "Assign",
           "vacantUnits": "View",
-          "rateRise": "See your subscription"
+          "rateRise": "See your subscription",
+          "rampEnding": "See your subscription"
         },
         "totalItems": "{count, plural, one {# item in total} other {# items in total}}"
       },
@@ -2496,14 +2498,18 @@
         "restored": "Unit restored to the active count. If it was archived before this month, the rest of the month is billed pro rata.",
         "failed": "Something went wrong. Please try again.",
         "refused": {
-          "live_tenancy": "This unit has a live tenancy. End or terminate the contract first.",
-          "open_listing": "This unit is listed for sale. Withdraw or complete the listing first.",
-          "charge_this_month": "This unit has a charge this month. You can archive it from next month.",
+          "live_tenancy": "A let unit can't be archived. End the contract first.",
+          "open_listing": "A listed or reserved unit can't be archived.",
+          "charge_this_month": "Can't archive this month: a charge was raised on the unit.",
           "failed": "Something went wrong. Please try again.",
           "reason_required": "Say why the unit is being archived.",
-          "scheduled_instalment": "The buyer still has instalments to pay on this unit. It archives itself on the 1st after the last one clears.",
-          "scheduled_cheque": "This unit has a cheque still to clear. Settle or cancel it first.",
-          "scheduled_payment": "This unit has rent still scheduled or owed. Collect or waive it first."
+          "scheduled_instalment": "Can't archive: {count, plural, one {a sale instalment is} other {{n} sale instalments are}} still to collect on this unit.",
+          "scheduled_cheque": "Can't archive: {count, plural, one {a cheque is} other {{n} cheques are}} scheduled on this unit.",
+          "scheduled_payment": "Can't archive: {count, plural, one {a rent payment is} other {{n} rent payments are}} still scheduled or owed on this unit.",
+          "published_listing": "Can't archive: the unit is on your public listings site.",
+          "reserved": "A listed or reserved unit can't be archived.",
+          "tenant_portal": "Can't archive: the tenant still has an active portal account. Remove their portal access on the tenant's page first.",
+          "ancillary_contract": "Can't archive: an ancillary income contract is active."
         },
         "dialogTitle": "Archive this unit",
         "dialogBody": "An archived unit is one where nothing is happening any more. It keeps its whole history and is free. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived.",
@@ -3068,7 +3074,8 @@
           "monthAmount": "This month",
           "minimumApplied": "{amount} · minimum applied",
           "maximumApplied": "{amount} · maximum applied",
-          "limits": "Monthly minimum – maximum"
+          "limits": "Monthly minimum – maximum",
+          "rampUnits": "{earning} earning of {total} active (ramp-up offer)"
         },
         "endsNotice": "Your subscription ends on <d>{date}</d>. Everything stays as it is until then.",
         "renew": "Renew early",
@@ -3129,7 +3136,10 @@
           "notPayable": "This invoice does not need a payment.",
           "demoPay": "Payments are switched off in the demo — nothing here is ever charged."
         },
-        "rateRise": "Heads-up: your active units dropped to {count}. Your rate will be recalculated to {rate} baisa on {date}."
+        "rateRise": "Heads-up: your active units dropped to {count}. Your rate will be recalculated to {rate} baisa on {date}.",
+        "rampActive": "Ramp-up offer: until {date} you're billed only for units that are earning. This month it saves you {saving}.",
+        "rampActiveAnnual": "Ramp-up offer: until {date}, each month's saving on units that aren't earning ({saving} this month) is credited to your renewal.",
+        "rampEnding": "Your ramp-up offer ends on {date}. Your bill will be {after} instead of {now}."
       }
     },
     "onboarding": {
@@ -3694,7 +3704,11 @@
             "readOnly": "The office is read only right now.",
             "gone": "That invitation is no longer available.",
             "server": "That did not work. Please try again."
-          }
+          },
+          "remove": "Remove portal access",
+          "removeConfirm": "Confirm: remove access",
+          "removeHint": "Once a tenancy has ended, removing access lets the unit be archived. A new invitation restores it.",
+          "accessRemoved": "Portal access removed."
         },
         "accept": {
           "title": "Welcome to {org}",
@@ -4222,6 +4236,10 @@
       "billing_rate_rise": {
         "label": "Rate change",
         "hint": "Your active units fell into a higher per-unit rate, which applies from the next 1st. Sent to owners."
+      },
+      "billing_ramp_ending": {
+        "label": "Ramp-up ending",
+        "hint": "Your ramp-up offer ends within 30, 14 or 3 days, and the bill returns to full price. Sent to owners."
       }
     },
     "prefs": {
@@ -4255,7 +4273,8 @@
       "subscribers": "Subscribers",
       "affiliates": "Partners",
       "notifications": "Notifications",
-      "prospects": "Prospects"
+      "prospects": "Prospects",
+      "review": "Review"
     },
     "chrome": {
       "navLabel": "Platform navigation",
@@ -4329,7 +4348,8 @@
       "attentionEmpty": "Nothing needs your attention right now.",
       "pendingCancellations": "{count, plural, one {# pending cancellation} other {# pending cancellations}}",
       "newRequests": "{count, plural, one {# new checkout request} other {# new checkout requests}}",
-      "newOrgs": "{count, plural, one {# new client this month} other {# new clients this month}}"
+      "newOrgs": "{count, plural, one {# new client this month} other {# new clients this month}}",
+      "toReview": "{count, plural, one {{n} account to review} other {{n} accounts to review}}"
     },
     "status": {
       "trial": "Trial",
@@ -4810,6 +4830,96 @@
       "sourceBracket": "bracket",
       "sourceCustom": "agreed",
       "month": "This month"
+    },
+    "ramp": {
+      "sectionTitle": "Ramp-up offer",
+      "sectionBody": "For a client hesitating over vacant units: for 1 to 6 months only units actually earning are billed. Granted once, ever; never published.",
+      "none": "Not granted.",
+      "state": {
+        "upcoming": "{months} months from {start}; full price from {until}.",
+        "active": "Running: {months} months from {start}; full price from {until}.",
+        "ended": "Ended: {months} months from {start}; full price since {until}."
+      },
+      "savingNow": "Defers {amount} this month.",
+      "grant": "Grant ramp-up offer",
+      "title": "Ramp-up offer",
+      "body": "Only units actually earning are billed (let, sold on instalments, reserved), with the 25 OMR minimum and the 250 OMR maximum as always. Full price returns on the 1st after the last month. An annual client still pays the year up front; the saving is credited at renewal.",
+      "monthsLabel": "Length",
+      "months": "{count, plural, one {1 month} other {{n} months}}",
+      "startLabel": "Starts",
+      "reasonLabel": "Reason (required)",
+      "reasonPlaceholder": "e.g. hesitating over 40 vacant units at signing",
+      "onceNote": "Granted once per office, ever. A permanent discount is an agreed rate instead.",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "confirm": "Grant",
+      "errors": {
+        "reason": "Write why this client gets the offer.",
+        "already": "This office has had its ramp-up; it is granted once.",
+        "months": "A ramp-up runs 1 to 6 months.",
+        "failed": "Could not save. Try again."
+      },
+      "listTitle": "Ramp-up offers",
+      "listDescription": "Every ramp-up granted, what the running ones defer this month, and whether the ended ones kept the client at full price.",
+      "activeCount": "Running",
+      "deferred": "Deferred this month",
+      "retention": "Kept at full price",
+      "retentionOf": "{kept} of {ended} ended",
+      "colClient": "Client",
+      "colMonths": "Months",
+      "colStarted": "Started",
+      "colFullPrice": "Full price from",
+      "colState": "State",
+      "colSaving": "Deferred this month",
+      "running": "Running",
+      "upcoming": "Not started",
+      "endedKept": "Ended · kept",
+      "endedLost": "Ended · not kept"
+    },
+    "review": {
+      "title": "Account review",
+      "description": "Quiet flags on how accounts use the archive. A flag is a question, not an accusation: most are an old office with a long history. Nothing here blocks anything or emails anyone; mark it reviewed and it stays quiet until its number doubles.",
+      "unavailable": "The review flags are not on this database yet (migration 0066).",
+      "emptyTitle": "Nothing to review",
+      "emptyBody": "Every account's archive looks like an ordinary office's.",
+      "reviewed": "Reviewed",
+      "done": "Marked reviewed.",
+      "failed": "Could not save. Try again.",
+      "flags": {
+        "archive_ratio": {
+          "title": "Mostly archive",
+          "why": "More than ten archived units for every active one, and over 50 archived."
+        },
+        "bulk_archive": {
+          "title": "Bulk archive",
+          "why": "20 or more units archived within 24 hours."
+        },
+        "archived_activity": {
+          "title": "Activity on archived units",
+          "why": "Documents uploaded, or owner or tenant records edited, on archived units in the last 30 days."
+        },
+        "dormant_heavy_use": {
+          "title": "Busy account, nearly all archived",
+          "why": "15 or more sign-ins in 30 days while 95% or more of the units are archived."
+        },
+        "floor_with_scale": {
+          "title": "Minimum bill at scale",
+          "why": "Billed at the 25 OMR minimum while holding 200 or more archived units."
+        },
+        "relisting": {
+          "title": "Archived and restored, repeatedly",
+          "why": "A unit archived and restored more than twice in six months."
+        }
+      },
+      "figures": {
+        "active": "Active units",
+        "archived": "Archived units",
+        "archived_24h": "Archived in 24 hours",
+        "documents": "Documents added",
+        "record_edits": "Record edits",
+        "sign_ins_30d": "Sign-ins in 30 days",
+        "units": "Units"
+      }
     }
   },
   "billing": {
@@ -4840,7 +4950,8 @@
         "subtotal": "Subtotal",
         "discount": "Discount",
         "tax": "Tax",
-        "total": "Total due"
+        "total": "Total due",
+        "rampCredit": "Ramp-up credit"
       },
       "vatNote": "VAT is not applied: residential rent management is VAT-exempt in Oman.",
       "statuses": {
@@ -4872,7 +4983,9 @@
         "maximumApplied": "Maximum applied: a month is never billed above {cap}, whatever the unit count.",
         "annual": "× {paid} months charged for 12 months of service (two months free).",
         "restored": "Restored from the archive during the month: the rest of that month, pro rata.",
-        "midterm": "Units added during the annual term: what they add to a month × {months} months to renewal."
+        "midterm": "Units added during the annual term: what they add to a month × {months} months to renewal.",
+        "rampUnits": "Ramp-up offer: {earning} earning units billed of {total} active.",
+        "rampSaving": "Ramp-up offer: you saved {amount} this month."
       }
     },
     "email": {

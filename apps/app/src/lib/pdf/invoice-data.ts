@@ -45,6 +45,11 @@ export type InvoicePdfLine = {
   floorApplied: boolean
   capApplied: boolean
   paidMonths: number | null
+  /** 0066: a ramp-up month — what was billed against what full price would have been. */
+  rampActive: boolean
+  earningUnits: number | null
+  totalActiveUnits: number | null
+  rampSavingBaisa: number | null
 }
 
 export type InvoicePdfData = {
@@ -118,6 +123,10 @@ type LineRow = {
   floor_applied: boolean | null
   cap_applied: boolean | null
   paid_months: number | string | null
+  ramp_up_active: boolean | null
+  earning_units: number | string | null
+  total_active_units: number | string | null
+  ramp_up_saving_baisa: number | string | null
 }
 
 /** A nullable integer column, kept null when absent rather than read as 0. */
@@ -138,7 +147,8 @@ const INVOICE_SELECT =
 const LINE_SELECT =
   "product, quantity, unit_rate_baisa, period_start, period_end, amount_baisa, description, " +
   "line_kind, active_units, archived_units, counted_at, rate_source, monthly_subtotal_baisa, " +
-  "floor_baisa, cap_baisa, floor_applied, cap_applied, paid_months"
+  "floor_baisa, cap_baisa, floor_applied, cap_applied, paid_months, " +
+  "ramp_up_active, earning_units, total_active_units, ramp_up_saving_baisa"
 
 /**
  * The Lucent letterhead, resolved once. LUCENT_PRIMARY / LUCENT_ACCENT are put
@@ -201,6 +211,10 @@ export const loadInvoicePdfData = async (
     floorApplied: l.floor_applied === true,
     capApplied: l.cap_applied === true,
     paidMonths: maybe(l.paid_months),
+    rampActive: l.ramp_up_active === true,
+    earningUnits: maybe(l.earning_units),
+    totalActiveUnits: maybe(l.total_active_units),
+    rampSavingBaisa: maybe(l.ramp_up_saving_baisa),
   }))
 
   const org = row.organizations

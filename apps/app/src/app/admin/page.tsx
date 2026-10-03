@@ -5,6 +5,7 @@ import {
   getAdminMetrics,
   getRevenueSummary,
   getUnitsGrowth,
+  listAccountFlags,
   listCheckoutRequests,
 } from "@/components/admin/data"
 import { OverviewDonut } from "@/components/admin/overview-donut"
@@ -73,12 +74,13 @@ export default async function AdminOverviewPage() {
   const tStatus = await getTranslations("admin.status")
   const tRevenue = await getTranslations("admin.revenue")
 
-  const [metrics, growth, revenue, requests, prospects] = await Promise.all([
+  const [metrics, growth, revenue, requests, prospects, flags] = await Promise.all([
     getAdminMetrics(),
     getUnitsGrowth(12),
     getRevenueSummary(),
     listCheckoutRequests(),
     listProspects(),
+    listAccountFlags(),
   ])
   // 0064: the open pipeline at today's list price (0.950 a unit, minimum and
   // maximum applied) — the fifth figure beside MRR, in the band's empty slot.
@@ -158,6 +160,15 @@ export default async function AdminOverviewPage() {
         n: nf.format(openRequests),
       }),
       href: "/admin/subscribers",
+    })
+  }
+  // 0066: the quiet review flags, only when there is something to look at
+  if (flags && flags.length > 0) {
+    const accounts = new Set(flags.map((f) => f.orgId)).size
+    attention.push({
+      key: "review",
+      label: tRevenue("toReview", { count: accounts, n: nf.format(accounts) }),
+      href: "/admin/review",
     })
   }
   if (revenue) {

@@ -271,15 +271,19 @@ export async function restoreUnit(id: string): Promise<{ ok: boolean }> {
   return { ok: true }
 }
 
-/** Why archiving was refused, in the database's own words (0064's hints). */
+/** Why archiving was refused, in the database's own words (0064/0066's hints). */
 const ARCHIVE_REFUSALS = [
   "reason_required",
+  "ancillary_contract",
   "live_tenancy",
-  "open_listing",
-  "scheduled_instalment",
   "scheduled_cheque",
+  "scheduled_instalment",
   "scheduled_payment",
   "charge_this_month",
+  "published_listing",
+  "open_listing",
+  "reserved",
+  "tenant_portal",
 ] as const
 export type ArchiveRefusal = (typeof ARCHIVE_REFUSALS)[number] | "failed"
 
@@ -293,22 +297,23 @@ export type ArchiveRefusal = (typeof ARCHIVE_REFUSALS)[number] | "failed"
 export async function archiveUnit(
   id: string,
   reason: string
-): Promise<{ ok: true } | { ok: false; reason: ArchiveRefusal }> {
+): Promise<{ ok: true } | { ok: false; reason: ArchiveRefusal; count: number }> {
   await requireProductRole("property", "manager")
   const org = await getOrgContext()
-  if (org?.isReadOnly) return { ok: false, reason: "failed" }
+  if (org?.isReadOnly) return { ok: false, reason: "failed", count: 0 }
   const why = String(reason ?? "").trim().slice(0, 500)
-  if (!why) return { ok: false, reason: "reason_required" }
+  if (!why) return { ok: false, reason: "reason_required", count: 0 }
 
   const supabase = await createServerSupabase()
   const { error } = await supabase.rpc("archive_unit", { p_unit_id: id, p_reason: why })
   if (error) {
     const hint = error.hint as ArchiveRefusal | undefined
     if (hint && (ARCHIVE_REFUSALS as readonly string[]).includes(hint)) {
-      return { ok: false, reason: hint }
+      // the database counts what it found (6 cheques, 4 instalments…)
+      return { ok: false, reason: hint, count: Number(error.details) || 0 }
     }
     console.error("[units:archive]", error.message)
-    return { ok: false, reason: "failed" }
+    return { ok: false, reason: "failed", count: 0 }
   }
 
   revalidatePath("/units")

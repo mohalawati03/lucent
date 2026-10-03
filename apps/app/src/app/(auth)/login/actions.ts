@@ -363,6 +363,14 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
     console.error("[auth:sign-in]", org.slug, reconcileError.message)
   }
 
+  // 0066: the sign-in itself, counted for Lucent's quiet account-review flags
+  // (heavy use of an account that is nearly all archived). Best-effort: a
+  // database without it, or any failure, never stands in a sign-in's way.
+  const { error: signInEventError } = await supabase.rpc("record_sign_in")
+  if (signInEventError && signInEventError.code !== "PGRST202") {
+    console.error("[auth:sign-in:event]", org.slug, signInEventError.message)
+  }
+
   // §16 step-up: the password put the session at aal1. If this account holds a
   // verified TOTP factor, nextLevel reads "aal2" while currentLevel is still
   // "aal1" — divert to the challenge before landing them. A user with no factor
