@@ -285,8 +285,11 @@ const addOrganisation = (ctx: DemoContext): void => {
     logo_url: null,
     // A client's own palette, not Lucent's — the white-label path only proves
     // itself when the demo org is visibly not the platform brand.
-    primary_color: "#0F5F5C",
-    accent_color: "#C98A2B",
+    // The Branding tab's "Slate" palette — what the live demo office wears.
+    // (The first seed's teal and amber were repainted on the live template;
+    // a refresh must not bring them back.)
+    primary_color: "#2B3242",
+    accent_color: "#3C4FA6",
     cr_number: "9917342",
     vat_number: "OM1199001234",
     phone: "+968 2456 7890",
