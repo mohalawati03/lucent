@@ -903,6 +903,12 @@ describe("the ladder each policy answers to", () => {
       "Lucent's own sales pipeline (0052): offices and people who asked for a demo, before any of them is a customer — no org_id, no client grant, the one policy is app.is_platform_admin(), the website writes only through the service-role door prospect_submit, and the admin through definer functions gated on app.require_affiliate_admin. Exercised by prospects.test.ts",
     subscription_settlements:
       "what a subscription payment actually netted Lucent after the processor's fee (0047). Lucent's commercial data about its OWN costs — the office never reads it, and the one policy is app.is_platform_admin()",
+    map_buildings:
+      "Lucent's own field survey of Oman's buildings (0067): pins the founder drops from a car, before any of them is a customer — no org_id, the one read policy is app.is_platform_admin(), and every write is a definer function gated on app.require_affiliate_admin. Exercised by oman-map.test.ts",
+    map_offices: "as above: the real estate offices found on the same drives (0067)",
+    map_visits: "as above: the calls, visits and status changes against a pin (0067)",
+    map_geocode_cache:
+      "as above: reverse-geocoded place names by rounded coordinate (0067), written only by the server's service-role door map_set_place",
   }
 
   const ORG_WIDE = ["has_org_role", "can_write_shared", "max_org_role"] as const

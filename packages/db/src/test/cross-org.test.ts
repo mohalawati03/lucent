@@ -103,6 +103,13 @@ describe("the table list under test", () => {
         // ramp-and-archive.test.ts.
         "sign_in_events",
         "account_flag_reviews",
+        // 0067: the Oman buildings map — Lucent's own field survey. No org_id,
+        // read only by Lucent's admin, every write a definer function.
+        // Exercised by oman-map.test.ts.
+        "map_buildings",
+        "map_offices",
+        "map_visits",
+        "map_geocode_cache",
       ].sort()
     )
   })

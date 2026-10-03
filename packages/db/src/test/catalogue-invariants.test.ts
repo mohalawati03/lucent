@@ -538,6 +538,18 @@ describe("a function a client token can call that takes an id", () => {
       "affiliate-program.test.ts: a partner and an office owner refused admin_commission_set_net by app.require_affiliate_admin; an aal2 admin's correction recomputes the amount at the commission's own rate and cap and records net_overridden",
     "public.admin_affiliate_record_payout(uuid,uuid[],text,text,text)":
       "affiliate-program.test.ts: a partner and an office owner refused admin_affiliate_record_payout by app.require_affiliate_admin; an aal2 admin naming one partner with ANOTHER partner's commission ids is refused (every commission must be this partner's and ready), and a real payout marks exactly its commissions paid",
+    "public.map_detail(text,uuid)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_detail a real pin's id and a real office's id are refused by app.require_affiliate_admin (platform admin) before anything is read, so no pin, phone or visit reaches them",
+    "public.map_update_building(uuid,jsonb)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_update_building a real pin's id with a new name and status are refused by app.require_affiliate_admin (platform admin AND aal2) and the row is compared whole afterwards, unchanged; an aal1 admin is refused for the missing second factor",
+    "public.map_update_office(uuid,jsonb)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_update_office a real office pin's id are refused by app.require_affiliate_admin (platform admin AND aal2) before anything is written",
+    "public.map_attach_media(text,uuid,jsonb)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_attach_media a real pin's id and a photo path are refused by app.require_affiliate_admin before the pin is touched, and the row is unchanged",
+    "public.map_delete(text,uuid)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_delete a real pin's and a real office's id are refused by app.require_affiliate_admin, and the pin stays on the map",
+    "public.map_convert_to_prospect(text,uuid)":
+      "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_convert_to_prospect a real pin's and a real office's id are refused by app.require_affiliate_admin before a prospect is minted; an aal2 admin converts a pin with a number, and a second pin with the same number joins the same prospect",
     "public.provision_subscription(uuid,text,text,text,text,integer,billing_cycle,language_code,text)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner and a no-org session each handed provision_subscription a checkout request, refused with insufficient_privilege because it asserts app.is_billing_caller() before reading the request, so no organisation, invoice or owner invitation is minted — the slug they asked for stays unclaimed",
   }
