@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
 import { PaletteIcon, RefreshCwIcon, XIcon } from "lucide-react"
 
 import { signOut } from "@/app/(auth)/actions"
@@ -81,7 +80,6 @@ const ColourField = ({ label, value, onChange }: { label: string; value: string;
  */
 export const DemoBarClient = ({ sandboxId, joinUrl, colours, presets, labels }: Props) => {
   const ending = useRef(false)
-  const router = useRouter()
   const [brandOpen, setBrandOpen] = useState(false)
   const [primary, setPrimary] = useState(colours.current.primary)
   const [accent, setAccent] = useState(colours.current.accent)
@@ -104,10 +102,10 @@ export const DemoBarClient = ({ sandboxId, joinUrl, colours, presets, labels }: 
       setBrandOpen(false)
       // Repaint the page in place, exactly as the Branding tab does: the same
       // --org-* set the root layout writes, morphed over 400ms (instant under
-      // reduced motion). A soft refresh alone does not touch <html>'s style.
+      // reduced motion). Every later page renders the new colours from the
+      // server, which the action's revision cookie keeps current.
       const to = themeVarsFor(next.primary, next.accent)
       morphTheme(snapshotThemeVars(Object.keys(to)), to, { reduced })
-      router.refresh()
     })
 
   useEffect(() => {

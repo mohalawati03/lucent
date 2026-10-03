@@ -1,7 +1,5 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
-
 import { brandingSchema } from "@/components/settings/schema"
 import { getOrgContext, stampOrgRevision } from "@/lib/org"
 import { createAdminClient } from "@/lib/supabase/admin"
@@ -53,11 +51,13 @@ export async function applyDemoBrand(primary: string, accent: string): Promise<D
     return { ok: false, error: "server" }
   }
 
-  // The same two steps saveBranding takes, so the repaint is immediate: this
+  // The page in front of the visitor is repainted by the panel itself (the
+  // Branding tab's morph). What follows makes every NEXT page agree: this
   // runtime's copy of the org is dropped, and the revision cookie makes the
-  // proxy refetch its own on the next request.
+  // proxy refetch its own on the next request. No revalidatePath: that would
+  // make this action wait for a full re-render of the page behind the panel
+  // (seconds, on the demo's dashboard) before the visitor could tap again.
   forgetOrg(sandboxId)
   await stampOrgRevision()
-  revalidatePath("/", "layout")
   return { ok: true }
 }
