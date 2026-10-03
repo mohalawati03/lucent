@@ -3,8 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { AnimatePresence } from "motion/react"
-import * as Motion from "motion/react-m"
+import { AnimatePresence, motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { EASE } from "@/lib/motion"
@@ -280,7 +279,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
             const rank = Math.abs(parked)
             const isCentre = offset === 0
             return (
-              <Motion.div
+              <motion.div
                 key={item.key}
                 /* only the centred card is in the accessibility tree — the
                    leaning neighbours are the same screens again, and a
@@ -310,7 +309,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
               >
                 {renderChrome(item)}
                 {renderShot(item, isCentre)}
-              </Motion.div>
+              </motion.div>
             )
           })}
         </div>
@@ -330,7 +329,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
             reserved block now; absolute positioning keeps the swap from
             ever moving the ground. */}
         <AnimatePresence initial={false}>
-          <Motion.div
+          <motion.div
             key={current.key}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -346,7 +345,7 @@ export function FeatureExplorer({ items }: { items: ExplorerItem[] }) {
             <p className="text-muted-foreground mx-auto mt-2 max-w-[34rem] text-sm leading-relaxed text-balance">
               {line(current.key)}
             </p>
-          </Motion.div>
+          </motion.div>
         </AnimatePresence>
       </div>
 

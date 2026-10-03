@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 import { Building2 } from "lucide-react"
 
 import { Parallax } from "@/components/motion/parallax"
@@ -146,7 +146,7 @@ export function BrandStudio({ labels }: { labels: StudioLabels }) {
               <div className="border-border/50 mt-4 rounded-lg border p-4">
                 <div className="flex items-end gap-2.5" style={{ height: "5.5rem" }}>
                   {[0.45, 0.7, 0.55, 0.9, 0.65, 0.8, 0.5, 0.72].map((h, i) => (
-                    <Motion.span
+                    <motion.span
                       key={i}
                       animate={{ height: `${h * 100}%` }}
                       transition={{ duration: 0.6, ease: EASE, delay: i * 0.03 }}

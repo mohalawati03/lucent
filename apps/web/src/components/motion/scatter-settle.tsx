@@ -1,6 +1,6 @@
 "use client"
 
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { DUR, EASE, VIEWPORT } from "@/lib/motion"
@@ -36,7 +36,7 @@ export function ScatterSettle({
   const [x, y] = DRIFT[index % DRIFT.length]
 
   return (
-    <Motion.div
+    <motion.div
       className={className}
       initial={{ opacity: 0, x, y, rotate: TILT[index % TILT.length] }}
       whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
@@ -44,6 +44,6 @@ export function ScatterSettle({
       transition={{ duration: DUR.reveal * 1.15, delay: index * 0.09, ease: EASE }}
     >
       {children}
-    </Motion.div>
+    </motion.div>
   )
 }

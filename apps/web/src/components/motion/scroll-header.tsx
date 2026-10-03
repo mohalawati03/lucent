@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { EASE } from "@/lib/motion"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
@@ -107,7 +107,7 @@ export function ScrollHeader({ children }: { children: React.ReactNode }) {
         !condensed && "dark:[--muted-foreground:var(--ice)]"
       )}
     >
-      <Motion.div
+      <motion.div
         aria-hidden="true"
         initial={false}
         animate={{ opacity: condensed ? 1 : 0 }}

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { cn } from "@/lib/utils"
@@ -53,7 +53,7 @@ export function FloatingPathsBackground({
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <svg className="size-full" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice">
           {paths.map((path) => (
-            <Motion.path
+            <motion.path
               key={path.id}
               d={path.d}
               stroke="currentColor"

@@ -1,6 +1,6 @@
 "use client"
 
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -19,7 +19,7 @@ export function LucentMarkHero({ className }: { className?: string }) {
   if (reduced) return <LucentMark className={className} />
 
   return (
-    <Motion.div
+    <motion.div
       animate={{ scale: [1, 1.015, 1] }}
       transition={{ duration: 7, ease: "easeInOut", repeat: Infinity, delay: 1.4 }}
       className={className}
@@ -27,7 +27,7 @@ export function LucentMarkHero({ className }: { className?: string }) {
       <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" className="size-full">
         {[0, 60, 120, 180, 240, 300].map((angle, i) => (
           <g key={angle} transform={`rotate(${angle} 50 50)`}>
-            <Motion.polygon
+            <motion.polygon
               points="50,4 59,26 50,42 41,26"
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -36,6 +36,6 @@ export function LucentMarkHero({ className }: { className?: string }) {
           </g>
         ))}
       </svg>
-    </Motion.div>
+    </motion.div>
   )
 }

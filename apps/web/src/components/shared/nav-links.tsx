@@ -1,15 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  Building2Icon,
-  ChevronDown,
-  Grid3x3Icon,
-  HandshakeIcon,
-  LayoutGridIcon,
-  MonitorPlayIcon,
-  type LucideIcon,
-} from "lucide-react"
+import { ChevronDown, LayoutGridIcon, MonitorPlayIcon, type LucideIcon } from "lucide-react"
 
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -29,9 +21,6 @@ const navLinkClass =
 /* A dropdown row's glyph, named rather than passed: the header is a server
    component, and a component cannot cross into this client file as a prop. */
 const CHILD_ICONS = {
-  rental: Building2Icon,
-  sales: HandshakeIcon,
-  developers: Grid3x3Icon,
   overview: LayoutGridIcon,
   demo: MonitorPlayIcon,
 } satisfies Record<string, LucideIcon>
@@ -98,9 +87,7 @@ function NavDropdown({
           aria-controls={id}
           aria-label={item.label}
           onClick={() => setOpen((value) => !value)}
-          /* a 24px target around the 14px chevron (WCAG 2.5.8), pulled back by
-             the negative margin so the label and chevron keep their spacing */
-          className="text-foreground/70 hover:text-foreground focus-visible:ring-ring/50 -ms-1 -me-1 inline-flex size-6 items-center justify-center rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+          className="text-foreground/70 hover:text-foreground focus-visible:ring-ring/50 rounded-sm focus-visible:ring-2 focus-visible:outline-none"
         >
           <ChevronDown
             aria-hidden

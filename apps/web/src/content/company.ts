@@ -5,11 +5,9 @@
  */
 export const company = {
   displayName: "Lucent",
-  /* the entity line the Oct 2026 spec puts on every policy page:
-     "Lucent — SPC · CR 1672065" (a sole-proprietor company, ش.ش.و) */
-  legalName: "Lucent SPC",
+  legalName: "Lucent Suite",
   /** Arabic legal name — interpolated into the Arabic legal documents. */
-  legalNameAr: "لوسنت ش.ش.و",
+  legalNameAr: "لوسنت سويت",
   crNumber: "1672065",
   address: "Bousher, Muscat, Sultanate of Oman",
   /** Arabic registered address — used in Arabic legal prose and /ar contact. */

@@ -115,13 +115,3 @@ export function baisaToOmr(baisa: number) {
   const rem = Math.abs(baisa % 1000)
   return `${whole}.${String(rem).padStart(3, "0")}`
 }
-
-/**
- * "1,075.000" — baisaToOmr with the thousands grouped, for figures a reader
- * scans down a column (the pricing page's examples and calculator). Western
- * digits and a comma in both locales, like every other price on the site.
- */
-export function formatBaisa(baisa: number) {
-  const [whole, decimals] = baisaToOmr(baisa).split(".")
-  return `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${decimals}`
-}

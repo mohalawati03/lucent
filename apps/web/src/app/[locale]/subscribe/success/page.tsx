@@ -204,7 +204,7 @@ export default async function SubscribeSuccessPage({
           {/* outline, matching the homepage's secondary CTA — the borderless
               ghost read as plain text next to the filled button (founder) */}
           <Button variant="outline" size="xl" asChild>
-            <Link href="/features">{cta("explorePlatform")}</Link>
+            <Link href="/product">{cta("explorePlatform")}</Link>
           </Button>
         </div>
       </Section>

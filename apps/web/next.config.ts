@@ -52,49 +52,62 @@ const nextConfig: NextConfig = {
   // through the locale middleware. Query strings are preserved by Next.
   async redirects() {
     return [
-      // /product became /features (the Oct 2026 spec): all features, both
-      // modules. The suite-era /solutions addresses follow it there directly.
-      { source: "/:locale(en|ar)/product", destination: "/:locale/features", permanent: true },
-      { source: "/product", destination: "/features", permanent: true },
       {
         source: "/:locale(en|ar)/solutions/property",
-        destination: "/:locale/features",
+        destination: "/:locale/product",
         permanent: true,
       },
       {
         source: "/:locale(en|ar)/solutions",
-        destination: "/:locale/features",
+        destination: "/:locale/product",
         permanent: true,
       },
       {
         source: "/solutions/property",
-        destination: "/features",
+        destination: "/en/product",
         permanent: true,
       },
       {
         source: "/solutions",
-        destination: "/features",
+        destination: "/en/product",
         permanent: true,
       },
-      // The policies moved under /legal (the Oct 2026 spec). Old links — the
-      // footer's, the checkout's, anything already shared — land on the new
-      // page. A bare path keeps no locale, so the middleware picks the
-      // visitor's language after the hop.
-      ...(
-        [
-          ["terms", "terms"],
-          ["privacy", "privacy"],
-          ["refund-policy", "refunds"],
-        ] as const
-      ).flatMap(([from, to]) => [
-        { source: `/:locale(en|ar)/${from}`, destination: `/:locale/legal/${to}`, permanent: true },
-        { source: `/${from}`, destination: `/legal/${to}`, permanent: true },
-      ]),
-      // the referral programme became the affiliate programme (same spec);
-      // ?ref= links keep working on any page, this only moves the page
-      { source: "/:locale(en|ar)/referral", destination: "/:locale/affiliate", permanent: true },
-      { source: "/referral", destination: "/affiliate", permanent: true },
+      // /pricing (2–3 Oct 2026 only) lands on the product page's pricing section.
+      // Temporary on purpose: the address may be given its own page again.
+      { source: "/:locale(en|ar)/pricing", destination: "/:locale/product#pricing", permanent: false },
+      { source: "/pricing", destination: "/product#pricing", permanent: false },
     ]
+  },
+  // ADDRESSES FROM THE 2–3 OCT 2026 REWRITE, SERVED BY THE PAGES THEY STOOD IN
+  // FOR. That rewrite answered /product, /referral and the three policy pages
+  // with PERMANENT redirects to /features, /affiliate and /legal/*, and
+  // browsers keep a permanent redirect. Sending those new addresses back with
+  // a redirect would bounce such a browser between the two forever, so each
+  // one simply shows its old page in place. (The partner portal links to
+  // /affiliate too.)
+  async rewrites() {
+    const pairs: [string, string][] = [
+      ["features", "product"],
+      ["rental", "product"],
+      ["sales", "product"],
+      ["developers", "product"],
+      ["affiliate", "referral"],
+      ["live-demo", "demo"],
+      ["legal/terms", "terms"],
+      ["legal/privacy", "privacy"],
+      ["legal/refunds", "refund-policy"],
+      ["legal/sla", "terms"],
+      ["legal/acceptable-use", "terms"],
+      ["legal/dpa", "terms"],
+    ]
+    return {
+      beforeFiles: pairs.map(([from, to]) => ({
+        source: `/:locale(en|ar)/${from}`,
+        destination: `/:locale/${to}`,
+      })),
+      afterFiles: [],
+      fallback: [],
+    }
   },
 }
 

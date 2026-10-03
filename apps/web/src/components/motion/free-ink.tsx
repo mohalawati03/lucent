@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { EASE } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -62,7 +62,7 @@ export function FreeInk({
             strokeLinecap="round"
           />
         ) : (
-          <Motion.path
+          <motion.path
             d={FREE_STROKE}
             fill="none"
             stroke="var(--lumen)"

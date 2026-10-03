@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence } from "motion/react"
-import * as Motion from "motion/react-m"
+import { AnimatePresence, motion } from "motion/react"
 import { ArrowLeft, RotateCcw, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 
@@ -297,7 +296,7 @@ export function ChatWidget() {
       {/* ── Panel ─────────────────────────────────────────────────────── */}
       <AnimatePresence>
         {open && (
-          <Motion.div
+          <motion.div
             key="panel"
             id="lucent-chat-panel"
             role="dialog"
@@ -392,7 +391,7 @@ export function ChatWidget() {
                        no per-character slice. aria-live gets one complete
                        sentence to announce, which is what a screen reader
                        wanted all along. */
-                    <Motion.div
+                    <motion.div
                       key={entry.uid}
                       initial={
                         reduced ? false : { opacity: 0, y: 8, scale: 0.98 }
@@ -407,7 +406,7 @@ export function ChatWidget() {
                       )}
                     >
                       {text}
-                    </Motion.div>
+                    </motion.div>
                   )
                 })}
                 {typing && <TypingDots label={t("typing")} />}
@@ -461,7 +460,7 @@ export function ChatWidget() {
                   eating the transcript. pt-2.5 inside it is the hover
                   lift's headroom at rest. */}
               <AnimatePresence mode="wait" initial={false}>
-                <Motion.div
+                <motion.div
                   key={chipsKey}
                   initial={reduced ? false : { height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
@@ -480,7 +479,7 @@ export function ChatWidget() {
                   {chips.length > 0 && (
                     <div className="flex flex-wrap gap-2 px-4 pt-2.5 pb-1.5">
                       {chips.map((id, index) => (
-                        <Motion.button
+                        <motion.button
                           key={id}
                           type="button"
                           onClick={() => choose(id)}
@@ -498,11 +497,11 @@ export function ChatWidget() {
                           className={cn(chipShape, chipQuiet)}
                         >
                           {t(`tree.${id}.q`)}
-                        </Motion.button>
+                        </motion.button>
                       ))}
                     </div>
                   )}
-                </Motion.div>
+                </motion.div>
               </AnimatePresence>
 
               {/* The way out to a human — ALWAYS on screen, including while
@@ -537,7 +536,7 @@ export function ChatWidget() {
                 })}
               </p>
             </div>
-          </Motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
@@ -553,7 +552,7 @@ export function ChatWidget() {
  */
 function TypingDots({ label }: { label: string }) {
   return (
-    <Motion.div
+    <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -563,7 +562,7 @@ function TypingDots({ label }: { label: string }) {
       <span className="sr-only">{label}</span>
       <span className="flex gap-1" aria-hidden="true">
         {[0, 1, 2].map((dot) => (
-          <Motion.span
+          <motion.span
             key={dot}
             className="bg-ice size-1.5 rounded-full"
             animate={{ opacity: [0.25, 1, 0.25] }}
@@ -576,6 +575,6 @@ function TypingDots({ label }: { label: string }) {
           />
         ))}
       </span>
-    </Motion.div>
+    </motion.div>
   )
 }

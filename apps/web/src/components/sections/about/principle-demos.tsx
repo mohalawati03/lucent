@@ -1,7 +1,7 @@
 "use client"
 
 import { Heart, Lightbulb, Rocket } from "lucide-react"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -15,16 +15,16 @@ function MissionDemo() {
   return (
     <div className="flex h-16 items-center justify-center">
       <div className="relative size-14 rtl:-scale-x-100">
-        <Motion.span
+        <motion.span
           className="absolute top-0 right-1"
           animate={reduced ? undefined : { x: [0, -1.5, 0], y: [0, 1.5, 0] }}
           transition={reduced ? undefined : { duration: 4, repeat: Infinity, ease: EASE }}
         >
           <Rocket className="size-9" strokeWidth={1.6} aria-hidden="true" />
-        </Motion.span>
+        </motion.span>
         {/* the trail — three puffs along the exhaust line, barely moving */}
         {[0, 1, 2].map((i) => (
-          <Motion.span
+          <motion.span
             key={i}
             className="absolute rounded-full"
             style={{
@@ -81,7 +81,7 @@ function VisionDemo() {
               className="absolute inset-0"
               style={{ transform: `rotate(${deg}deg)` }}
             >
-              <Motion.span
+              <motion.span
                 className="absolute top-0 left-1/2 h-2.5 w-0.5 origin-bottom rounded-full"
                 style={{ backgroundColor: "currentColor", marginLeft: -1 }}
                 animate={
@@ -108,7 +108,7 @@ function ValuesDemo() {
 
   return (
     <div className="flex h-16 items-center justify-center">
-      <Motion.span
+      <motion.span
         /* the heart sweeps exactly the Vision lamp's painted band: at its
            lowest its base sits on the lamp's base, at its highest its tip
            reaches the ray tips (measured 45px tall, heart is 36 → 9px of
@@ -117,7 +117,7 @@ function ValuesDemo() {
         transition={reduced ? undefined : { duration: 3.8, repeat: Infinity, ease: EASE }}
       >
         <Heart className="size-9" strokeWidth={1.6} aria-hidden="true" />
-      </Motion.span>
+      </motion.span>
     </div>
   )
 }

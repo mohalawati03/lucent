@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useScroll, useSpring, useTransform } from "motion/react"
-import * as Motion from "motion/react-m"
+import { motion, useScroll, useSpring, useTransform } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -105,7 +104,7 @@ export function PricingLight() {
 
   return (
     <div ref={ref} className={shell}>
-      <Motion.div
+      <motion.div
         /* transformOrigin 50% 0% — the radial's own centre — so the scale
            reads as light spreading outward from its source point at the
            seam, not as the whole layer zooming in from its middle */
@@ -113,7 +112,7 @@ export function PricingLight() {
         className={`${canvas} will-change-transform`}
       >
         {glow}
-      </Motion.div>
+      </motion.div>
     </div>
   )
 }

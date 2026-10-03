@@ -246,22 +246,8 @@ export function SilkVeil({
 
   const theme: "dark" | "light" = resolvedTheme === "dark" ? "dark" : "light"
 
-  /* WebGL waits for the page to settle. Compiling the shaders and drawing
-     the first frames during hydration lengthened a phone's first seconds of
-     unresponsiveness; the CSS aurora under the canvas carries the hero until
-     the silk fades in (the canvas already fades over a second). */
-  const [settled, setSettled] = React.useState(false)
   React.useEffect(() => {
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(() => setSettled(true), { timeout: 1500 })
-      return () => window.cancelIdleCallback(id)
-    }
-    const id = window.setTimeout(() => setSettled(true), 300)
-    return () => window.clearTimeout(id)
-  }, [])
-
-  React.useEffect(() => {
-    if (!mounted || !settled) return
+    if (!mounted) return
     const container = containerRef.current
     const canvas = canvasRef.current
     if (!container || !canvas) return
@@ -288,14 +274,7 @@ export function SilkVeil({
     let cleanupGL = () => {}
 
     try {
-      /* failIfMajorPerformanceCaveat: no context where the browser would
-         draw this shader on the CPU (no GPU, or a blocklisted driver). A
-         full-screen fragment shader redrawn every frame in software is a
-         device working hard for a backdrop, so those visitors get the CSS
-         aurora underneath, as when WebGL is missing. Headless test browsers
-         (Lighthouse, PageSpeed) render without a GPU too, and now measure
-         the page they would actually be given. */
-      gl = canvas.getContext("webgl", { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true })
+      gl = canvas.getContext("webgl", { antialias: false, alpha: false })
       if (!gl) return
 
       const compile = (type: number, source: string) => {
@@ -462,7 +441,7 @@ export function SilkVeil({
       container.removeEventListener("pointerleave", handlePointerLeave)
       cleanupGL()
     }
-  }, [mounted, settled, theme])
+  }, [mounted, theme])
 
   return (
     <div

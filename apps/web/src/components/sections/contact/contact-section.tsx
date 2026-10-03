@@ -2,7 +2,6 @@ import { getTranslations, getLocale } from "next-intl/server"
 
 import { WHATSAPP_HREF } from "@/components/chat/whatsapp"
 import { LeadForm } from "@/components/sections/contact/lead-form"
-import { Toaster } from "@/components/ui/sonner"
 import { company } from "@/content/company"
 
 /* the header nav's hover underline, spoken here (round 6 — the two
@@ -83,9 +82,6 @@ export async function ContactSection() {
         style={{ "--hero-delay": "0.3s" } as React.CSSProperties}
       >
         <LeadForm />
-        {/* the toasts the form raises; mounted here, the one page that uses
-            them, rather than shipping the toast library on every page */}
-        <Toaster />
       </div>
     </div>
   )

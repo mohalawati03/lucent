@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useScroll, useSpring, useTransform } from "motion/react"
-import * as Motion from "motion/react-m"
+import { motion, useScroll, useSpring, useTransform } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -48,9 +47,9 @@ export function Parallax({
     )
 
   return (
-    <Motion.div ref={ref} style={{ y: ySmooth, scale }} className={className}>
+    <motion.div ref={ref} style={{ y: ySmooth, scale }} className={className}>
       {children}
-    </Motion.div>
+    </motion.div>
   )
 }
 
@@ -80,9 +79,9 @@ export function ParallaxLayer({
   if (reduced) return <div className={className}>{children}</div>
 
   return (
-    <Motion.div style={{ y: ySmooth, opacity }} className={className}>
+    <motion.div style={{ y: ySmooth, opacity }} className={className}>
       {children}
-    </Motion.div>
+    </motion.div>
   )
 }
 
@@ -107,8 +106,8 @@ export function Recede({
   if (reduced) return <div className={className}>{children}</div>
 
   return (
-    <Motion.div style={{ y: ySmooth, opacity }} className={className}>
+    <motion.div style={{ y: ySmooth, opacity }} className={className}>
       {children}
-    </Motion.div>
+    </motion.div>
   )
 }

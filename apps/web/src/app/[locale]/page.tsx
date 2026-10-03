@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { HomeDifferentiators } from "@/components/sections/home/differentiators"
-import { HomeFeatureStrip } from "@/components/sections/home/feature-strip"
-import { HomeHero } from "@/components/sections/home/hero"
-import { HomeModules } from "@/components/sections/home/modules"
+import { TrustedBy } from "@/components/sections/home/trusted-by"
+import { PropertyCreed } from "@/components/sections/property/creed"
 import { HomeProblem } from "@/components/sections/home/problem"
-import { JsonLd } from "@/components/shared/json-ld"
-import { PageClosing } from "@/components/shared/page-closing"
+import { HomeCredo } from "@/components/sections/home/credo"
+import { HomeFlagship } from "@/components/sections/home/flagship"
+import { HomeHero } from "@/components/sections/home/hero"
+import { HomeWhiteLabel } from "@/components/sections/home/white-label"
 import type { Locale } from "@/i18n/routing"
-import { localeAlternates, socialMetadata, softwareApplicationJsonLd } from "@/lib/metadata"
+import { localeAlternates } from "@/lib/metadata"
 
 export async function generateMetadata({
   params,
@@ -23,16 +23,9 @@ export async function generateMetadata({
     title: { absolute: t("title") },
     description: t("description"),
     alternates: localeAlternates(locale as Locale, "/"),
-    ...socialMetadata(locale as Locale, "/", t("title"), t("description")),
   }
 }
 
-/**
- * Home (the Oct 2026 spec §3): one platform, two modules — the hero with the
- * product in Arabic, the problem, the two modules, the six features, the four
- * differentiators, and the one action. No testimonials, logos or counts until
- * there are real ones to show (§3.6).
- */
 export default async function HomePage({
   params,
 }: {
@@ -40,17 +33,16 @@ export default async function HomePage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const site = await getTranslations("site")
 
   return (
     <main id="main" className="flex-1">
-      <JsonLd data={softwareApplicationJsonLd(locale as Locale, site("description"))} />
       <HomeHero />
+      <TrustedBy />
       <HomeProblem />
-      <HomeModules />
-      <HomeFeatureStrip />
-      <HomeDifferentiators />
-      <PageClosing />
+      <HomeFlagship />
+      <HomeCredo />
+      <PropertyCreed />
+      <HomeWhiteLabel />
     </main>
   )
 }

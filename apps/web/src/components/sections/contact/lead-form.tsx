@@ -2,8 +2,7 @@
 
 import * as React from "react"
 import { useActionState, useState } from "react"
-import { AnimatePresence } from "motion/react"
-import * as Motion from "motion/react-m"
+import { AnimatePresence, motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { useLocale, useTranslations } from "next-intl"
@@ -240,7 +239,7 @@ export function LeadForm() {
   return (
     <AnimatePresence mode="wait" initial={false}>
       {state.status === "success" ? (
-        <Motion.div
+        <motion.div
           key="success"
           {...swap}
           // Focus can only land once the panel has mounted — with
@@ -261,12 +260,12 @@ export function LeadForm() {
               <Link href="/">{cta("returnHome")}</Link>
             </Button>
             <Button variant="ghost" asChild>
-              <Link href="/features">{success("exploreProperty")}</Link>
+              <Link href="/product">{success("exploreProperty")}</Link>
             </Button>
           </div>
-        </Motion.div>
+        </motion.div>
       ) : (
-        <Motion.form
+        <motion.form
           key="form"
           {...swap}
           action={formAction}
@@ -428,7 +427,7 @@ export function LeadForm() {
               {pending ? t("submitting") : t("submit")}
             </Button>
           </FieldGroup>
-        </Motion.form>
+        </motion.form>
       )}
     </AnimatePresence>
   )

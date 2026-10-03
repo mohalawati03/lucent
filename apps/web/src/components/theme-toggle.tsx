@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 import { useTranslations } from "next-intl"
 import { useTheme } from "@/components/theme-provider"
 
@@ -240,7 +240,7 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
       aria-label={t("toggleTheme")}
       onClick={toggle}
     >
-      <Motion.svg
+      <motion.svg
         width="16"
         height="16"
         viewBox="0 0 24 24"
@@ -256,7 +256,7 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
       >
         <mask id={maskId}>
           <rect x="0" y="0" width="100%" height="100%" fill="white" />
-          <Motion.circle
+          <motion.circle
             initial={false}
             animate={{ cx: isDark ? 17 : 33, cy: isDark ? 8 : 0 }}
             transition={spring}
@@ -265,7 +265,7 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
           />
         </mask>
 
-        <Motion.circle
+        <motion.circle
           cx="12"
           cy="12"
           fill="currentColor"
@@ -276,7 +276,7 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
           transition={spring}
         />
 
-        <Motion.g
+        <motion.g
           initial={false}
           animate={{
             opacity: isDark ? 0 : 1,
@@ -294,8 +294,8 @@ export function ThemeToggle({ sound = true }: { sound?: boolean }) {
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           <line x1="5.64" y1="18.36" x2="4.22" y2="19.78" />
           <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-        </Motion.g>
-      </Motion.svg>
+        </motion.g>
+      </motion.svg>
     </Button>
   )
 }

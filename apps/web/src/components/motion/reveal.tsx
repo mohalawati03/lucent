@@ -1,6 +1,6 @@
 "use client"
 
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
@@ -37,7 +37,7 @@ export function Reveal({
   const variants = reduced ? presets.fade : presets[preset]
 
   return (
-    <Motion.div
+    <motion.div
       initial="hidden"
       whileInView="visible"
       variants={variants}
@@ -50,7 +50,7 @@ export function Reveal({
       className={className}
     >
       {children}
-    </Motion.div>
+    </motion.div>
   )
 }
 

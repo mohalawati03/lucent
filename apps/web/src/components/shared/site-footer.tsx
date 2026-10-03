@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from "next-intl/server"
 
 import { LucentWordmark } from "@/components/brand/logo"
 import { WHATSAPP_HREF } from "@/components/chat/whatsapp"
-
+import { HomeTestimonials } from "@/components/sections/home/testimonials"
 import { JourneyBand } from "@/components/shared/journey-band"
 import { Parallax } from "@/components/motion/parallax"
 import { Reveal } from "@/components/motion/reveal"
-import { FooterSky } from "@/components/shared/footer-sky"
+import { OrbitalHeroSection } from "@/components/ui/orbital-hero-section"
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
 import { FooterRights } from "@/components/shared/footer-rights"
 import { Button } from "@/components/ui/button"
@@ -53,8 +53,7 @@ export async function SiteFooter() {
   const t = await getTranslations("footer")
   const site = await getTranslations("site")
   const closing = await getTranslations("home.closing")
-  /* the night's one action is the site's one action: book a demo */
-  const closingCta = await getTranslations("common.closing")
+  const cta = await getTranslations("common.cta")
   /* the contact line is written once, under contact.direct, and spoken both
      here and on the contact page — so the two surfaces can never drift */
   const direct = await getTranslations("contact.direct")
@@ -66,17 +65,16 @@ export async function SiteFooter() {
     {
       heading: t("columns.product"),
       links: [
-        { label: t("links.platform"), href: "/features" },
-        { label: t("links.pricing"), href: "/pricing" },
-        { label: t("links.bookDemo"), href: "/demo" },
-        { label: t("links.demo"), href: "/live-demo" },
+        { label: t("links.platform"), href: "/product" },
+        { label: t("links.pricing"), href: "/product#pricing" },
+        { label: t("links.demo"), href: "/demo" },
       ],
     },
     {
       heading: t("columns.company"),
       /* founder's order: Contact, then About, then FAQ */
       links: [
-        { label: t("links.referral"), href: "/affiliate" },
+        { label: t("links.referral"), href: "/referral" },
         { label: t("links.contact"), href: "/contact" },
         { label: t("links.about"), href: "/about" },
         { label: t("links.faq"), href: "/faq" },
@@ -85,22 +83,18 @@ export async function SiteFooter() {
     {
       heading: t("columns.legal"),
       links: [
-        { label: t("links.terms"), href: "/legal/terms" },
-        { label: t("links.privacy"), href: "/legal/privacy" },
-        { label: t("links.refunds"), href: "/legal/refunds" },
-        { label: t("links.sla"), href: "/legal/sla" },
-        { label: t("links.acceptableUse"), href: "/legal/acceptable-use" },
-        { label: t("links.dpa"), href: "/legal/dpa" },
+        { label: t("links.privacy"), href: "/privacy" },
+        { label: t("links.terms"), href: "/terms" },
+        { label: t("links.refunds"), href: "/refund-policy" },
       ],
     },
   ]
 
   return (
     <footer className="relative">
-      {/* every page's ending begins the same way: the journey loop, then the
-          descent into night. (The testimonials band that opened it is gone:
-          the Oct 2026 spec allows no testimonials, logos or counts until real
-          clients give them.) */}
+      {/* every page's ending begins the same way: the voices, then the
+          journey loop, then the descent into night */}
+      <HomeTestimonials />
       <JourneyBand />
 
       {/* The descent through dusk into night + the footer itself. The
@@ -134,7 +128,7 @@ export async function SiteFooter() {
               "overall lag" report; star cost scales linearly with the
               count and the shorter band no longer needs the density. */}
           <div className="absolute inset-x-0 bottom-0 h-[290svh] max-h-full [mask-image:linear-gradient(to_bottom,transparent,black_30%)]">
-            <FooterSky
+            <OrbitalHeroSection
               interactive={false}
               maxDpr={2}
               background="#0d1626"
@@ -243,7 +237,7 @@ export async function SiteFooter() {
             <Reveal delay={0.15}>
               <div className="mt-9 flex justify-center">
                 <Button variant="luminous" size="xl" asChild>
-                  <Link href="/demo">{closingCta("cta")}</Link>
+                  <Link href="/subscribe">{cta("requestAccess")}</Link>
                 </Button>
               </div>
             </Reveal>

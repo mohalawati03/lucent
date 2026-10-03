@@ -1,6 +1,6 @@
 "use client"
 
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { EASE, VIEWPORT } from "@/lib/motion"
@@ -26,7 +26,7 @@ export function StepFlowTrack({ count }: { count: number }) {
           the centre of the first and last ring's column */}
       <div className="absolute inset-x-[16.666%] top-1/2 h-0.5 -translate-y-1/2">
         <div className="bg-ice-line/50 absolute inset-0 rounded-full" />
-        <Motion.div
+        <motion.div
           className="bg-lumen absolute inset-0 origin-left rounded-full rtl:origin-right"
           initial={{ scaleX: reduced ? 1 : 0 }}
           whileInView={{ scaleX: 1 }}
@@ -46,7 +46,7 @@ export function StepFlowTrack({ count }: { count: number }) {
               viewBox="0 0 52 52"
               className="pointer-events-none absolute inset-0 size-full -rotate-90 overflow-visible rtl:-scale-x-100"
             >
-              <Motion.circle
+              <motion.circle
                 cx="26"
                 cy="26"
                 r="25"

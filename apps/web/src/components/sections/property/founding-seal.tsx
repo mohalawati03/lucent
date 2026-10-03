@@ -1,6 +1,6 @@
 "use client"
 
-import * as Motion from "motion/react-m"
+import { motion } from "motion/react"
 
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import { useLocale } from "next-intl"
@@ -56,13 +56,13 @@ export function FoundingSeal({ text, className }: { text: string; className?: st
       {reduced ? (
         <div className="absolute inset-0">{seal}</div>
       ) : (
-        <Motion.div
+        <motion.div
           className="absolute inset-0"
           animate={{ rotate: rtl ? -360 : 360 }}
           transition={SPIN}
         >
           {seal}
-        </Motion.div>
+        </motion.div>
       )}
       <LucentMark className="text-ice absolute inset-0 m-auto size-6" />
     </div>

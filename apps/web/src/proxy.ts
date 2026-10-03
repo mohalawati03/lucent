@@ -118,5 +118,9 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   // Skip API routes, Next.js internals, Vercel internals, static files, and
   // extensionless metadata image routes (which must not be locale-redirected)
-  matcher: "/((?!api|trpc|_next|_vercel|opengraph-image|apple-icon|.*\..*).*)",
+  // (\\. — a literal dot, i.e. a file name. Written "\." in a JS string the
+  // backslash vanished, the pattern became "any character", and the locale
+  // middleware ran on "/" alone: every other address typed without /en or
+  // /ar answered 500.)
+  matcher: "/((?!api|trpc|_next|_vercel|opengraph-image|apple-icon|.*\\..*).*)",
 }

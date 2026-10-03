@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
-import * as Motion from "motion/react-m"
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react"
 import { useTranslations } from "next-intl"
 
 import { Reveal } from "@/components/motion/reveal"
@@ -28,7 +27,7 @@ function Word({
 
   return (
     <>
-      <Motion.span style={{ opacity }}>{children}</Motion.span>{" "}
+      <motion.span style={{ opacity }}>{children}</motion.span>{" "}
     </>
   )
 }

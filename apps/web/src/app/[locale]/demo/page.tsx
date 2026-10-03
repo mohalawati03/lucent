@@ -1,23 +1,35 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { MessageCircleIcon, MonitorPlayIcon, PresentationIcon, ShieldCheckIcon } from "lucide-react"
+import {
+  BriefcaseIcon,
+  Building2Icon,
+  ClipboardListIcon,
+  CrownIcon,
+  KeyRoundIcon,
+} from "lucide-react"
 
-import { WHATSAPP_HREF, WhatsAppGlyph } from "@/components/chat/whatsapp"
 import { ParallaxLayer } from "@/components/motion/parallax"
+import { Reveal } from "@/components/motion/reveal"
 import { SilkVeil } from "@/components/motion/silk-veil"
-import { DemoRequestForm } from "@/components/sections/demo/request-form"
-
+import { DemoLaunch } from "@/components/sections/demo/launch"
+import { HERO_SHELL } from "@/components/shared/hero-shell"
 import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
-import { getPathname, Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import { demoBaseUrl, demoUrl } from "@/lib/demo"
 import { pageMetadata } from "@/lib/metadata"
 
-const STEPS = [
-  { key: "s1", Icon: MessageCircleIcon },
-  { key: "s2", Icon: PresentationIcon },
-  { key: "s3", Icon: ShieldCheckIcon },
+/* The five people the demo lets a visitor be — the picker's own roles and
+   glyphs (apps/app demo-picker.tsx), so the page and the door agree. */
+const ROLES = [
+  { key: "owner", Icon: CrownIcon },
+  { key: "manager", Icon: BriefcaseIcon },
+  { key: "staff", Icon: ClipboardListIcon },
+  { key: "landlord", Icon: Building2Icon },
+  { key: "tenant", Icon: KeyRoundIcon },
 ] as const
+
+const STEPS = ["s1", "s2", "s3"] as const
 
 export async function generateMetadata({
   params,
@@ -25,34 +37,42 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return pageMetadata(locale as Locale, "bookDemo", "/demo")
+  return pageMetadata(locale as Locale, "demo", "/demo")
 }
 
 /**
- * /demo — the demo REQUEST (the Oct 2026 spec §10), the one action every page
- * of the site now ends on. The form files the enquiry straight into the
- * platform's admin pipeline as a lead due tomorrow. Beside it: what happens
- * next, the self-serve live demo for the visitor who would rather look first,
- * and the WhatsApp number for the one who would rather just message.
+ * THE LIVE DEMO'S FRONT PAGE (founder, 2026-09-28). /demo used to redirect
+ * straight into the demo app, and the visitor sat on a frozen page while it
+ * loaded. Now it is an ordinary page of the site — it opens at once, says
+ * what the demo is and how it behaves, and the demo itself starts only when
+ * the visitor presses "Open the live demo", which shows its own progress.
+ *
+ * While the visitor reads, the browser is already talking to the demo's
+ * host (preconnect), so the press lands a little sooner.
  */
-export default async function BookDemoPage({
+export default async function DemoPage({
   params,
 }: {
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("bookDemo")
-  const liveDemoHref = getPathname({ locale: locale as Locale, href: "/live-demo" })
+  const t = await getTranslations("demo")
+
+  const launch = {
+    href: demoUrl(locale),
+    label: t("hero.cta"),
+    pendingLabel: t("hero.opening"),
+  }
 
   return (
     <main id="main" className="flex-1">
+      <link rel="preconnect" href={demoBaseUrl()} />
+
       <Section
         drift={false}
-        /* the hero shell's under-the-header trick without its 64svh height:
-           here the form is the point, and it should start above the fold */
-        className="bg-aurora-hero -mt-16 flex items-center overflow-hidden pt-16 *:w-full"
-        innerClassName="pt-20 pb-8 sm:pt-24 sm:pb-10"
+        className={`bg-aurora-hero overflow-hidden ${HERO_SHELL}`}
+        innerClassName="py-20 sm:py-24"
       >
         <ParallaxLayer factor={0.4} className="absolute inset-x-0 -inset-y-[18%]">
           <SilkVeil />
@@ -65,79 +85,74 @@ export default async function BookDemoPage({
             lede={t("hero.lede")}
             ledger={false}
           />
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <DemoLaunch {...launch} />
+            <p className="text-muted-foreground text-sm">{t("hero.note")}</p>
+          </div>
         </div>
       </Section>
 
-      <Section width="default" drift={false} innerClassName="pt-6 pb-28 sm:pt-10 sm:pb-36">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-          <div className="glass rounded-3xl p-6 sm:p-8">
-            <DemoRequestForm liveDemoHref={liveDemoHref} />
-          </div>
-
-          <aside className="flex flex-col gap-6">
-            <div>
-              <h2 className="text-h3">{t("aside.title")}</h2>
-              <ol className="mt-5 space-y-5">
-                {STEPS.map(({ key, Icon }) => (
-                  <li key={key} className="flex gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="bg-ice-veil text-foreground/90 flex size-10 shrink-0 items-center justify-center rounded-full"
-                    >
-                      <Icon className="size-5" />
-                    </span>
-                    <div>
-                      <h3 className="text-base font-medium">{t(`aside.${key}.title`)}</h3>
-                      <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                        {t(`aside.${key}.body`)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="glass rounded-2xl p-5">
-              <div className="flex items-start gap-4">
-                <span
-                  aria-hidden="true"
-                  className="bg-ice-veil text-foreground/90 flex size-10 shrink-0 items-center justify-center rounded-full"
-                >
-                  <MonitorPlayIcon className="size-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-medium">{t("aside.liveTitle")}</h3>
-                  <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                    {t("aside.liveBody")}
-                  </p>
-                  <Link
-                    href="/live-demo"
-                    className="text-lumen mt-3 inline-block text-sm font-medium underline-offset-4 hover:underline"
-                  >
-                    {t("aside.liveCta")}
-                  </Link>
-                </div>
+      <Section width="default" innerClassName="pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <Reveal>
+          <SectionHeading eyebrow={t("roles.eyebrow")} title={t("roles.title")} ledger={false} />
+        </Reveal>
+        <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {/* On a phone each role is one compact row — the glyph beside its
+              words — so five of them do not become a long scroll of tall
+              cards; from sm up they stand as cards, glyph above. */}
+          {ROLES.map(({ key, Icon }) => (
+            <li key={key} className="glass flex h-full items-start gap-4 rounded-2xl p-5 sm:flex-col sm:gap-3">
+              <span
+                aria-hidden="true"
+                className="bg-ice-veil text-foreground/90 flex size-10 shrink-0 items-center justify-center rounded-full"
+              >
+                <Icon className="size-5" />
+              </span>
+              <div className="flex min-w-0 flex-col gap-1 sm:gap-3">
+                <h2 className="text-base font-medium">{t(`roles.${key}.title`)}</h2>
+                <p className="text-muted-foreground text-sm leading-relaxed">{t(`roles.${key}.body`)}</p>
               </div>
-            </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-            <p className="text-muted-foreground text-sm">
-              {t.rich("aside.whatsapp", {
-                wa: (chunks) => (
-                  <a
-                    href={WHATSAPP_HREF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    className="text-foreground inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
-                  >
-                    <WhatsAppGlyph className="size-4" />
-                    {chunks}
-                  </a>
-                ),
-              })}
+      <Section width="default" innerClassName="pt-4 pb-16 sm:pb-20">
+        <Reveal>
+          <SectionHeading eyebrow={t("how.eyebrow")} title={t("how.title")} ledger={false} />
+        </Reveal>
+        <ol className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-3 md:gap-5">
+          {STEPS.map((step, index) => (
+            <li key={step} className="glass h-full rounded-2xl p-6 text-center">
+              <span
+                aria-hidden="true"
+                className="bg-ice-veil text-foreground/90 mx-auto flex size-8 items-center justify-center rounded-full text-sm font-medium"
+              >
+                {index + 1}
+              </span>
+              <h2 className="text-h3 mt-4">{t(`how.${step}.title`)}</h2>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                {t(`how.${step}.body`)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section width="narrow" innerClassName="pt-4 pb-28 sm:pt-8 sm:pb-40">
+        <Reveal>
+          <div className="text-center">
+            <p className="text-eyebrow text-lumen">{t("closing.eyebrow")}</p>
+            <hr className="rule-shimmer rule-shimmer-animate mx-auto mt-3 w-16" aria-hidden="true" />
+            <h2 className="text-h2 mt-6">{t("closing.title")}</h2>
+            <p className="text-lede text-muted-foreground mx-auto mt-4 max-w-xl text-balance">
+              {t("closing.body")}
             </p>
-          </aside>
-        </div>
+            <div className="mt-10 flex justify-center">
+              <DemoLaunch {...launch} />
+            </div>
+          </div>
+        </Reveal>
       </Section>
     </main>
   )

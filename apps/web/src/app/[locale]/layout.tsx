@@ -1,24 +1,21 @@
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next"
-import { Instrument_Serif, Inter, Jost } from "next/font/google"
+import { Instrument_Serif, Inter, Jost, Tajawal } from "next/font/google"
 import { notFound } from "next/navigation"
-import { preload } from "react-dom"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 
-import { LazyChatWidget } from "@/components/chat/lazy-widget"
+import { ChatWidget } from "@/components/chat/widget"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { IdleOffscreen } from "@/components/motion/idle-offscreen"
-import { ConsentedAnalytics, CookieBanner } from "@/components/shared/analytics-consent"
 import { IntroBloom } from "@/components/shared/intro-bloom"
 import { JsonLd } from "@/components/shared/json-ld"
 import { SiteFooter } from "@/components/shared/site-footer"
 import { SiteHeader } from "@/components/shared/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { DirectionProvider } from "@/components/ui/direction"
-
+import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
-import { company } from "@/content/company"
-import { pickClientMessages } from "@/lib/client-messages"
 import { SITE_URL } from "@/lib/metadata"
 
 import "../globals.css"
@@ -26,11 +23,6 @@ import "../globals.css"
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  /* not preloaded: body text paints in its size-matched fallback and swaps
-     when Inter arrives. Every preloaded file was weighed against the first
-     paint on a slow phone (the Oct 2026 Lighthouse target), and the body
-     face is the one whose swap nobody notices. */
-  preload: false,
 })
 
 const jost = Jost({
@@ -55,17 +47,12 @@ const instrumentSerif = Instrument_Serif({
 /* Tajawal: a geometric-humanist Arabic that carries the same calm, airy
    character as Jost, with light weights for the display type. latin too:
    on rtl pages the Arabic-first stack also serves latin runs ("LUCENT",
-   "Tap Payments", prices).
-
-   Self-hosted (public/fonts/tajawal, declared in globals.css), not through
-   next/font: a next/font preload is per layout, and this layout serves both
-   languages, so its five Arabic files were preloaded on every English page
-   too. Here only an Arabic page asks for them — before its first paint, as
-   it must (measured: unpreloaded, the stylesheet discovers them late and the
-   first paint waits). */
-const TAJAWAL_ARABIC = ["200", "300", "400", "500", "700"].map(
-  (weight) => `/fonts/tajawal/tajawal-${weight}-arabic.woff2`
-)
+   "Tap Payments", prices). */
+const tajawal = Tajawal({
+  subsets: ["arabic", "latin"],
+  weight: ["200", "300", "400", "500", "700"],
+  variable: "--font-arabic",
+})
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -115,10 +102,7 @@ export default async function LocaleLayout({
   const dir = locale === "ar" ? "rtl" : "ltr"
   /* Arabic never renders the serif accent (it takes Lumen at a lighter
      weight instead), so the Arabic pages do not carry its variable. */
-  const fonts = [inter.variable, jost.variable]
-  if (locale === "ar") {
-    for (const href of TAJAWAL_ARABIC) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
-  }
+  const fonts = [inter.variable, jost.variable, tajawal.variable]
   if (locale !== "ar") fonts.push(instrumentSerif.variable)
   const messages = await getMessages()
   const t = await getTranslations({ locale, namespace: "common" })
@@ -142,7 +126,7 @@ export default async function LocaleLayout({
           hidden
           dangerouslySetInnerHTML={{
             __html:
-              '<script>try{var t=localStorage.theme;if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/);t=m?m[1]:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}if(t==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}try{var a=localStorage.getItem("lucent-analytics");if(a==="granted"||a==="denied")document.documentElement.setAttribute("data-analytics",a)}catch(e){}</script>',
+              '<script>try{var t=localStorage.theme;if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )lucent_theme_shared=(light|dark)/);t=m?m[1]:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}if(t==="dark"){var r=document.documentElement;r.classList.add("dark");r.style.colorScheme="dark"}}catch(e){}</script>',
           }}
         />
         <JsonLd
@@ -150,23 +134,8 @@ export default async function LocaleLayout({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Lucent",
-            legalName: company.legalName,
             url: SITE_URL,
             logo: `${SITE_URL}/icon.svg`,
-            email: company.email,
-            telephone: "+968 9232 9300",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Muscat",
-              addressCountry: "OM",
-            },
-            areaServed: "OM",
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+968 9232 9300",
-              contactType: "sales",
-              availableLanguage: ["ar", "en"],
-            },
           }}
         />
         <a
@@ -175,7 +144,7 @@ export default async function LocaleLayout({
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider messages={pickClientMessages(messages)}>
+        <NextIntlClientProvider messages={messages}>
           <DirectionProvider dir={dir}>
             <ThemeProvider>
               <MotionProvider>
@@ -188,18 +157,17 @@ export default async function LocaleLayout({
                     z-60 — over the sticky header (z-50), under the skip link
                     and intro bloom (z-100). Fixed-position, so it neither
                     joins the page flow nor interferes with scrolling. */}
-                <LazyChatWidget />
-                <CookieBanner />
-                <ConsentedAnalytics />
+                <ChatWidget />
+                <Toaster />
               </MotionProvider>
             </ThemeProvider>
           </DirectionProvider>
         </NextIntlClientProvider>
-        {/* Cookieless page-view counting (Vercel Web Analytics) now renders
-            inside the providers as <ConsentedAnalytics />: on unless the
-            visitor declines it in the cookie banner (the Oct 2026 spec).
-            Needs Web Analytics switched ON for the lucent-web project in the
-            Vercel dashboard. */}
+        {/* Cookieless page-view counting (Vercel Web Analytics): no cookies,
+            no cross-site identifiers, so the no-consent-banner stance holds.
+            Disclosed in the privacy policy. Needs Web Analytics switched ON
+            for the lucent-web project in the Vercel dashboard. */}
+        <Analytics />
       </body>
     </html>
   )
