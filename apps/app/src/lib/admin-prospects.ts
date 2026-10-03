@@ -1,5 +1,6 @@
 import "server-only"
 
+import { listMonthBaisa } from "@/lib/billing/pricing"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -56,4 +57,26 @@ export const listProspects = async (): Promise<Prospect[] | null> => {
     return null
   }
   return (data ?? []) as Prospect[]
+}
+
+/**
+ * The open pipeline at today's list price (0064, the update §7): every prospect
+ * still in play — neither won nor lost — that told us its unit count, each at
+ * one month of 0.950 a unit within the 25 / 250 OMR minimum and maximum.
+ * Prospects with no count are counted but add nothing, rather than a guess.
+ */
+export const pipelineForecast = (
+  prospects: Prospect[]
+): { open: number; units: number; monthBaisa: number } => {
+  let open = 0
+  let units = 0
+  let monthBaisa = 0
+  for (const p of prospects) {
+    if (p.stage === "won" || p.stage === "lost") continue
+    open += 1
+    if (p.unit_count === null || p.unit_count <= 0) continue
+    units += p.unit_count
+    monthBaisa += listMonthBaisa(p.unit_count)
+  }
+  return { open, units, monthBaisa }
 }

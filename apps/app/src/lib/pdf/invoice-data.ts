@@ -28,6 +28,23 @@ export type InvoicePdfLine = {
   periodEnd: string
   amountBaisa: number
   description: string | null
+  /**
+   * 0064: the line's working, so the invoice explains itself — what kind of
+   * line, the active and archived counts and when they were counted, where
+   * the rate came from, the month before the minimum and the maximum, and
+   * whether either decided it. Null on lines written before 0064.
+   */
+  kind: "subscription" | "restored" | "midterm"
+  activeUnits: number | null
+  archivedUnits: number | null
+  countedAt: string | null
+  rateSource: "bracket" | "custom" | null
+  monthlySubtotalBaisa: number | null
+  floorBaisa: number | null
+  capBaisa: number | null
+  floorApplied: boolean
+  capApplied: boolean
+  paidMonths: number | null
 }
 
 export type InvoicePdfData = {
@@ -90,7 +107,22 @@ type LineRow = {
   period_end: string
   amount_baisa: number | string
   description: string | null
+  line_kind: string | null
+  active_units: number | string | null
+  archived_units: number | string | null
+  counted_at: string | null
+  rate_source: string | null
+  monthly_subtotal_baisa: number | string | null
+  floor_baisa: number | string | null
+  cap_baisa: number | string | null
+  floor_applied: boolean | null
+  cap_applied: boolean | null
+  paid_months: number | string | null
 }
+
+/** A nullable integer column, kept null when absent rather than read as 0. */
+const maybe = (v: number | string | null | undefined): number | null =>
+  v === null || v === undefined ? null : num(v)
 
 const num = (v: number | string | null | undefined): number => {
   if (v === null || v === undefined) return 0
@@ -104,7 +136,9 @@ const INVOICE_SELECT =
   "organizations(name_en, name_ar, cr_number, vat_number, address, default_language)"
 
 const LINE_SELECT =
-  "product, quantity, unit_rate_baisa, period_start, period_end, amount_baisa, description"
+  "product, quantity, unit_rate_baisa, period_start, period_end, amount_baisa, description, " +
+  "line_kind, active_units, archived_units, counted_at, rate_source, monthly_subtotal_baisa, " +
+  "floor_baisa, cap_baisa, floor_applied, cap_applied, paid_months"
 
 /**
  * The Lucent letterhead, resolved once. LUCENT_PRIMARY / LUCENT_ACCENT are put
@@ -146,6 +180,7 @@ export const loadInvoicePdfData = async (
     .select(LINE_SELECT)
     .eq("invoice_id", invoiceId)
     .order("product", { ascending: true })
+    .order("line_kind", { ascending: false })
 
   const lines = ((lineData as LineRow[] | null) ?? []).map((l) => ({
     product: l.product,
@@ -155,6 +190,17 @@ export const loadInvoicePdfData = async (
     periodEnd: l.period_end,
     amountBaisa: num(l.amount_baisa),
     description: l.description,
+    kind: (l.line_kind === "restored" || l.line_kind === "midterm" ? l.line_kind : "subscription") as InvoicePdfLine["kind"],
+    activeUnits: maybe(l.active_units),
+    archivedUnits: maybe(l.archived_units),
+    countedAt: l.counted_at,
+    rateSource: (l.rate_source === "custom" || l.rate_source === "bracket" ? l.rate_source : null) as InvoicePdfLine["rateSource"],
+    monthlySubtotalBaisa: maybe(l.monthly_subtotal_baisa),
+    floorBaisa: maybe(l.floor_baisa),
+    capBaisa: maybe(l.cap_baisa),
+    floorApplied: l.floor_applied === true,
+    capApplied: l.cap_applied === true,
+    paidMonths: maybe(l.paid_months),
   }))
 
   const org = row.organizations

@@ -79,6 +79,8 @@ type Props = {
   hideSummary?: boolean
   /** Colleagues the closing agent may be picked from when completing (0059). */
   colleagues?: { id: string; label: string }[]
+  /** 0064: the unit has been let, so completing its sale asks "keep managing it?" */
+  askKeepManaging?: boolean
   /** Where the listing's own page is, for the unit page's summary to link to. */
   listingHref?: string
 }
@@ -160,6 +162,7 @@ export const UnitSalesSection = ({
   annualRentBaisa,
   hideSummary = false,
   colleagues,
+  askKeepManaging = false,
   listingHref,
 }: Props) => {
   const t = useTranslations("property.sales")
@@ -276,6 +279,7 @@ export const UnitSalesSection = ({
                     askingPriceBaisa={listing.askingPriceBaisa}
                     owners={owners}
                     colleagues={colleagues}
+                    askKeepManaging={askKeepManaging}
                     locale={locale}
                   />
                 </>

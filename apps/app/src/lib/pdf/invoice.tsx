@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config"
 import { formatDate, formatMoney, displayName } from "@/lib/format"
 
 import { PDF_FONT_FAMILY } from "./fonts"
-import type { InvoicePdfBranding, InvoicePdfData } from "./invoice-data"
+import type { InvoicePdfBranding, InvoicePdfData, InvoicePdfLine } from "./invoice-data"
 import type { InvoicePdfStrings } from "./invoice-strings"
 
 /**
@@ -94,6 +94,7 @@ const styles = StyleSheet.create({
   grandValue: { fontSize: 15, fontWeight: 600 },
 
   note: { fontSize: 8, color: MUTED, marginTop: 14 },
+  working: { fontSize: 8, color: MUTED, paddingHorizontal: 10, paddingBottom: 3, marginTop: -3 },
 
   footer: {
     position: "absolute",
@@ -109,6 +110,32 @@ const styles = StyleSheet.create({
   },
   footerText: { fontSize: 7.5, color: MUTED },
 })
+
+/**
+ * The sentences under one invoice line (0064). A line written before 0064
+ * carries none of the working, and prints none.
+ */
+const workingLines = (line: InvoicePdfLine, strings: InvoicePdfStrings, locale: Locale): string[] => {
+  if (line.kind === "restored") return [strings.working.restored]
+  if (line.kind === "midterm") return [strings.working.midterm(String(line.paidMonths ?? "—"))]
+  if (line.activeUnits === null) return []
+  const out = [
+    strings.working.counted({
+      units: String(line.activeUnits),
+      date: formatDate(line.countedAt ?? line.periodStart, locale),
+      rate: money(line.unitRateBaisa, locale),
+      subtotal: money(line.monthlySubtotalBaisa ?? line.activeUnits * line.unitRateBaisa, locale),
+    }),
+  ]
+  if (line.archivedUnits !== null) out.push(strings.working.archivedFree(String(line.archivedUnits)))
+  if (line.rateSource === "custom") out.push(strings.working.agreedRate)
+  if (line.floorApplied && line.floorBaisa !== null)
+    out.push(strings.working.minimumApplied(money(line.floorBaisa, locale)))
+  if (line.capApplied && line.capBaisa !== null)
+    out.push(strings.working.maximumApplied(money(line.capBaisa, locale)))
+  if ((line.paidMonths ?? 1) > 1) out.push(strings.working.annual(String(line.paidMonths)))
+  return out
+}
 
 type Layout = {
   rowDir: "row" | "row-reverse"
@@ -218,10 +245,8 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
           </View>
 
           {data.lines.map((line, i) => (
-            <View
-              key={i}
-              style={[styles.tRow, { flexDirection: rowDir, backgroundColor: i % 2 === 1 ? ZEBRA : "#ffffff" }]}
-            >
+            <View key={i} style={{ backgroundColor: i % 2 === 1 ? ZEBRA : "#ffffff" }} wrap={false}>
+            <View style={[styles.tRow, { flexDirection: rowDir }]}>
               <Text style={[styles.tCell, styles.colProduct, { textAlign: startAlign }]}>
                 {strings.productLabel(line.product)}
               </Text>
@@ -237,6 +262,15 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
               <Text style={[styles.tCell, styles.colAmount, { textAlign: endAlign }]}>
                 {money(line.amountBaisa, locale)}
               </Text>
+            </View>
+            {/* 0064: how the line was reached, in the client's language — the
+                count and its date, the rate, the archived units (free), and
+                the minimum or maximum when one decided the month. */}
+            {workingLines(line, strings, locale).map((sentence, j) => (
+              <Text key={j} style={[styles.working, { textAlign: startAlign }]}>
+                {sentence}
+              </Text>
+            ))}
             </View>
           ))}
         </View>

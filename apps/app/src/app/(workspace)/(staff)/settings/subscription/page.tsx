@@ -27,8 +27,8 @@ import {
   subscriptionStatusTone,
 } from "@/lib/billing/display"
 import {
-  subscriptionLineBaisa,
-  unitRateBaisa,
+  meterMonth,
+  paidMonths,
   type BillingCycle,
 } from "@/lib/billing/pricing"
 import { paypalConfigured } from "@/lib/billing/paypal"
@@ -69,6 +69,25 @@ type InvoiceRow = {
   total_baisa: number | string | null
   status: string
   issued_at: string | null
+}
+
+/** 0064's public.subscription_meter(): this month's meter, and the next 1st's. */
+type MeterRow = {
+  basis_active: number
+  live_active: number
+  billed_archived: number | null
+  live_archived: number
+  counted_at: string | null
+  rate_baisa: number
+  rate_source: "bracket" | "custom"
+  custom_rate_until: string | null
+  next_rate_baisa: number
+  floor_baisa: number
+  cap_baisa: number
+  month_baisa: number
+  paid_months: number
+  next_count_on: string
+  rate_rise: boolean
 }
 
 const num = (v: number | string | null | undefined): number => {
@@ -135,12 +154,22 @@ export default async function SubscriptionSettingsPage({
   const status = billing?.subscription_status ?? "trial"
   const cycle: BillingCycle =
     billing?.billing_cycle === "annual" ? "annual" : "monthly"
-  const units = num(billing?.billed_units)
-  // The rate the ledger actually carries wins; the pricing constant is only a
-  // fallback for a row minted before the founder's terms were stamped on it.
-  const rateBaisa =
-    billing?.unit_rate_baisa != null ? num(billing.unit_rate_baisa) : unitRateBaisa(cycle)
-  const periodBaisa = subscriptionLineBaisa(units, cycle)
+
+  // 0064: the meter, as the database runs it — this month's count, the rate it
+  // got (bracket or agreed), the minimum and the maximum, and the next 1st.
+  // Absent (a database before 0064, or no subscription row), the page prices
+  // the billed count at list terms instead, as it always did.
+  const { data: meterData } = await supabase.rpc("subscription_meter")
+  const meter = (meterData as MeterRow | null) ?? null
+  const units = meter ? num(meter.basis_active) : num(billing?.billed_units)
+  const fallback = meterMonth(units)
+  const rateBaisa = meter ? num(meter.rate_baisa) : fallback.rateBaisa
+  const monthBaisa = meter ? num(meter.month_baisa) : fallback.amountBaisa
+  const floorBaisa = meter ? num(meter.floor_baisa) : fallback.floorBaisa
+  const capBaisa = meter ? num(meter.cap_baisa) : fallback.capBaisa
+  const subtotalBaisa = units * rateBaisa
+  const periodBaisa = monthBaisa * (meter ? num(meter.paid_months) : paidMonths(cycle))
+  const archivedUnits = meter ? num(meter.live_archived) : 0
   // 0041 may not be applied yet: an absent column simply reads "not cancelling".
   const pendingCancel = billing?.cancel_at_period_end === true
   const periodEndLabel = formatDate(billing?.current_period_end, locale)
@@ -152,11 +181,40 @@ export default async function SubscriptionSettingsPage({
       label: t("facts.cycle"),
       value: cycle === "annual" ? t("facts.cycleAnnual") : t("facts.cycleMonthly"),
     },
-    { label: t("facts.billedUnits"), value: String(units) },
-    { label: t("facts.unitRate"), value: formatSubscriptionMoney(rateBaisa, locale) },
+    {
+      label: t("facts.activeUnits"),
+      value:
+        meter && num(meter.live_active) !== units
+          ? t("facts.activeUnitsToday", { counted: String(units), today: String(num(meter.live_active)) })
+          : String(units),
+    },
+    { label: t("facts.archivedUnits"), value: t("facts.archivedFree", { count: String(archivedUnits) }) },
+    {
+      label: t("facts.unitRate"),
+      value:
+        meter?.rate_source === "custom"
+          ? t("facts.agreedRate", {
+              rate: formatSubscriptionMoney(rateBaisa, locale),
+              until: meter.custom_rate_until ? formatDate(meter.custom_rate_until, locale) : "—",
+            })
+          : formatSubscriptionMoney(rateBaisa, locale),
+    },
+    {
+      label: t("facts.monthAmount"),
+      value:
+        subtotalBaisa < floorBaisa
+          ? t("facts.minimumApplied", { amount: formatSubscriptionMoney(monthBaisa, locale) })
+          : subtotalBaisa > capBaisa
+            ? t("facts.maximumApplied", { amount: formatSubscriptionMoney(monthBaisa, locale) })
+            : formatSubscriptionMoney(monthBaisa, locale),
+    },
     {
       label: t("facts.periodAmount"),
       value: formatSubscriptionMoney(periodBaisa, locale),
+    },
+    {
+      label: t("facts.limits"),
+      value: `${formatSubscriptionMoney(floorBaisa, locale)} – ${formatSubscriptionMoney(capBaisa, locale)}`,
     },
     {
       label: t("facts.currentPeriod"),
@@ -245,6 +303,20 @@ export default async function SubscriptionSettingsPage({
               </div>
             ))}
           </dl>
+
+          {/* 0064: the warning before a rate rises — the live count has
+              fallen into a dearer bracket, so the next 1st's count prices every
+              unit higher. Said in the brand's wash, the cancellation band's
+              register: a fact to act on, not an alarm. */}
+          {meter?.rate_rise && (
+            <p role="status" className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-brand-ink">
+              {t("rateRise", {
+                count: String(num(meter.live_active)),
+                rate: String(num(meter.next_rate_baisa)),
+                date: formatDate(meter.next_count_on, locale),
+              })}
+            </p>
+          )}
 
           {pendingCancel ? (
             /* The scheduled end, said in the brand's own wash — a fact band,

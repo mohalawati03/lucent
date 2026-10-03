@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import { BanknoteIcon, PencilIcon, ReceiptTextIcon, WrenchIcon } from "lucide-react"
 
-import { ArchiveUnit } from "@/components/property/units/archive-unit"
+import { ArchiveUnit, ArchiveUnitDialog } from "@/components/property/units/archive-unit"
 import { DeleteUnit } from "@/components/property/units/delete-unit"
 import { DocumentsCard } from "@/components/property/documents/documents-card"
 import { PrintButton } from "@/components/property/units/print-button"
@@ -63,9 +63,15 @@ type Unit = {
   market_rent_baisa: number
   vacant_since: string | null
   archived_at: string | null
+  /** 0064: why the office archived it, or which automatic rule did */
+  archive_reason: string | null
+  archived_by_rule: string | null
   permit_number: string | null
   permit_expiry_date: string | null
 }
+
+/** 0064's unit_archive_outlook: when a sold unit will archive itself, and why. */
+type ArchiveOutlook = { auto_archive_on: string | null; auto_archive_rule: string | null }
 
 type Contract = {
   id: string
@@ -146,7 +152,7 @@ const loadUnit = async (id: string) => {
   const { data } = await supabase
     .from("units")
     .select(
-      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since, archived_at, permit_number, permit_expiry_date"
+      "id, building_id, unit_number, floor, type, bedrooms, bathrooms, area_sqm, furnished, status, market_rent_baisa, vacant_since, archived_at, archive_reason, archived_by_rule, permit_number, permit_expiry_date"
     )
     .eq("id", id)
     .is("deleted_at", null)
@@ -293,6 +299,25 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
   // it always did. The owners list (for the complete-sale buyer picker) is only
   // fetched when the sale side is actually on for this building.
   const sales = await loadUnitSales(supabase, id, unit.building_id)
+  // 0064: a sold unit archives itself when its rule comes due — say when, and
+  // why, so nobody is surprised to find it in the archive.
+  const outlook: ArchiveOutlook | null =
+    !unit.archived_at && sales.soldAt
+      ? ((await supabase.rpc("unit_archive_outlook", { p_unit_id: id })).data as ArchiveOutlook | null)
+      : null
+  const archiveFact: RecordFact | null = unit.archived_at
+    ? {
+        label: t("archive.factArchived"),
+        value: `${
+          unit.archived_by_rule ? t(`archive.rules.${unit.archived_by_rule}`) : unit.archive_reason || "–"
+        } · ${formatDate(unit.archived_at, locale)}`,
+      }
+    : outlook?.auto_archive_on && outlook.auto_archive_rule
+      ? {
+          label: t("archive.factAutoArchive"),
+          value: `${formatDate(outlook.auto_archive_on, locale)} · ${t(`archive.rules.${outlook.auto_archive_rule}`)}`,
+        }
+      : null
   const showSales = sales.enabled
   // 0059: completing a sale names the agent who closed it, so a manager on an
   // open listing gets the team to pick from.
@@ -405,6 +430,7 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
           { label: t("form.waterAccount"), value: internal?.water_account || "–" },
           ...permitFacts,
         ]),
+    ...(archiveFact ? [archiveFact] : []),
   ]
 
   // Three figures, not four: the outstanding balance is the Money section own
@@ -487,8 +513,8 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
           {canManage && canWrite && (
             <>
               <DropdownMenuSeparator />
-              {/* 0051: archive (sold or ended, record kept, 100 baisa a month)
-                  or bring it back into the active count. */}
+              {/* 0051/0064: archive (nothing happening in it: history kept,
+                  never billed) or bring it back into the active count. */}
               <ArchiveUnit id={id} archived={Boolean(unit.archived_at)} />
             </>
           )}
@@ -501,6 +527,9 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
         </>
       }
     >
+      {/* 0064: the archive's reason dialog, outside the actions menu so it
+          outlives the menu closing; the menu item only asks it to open. */}
+      {canManage && canWrite && !unit.archived_at && <ArchiveUnitDialog id={id} />}
       {/* A permanent, printable page (§8.4.2, §8.16): the office chrome falls
           away and the unit fills the sheet, every section of it — see
           RecordPanel, which prints the ones the screen is hiding. Scoped to this
@@ -675,6 +704,7 @@ export default async function UnitDetailPage({ params, searchParams }: PageProps
             owners={saleOwners}
             annualRentBaisa={annualRentBaisa}
             colleagues={saleColleagues}
+            askKeepManaging={contracts.length > 0}
             listingHref={sales.listing ? `/sales/${sales.listing.id}` : undefined}
           />
         </RecordPanel>

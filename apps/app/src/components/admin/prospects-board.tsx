@@ -6,8 +6,8 @@ import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import { Badge } from "@/components/ui/badge"
 import type { Locale } from "@/i18n/config"
-import { PROSPECT_STAGES, type Prospect, type ProspectStage } from "@/lib/admin-prospects"
-import { formatDate, formatNumber } from "@/lib/format"
+import { PROSPECT_STAGES, pipelineForecast, type Prospect, type ProspectStage } from "@/lib/admin-prospects"
+import { formatDate, formatMoney, formatNumber } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 const th =
@@ -87,6 +87,7 @@ export async function ProspectsBoard({
   const counts = new Map<string, number>()
   for (const p of prospects) counts.set(p.stage, (counts.get(p.stage) ?? 0) + 1)
   const shown = stage ? prospects.filter((p) => p.stage === stage) : prospects
+  const forecast = pipelineForecast(prospects)
   const due = prospects.filter(
     (p) =>
       p.stage !== "won" && p.stage !== "lost" && p.next_action_date !== null && p.next_action_date <= today
@@ -134,6 +135,18 @@ export async function ProspectsBoard({
       </nav>
 
       {due > 0 ? <p className="mb-4 text-sm text-muted-foreground">{t("dueLine", { count: due })}</p> : null}
+
+      {/* 0064: what the open pipeline would bring each month at today's list
+          price — 0.950 a unit, the minimum and the maximum applied. */}
+      {forecast.open > 0 ? (
+        <p className="mb-4 text-sm text-muted-foreground">
+          {t("forecastLine", {
+            count: forecast.open,
+            units: formatNumber(forecast.units, locale),
+            amount: formatMoney(forecast.monthBaisa, locale),
+          })}
+        </p>
+      ) : null}
 
       {shown.length === 0 ? (
         <EmptyState title={t("emptyTitle")} body={t("emptyBody")} />

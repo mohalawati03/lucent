@@ -80,6 +80,9 @@ export type QueueKey =
   | "contracts_expiring"
   | "maintenance_open"
   | "units_vacant"
+  // 0064: the owner's own bill — the live count has fallen into a dearer
+  // bracket, and the next 1st's count will raise the per-unit rate
+  | "rate_rise"
 
 /**
  * One queue row: a count, the money total behind it when the row carries money
@@ -94,6 +97,8 @@ export type QueueRow = {
   count: number
   totalBaisa: number | null
   href: string | null
+  /** Extra message values a row needs beyond its count (rate_rise: units, rate, an ISO date). */
+  params?: Record<string, string>
 }
 
 /**

@@ -197,7 +197,11 @@ export default async function WorkspaceDashboard({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-0 grow">
           <Suspense fallback={<GreetingBandSkeleton />}>
-            <GreetingBand isManager={isManager} locale={locale} />
+            <GreetingBand
+              isManager={isManager}
+              isOwner={hasProductRole(user, PRODUCT, "owner")}
+              locale={locale}
+            />
           </Suspense>
         </div>
         {isManager && (

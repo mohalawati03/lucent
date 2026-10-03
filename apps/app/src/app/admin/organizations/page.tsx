@@ -2,11 +2,12 @@ import { getTranslations } from "next-intl/server"
 
 import { ClientsRegister, type ClientRow } from "@/components/admin/clients-register"
 import { CreateOrgDialog } from "@/components/admin/create-org-dialog"
-import { listOrganizations } from "@/components/admin/data"
+import { listOrganizations, listSubscriptionMeters } from "@/components/admin/data"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
+import { meterMonth, paidMonths } from "@/lib/billing/pricing"
 import { displayName, formatDate, formatMoney } from "@/lib/format"
 
 /**
@@ -28,7 +29,7 @@ export default async function AdminOrganizationsPage() {
   const t = await getTranslations("admin.orgs")
   const tDetail = await getTranslations("admin.detail")
 
-  const orgs = await listOrganizations()
+  const [orgs, meters] = await Promise.all([listOrganizations(), listSubscriptionMeters()])
 
   const nf = new Intl.NumberFormat(
     locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
@@ -46,11 +47,16 @@ export default async function AdminOrganizationsPage() {
       cycle: org.billingCycle,
       unitsLabel: nf.format(org.billedUnits),
       periodEnd: formatDate(org.currentPeriodEnd, locale),
-      // The monthly-equivalent worth of the account: billed units × the row's
-      // own per-unit-per-month rate (one rate for both cycles — the annual
-      // advantage is months 11 and 12 free, not a lower figure).
+      // The monthly-equivalent worth of the account, off the meter (0064):
+      // the bracket or agreed rate, the 25 / 250 OMR minimum and maximum, and
+      // an annual term's ten paid months spread over twelve. A database
+      // without the meter prices the billed count at list terms.
       monthlyEquivalent: t("amountPerMonth", {
-        amount: formatMoney(org.billedUnits * org.unitRateBaisa, locale),
+        amount: formatMoney(
+          meters?.get(org.id)?.mrrBaisa ??
+            Math.round((meterMonth(org.billedUnits).amountBaisa * paidMonths(org.billingCycle)) / (org.billingCycle === "annual" ? 12 : 1)),
+          locale
+        ),
       }),
       ownerName: ownerName === "" ? null : ownerName,
       ownerEmail: org.ownerContact?.email ?? null,

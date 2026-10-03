@@ -355,9 +355,10 @@ export async function recordInstallmentPayment(
  * Complete a sale. Manager, because it is the transaction that changes what the
  * office is holding. complete_unit_sale() marks the listing sold with its price
  * and buyer and FLAGS the unit sold (sold_at / sold_price / sale_listing_id) with
- * NO cascade — the unit's lease and billing are untouched, which the dialog says
- * before this is called. The buyer, when named, must be one of the office's own
- * owners; an empty select means "buyer not recorded".
+ * NO cascade — the unit's lease carries on, which the dialog says before this is
+ * called. The buyer, when named, must be one of the office's own owners; an
+ * empty select means "buyer not recorded". 0064: a rental unit's "keep managing
+ * it?" answer rides along — it decides whether the unit later archives itself.
  */
 export async function completeUnitSale(
   listingId: string,
@@ -374,6 +375,13 @@ export async function completeUnitSale(
   const buyerOwnerId = buyerRaw === "" ? null : buyerRaw
   // 0059: the agent who closed; blank leaves it to the listing's own agent.
   const closerRaw = String(formData.get("closing_agent_id") ?? "").trim()
+  // 0064: a rental unit's answer to "do you keep managing it for the new
+  // owner?" — asked only when the dialog asked it, and then required.
+  const keepRaw = String(formData.get("keep_managing") ?? "").trim()
+  if (formData.get("ask_keep_managing") === "1" && keepRaw !== "yes" && keepRaw !== "no") {
+    return { ok: false, error: "invalid" }
+  }
+  const keepManaging = keepRaw === "yes" ? true : keepRaw === "no" ? false : null
 
   const supabase = await createServerSupabase()
   const { error } = await supabase.rpc("complete_unit_sale", {
@@ -381,6 +389,7 @@ export async function completeUnitSale(
     p_sold_price_baisa: soldPrice,
     p_buyer_owner_id: buyerOwnerId,
     p_closing_agent_id: closerRaw === "" ? null : closerRaw,
+    p_continue_managing: keepManaging,
   })
 
   if (error) {

@@ -17,7 +17,7 @@ export const formatSubscriptionMoney = (baisa: number | string, locale: Locale):
   formatMoney(baisa, locale)
 
 /**
- * The per-unit rate a cycle carries, as "OMR 0.650" — the same string for BOTH
+ * The list rate a cycle carries, as "OMR 0.950" — the same string for BOTH
  * cycles, because there is one rate and the annual advantage is months 11 and
  * 12 free, not a lower figure. The rate is a per-unit-per-month baisa integer,
  * formatted through the money path.

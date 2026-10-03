@@ -1,45 +1,50 @@
 "use client"
 
-import { useTransition } from "react"
+import { useEffect, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArchiveIcon, ArchiveRestoreIcon } from "lucide-react"
 import { toast } from "sonner"
 
+import { Button } from "@/components/ui/button"
 import { DropdownMenuItem } from "@/components/ui/dropdown"
+import { Label } from "@/components/ui/label"
+import { Modal } from "@/components/ui/modal"
+import { RadioField, RadioGroup } from "@/components/ui/radio"
+import { Textarea } from "@/components/ui/textarea"
 
 import { archiveUnit, unarchiveUnit } from "./actions"
 
 /**
- * Archive or restore a unit, from the record page's menu (0051). An archived
- * unit is one the office no longer manages day to day — sold, or its
- * management ended — kept with its whole history and billed at 100 baisa a
- * month instead of 650. When the database refuses (a live tenancy, an open
- * sale listing, a charge this month), the toast says which, so the office
- * knows what to finish first.
+ * Archive or restore a unit, from the record page's menu (0051, re-ruled by
+ * 0064). Archived means NO MONEY MOVING AND NO WORK HAPPENING — the unit keeps
+ * its whole history and is never billed. A manual archive needs a reason; the
+ * database refuses a unit with a tenancy, an open sale listing, any scheduled
+ * cheque, instalment or rent, or a charge this month, and the toast says which,
+ * so the office knows what to finish first. Restoring is one click: the unit
+ * is active at once (and, if it was archived before this month, billed for
+ * the rest of it, pro rata).
+ *
+ * The reason dialog lives OUTSIDE the menu (ArchiveUnitDialog, rendered by the
+ * page): a dialog mounted inside a dropdown would unmount the moment the menu
+ * closed. The menu item only asks it to open.
  */
+
+const OPEN_EVENT = "lucent:archive-unit"
+
 export const ArchiveUnit = ({ id, archived }: { id: string; archived: boolean }) => {
   const t = useTranslations("property.units.archive")
   const router = useRouter()
   const [pending, start] = useTransition()
 
-  const run = () =>
+  const restore = () =>
     start(async () => {
-      if (archived) {
-        const result = await unarchiveUnit(id)
-        if (!result.ok) {
-          toast.error(t("failed"))
-          return
-        }
-        toast.success(t("restored"))
-      } else {
-        const result = await archiveUnit(id)
-        if (!result.ok) {
-          toast.error(t(`refused.${result.reason}`))
-          return
-        }
-        toast.success(t("archived"))
+      const result = await unarchiveUnit(id)
+      if (!result.ok) {
+        toast.error(t("failed"))
+        return
       }
+      toast.success(t("restored"))
       router.refresh()
     })
 
@@ -48,11 +53,113 @@ export const ArchiveUnit = ({ id, archived }: { id: string; archived: boolean })
       disabled={pending}
       icon={archived ? <ArchiveRestoreIcon aria-hidden /> : <ArchiveIcon aria-hidden />}
       onSelect={(event) => {
-        event.preventDefault()
-        run()
+        if (archived) {
+          event.preventDefault()
+          restore()
+          return
+        }
+        // after the menu has closed and handed focus back, so the dialog's
+        // own focus trap is the last word
+        window.setTimeout(() => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id })), 0)
       }}
     >
       {archived ? t("restore") : t("archive")}
     </DropdownMenuItem>
+  )
+}
+
+const REASONS = ["sold_paid", "withdrawn", "exclusivity", "not_managed", "other"] as const
+type ReasonCode = (typeof REASONS)[number]
+
+export const ArchiveUnitDialog = ({ id }: { id: string }) => {
+  const t = useTranslations("property.units.archive")
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [code, setCode] = useState<ReasonCode | null>(null)
+  const [note, setNote] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const [pending, start] = useTransition()
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== id) return
+      setCode(null)
+      setNote("")
+      setError(null)
+      setOpen(true)
+    }
+    window.addEventListener(OPEN_EVENT, onOpen)
+    return () => window.removeEventListener(OPEN_EVENT, onOpen)
+  }, [id])
+
+  const trimmed = note.trim()
+  const ready = code !== null && (code !== "other" || trimmed.length > 0)
+
+  const submit = () =>
+    start(async () => {
+      if (!code) return
+      // The reason is kept in the words the office chose, in its own language.
+      const reason =
+        code === "other" ? trimmed : trimmed ? `${t(`reasons.${code}`)} — ${trimmed}` : t(`reasons.${code}`)
+      const result = await archiveUnit(id, reason)
+      if (!result.ok) {
+        setError(t(`refused.${result.reason}`))
+        return
+      }
+      setOpen(false)
+      toast.success(t("archived"))
+      router.refresh()
+    })
+
+  return (
+    <Modal
+      open={open}
+      onOpenChange={setOpen}
+      title={t("dialogTitle")}
+      description={t("dialogBody")}
+      footer={
+        <>
+          <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={pending}>
+            {t("cancel")}
+          </Button>
+          <Button type="button" onClick={submit} loading={pending} disabled={!ready}>
+            {t("confirm")}
+          </Button>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <RadioGroup
+          value={code ?? ""}
+          onValueChange={(value) => {
+            setCode(value as ReasonCode)
+            setError(null)
+          }}
+          aria-label={t("reasonLabel")}
+        >
+          {REASONS.map((reason) => (
+            <RadioField key={reason} value={reason} label={t(`reasons.${reason}`)} labelClassName="font-normal" />
+          ))}
+        </RadioGroup>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="archive-note">{code === "other" ? t("noteRequired") : t("noteOptional")}</Label>
+          <Textarea
+            id="archive-note"
+            value={note}
+            maxLength={400}
+            rows={2}
+            onChange={(event) => {
+              setNote(event.target.value)
+              setError(null)
+            }}
+          />
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-destructive-ink">
+            {error}
+          </p>
+        )}
+      </div>
+    </Modal>
   )
 }

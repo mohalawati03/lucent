@@ -34,8 +34,8 @@ export const getDashboardMetricsCached = cache(
 )
 
 export const getTaskQueueCached = cache(
-  async (isManager: boolean): Promise<QueueRow[]> => {
+  async (isManager: boolean, isOwner = false): Promise<QueueRow[]> => {
     const supabase = await createServerSupabase()
-    return getTaskQueue(supabase, { isManager })
+    return getTaskQueue(supabase, { isManager, isOwner })
   }
 )

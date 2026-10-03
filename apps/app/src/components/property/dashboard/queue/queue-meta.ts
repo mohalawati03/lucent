@@ -4,6 +4,7 @@ import {
   DoorOpenIcon,
   FileClockIcon,
   LandmarkIcon,
+  TrendingUpIcon,
   WrenchIcon,
 } from "lucide-react"
 
@@ -43,4 +44,21 @@ export const QUEUE_META: Record<QueueKey, QueueMeta> = {
   contracts_expiring: { Icon: FileClockIcon, tone: "brand", msg: "expiringContracts" },
   maintenance_open: { Icon: WrenchIcon, tone: "neutral", msg: "maintenanceOpen" },
   units_vacant: { Icon: DoorOpenIcon, tone: "neutral", msg: "vacantUnits" },
+  // 0064: a nudge about the owner's own bill, on the brand wash like a contract
+  // about to expire — act before the 1st, nothing is lost yet
+  rate_rise: { Icon: TrendingUpIcon, tone: "brand", msg: "rateRise" },
 }
+
+/**
+ * The values a row's message reads: its count, and any extra a row carries —
+ * the rate warning's date, formatted here so every surface shows it alike.
+ */
+export const queueMessageValues = (
+  row: { count: number; params?: Record<string, string> },
+  formatDay: (iso: string) => string
+): Record<string, string | number> => ({
+  count: row.count,
+  n: String(row.count),
+  ...row.params,
+  ...(row.params?.date ? { date: formatDay(row.params.date) } : {}),
+})

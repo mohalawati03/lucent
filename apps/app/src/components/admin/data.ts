@@ -766,3 +766,106 @@ export const listCheckoutRequests = async (): Promise<
     .map(looseCheckoutRequest)
     .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))
 }
+
+// ── the meter, per client (0064) ─────────────────────────────────────────────
+
+/**
+ * One client's meter as public.admin_subscription_meters() reads it: the count
+ * this month bills (basis) beside today's live count, the rate it got and
+ * where from (the private bracket, or an agreed rate), the month, and the
+ * monthly equivalent the MRR sums (an annual term's ten paid months spread
+ * over twelve). Demo offices never appear.
+ */
+export type SubscriptionMeter = {
+  orgId: string
+  slug: string
+  nameEn: string
+  nameAr: string
+  status: SubscriptionStatus
+  cycle: "monthly" | "annual"
+  basisActive: number
+  liveActive: number
+  rateBaisa: number
+  rateSource: "bracket" | "custom"
+  monthBaisa: number
+  mrrBaisa: number
+}
+
+type MeterRow = {
+  org_id: string
+  slug: string
+  name_en: string
+  name_ar: string
+  status: string
+  cycle: string
+  basis_active: number | string | null
+  live_active: number | string | null
+  rate_baisa: number | string | null
+  rate_source: string | null
+  month_baisa: number | string | null
+  mrr_baisa: number | string | null
+}
+
+/**
+ * Every client's meter, keyed by org. `null` — distinct from an empty map —
+ * when the RPC is not on this database yet (pre-0064): the callers then fall
+ * back to pricing the billed count at list terms.
+ */
+export const listSubscriptionMeters = async (): Promise<Map<string, SubscriptionMeter> | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase.rpc("admin_subscription_meters")
+  if (error) return null
+  const meters = new Map<string, SubscriptionMeter>()
+  for (const row of (data ?? []) as MeterRow[]) {
+    meters.set(row.org_id, {
+      orgId: row.org_id,
+      slug: row.slug,
+      nameEn: row.name_en,
+      nameAr: row.name_ar,
+      status: row.status as SubscriptionStatus,
+      cycle: cycleOf(row.cycle),
+      basisActive: num(row.basis_active),
+      liveActive: num(row.live_active),
+      rateBaisa: num(row.rate_baisa),
+      rateSource: row.rate_source === "custom" ? "custom" : "bracket",
+      monthBaisa: num(row.month_baisa),
+      mrrBaisa: num(row.mrr_baisa),
+    })
+  }
+  return meters
+}
+
+/** The agreed-rate terms on a client's subscription record (0064). */
+export type SubscriptionTerms = {
+  customRateBaisa: number | null
+  discountReason: string | null
+  customRateUntil: string | null
+  floorBaisa: number
+  capBaisa: number
+}
+
+/** One client's terms, read through the admin-gated org_product_billing view. */
+export const getSubscriptionTerms = async (orgId: string): Promise<SubscriptionTerms | null> => {
+  const supabase = await createServerSupabase()
+  const { data, error } = await supabase
+    .from("org_product_billing")
+    .select("custom_rate_baisa, discount_reason, custom_rate_until, floor_baisa, cap_baisa")
+    .eq("org_id", orgId)
+    .eq("product", "property")
+    .maybeSingle()
+  if (error || !data) return null
+  const row = data as {
+    custom_rate_baisa: number | string | null
+    discount_reason: string | null
+    custom_rate_until: string | null
+    floor_baisa: number | string | null
+    cap_baisa: number | string | null
+  }
+  return {
+    customRateBaisa: row.custom_rate_baisa === null ? null : num(row.custom_rate_baisa),
+    discountReason: row.discount_reason,
+    customRateUntil: row.custom_rate_until,
+    floorBaisa: num(row.floor_baisa),
+    capBaisa: num(row.cap_baisa),
+  }
+}

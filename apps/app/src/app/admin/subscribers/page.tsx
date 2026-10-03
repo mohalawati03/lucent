@@ -4,8 +4,10 @@ import { getTranslations } from "next-intl/server"
 import {
   listCheckoutRequests,
   listOrganizations,
+  listSubscriptionMeters,
   type CheckoutRequestRecord,
 } from "@/components/admin/data"
+import { RevenueBrackets } from "@/components/admin/revenue-brackets"
 import { DismissRequestDialog } from "@/components/admin/dismiss-request-dialog"
 import { ProvisionRequestDialog } from "@/components/admin/provision-request-dialog"
 import { StatusBadge } from "@/components/admin/status-badge"
@@ -14,7 +16,7 @@ import { PageHeader } from "@/components/shared/page-header"
 import { Badge } from "@/components/ui/badge"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
-import { subscriptionLineBaisa } from "@/lib/billing/pricing"
+import { paidMonths, subscriptionLineBaisa } from "@/lib/billing/pricing"
 import { publicEnv } from "@/lib/env"
 import { displayName, formatDate, formatMoney } from "@/lib/format"
 import { cn } from "@/lib/utils"
@@ -63,9 +65,10 @@ export default async function AdminSubscribersPage() {
   const t = await getTranslations("admin.subscribers")
   const tStatus = await getTranslations("admin.status")
 
-  const [requests, orgs] = await Promise.all([
+  const [requests, orgs, meters] = await Promise.all([
     listCheckoutRequests(),
     listOrganizations(),
+    listSubscriptionMeters(),
   ])
 
   // The address a requested slug would resolve to, shown whole so the founder
@@ -79,6 +82,16 @@ export default async function AdminSubscribersPage() {
     t(cycle === "annual" ? "totalPerYear" : "totalPerMonth", {
       amount: formatMoney(subscriptionLineBaisa(n, cycle), locale),
     })
+  // A live subscription is priced off its meter (0064): its bracket or agreed
+  // rate, the minimum and the maximum, for one term. A request is priced at
+  // list terms — it has no meter yet.
+  const termFor = (orgId: string, n: number, cycle: "monthly" | "annual") => {
+    const meter = meters?.get(orgId)
+    if (!meter) return amountFor(n, cycle)
+    return t(cycle === "annual" ? "totalPerYear" : "totalPerMonth", {
+      amount: formatMoney(meter.monthBaisa * paidMonths(cycle), locale),
+    })
+  }
 
   const requestStatus = (request: CheckoutRequestRecord) => {
     const known = REQUEST_STATUS[request.status.toLowerCase()]
@@ -94,6 +107,9 @@ export default async function AdminSubscribersPage() {
       <PageHeader title={t("title")} description={t("description")} />
 
       <div className="flex flex-col gap-10">
+        {/* 0064: MRR against the goals, and the private rate ladder */}
+        {meters && <RevenueBrackets meters={[...meters.values()]} locale={locale} />}
+
         {/* ── checkout requests ────────────────────────────────────────────── */}
         <section className="flex flex-col gap-3" aria-labelledby="checkout-requests">
           <div>
@@ -332,7 +348,7 @@ export default async function AdminSubscribersPage() {
                       </td>
                       <td className={cn(td, "text-end")}>
                         <span className="numeric tabular-nums whitespace-nowrap text-foreground">
-                          {amountFor(org.billedUnits, org.billingCycle)}
+                          {termFor(org.id, org.billedUnits, org.billingCycle)}
                         </span>
                       </td>
                     </tr>

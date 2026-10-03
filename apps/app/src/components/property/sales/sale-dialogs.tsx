@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Select } from "@/components/ui/select"
 import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
+import { RadioField, RadioGroup } from "@/components/ui/radio"
 import { Textarea } from "@/components/ui/textarea"
 import {
   Table,
@@ -551,6 +552,7 @@ export const CompleteSaleDialog = ({
   askingPriceBaisa,
   owners,
   colleagues,
+  askKeepManaging = false,
   locale,
 }: {
   listingId: string
@@ -559,6 +561,13 @@ export const CompleteSaleDialog = ({
   owners: { id: string; nameEn: string; nameAr: string | null }[]
   /** 0059: who closed it. Blank means the listing's own agent. */
   colleagues?: { id: string; label: string }[]
+  /**
+   * 0064: a RENTAL unit (one the office has let) is asked whether the office
+   * keeps managing it for its new owner — yes keeps it active and billed; no
+   * archives it from the 1st of next month. A unit only ever for sale is not
+   * asked: its archive follows the sale itself.
+   */
+  askKeepManaging?: boolean
   locale: Locale
 }) => {
   const t = useTranslations("property.sales.complete")
@@ -630,6 +639,28 @@ export const CompleteSaleDialog = ({
               {t("createOwnerLink")}
             </Link>
           </p>
+          {askKeepManaging && (
+            <div className="flex flex-col gap-2.5">
+              <input type="hidden" name="ask_keep_managing" value="1" />
+              <p id="keep-managing-label" className="text-sm font-medium">
+                {t("keepManaging.question")}
+              </p>
+              <RadioGroup name="keep_managing" required aria-labelledby="keep-managing-label">
+                <RadioField
+                  value="yes"
+                  label={t("keepManaging.yes")}
+                  description={t("keepManaging.yesHint")}
+                  labelClassName="font-normal"
+                />
+                <RadioField
+                  value="no"
+                  label={t("keepManaging.no")}
+                  description={t("keepManaging.noHint")}
+                  labelClassName="font-normal"
+                />
+              </RadioGroup>
+            </div>
+          )}
           <p className="rounded-md border border-hairline bg-card px-3 py-2 text-sm text-tertiary-foreground">
             {t("noCascadeNote")}
           </p>

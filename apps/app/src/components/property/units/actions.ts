@@ -271,27 +271,40 @@ export async function restoreUnit(id: string): Promise<{ ok: boolean }> {
   return { ok: true }
 }
 
-/** Why archiving was refused, in the database's own words (0051's hints). */
-export type ArchiveRefusal = "live_tenancy" | "open_listing" | "charge_this_month" | "failed"
+/** Why archiving was refused, in the database's own words (0064's hints). */
+const ARCHIVE_REFUSALS = [
+  "reason_required",
+  "live_tenancy",
+  "open_listing",
+  "scheduled_instalment",
+  "scheduled_cheque",
+  "scheduled_payment",
+  "charge_this_month",
+] as const
+export type ArchiveRefusal = (typeof ARCHIVE_REFUSALS)[number] | "failed"
 
 /**
- * Archive a unit (0051): sold or ended, kept for its record and billed at
- * 100 baisa a month instead of 650. The database enforces the spec's rule —
- * no live tenancy, no open sale listing, no charge this month — and names the
- * reason in the error's hint, which is handed back for the toast to say.
+ * Archive a unit (0051, re-ruled by 0064): no money moving and no work
+ * happening, so it keeps its history and is never billed. A reason is
+ * required. The database enforces the rule — no tenancy, no open listing, no
+ * scheduled cheque, instalment or rent, no charge this month — and names the
+ * one that applies in the error's hint, which is handed back for the dialog.
  */
 export async function archiveUnit(
-  id: string
+  id: string,
+  reason: string
 ): Promise<{ ok: true } | { ok: false; reason: ArchiveRefusal }> {
   await requireProductRole("property", "manager")
   const org = await getOrgContext()
   if (org?.isReadOnly) return { ok: false, reason: "failed" }
+  const why = String(reason ?? "").trim().slice(0, 500)
+  if (!why) return { ok: false, reason: "reason_required" }
 
   const supabase = await createServerSupabase()
-  const { error } = await supabase.rpc("archive_unit", { p_unit_id: id })
+  const { error } = await supabase.rpc("archive_unit", { p_unit_id: id, p_reason: why })
   if (error) {
     const hint = error.hint as ArchiveRefusal | undefined
-    if (hint === "live_tenancy" || hint === "open_listing" || hint === "charge_this_month") {
+    if (hint && (ARCHIVE_REFUSALS as readonly string[]).includes(hint)) {
       return { ok: false, reason: hint }
     }
     console.error("[units:archive]", error.message)
@@ -303,7 +316,11 @@ export async function archiveUnit(
   return { ok: true }
 }
 
-/** Bring an archived unit back into the active count (0051). */
+/**
+ * Bring an archived unit back into the active count (0051). 0064: active at
+ * once — a unit archived before this month is billed for the rest of it, pro
+ * rata, on the next invoice (the database records that, not this action).
+ */
 export async function unarchiveUnit(id: string): Promise<{ ok: boolean }> {
   await requireProductRole("property", "manager")
   const org = await getOrgContext()

@@ -29,8 +29,11 @@ type Supabase = Awaited<ReturnType<typeof createServerSupabase>>
  * overdue rent always above expiring contracts and vacancies.
  */
 
-/** Urgency order, top to bottom (§8.1). */
-const ORDER: QueueKey[] = [
+/**
+ * Urgency order, top to bottom (§8.1) — the rows the counts RPC answers; the
+ * owner's rate warning (0064) is placed among them apart, after the money rows.
+ */
+const ORDER: Exclude<QueueKey, "rate_rise">[] = [
   "bounced_cheques",
   "overdue_rent",
   "ready_to_deposit",
@@ -65,6 +68,8 @@ const ORDER: QueueKey[] = [
  *     plain ?status=expiring shows only rows the job has already transitioned.
  */
 const HREF: Record<QueueKey, string | null> = {
+  // 0064: the owner's Subscription tab, where the meter and the warning live
+  rate_rise: "/settings/subscription",
   bounced_cheques: "/cheques?status=bounced",
   overdue_rent: "/contracts?overdue=1",
   ready_to_deposit: "/cheques?status=pending&ready=1",
@@ -98,9 +103,35 @@ const TOTAL_OF: Partial<Record<QueueKey, keyof TotalsRow>> = {
   ready_to_deposit: "ready_to_deposit_baisa",
 }
 
+/** 0064's public.subscription_meter(), the two fields the warning needs. */
+type MeterRow = { rate_rise: boolean; live_active: number; next_rate_baisa: number; next_count_on: string }
+
+/**
+ * The owner's warning before a rate rises (0064 §3.3): when the live count has
+ * fallen into a dearer bracket, the next 1st's count prices every unit higher,
+ * and the office hears it here first. Owner only — the subscription is the
+ * owner's — and a failed or pre-0064 read simply adds no row.
+ */
+const rateRiseRow = async (supabase: Supabase): Promise<QueueRow | null> => {
+  const { data, error } = await supabase.rpc("subscription_meter")
+  const meter = (data as MeterRow | null) ?? null
+  if (error || !meter?.rate_rise) return null
+  return {
+    key: "rate_rise",
+    count: 1,
+    totalBaisa: null,
+    href: HREF.rate_rise,
+    params: {
+      units: String(Number(meter.live_active)),
+      rate: String(Number(meter.next_rate_baisa)),
+      date: meter.next_count_on,
+    },
+  }
+}
+
 export const getTaskQueue = async (
   supabase: Supabase,
-  options: { isManager: boolean }
+  options: { isManager: boolean; isOwner?: boolean }
 ): Promise<QueueRow[]> => {
   const { data: countsData, error: countsError } = await supabase.rpc("dashboard_queue_counts")
   if (countsError) throw new Error(countsError.message)
@@ -115,7 +146,7 @@ export const getTaskQueue = async (
     totals = (Array.isArray(totalsData) ? totalsData[0] : totalsData) as TotalsRow | null
   }
 
-  return ORDER.map((key) => {
+  const rows: QueueRow[] = ORDER.map((key) => {
     const totalKey = TOTAL_OF[key]
     const totalBaisa =
       options.isManager && totals && totalKey ? Number(totals[totalKey] ?? 0) : null
@@ -133,4 +164,12 @@ export const getTaskQueue = async (
       href,
     }
   })
+
+  // The owner's warning ranks after the two problems already costing money
+  // (bounced cheques, overdue rent): it is a deadline, not yet a loss.
+  if (options.isOwner) {
+    const warning = await rateRiseRow(supabase)
+    if (warning) rows.splice(2, 0, warning)
+  }
+  return rows
 }

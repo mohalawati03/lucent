@@ -152,6 +152,16 @@ export default async function ListingPage({ params }: Params) {
         : Promise.resolve({ data: null }),
     ])
 
+  // 0064: a unit the office has ever let is a rental unit — completing its
+  // sale asks whether the office keeps managing it for the new owner.
+  const { count: leaseCount } = isManager
+    ? await supabase
+        .from("contracts")
+        .select("id", { count: "exact", head: true })
+        .eq("unit_id", unit.id)
+        .is("deleted_at", null)
+    : { count: 0 }
+
   const title =
     (locale === "ar" ? listing.title_ar || listing.title_en : listing.title_en || listing.title_ar) ||
     (building && building.kind !== "standalone"
@@ -273,6 +283,7 @@ export default async function ListingPage({ params }: Params) {
                 askingPriceBaisa={listing.asking_price_baisa}
                 owners={owners}
                 colleagues={colleagues as { id: string; label: string }[]}
+                askKeepManaging={(leaseCount ?? 0) > 0}
                 locale={locale}
               />
             )}

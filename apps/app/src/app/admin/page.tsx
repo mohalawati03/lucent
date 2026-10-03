@@ -27,6 +27,7 @@ import {
   HeadlineCard,
 } from "@/components/property/reports/overview/summary-parts"
 import { EmptyState } from "@/components/shared/empty-state"
+import { listProspects, pipelineForecast } from "@/lib/admin-prospects"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
 import { formatDate, formatMoney, formatPercent } from "@/lib/format"
@@ -72,12 +73,16 @@ export default async function AdminOverviewPage() {
   const tStatus = await getTranslations("admin.status")
   const tRevenue = await getTranslations("admin.revenue")
 
-  const [metrics, growth, revenue, requests] = await Promise.all([
+  const [metrics, growth, revenue, requests, prospects] = await Promise.all([
     getAdminMetrics(),
     getUnitsGrowth(12),
     getRevenueSummary(),
     listCheckoutRequests(),
+    listProspects(),
   ])
+  // 0064: the open pipeline at today's list price (0.950 a unit, minimum and
+  // maximum applied) — the fifth figure beside MRR, in the band's empty slot.
+  const pipeline = prospects ? pipelineForecast(prospects) : null
 
   const nf = new Intl.NumberFormat(
     locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
@@ -409,6 +414,9 @@ export default async function AdminOverviewPage() {
                     label: t("churn"),
                     value: formatPercent(metrics.churnRatePct, locale, 1),
                   },
+                  ...(pipeline
+                    ? [{ label: t("pipeline"), value: money(pipeline.monthBaisa) }]
+                    : []),
                 ]}
               />
 

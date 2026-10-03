@@ -46,9 +46,15 @@ const run = async (request: Request) => {
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 
+  // 0064: the owner's warning before a per-unit rate rises (once per owner per
+  // coming 1st). Best-effort beside the sweep above: a failure here is logged
+  // and the digest still goes out.
+  const { data: billingNotices, error: billingError } = await supabase.rpc("generate_billing_notices")
+  if (billingError) console.error("[cron:notifications:billing]", billingError.message)
+
   try {
     const digest = await runDailyDigest(supabase)
-    return NextResponse.json({ ok: true, generated, digest })
+    return NextResponse.json({ ok: true, generated, billingNotices: billingNotices ?? null, digest })
   } catch (cause) {
     console.error("[cron:notifications:digest]", (cause as Error).message)
     // Generation already succeeded and is idempotent; report the digest failure

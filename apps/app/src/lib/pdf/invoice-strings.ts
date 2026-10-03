@@ -30,6 +30,17 @@ export type InvoicePdfStrings = {
   vatNo: string
   columns: { product: string; units: string; rate: string; period: string; amount: string }
   perUnitMonth: string
+  /** 0064: the sentences under a line that explain how it was reached. */
+  working: {
+    counted: (values: { units: string; date: string; rate: string; subtotal: string }) => string
+    archivedFree: (count: string) => string
+    agreedRate: string
+    minimumApplied: (floor: string) => string
+    maximumApplied: (cap: string) => string
+    annual: (paid: string) => string
+    restored: string
+    midterm: (months: string) => string
+  }
   totals: { subtotal: string; discount: string; tax: string; total: string }
   vatNote: string
   statusLabel: (status: string) => string
@@ -70,6 +81,16 @@ export const buildInvoicePdfStrings = (locale: Locale, messages: Messages): Invo
       amount: t("columns.amount"),
     },
     perUnitMonth: t("perUnitMonth"),
+    working: {
+      counted: (values) => t("working.counted", values),
+      archivedFree: (count) => t("working.archivedFree", { count }),
+      agreedRate: t("working.agreedRate"),
+      minimumApplied: (floor) => t("working.minimumApplied", { floor }),
+      maximumApplied: (cap) => t("working.maximumApplied", { cap }),
+      annual: (paid) => t("working.annual", { paid }),
+      restored: t("working.restored"),
+      midterm: (months) => t("working.midterm", { months }),
+    },
     totals: {
       subtotal: t("totals.subtotal"),
       discount: t("totals.discount"),

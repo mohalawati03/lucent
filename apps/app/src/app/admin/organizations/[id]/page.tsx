@@ -5,10 +5,13 @@ import { getTranslations } from "next-intl/server"
 
 import {
   getOrganization,
+  getSubscriptionTerms,
   listOrgInvoices,
+  listSubscriptionMeters,
   parseCancellationReason,
   type SubscriptionStatus,
 } from "@/components/admin/data"
+import { CustomRateDialog } from "@/components/admin/custom-rate-dialog"
 import {
   reactivateOrganization,
   setProductStatus,
@@ -37,7 +40,14 @@ export default async function AdminOrganizationDetailPage({
   const org = await getOrganization(id)
   if (!org) notFound()
 
-  const [invoices] = await Promise.all([listOrgInvoices(org.id)])
+  const [invoices, meters, terms] = await Promise.all([
+    listOrgInvoices(org.id),
+    listSubscriptionMeters(),
+    getSubscriptionTerms(org.id),
+  ])
+  // 0064: this client's meter — the count this month bills, the rate it got
+  // (the private bracket, or an agreed rate) and the month it comes to.
+  const meter = meters?.get(org.id) ?? null
 
   const t = await getTranslations("admin.detail")
   const tStatus = await getTranslations("admin.status")
@@ -59,9 +69,22 @@ export default async function AdminOrganizationDetailPage({
   // UI). Any other historical rows are ignored rather than surfaced.
   const workspace = org.products.find((p) => p.product === PRODUCT) ?? null
 
+  const tRate = await getTranslations("admin.rate")
   const facts: { label: string; value: string }[] = [
-    { label: t("billedUnits"), value: String(org.billedUnits) },
-    { label: t("unitRate"), value: formatMoney(org.unitRateBaisa, locale) },
+    {
+      label: t("billedUnits"),
+      value:
+        meter && meter.liveActive !== meter.basisActive
+          ? tRate("unitsToday", { counted: String(meter.basisActive), today: String(meter.liveActive) })
+          : String(meter ? meter.basisActive : org.billedUnits),
+    },
+    {
+      label: t("unitRate"),
+      value: meter
+        ? `${formatMoney(meter.rateBaisa, locale)} · ${tRate(meter.rateSource === "custom" ? "sourceCustom" : "sourceBracket")}`
+        : formatMoney(org.unitRateBaisa, locale),
+    },
+    ...(meter ? [{ label: tRate("month"), value: formatMoney(meter.monthBaisa, locale) }] : []),
     {
       label: t("cycle"),
       value:
@@ -186,6 +209,53 @@ export default async function AdminOrganizationDetailPage({
             </div>
           ))}
         </section>
+
+        {/* 0064: the agreed rate — a negotiated price outside the ladder,
+            never without its reason. */}
+        {terms && (
+          <section aria-labelledby="admin-rate" className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="flex flex-col gap-1">
+                <h2 id="admin-rate" className="heading text-base">
+                  {tRate("sectionTitle")}
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  {tRate("sectionBody", {
+                    floor: formatMoney(terms.floorBaisa, locale),
+                    cap: formatMoney(terms.capBaisa, locale),
+                  })}
+                </p>
+              </div>
+              <CustomRateDialog
+                orgId={org.id}
+                currentRateOmr={
+                  terms.customRateBaisa === null ? "" : (terms.customRateBaisa / 1000).toFixed(3)
+                }
+                currentReason={terms.discountReason ?? ""}
+                currentUntil={terms.customRateUntil ?? ""}
+              />
+            </div>
+            <div className="flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3">
+              {terms.customRateBaisa === null ? (
+                <span className="text-sm text-muted-foreground">{tRate("none")}</span>
+              ) : (
+                <>
+                  <span className="numeric text-sm text-foreground">
+                    {terms.customRateUntil
+                      ? tRate("agreedUntil", {
+                          rate: formatMoney(terms.customRateBaisa, locale),
+                          until: formatDate(terms.customRateUntil, locale),
+                        })
+                      : tRate("agreedOpen", { rate: formatMoney(terms.customRateBaisa, locale) })}
+                  </span>
+                  {terms.discountReason && (
+                    <span className="max-w-prose text-sm text-muted-foreground">{terms.discountReason}</span>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* owner contact: the person Lucent calls about this client — the
             0042 directory row, or the checkout request the org grew out of.

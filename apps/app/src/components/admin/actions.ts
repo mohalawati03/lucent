@@ -383,3 +383,50 @@ export async function markInvoicePaid(
   revalidateOrg(orgId)
   return { ok: true }
 }
+
+/**
+ * A negotiated per-unit rate on a client's subscription (0064), or none: an
+ * empty rate clears it and the client returns to the list and its brackets.
+ * The reason is required — the record must say why a client pays less than
+ * the list — and an end date, when given, must be ahead. The database checks
+ * every one of these again (public.admin_set_custom_rate).
+ */
+export async function setCustomRate(
+  orgId: string,
+  rateOmr: string,
+  reason: string,
+  until: string
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const raw = rateOmr.trim()
+  let rateBaisa: number | null = null
+  if (raw !== "") {
+    if (!/^\d+(\.\d{1,3})?$/.test(raw)) return { ok: false, error: "rate" }
+    const [whole, fraction = ""] = raw.split(".")
+    rateBaisa = Number(whole) * 1000 + Number(fraction.padEnd(3, "0"))
+    if (!Number.isSafeInteger(rateBaisa)) return { ok: false, error: "rate" }
+  }
+  const why = reason.trim()
+  if (rateBaisa !== null && why === "") return { ok: false, error: "reason" }
+  const end = until.trim()
+  if (end !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(end)) return { ok: false, error: "until" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_set_custom_rate", {
+    p_org_id: orgId,
+    p_rate_baisa: rateBaisa,
+    p_reason: rateBaisa === null ? null : why,
+    p_until: rateBaisa === null || end === "" ? null : end,
+  })
+  if (error) {
+    if (error.hint === "reason_required") return { ok: false, error: "reason" }
+    if (/future day/.test(error.message)) return { ok: false, error: "until" }
+    return { ok: false, error: error.message }
+  }
+
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
+  return { ok: true }
+}

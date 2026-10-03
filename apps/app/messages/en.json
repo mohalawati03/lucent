@@ -323,7 +323,8 @@
           "readyToDeposit": "{count, plural, one {# cheque ready to deposit} other {# cheques ready to deposit}}",
           "expiringContracts": "{count, plural, one {# contract expiring within 30 days} other {# contracts expiring within 30 days}}",
           "maintenanceOpen": "{count, plural, one {# maintenance request open} other {# maintenance requests open}}",
-          "vacantUnits": "{count, plural, one {# unit vacant over 30 days} other {# units vacant over 30 days}}"
+          "vacantUnits": "{count, plural, one {# unit vacant over 30 days} other {# units vacant over 30 days}}",
+          "rateRise": "Heads-up: active units fell to {units}. Your rate is recalculated to {rate} baisa on {date}"
         },
         "verb": {
           "bouncedCheques": "Follow up",
@@ -331,7 +332,8 @@
           "readyToDeposit": "Mark deposited",
           "expiringContracts": "Renew",
           "maintenanceOpen": "Assign",
-          "vacantUnits": "View"
+          "vacantUnits": "View",
+          "rateRise": "See your subscription"
         },
         "totalItems": "{count, plural, one {# item in total} other {# items in total}}"
       },
@@ -2490,14 +2492,40 @@
       "archive": {
         "archive": "Archive unit",
         "restore": "Restore unit",
-        "archived": "Unit archived. Its record is kept, billed at 0.100 OMR a month.",
-        "restored": "Unit restored to the active count.",
+        "archived": "Unit archived. It keeps its whole history and is no longer billed.",
+        "restored": "Unit restored to the active count. If it was archived before this month, the rest of the month is billed pro rata.",
         "failed": "Something went wrong. Please try again.",
         "refused": {
           "live_tenancy": "This unit has a live tenancy. End or terminate the contract first.",
           "open_listing": "This unit is listed for sale. Withdraw or complete the listing first.",
           "charge_this_month": "This unit has a charge this month. You can archive it from next month.",
-          "failed": "Something went wrong. Please try again."
+          "failed": "Something went wrong. Please try again.",
+          "reason_required": "Say why the unit is being archived.",
+          "scheduled_instalment": "The buyer still has instalments to pay on this unit. It archives itself on the 1st after the last one clears.",
+          "scheduled_cheque": "This unit has a cheque still to clear. Settle or cancel it first.",
+          "scheduled_payment": "This unit has rent still scheduled or owed. Collect or waive it first."
+        },
+        "dialogTitle": "Archive this unit",
+        "dialogBody": "An archived unit is one where nothing is happening any more. It keeps its whole history and is free. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived.",
+        "reasonLabel": "Why is it being archived?",
+        "reasons": {
+          "sold_paid": "Sold and fully paid",
+          "withdrawn": "Withdrawn by the owner",
+          "exclusivity": "Exclusivity lapsed",
+          "not_managed": "We no longer manage it",
+          "other": "Something else"
+        },
+        "noteOptional": "A note (optional)",
+        "noteRequired": "The reason",
+        "cancel": "Cancel",
+        "confirm": "Archive unit",
+        "factArchived": "Archived",
+        "factAutoArchive": "Archives itself",
+        "rules": {
+          "instalments_cleared": "sold; the last instalment cleared",
+          "sold_paid": "sold and paid in full",
+          "sale_60_days": "sold; 60 days after the sale",
+          "management_ended": "sold; no longer managed by the office"
         }
       },
       "ownerTitle": "Owner",
@@ -2661,7 +2689,14 @@
         "savedToast": "Sale completed.",
         "closingAgent": "Closing agent",
         "closingAgentHint": "Who brought the buyer. They take the part of the commission the listing agent does not.",
-        "closingAgentListing": "The listing agent"
+        "closingAgentListing": "The listing agent",
+        "keepManaging": {
+          "question": "Will you keep managing this unit for the new owner?",
+          "yes": "Yes",
+          "yesHint": "It stays active under its new owner: the tenancy and its cheques carry on.",
+          "no": "No",
+          "noHint": "It is archived from the 1st of next month, once nothing is still running in it."
+        }
       },
       "buildingToggle": {
         "title": "Selling units",
@@ -3020,12 +3055,20 @@
           "cycle": "Billing cycle",
           "cycleMonthly": "Monthly",
           "cycleAnnual": "Annual (two months free)",
-          "billedUnits": "Billed units",
-          "unitRate": "Rate per unit / month",
+          "unitRate": "Rate per active unit / month",
           "periodAmount": "Amount per period",
           "currentPeriod": "Current period",
           "renews": "Renews",
-          "trialEnds": "Trial ends"
+          "trialEnds": "Trial ends",
+          "activeUnits": "Active units",
+          "activeUnitsToday": "{counted} counted on the 1st · {today} today",
+          "archivedUnits": "Archived units",
+          "archivedFree": "{count} · free",
+          "agreedRate": "{rate} · agreed rate until {until}",
+          "monthAmount": "This month",
+          "minimumApplied": "{amount} · minimum applied",
+          "maximumApplied": "{amount} · maximum applied",
+          "limits": "Monthly minimum – maximum"
         },
         "endsNotice": "Your subscription ends on <d>{date}</d>. Everything stays as it is until then.",
         "renew": "Renew early",
@@ -3085,7 +3128,8 @@
           "payUnavailable": "Online payment is not available yet. Open invoices can be settled by bank transfer.",
           "notPayable": "This invoice does not need a payment.",
           "demoPay": "Payments are switched off in the demo — nothing here is ever charged."
-        }
+        },
+        "rateRise": "Heads-up: your active units dropped to {count}. Your rate will be recalculated to {rate} baisa on {date}."
       }
     },
     "onboarding": {
@@ -4174,6 +4218,10 @@
       "availability_changed": {
         "label": "Developer update",
         "hint": "A developer marked one of your listed units available, reserved or sold."
+      },
+      "billing_rate_rise": {
+        "label": "Rate change",
+        "hint": "Your active units fell into a higher per-unit rate, which applies from the next 1st. Sent to owners."
       }
     },
     "prefs": {
@@ -4244,7 +4292,8 @@
       "scopeAllClients": "All clients",
       "asOfLabel": "Updated",
       "loadErrorTitle": "Metrics unavailable",
-      "loadError": "The metrics could not be loaded. Refresh the page, and if it persists check that your platform-admin access is still active."
+      "loadError": "The metrics could not be loaded. Refresh the page, and if it persists check that your platform-admin access is still active.",
+      "pipeline": "Pipeline at 0.950"
     },
     "revenue": {
       "title": "This month",
@@ -4714,7 +4763,53 @@
         "name": "A name is required.",
         "contact": "Add a phone number or an email.",
         "email": "That email address is not valid."
-      }
+      },
+      "forecastLine": "{count, plural, one {# open prospect} other {# open prospects}}, {units} units: {amount} a month at the 0.950 list price, minimum and maximum applied."
+    },
+    "brackets": {
+      "title": "Revenue and the rate ladder",
+      "description": "Monthly recurring revenue against the two goals, and where each client's active count sits on the private rate ladder. The ladder is never shown to clients.",
+      "mrr": "MRR",
+      "goal": "Goal: {amount} a month",
+      "ofGoal": "{percent} of the way",
+      "range": "{from}–{to} units",
+      "rangeOpen": "{from}+ units",
+      "rateEach": "{rate} a unit",
+      "clients": "{count, plural, one {{n} client} other {{n} clients}}",
+      "units": "{n} active units",
+      "nearTitle": "About to cross a line",
+      "nearBelow": "{units} units · {gap} short of {line}, where the rate drops",
+      "nearAbove": "{units} units · {gap} above {line}; at {line} or fewer the rate rises"
+    },
+    "rate": {
+      "sectionTitle": "Agreed rate",
+      "sectionBody": "A negotiated per-unit rate outside the ladder, always with its reason. The month stays within {floor} and {cap}.",
+      "none": "None: the list price and its brackets apply.",
+      "agreedUntil": "{rate} a unit until {until}",
+      "agreedOpen": "{rate} a unit, with no end date",
+      "set": "Set agreed rate",
+      "change": "Change agreed rate",
+      "title": "Agreed rate",
+      "body": "Replaces the bracket rate for every active unit. Leave the end date empty for an open-ended agreement; from that day the list price applies again.",
+      "rateLabel": "Rate per active unit (OMR)",
+      "reasonLabel": "Reason (required)",
+      "reasonPlaceholder": "e.g. three-year agreement, signed 2026-10-01",
+      "untilLabel": "Last day it applies (optional)",
+      "untilHint": "The list price applies from this day.",
+      "clear": "Remove agreed rate",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "errors": {
+        "reason": "Write why this client pays a different rate.",
+        "rate": "Enter the rate in OMR, up to three decimals.",
+        "until": "The end date must be a future day.",
+        "failed": "Could not save. Try again."
+      },
+      "unitsToday": "{counted} counted · {today} today",
+      "sourceBracket": "bracket",
+      "sourceCustom": "agreed",
+      "month": "This month"
     }
   },
   "billing": {
@@ -4735,7 +4830,7 @@
       "vatNo": "VAT No.",
       "columns": {
         "product": "Product",
-        "units": "Units",
+        "units": "Active units",
         "rate": "Rate",
         "period": "Period",
         "amount": "Amount"
@@ -4768,6 +4863,16 @@
       "footer": {
         "poweredBy": "Lucent · lucentsuite.com",
         "page": "Page {n} of {total}"
+      },
+      "working": {
+        "counted": "{units} active units, counted on {date}, × {rate} = {subtotal} a month",
+        "archivedFree": "{count} archived units: free",
+        "agreedRate": "The rate is your agreed rate.",
+        "minimumApplied": "Minimum applied: a month is never billed below {floor}.",
+        "maximumApplied": "Maximum applied: a month is never billed above {cap}, whatever the unit count.",
+        "annual": "× {paid} months charged for 12 months of service (two months free).",
+        "restored": "Restored from the archive during the month: the rest of that month, pro rata.",
+        "midterm": "Units added during the annual term: what they add to a month × {months} months to renewal."
       }
     },
     "email": {
