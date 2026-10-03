@@ -20,7 +20,7 @@ import { pageMetadata } from "@/lib/metadata"
 const GROUPS: { key: string; questions: string[] }[] = [
   { key: "product", questions: ["q1", "q2", "q3", "q4", "q5"] },
   { key: "portals", questions: ["q1", "q2", "q3", "q4", "q5"] },
-  { key: "pricing", questions: ["q1", "q2", "q3", "q4", "q5"] },
+  { key: "pricing", questions: ["q1", "q6", "q2", "q3", "q4", "q7", "q8", "q9", "q5"] },
   { key: "data", questions: ["q1", "q2", "q3", "q4"] },
   { key: "start", questions: ["q1", "q2", "q3", "q4", "q5"] },
 ]

@@ -2,43 +2,44 @@
  * The checkout's pricing truth, held in INTEGER BAISA so no floating point
  * ever touches a figure a customer reads (1 OMR = 1000 baisa).
  *
- * - Monthly plan: units x 650 baisa, billed each month. The unit count is
- *   snapshotted on the 1st of the month; there is no proration.
- * - Annual plan: units x 650 x 10 months, paid upfront for 12 months of
- *   service — "pay for 10 months, use it for 12", two months free. One
- *   renewal date. That is 6500 baisa per unit per year.
- * - A MINIMUM CHARGE under both: 25 OMR a month, 250 OMR a year. See below.
- * - Archived units (0051): 100 baisa a month each, the same ten months a year.
+ * The October 2026 price list (migration 0064):
+ * - An active unit: 950 baisa a month. Archived units are free.
+ * - A month never costs less than 25 OMR, nor more than 250 OMR.
+ * - Monthly plan: billed each month on the count taken on the 1st.
+ * - Annual plan: ten months charged for twelve of service — two months free.
+ *   One renewal date. That is 9500 baisa per unit per year.
  *
- * The annual plan's blended per-unit monthly figure is deliberately not
- * exported and never displayed: customer-facing copy shows 0.650 and 6.500
- * only, nothing in between.
+ * The website quotes the LIST price only. Larger portfolios are priced by
+ * conversation, so the self-serve checkout stops at 100 units; within that
+ * range this file and the invoice (app.subscription_line_baisa) agree to the
+ * baisa, which packages/db's pricing tests prove.
  */
 
-export const UNIT_PRICE_BAISA = 650
+export const UNIT_PRICE_BAISA = 950
 
 /** The yearly plan bills 10 of the 12 months (two months free). */
 export const ANNUAL_MONTHS_PAID = 10
 
-/** An archived unit (sold or ended, kept for its record): 100 baisa a month. */
-export const ARCHIVED_PRICE_BAISA = 100
-
-/**
- * The floor, monthly: 25.000 OMR (0051, the website spec) — the least a
- * month of Lucent costs, whatever the unit count.
- */
+/** The least a month of Lucent costs: 25.000 OMR, whatever the unit count. */
 export const MIN_MONTHLY_BAISA = 25_000
 
+/** The most a month of Lucent costs: 250.000 OMR, whatever the unit count. */
+export const MAX_MONTHLY_BAISA = 250_000
+
 /**
- * The floor, annual: 250.000 OMR. The annual cycle charges TEN months, so the
- * yearly floor is ten monthly floors — never twelve. A visitor who does the
- * arithmetic finds the same "pay for 10 months, use it for 12" deal at the
- * floor as at every count above it.
+ * The yearly minimum and maximum: ten monthly figures, never twelve, so the
+ * "pay for 10 months, use it for 12" deal holds at both ends too.
  */
 export const MIN_ANNUAL_BAISA = MIN_MONTHLY_BAISA * ANNUAL_MONTHS_PAID
+export const MAX_ANNUAL_BAISA = MAX_MONTHLY_BAISA * ANNUAL_MONTHS_PAID
 
 export const UNITS_MIN = 1
-export const UNITS_MAX = 10000
+/**
+ * The self-serve ceiling. Above 100 active units an office talks to us for a
+ * large-portfolio offer; the checkout never quotes a count it would not bill
+ * at exactly this price.
+ */
+export const UNITS_MAX = 100
 
 export const PLAN_CYCLES = ["monthly", "annual"] as const
 export type PlanCycle = (typeof PLAN_CYCLES)[number]
@@ -49,61 +50,39 @@ export const isPlanCycle = (value: unknown): value is PlanCycle =>
 export const clampUnits = (value: number) =>
   Math.min(UNITS_MAX, Math.max(UNITS_MIN, Math.round(value)))
 
+const months = (cycle: PlanCycle) => (cycle === "monthly" ? 1 : ANNUAL_MONTHS_PAID)
+
 /** The minimum one period of the given cycle can ever cost, in baisa. */
 export const floorBaisa = (cycle: PlanCycle) =>
   cycle === "monthly" ? MIN_MONTHLY_BAISA : MIN_ANNUAL_BAISA
 
-/** What the per-unit arithmetic alone would charge, before the floor. */
-const perUnitBaisa = (cycle: PlanCycle, units: number) => {
-  const monthly = Math.max(0, Math.trunc(units)) * UNIT_PRICE_BAISA
-  return cycle === "monthly" ? monthly : monthly * ANNUAL_MONTHS_PAID
-}
+/** The maximum one period of the given cycle can ever cost, in baisa. */
+export const capBaisa = (cycle: PlanCycle) =>
+  cycle === "monthly" ? MAX_MONTHLY_BAISA : MAX_ANNUAL_BAISA
+
+/** What the per-unit arithmetic alone would charge for one month. */
+const monthlyRaw = (units: number) => Math.max(0, Math.trunc(units)) * UNIT_PRICE_BAISA
 
 /**
- * One billing period of the given cycle, in integer baisa — the SAME figure
- * the invoice carries (app.subscription_line_baisa, migration 0045), floor
- * included, so the quote on this site and the invoice can never disagree.
- * A non-positive count is not a subscription at all and bills nothing.
+ * One billing period of the given cycle at the list price, in integer baisa:
+ * min(max(units × 950, 25,000), 250,000) a month, × 10 for a year. Archived
+ * units never enter it — they are free.
  */
 export function totalBaisa(cycle: PlanCycle, units: number) {
-  const raw = perUnitBaisa(cycle, units)
-  return raw === 0 ? 0 : Math.max(raw, floorBaisa(cycle))
+  const month = Math.min(Math.max(monthlyRaw(units), MIN_MONTHLY_BAISA), MAX_MONTHLY_BAISA)
+  return month * months(cycle)
 }
 
 /**
- * A period with archived units too — the pricing page's calculator. The same
- * figure as 0051's app.subscription_amount_baisa: (active × 650 + archived ×
- * 100) × the months charged, never under the floor, nothing for no units.
+ * True when the minimum, not the per-unit arithmetic, decides the price: 26
+ * units (24.700) pay the minimum, 27 (25.650) pay per unit, in both cycles.
  */
-export function quoteBaisa(cycle: PlanCycle, active: number, archived: number) {
-  const a = Math.max(0, Math.trunc(active))
-  const r = Math.max(0, Math.trunc(archived))
-  if (a + r === 0) return 0
-  const months = cycle === "monthly" ? 1 : ANNUAL_MONTHS_PAID
-  const raw = (a * UNIT_PRICE_BAISA + r * ARCHIVED_PRICE_BAISA) * months
-  return Math.max(raw, floorBaisa(cycle))
-}
+export const isBelowMinimum = (_cycle: PlanCycle, units: number) =>
+  monthlyRaw(units) < MIN_MONTHLY_BAISA
 
-/** True when the minimum, not the per-unit arithmetic, decides this quote. */
-export const quoteIsAtMinimum = (cycle: PlanCycle, active: number, archived: number) => {
-  const a = Math.max(0, Math.trunc(active))
-  const r = Math.max(0, Math.trunc(archived))
-  const months = cycle === "monthly" ? 1 : ANNUAL_MONTHS_PAID
-  const raw = (a * UNIT_PRICE_BAISA + r * ARCHIVED_PRICE_BAISA) * months
-  return raw > 0 && raw < floorBaisa(cycle)
-}
-
-/**
- * True when this count is small enough that the FLOOR — not the per-unit rate
- * — decides the price. The boundary is the same for both cycles because both
- * scale by the same ten: 38 units pay the floor, 39 units (25.350 a month) pay
- * per unit. The surfaces that quote "0.650 OMR per unit" ask this so they can
- * say the minimum out loud instead of surprising a small office at payment.
- */
-export const isBelowMinimum = (cycle: PlanCycle, units: number) => {
-  const raw = perUnitBaisa(cycle, units)
-  return raw > 0 && raw < floorBaisa(cycle)
-}
+/** True when the maximum decides the price: from 264 units at the list price. */
+export const isAboveMaximum = (_cycle: PlanCycle, units: number) =>
+  monthlyRaw(units) > MAX_MONTHLY_BAISA
 
 /**
  * "487.500" — Western digits, always three decimals, in BOTH locales (the

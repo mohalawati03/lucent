@@ -226,8 +226,8 @@ async function prepareCharge(
         plan_cycle: plan,
         units: String(units),
         locale,
-        // For the record: monthly = units x 0.650 OMR; annual = units x
-        // 6.500 OMR for the year (10 months paid, 12 served).
+        // For the record: monthly = units x 0.950 OMR within the 25 / 250 OMR
+        // monthly minimum and maximum; annual = that month x 10 (12 served).
         amount_omr: baisaToOmr(totalBaisa(plan, units)),
         ...(requestId ? { request_id: requestId } : {}),
         ...(parsed.data.ref ? { referral_code: parsed.data.ref } : {}),

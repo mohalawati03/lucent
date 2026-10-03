@@ -1,9 +1,10 @@
 /**
- * The single source of the Property & Rentals price: 0.650 OMR per active
+ * The single source of the Property & Rentals price: 0.950 OMR per active
  * unit per month, set natively in OMR (the billing currency). The shared
- * OMR-based rate table converts it into every display currency.
+ * OMR-based rate table converts it into every display currency. Archived
+ * units are free, so they have no figure here at all.
  */
-export const PROPERTY_PRICE_OMR = 0.65
+export const PROPERTY_PRICE_OMR = 0.95
 
 /**
  * The yearly plan bills 10 of the 12 months (two months free), so a year
@@ -12,14 +13,17 @@ export const PROPERTY_PRICE_OMR = 0.65
 export const YEARLY_PLAN_MONTHS = 10
 
 /**
- * The floor under any month of Lucent: 25.000 OMR, whatever the unit count
- * (0051, the website spec). This is the OMR face of the billing truth —
- * lib/checkout/plan.ts MIN_MONTHLY_BAISA, apps/app's MIN_MONTHLY_BAISA and
- * SQL's app.subscription_floor_baisa are the same 25 OMR — so the marketing
- * pages and the checkout quote the same number, and the yearly figure derived
- * from it (x 10) lands on the same 250 OMR annual floor the invoice carries.
+ * The least and the most any month of Lucent costs, whatever the unit count:
+ * 25.000 and 250.000 OMR (migration 0064). These are the OMR faces of the
+ * billing truth — lib/checkout/plan.ts and SQL's app.subscription_floor_baisa
+ * / app.subscription_cap_baisa carry the same figures — so the marketing
+ * pages, the checkout and the invoice quote one number.
  */
 export const MIN_MONTHLY_OMR = 25
+export const MAX_MONTHLY_OMR = 250
 
-/** An archived unit: 0.100 OMR a month (0051) — sold or ended, record kept. */
-export const ARCHIVED_PRICE_OMR = 0.1
+/**
+ * Above this many active units the price is a conversation, not a quote: the
+ * site shows the list figure and invites a large-portfolio offer.
+ */
+export const LARGE_PORTFOLIO_UNITS = 100

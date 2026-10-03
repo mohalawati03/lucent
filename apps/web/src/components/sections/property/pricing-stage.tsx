@@ -18,9 +18,12 @@ import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
 import { FreeInk } from "@/components/motion/free-ink"
 import { Slider } from "@/components/ui/slider"
+import { Link } from "@/i18n/navigation"
 import { useCurrency } from "@/lib/currency"
 import { SPRING_SCRUB } from "@/lib/motion"
 import {
+  LARGE_PORTFOLIO_UNITS,
+  MAX_MONTHLY_OMR,
   MIN_MONTHLY_OMR,
   PROPERTY_PRICE_OMR as PRICE_OMR,
   YEARLY_PLAN_MONTHS,
@@ -35,7 +38,8 @@ const UNITS_MIN = 1
 const SLIDER_MIN = 0
 const SLIDER_MAX = 2000
 const SLIDER_STEP = 10
-const UNITS_DEFAULT = 300
+/* the October 2026 price list opens the example on a 60-unit office */
+const UNITS_DEFAULT = 60
 
 const GLYPH_STEP = 0.07
 
@@ -77,7 +81,7 @@ function Glyph({
  * Act I of the pricing signature — a sticky stage over native scroll (never
  * scroll-jacking). The heading rises, the figure's glyphs come into focus one
  * by one, the backdrop glow swells, and past the lock point a one-shot
- * shimmer + bloom seals the moment. The figure keeps dir="ltr" so "0.650"
+ * shimmer + bloom seals the moment. The figure keeps dir="ltr" so "0.950"
  * never reorders under RTL — prices are literal Western-digit strings in
  * both locales.
  */
@@ -107,14 +111,18 @@ export function PricingStage() {
      per month, or 5071.56 per year"), so anyone multiplying by ten found an
      error. Rounding first, then multiplying, makes them reconcile exactly in
      every currency; OMR, where the rate is 1, is unchanged. */
-  /* The 5 OMR minimum, applied in OMR BEFORE conversion — the floor is a
-     billing figure, so it has to bite on the currency the invoice is issued
-     in, not on whatever the reader is browsing in. A one-unit office reads
-     5.000 OMR here and is quoted 5.000 OMR in the funnel and billed 5.000
-     OMR by app.subscription_line_baisa: one number, three surfaces. The
-     yearly line below multiplies this by ten, so it lands on the same 50 OMR
-     annual floor the invoice carries. */
-  const monthlyAmount = convert(Math.max(PRICE_OMR * units, MIN_MONTHLY_OMR))
+  /* The 25 OMR minimum and the 250 OMR maximum, applied in OMR BEFORE
+     conversion — both are billing figures, so they bite on the currency the
+     invoice is issued in, not on whatever the reader is browsing in. A
+     one-unit office reads 25.000 OMR here, is quoted 25.000 OMR in the funnel
+     and is billed 25.000 OMR by app.subscription_line_baisa: one number,
+     three surfaces. The yearly line multiplies this by ten, landing on the
+     same 250 / 2,500 OMR annual figures the invoice carries. The site quotes
+     the list price only; above 100 units the caption invites an offer. */
+  const rawMonthly = PRICE_OMR * units
+  const atMinimum = rawMonthly < MIN_MONTHLY_OMR
+  const atMaximum = rawMonthly > MAX_MONTHLY_OMR
+  const monthlyAmount = convert(Math.min(Math.max(rawMonthly, MIN_MONTHLY_OMR), MAX_MONTHLY_OMR))
   const decimals = monthlyAmount.split(".")[1]?.length ?? 0
   const yearlyAmount = (Number(monthlyAmount) * YEARLY_PLAN_MONTHS).toFixed(decimals)
   // count passes as a STRING so ICU never reformats it into Arabic-Indic digits
@@ -165,6 +173,25 @@ export function PricingStage() {
         <span dir="ltr">{UNITS_MIN}</span>
         <span dir="ltr">{SLIDER_MAX}+</span>
       </div>
+      {/* the bill's two limits, named when they decide the figure, and the
+          large-portfolio invitation above 100 units — space held for two
+          lines so nothing moves as the caption changes */}
+      <p aria-live="polite" className="text-muted-foreground mt-3 min-h-[2.6em] text-xs text-balance">
+        {atMinimum ? t("caption.minimum") : null}
+        {atMaximum ? t("caption.maximum") : null}
+        {units > LARGE_PORTFOLIO_UNITS ? (
+          <>
+            {atMaximum ? " " : null}
+            {t.rich("caption.large", {
+              contact: (chunks) => (
+                <Link href="/contact" className="text-foreground/85 underline underline-offset-4">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </>
+        ) : null}
+      </p>
     </div>
   )
 

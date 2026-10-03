@@ -16,6 +16,7 @@ import {
   baisaToOmr,
   clampUnits,
   totalBaisa,
+  UNITS_MAX,
   type PlanCycle,
 } from "@/lib/checkout/plan"
 import { cn } from "@/lib/utils"
@@ -26,10 +27,10 @@ const SLIDER_STEP = 10
    subscription of nothing is not a thing: clampUnits lifts a dragged zero
    to one, which sits a thumb's width from the same end. */
 const SLIDER_MIN = 0
-/* The slider's own reach, NOT the validation ceiling: a track stretched to
-   10,000 would spend 99% of itself on counts nobody has, and land a small
-   office nowhere near its number. Past this, the visitor types. */
-const SLIDER_MAX = 2000
+/* The self-serve ceiling (lib/checkout/plan.ts): above 100 active units an
+   office talks to us for a large-portfolio offer, which the hint under the
+   control says, so the track ends where the checkout does. */
+const SLIDER_MAX = UNITS_MAX
 
 /** Eastern Arabic (٠-٩) and Extended Arabic-Indic (۰-۹) digits → ASCII. */
 const normalizeDigits = (value: string) =>
@@ -286,7 +287,7 @@ export function PlanChooser({
         />
         <div className="text-muted-foreground mt-2 flex justify-between text-xs">
           <span dir="ltr">{SLIDER_MIN}</span>
-          <span dir="ltr">{SLIDER_MAX}+</span>
+          <span dir="ltr">{SLIDER_MAX}</span>
         </div>
         <p id="subscribe-units-hint" className="text-muted-foreground mt-4 text-xs">
           {t("units.hint")}

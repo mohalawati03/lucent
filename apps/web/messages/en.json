@@ -513,7 +513,7 @@
         "items": {
           "q1": {
             "q": "How much does Lucent cost?",
-            "a": "0.650 OMR per active unit per month, billed monthly or yearly. The yearly plan covers 12 months at the price of 10, so two months are free. An active unit is one under your management in the current month; an archived unit (sold or ended, kept for its record) is 0.100 OMR a month. The minimum bill is 25.000 OMR a month. There are no setup fees and no charges per staff or per tenant account."
+            "a": "0.950 OMR per active unit per month, billed monthly or yearly; the yearly plan covers 12 months at the price of 10, so two months are free. Archived units are free. A month never costs less than 25.000 OMR or more than 250.000 OMR, whatever your unit count. There are no setup, import or training fees and no charges per staff or tenant account. For a portfolio over 100 units, contact us for a dedicated offer."
           },
           "q2": {
             "q": "What does the price include?",
@@ -525,11 +525,27 @@
           },
           "q4": {
             "q": "Do prices rise later?",
-            "a": "Founding customers keep their founding rate as the platform grows. Any future change is notified before it takes effect, never applied silently."
+            "a": "Your rate never changes in the middle of a term you have paid for, and any price change is notified in writing at least 60 days before it takes effect, never applied silently."
           },
           "q5": {
             "q": "Can we cancel?",
             "a": "Yes. Subscriptions run for the agreed term and can be cancelled for the next one. The refund and cancellation policy sets out the details."
+          },
+          "q6": {
+            "q": "What counts as an active unit?",
+            "a": "A unit where money is moving or work is happening: rented; vacant and listed for rent; listed for sale; reserved; sold with the buyer still paying instalments; or sold with the handover or paperwork still pending. A sold unit whose instalments are still being collected counts as active, because those payments are tracked every month. A unit becomes archived, and free, once nothing is happening in it: sold and fully paid with nothing outstanding, withdrawn by its owner, or no longer managed by your office."
+          },
+          "q7": {
+            "q": "Is there a limit on archived units?",
+            "a": "No. Archived units are unlimited and free, and their full history stays searchable and exportable."
+          },
+          "q8": {
+            "q": "What if all my units are sold?",
+            "a": "You pay the minimum only, 25.000 OMR a month, and your record stays complete."
+          },
+          "q9": {
+            "q": "Can I archive a unit to reduce my bill?",
+            "a": "Only if nothing is happening in it. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived, and the platform tells you which of these is stopping it."
           }
         }
       },
@@ -594,7 +610,7 @@
   "subscribe": {
     "meta": {
       "title": "Subscribe",
-      "description": "Choose monthly or yearly billing, set your unit count, and start Lucent for your office: 0.650 OMR per active unit per month, everything included."
+      "description": "Choose monthly or yearly billing, set your unit count, and start Lucent for your office: 0.950 OMR per active unit per month, archived units free, everything included."
     },
     "steps": {
       "plan": "Plan",
@@ -604,11 +620,11 @@
     "plan": {
       "eyebrow": "Subscribe",
       "title": "Choose how you'd like to pay.",
-      "lede": "One price with everything included: 0.650 OMR per active unit per month. Pick a billing cycle, set your portfolio size, and see the whole figure before you commit.",
+      "lede": "One price with everything included: 0.950 OMR per active unit per month, and archived units are free. Pick a billing cycle, set your portfolio size, and see the whole figure before you commit.",
       "cycleLabel": "Billing cycle",
       "monthly": {
         "title": "Monthly",
-        "perUnit": "0.650 OMR per unit, per month",
+        "perUnit": "0.950 OMR per unit, per month",
         "minimum": "Minimum 25.000 OMR a month",
         "total": "<f>{amount} OMR</f> per month",
         "note": "Charged each month until you cancel. No setup fees, and cancelling keeps your access to the end of the paid month with no further charges.",
@@ -623,7 +639,7 @@
         "title": "Yearly",
         "free": "Two months free",
         "saves": "You save {amount} OMR a year",
-        "perUnit": "6.500 OMR per unit, per year",
+        "perUnit": "9.500 OMR per unit, per year",
         "minimum": "Minimum 250.000 OMR a year",
         "total": "<f>{amount} OMR</f> per year",
         "note": "Pay for 10 months, use it for 12. Renews each year until you cancel, with one renewal date for the whole year.",
@@ -637,7 +653,7 @@
       },
       "units": {
         "label": "Units under management",
-        "hint": "From 1 to 10,000 units, with a minimum bill of 25.000 OMR a month. An active unit is one under your management in the current month."
+        "hint": "From 1 to 100 active units, with a minimum bill of 25.000 OMR a month; archived units are free. Managing more than 100? Contact us for a dedicated large-portfolio offer."
       },
       "recheck": "Unit counts are re-checked on the 1st of each month, so your invoice follows what you actually manage.",
       "srTotals": "{count, select, 1 {1 unit} other {{count} units}}: {monthly} OMR per month, or {annual} OMR per year.",
@@ -706,8 +722,8 @@
       },
       "rate": "Rate",
       "rateValue": {
-        "monthly": "0.650 OMR per unit, per month",
-        "annual": "6.500 OMR per unit, per year"
+        "monthly": "0.950 OMR per unit, per month",
+        "annual": "9.500 OMR per unit, per year"
       },
       "units": "Units",
       "unitsValue": "{count, select, 1 {1 unit} other {{count} units}}",
@@ -798,7 +814,7 @@
   "property": {
     "meta": {
       "title": "Property and Rental Management for the Gulf",
-      "description": "The Lucent platform: units, leases, rent collection, maintenance, and tenant portals in Arabic and English, at 0.650 OMR per active unit per month, under your company's own brand."
+      "description": "The Lucent platform: units, leases, rent collection, maintenance, and tenant portals in Arabic and English, at 0.950 OMR per active unit per month with archived units free, under your company's own brand."
     },
     "heroSection": {
       "eyebrow": "The Lucent platform",
@@ -894,7 +910,7 @@
     },
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "One price. Everything included.",
+      "title": "One price. Archived units are free.",
       "unit": "per active unit, per month",
       "example": "<l1>A portfolio of {count, select, 1 {1 unit} other {{count} units}}: {monthly} per month,</l1><l2> or {yearly} per year with <free>two months free</free>.</l2>",
       "slider": {
@@ -909,7 +925,12 @@
         "i4": "Your branding and domain",
         "i5": "Support included"
       },
-      "finePrint": "Billed monthly, or yearly with <free>two months free</free>: 12 months at the price of 10. An \"active unit\" is a unit under your management in the current month; an archived unit (sold or ended, kept for its record) is 0.100 OMR a month. The minimum bill is 25.000 OMR a month. No setup fees. No per-staff or per-tenant charges. Prices exclude VAT where applicable."
+      "finePrint": "Billed monthly, or yearly with <free>two months free</free>: 12 months at the price of 10. An \"active unit\" is one where something is happening: rented, listed for rent or sale, reserved, or sold with instalments or paperwork still pending. Archived units are free, however many you keep. A month never costs less than 25.000 OMR or more than 250.000 OMR. No setup, import or training fees. No per-staff or per-tenant charges. Prices exclude VAT where applicable.",
+      "caption": {
+        "minimum": "Minimum applied: 25.000 OMR a month.",
+        "maximum": "Maximum applied: 250.000 OMR a month, whatever the count.",
+        "large": "A portfolio over 100 units? <contact>Contact us</contact> for a dedicated offer."
+      }
     },
     "creed": {
       "eyebrow": "Fast everywhere",
@@ -931,8 +952,8 @@
           "body": "Guided setup, with a direct line to the team."
         },
         "pricing": {
-          "title": "Founding pricing, held",
-          "body": "0.650 OMR per unit, held as the platform grows."
+          "title": "Your rate, protected",
+          "body": "Never re-priced mid-term, and any change comes with 60 days' written notice."
         }
       }
     },
@@ -1144,7 +1165,7 @@
       },
       "pricing": {
         "q": "Pricing and plans",
-        "a": "One price with everything included: 0.650 OMR per active unit per month, and 0.100 OMR for an archived unit (sold or ended, kept for its record). The minimum bill is 25.000 OMR a month. No setup fee, no charge for staff, owner or tenant accounts, and no feature locked behind a higher tier."
+        "a": "One price with everything included: 0.950 OMR per active unit per month, and archived units (sold and fully paid, withdrawn, or no longer managed) are free. A month never costs less than 25.000 OMR or more than 250.000 OMR. No setup fee, no charge for staff, owner or tenant accounts, and no feature locked behind a higher tier."
       },
       "pricingUnit": {
         "q": "What counts as a unit?",
@@ -1152,7 +1173,7 @@
       },
       "pricingCycle": {
         "q": "Monthly or yearly?",
-        "a": "Monthly billing takes a snapshot of your units on the first of each month and invoices that count. The yearly plan charges twelve months at the price of ten, so 100 units cost 65.000 OMR a month, or 650.000 OMR for a full year."
+        "a": "Monthly billing counts your active units on the first of each month and invoices that count. The yearly plan charges twelve months at the price of ten, so 100 units cost 95.000 OMR a month, or 950.000 OMR for a full year."
       },
       "pricingMore": {
         "q": "What if we add units later?",

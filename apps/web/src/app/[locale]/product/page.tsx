@@ -10,6 +10,7 @@ import { PropertyHero } from "@/components/sections/property/property-hero"
 import { JsonLd } from "@/components/shared/json-ld"
 import type { Locale } from "@/i18n/routing"
 import { pageMetadata, SITE_URL } from "@/lib/metadata"
+import { PROPERTY_PRICE_OMR } from "@/lib/pricing"
 
 export async function generateMetadata({
   params,
@@ -51,7 +52,7 @@ export default async function ProductPage({
     url: `${SITE_URL}/${locale}/product`,
     offers: {
       "@type": "Offer",
-      price: "0.650",
+      price: PROPERTY_PRICE_OMR.toFixed(3),
       priceCurrency: "OMR",
       description: pricing("unit"),
     },

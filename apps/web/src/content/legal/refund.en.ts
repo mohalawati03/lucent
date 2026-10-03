@@ -9,12 +9,30 @@ export const refundEn = {
   intro: `This policy explains how cancellations and refunds work for subscriptions to the services of ${company.legalName} ("Lucent"): what is refundable on each billing cycle, what happens when you cancel, and what happens to your data afterwards. It is written to be read in minutes, and honored in full.`,
   sections: [
     {
+      id: "pricing",
+      heading: "Pricing and how units are counted",
+      blocks: [
+        {
+          type: "p",
+          text: "Lucent costs 0.950 OMR per active unit per month. Archived units are free, however many you keep, and never count toward the bill. A month never costs less than 25.000 OMR or more than 250.000 OMR, whatever your unit count. An annual subscription charges 10 months for 12 months of service. There are no setup, import or training fees.",
+        },
+        {
+          type: "p",
+          text: "An active unit is one where money is moving or work is happening: rented; vacant and listed for rent; listed for sale; reserved; sold with the buyer still paying instalments; or sold with the handover or paperwork still pending. A unit is archived once nothing is happening in it: sold and fully paid with nothing outstanding, withdrawn by its owner, or no longer managed by your office. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived.",
+        },
+        {
+          type: "p",
+          text: "On the 1st of each month at 00:00, Muscat time, we count your active units. Your invoice shows that count, the rate applied, your archived units marked as free, and whether the minimum or the maximum applied and why. Units removed or archived take effect from the next count, and deleting a unit does not reduce the current month's invoice. A unit restored from the archive during a month is active at once and is billed for the rest of that month, pro rata.",
+        },
+      ],
+    },
+    {
       id: "monthly",
       heading: "Monthly subscriptions",
       blocks: [
         {
           type: "p",
-          text: "A monthly subscription costs 0.650 OMR per active unit, per month. On the 1st of each month we take a snapshot of the units under your management, and that count sets the month's invoice. Units added during a month are not billed mid-month; they simply appear in the next 1st-of-month snapshot.",
+          text: "A monthly subscription is billed each month on the count taken on the 1st. Units added during a month are not billed mid-month; they simply appear in the next count.",
         },
         {
           type: "p",
@@ -32,7 +50,7 @@ export const refundEn = {
       blocks: [
         {
           type: "p",
-          text: "An annual subscription is paid once and covers 12 months: your unit count multiplied by 0.650 OMR, multiplied by 10. You pay for 10 months and use the platform for 12, so two months are free.",
+          text: "An annual subscription is paid once and covers 12 months: one month's bill multiplied by 10. You pay for 10 months and use the platform for 12, so two months are free.",
         },
         {
           type: "p",
@@ -46,15 +64,15 @@ export const refundEn = {
       blocks: [
         {
           type: "p",
-          text: "Units added during the year are invoiced immediately: the added units multiplied by 0.650 OMR, multiplied by the months remaining until your renewal date, with a part month counted as a whole month and capped at 10 months, so adding units never costs more than the annual rate itself. Units added in the final month of the term are not invoiced at all; the renewal invoice counts them instead.",
+          text: "When your active units rise during the year, the increase is invoiced at the next monthly count: what the added units add to one month's bill at your current per-unit rate, multiplied by the months remaining until your renewal date, with a part month counted as a whole month and capped at 10 months, so adding units never costs more than the annual rate itself. Nothing is ever added beyond the 250.000 OMR monthly maximum. Units added in the final month of the term are not invoiced at all; the renewal invoice counts them instead.",
         },
         {
           type: "p",
-          text: "Additions run to your existing renewal date and end with it; there is never a second billing cycle. Small changes are free: an addition is only invoiced once it exceeds 10 units or 20 OMR.",
+          text: "Additions run to your existing renewal date and end with it; there is never a second billing cycle. Small changes are free: an addition is only invoiced once it exceeds 20 OMR, and a smaller one simply rolls into your renewal.",
         },
         {
           type: "p",
-          text: "For example, an office paying annually for 100 units adds 40 more during its fourth month, with 8 months left until renewal. The addition is invoiced at 40 units multiplied by 0.650 OMR multiplied by 8 months, which is 208.000 OMR, and it runs to the same renewal date. At renewal, the plan resets to the full 140 units.",
+          text: "For example, an office paying annually for 40 units has 80 active units at the count on the 1st, with 8 months left until renewal. The addition is invoiced at 40 units multiplied by 0.950 OMR multiplied by 8 months, which is 304.000 OMR, and it runs to the same renewal date. At renewal, the plan is billed on the full count.",
         },
         {
           type: "p",
@@ -145,6 +163,10 @@ export const refundEn = {
         {
           type: "p",
           text: "We may update this policy from time to time. The date above shows when it was last revised. Changes do not reduce the rights of a subscription already paid for.",
+        },
+        {
+          type: "p",
+          text: "Price changes are notified in writing at least 60 days before they apply, and never take effect in the middle of a term already paid for.",
         },
       ],
     },

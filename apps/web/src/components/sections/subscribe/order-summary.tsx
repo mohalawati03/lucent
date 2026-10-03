@@ -40,7 +40,7 @@ export async function OrderSummary({
   const amount = baisaToOmr(totalBaisa(plan, units))
   const annual = plan === "annual"
   /* whether the FLOOR, not the per-unit rate, set the total above — the rate
-     row below reads "0.650 OMR per unit" and would mislead a small office
+     row below reads "0.950 OMR per unit" and would mislead a small office
      straight into payment if the minimum went unsaid here too */
   const floored = isBelowMinimum(plan, units)
 
