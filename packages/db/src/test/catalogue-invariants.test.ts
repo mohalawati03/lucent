@@ -500,6 +500,10 @@ describe("a function a client token can call that takes an id", () => {
       "billing.test.ts (billing authorisation and isolation): an org owner handed generate_subscription_invoice another org's id, refused because it asserts app.is_billing_caller() (service role or platform admin) first, so no invoice or line is written; a service-role/admin caller builds one invoice with one line per active product at exact baisa",
     "public.archive_unit(uuid,text)":
       "price-list.test.ts (0064): org B's manager handed archive_unit one of org A's units with a reason is refused because the unit is resolved inside app.current_org_id() before anything is written, so org A's unit stays active; a missing reason is refused, staff are refused by the manager ladder, and every guard names its reason",
+    "public.admin_grant_ramp_up(uuid,integer,text,date)":
+      "ramp-and-archive.test.ts (0066): an org owner handed admin_grant_ramp_up their own and another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() before reading anything, leaving the subscription untouched; an admin without a reason, or for 7 months, is refused, and a second grant to the same office is refused",
+    "public.admin_review_account_flag(uuid,text,numeric)":
+      "ramp-and-archive.test.ts (0066): an org owner handed admin_review_account_flag another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() first, so no review is written; an admin's review quiets the flag until its number doubles",
     "public.admin_set_custom_rate(uuid,bigint,text,date)":
       "price-list.test.ts (0064): an org owner handed admin_set_custom_rate their own and another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() before reading anything, leaving the negotiated rate untouched; an admin without a reason is refused, and an admin with one sets the rate the next invoice bills",
     "public.mark_subscription_past_due(uuid,text)":
@@ -1720,6 +1724,10 @@ describe("the audit trail over customer data", () => {
       why: "Lucent's billing of the office (§11): written by the platform, read by the office's owner.",
     },
     subscription_invoice_lines: { tier: "b", why: "as subscription_invoices above." },
+    unit_archive_events: {
+      tier: "b",
+      why: "it IS a trail (0066): every archive and restore of a unit, written only by the units trigger under definer rights — no client write grant reaches it — and read by the office's managers.",
+    },
     subscription_adjustments: {
       tier: "b",
       why: "as subscription_invoices above (0064): money the office owes Lucent between two invoices, written only by the billing functions (unarchive_unit, run_midterm_billing, the invoice core) under definer rights — no client write grant reaches it — and read by the office's owner.",

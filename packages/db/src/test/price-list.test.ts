@@ -435,11 +435,17 @@ describe("sold units archive themselves", () => {
   it("waits for a guard: a tenancy still running holds the unit active", async () => {
     const { unitId, listingId } = await newListing()
     const contract = randomUUID()
+    // a tenant with no portal access, so the tenancy is the only guard (0066)
+    const tenant = randomUUID()
+    await service(
+      "insert into public.tenants (id, org_id, name_en) values ($1, $2, 'Guard Test Tenant')",
+      [tenant, world.a.id]
+    )
     await service(
       `insert into public.contracts
          (id, org_id, unit_id, tenant_id, contract_number, start_date, end_date, rent_baisa, payment_frequency, status)
        values ($1, $2, $3, $4, $5, current_date - 30, current_date + 300, 300000, 'monthly', 'active')`,
-      [contract, world.a.id, unitId, world.a.tenant.entityId, `W-${contract.slice(0, 8)}`]
+      [contract, world.a.id, unitId, tenant, `W-${contract.slice(0, 8)}`]
     )
     await sell(listingId, false)
     await runRules(await muscatFirst(1))

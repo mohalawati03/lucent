@@ -872,6 +872,10 @@ describe("the ladder each policy answers to", () => {
     unit_count_snapshots: "as above: what Lucent bills on",
     subscription_adjustments:
       "as above: what the office owes Lucent between two invoices (0064) — a unit restored from the archive mid-month, units added to an annual term — owner-only, written only by Lucent's billing functions",
+    sign_in_events:
+      "a person's workspace sign-ins (0066): no org_id, keyed to the person; written only by record_sign_in() for the caller's own sign-in, and the one read policy is app.is_platform_admin() — Lucent's own reading of how an account is used, for the quiet review flags. Exercised by ramp-and-archive.test.ts",
+    account_flag_reviews:
+      "Lucent's review notes ABOUT an office (0066), keyed by subject_org_id like demo_sandboxes: not the office's data and never theirs to read — the one read policy is app.is_platform_admin(), written only by admin_review_account_flag. Exercised by ramp-and-archive.test.ts",
     payment_gateway_connections:
       "the office's merchant account (§8.5.1), owner-only — one account, not one per product",
     payment_webhook_events: "the raw callbacks from that one account",

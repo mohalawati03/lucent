@@ -302,6 +302,12 @@ const buildOrg = (spec: OrgSpec) => {
        values ($1, $2, $3, '101', 1, 'apartment', 2, 2, 120, 'occupied', 500000)`,
       [org.unitId, org.id, org.buildingId],
     ],
+    // 0066: the trail of archives and restores — one past restore of unit 101
+    [
+      `insert into public.unit_archive_events (org_id, unit_id, action)
+       values ($1, $2, 'restored')`,
+      [org.id, org.unitId],
+    ],
     [
       `insert into public.contracts
          (id, org_id, unit_id, tenant_id, start_date, end_date, rent_baisa,
@@ -619,6 +625,7 @@ export const CUSTOMER_TABLES = [
   "subscription_invoice_lines",
   "subscription_adjustments",
   "unit_count_snapshots",
+  "unit_archive_events",
   "users",
   "user_product_roles",
   "org_products",
