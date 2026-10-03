@@ -868,3 +868,45 @@ describe("Lucent's admin reads every client's meter", () => {
     await expectDenied(world.db, ownerA(), "select * from public.admin_subscription_meters()")
   })
 })
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 9. A demo office never shows the ladder (0065)
+// ═══════════════════════════════════════════════════════════════════════════
+
+describe("a demo office, a public showroom, shows the list price only", () => {
+  const ORG = () => world.readOnly.id
+  const ownerC = (): Who => ({ userId: world.readOnly.owner.authId, email: world.readOnly.owner.email })
+
+  it("prices 142 units at 0.950 on the meter and on an invoice, and never warns", async () => {
+    await service("update public.organizations set is_demo = true, subscription_status = 'active' where id = $1", [ORG()])
+    await service("delete from public.unit_count_snapshots where org_id = $1", [ORG()])
+    await service(
+      "insert into public.unit_count_snapshots (org_id, counted_at, unit_count, archived_count, note) values ($1, now(), 142, 0, 'monthly')",
+      [ORG()]
+    )
+    await service(
+      "update public.org_products set billing_cycle = 'monthly', status = 'active', billed_quantity = 142, custom_rate_baisa = null, discount_reason = null, activated_at = now() - interval '40 days' where org_id = $1 and product = 'property'",
+      [ORG()]
+    )
+    try {
+      const [{ v }] = await as<{ v: Record<string, unknown> }>(ownerC(), "select public.subscription_meter() as v")
+      expect(n(v.rate_baisa)).toBe(950)
+      expect(n(v.next_rate_baisa)).toBe(950)
+      expect(n(v.month_baisa)).toBe(142 * 950)
+      expect(v.rate_rise).toBe(false)
+
+      const [{ id }] = await service<{ id: string }>(
+        "select public.generate_subscription_invoice($1, '2036-01-01') as id",
+        [ORG()]
+      )
+      const [line] = await service<{ unit_rate_baisa: unknown; bracket_rate_baisa: unknown }>(
+        "select unit_rate_baisa, bracket_rate_baisa from public.subscription_invoice_lines where invoice_id = $1 and line_kind = 'subscription'",
+        [id]
+      )
+      expect(n(line.unit_rate_baisa)).toBe(950)
+      expect(n(line.bracket_rate_baisa)).toBe(950)
+    } finally {
+      await service("update public.organizations set is_demo = false where id = $1", [ORG()])
+    }
+  })
+})

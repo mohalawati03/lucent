@@ -396,13 +396,14 @@ const addInvitations = (ctx: DemoContext): void => {
 }
 
 /**
- * One month of the demo office's subscription at list terms — 0064's meter:
- * the bracket of the whole active count, within the 25 OMR minimum and the
- * 250 OMR maximum. Restated rather than imported: the seed is a database
- * package and stays free of the app's sources.
+ * One month of the demo office's subscription — at the LIST rate whatever its
+ * count (0065: a demo office is a public showroom and never shows the private
+ * brackets), within the 25 OMR minimum and the 250 OMR maximum. Restated
+ * rather than imported: the seed is a database package and stays free of the
+ * app's sources.
  */
 const listMonth = (active: number) => {
-  const rate = active <= 100 ? 950 : active <= 250 ? 850 : active <= 500 ? 750 : 650
+  const rate = 950
   const subtotal = active * rate
   return {
     rate,

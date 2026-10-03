@@ -27,6 +27,7 @@ import {
   subscriptionStatusTone,
 } from "@/lib/billing/display"
 import {
+  LIST_RATE_BAISA,
   meterMonth,
   paidMonths,
   type BillingCycle,
@@ -34,6 +35,7 @@ import {
 import { paypalConfigured } from "@/lib/billing/paypal"
 import { tapConfigured } from "@/lib/billing/subscription-tap"
 import { formatDate } from "@/lib/format"
+import { getOrgContext } from "@/lib/org"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -162,7 +164,10 @@ export default async function SubscriptionSettingsPage({
   const { data: meterData } = await supabase.rpc("subscription_meter")
   const meter = (meterData as MeterRow | null) ?? null
   const units = meter ? num(meter.basis_active) : num(billing?.billed_units)
-  const fallback = meterMonth(units)
+  // A demo office is a public showroom: without the meter it is priced at the
+  // list rate, never a bracket (0065 does the same in SQL).
+  const isDemo = (await getOrgContext())?.isDemo === true
+  const fallback = isDemo ? meterMonth(units, { customRateBaisa: LIST_RATE_BAISA }) : meterMonth(units)
   const rateBaisa = meter ? num(meter.rate_baisa) : fallback.rateBaisa
   const monthBaisa = meter ? num(meter.month_baisa) : fallback.amountBaisa
   const floorBaisa = meter ? num(meter.floor_baisa) : fallback.floorBaisa
