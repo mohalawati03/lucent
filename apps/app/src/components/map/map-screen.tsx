@@ -339,6 +339,16 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     return h.onUserMove(() => setFollow(false))
   }, [mapState])
 
+  // The very first visit has no remembered view: go to where the phone is
+  // the moment GPS answers, instead of leaving the founder over Muscat.
+  const centredOnFirstFix = useRef(false)
+  useEffect(() => {
+    if (centredOnFirstFix.current || !gps.fix || mapState !== "ready") return
+    centredOnFirstFix.current = true
+    if (arrival || readPref("lucent-map-view", null)) return
+    handleRef.current?.flyTo(gps.fix.lat, gps.fix.lng, 16)
+  }, [gps.fix, mapState, arrival])
+
   useEffect(() => {
     const h = handleRef.current
     if (!h) return
@@ -562,7 +572,13 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   // otherwise become the containing block and trap "fixed" inside the page.
   return createPortal(
     <div className="map-root fixed inset-0 z-[60] bg-page">
-      <div ref={containerRef} className="absolute inset-0" aria-label={t("title")} role="application" />
+      {/* The library styles its container `position: relative`, and in the
+          production CSS order that wins over `absolute` — the box collapsed
+          to 0 px and the map drew into nothing. The positioning lives on a
+          wrapper the library never touches; the container just fills it. */}
+      <div className="absolute inset-0">
+        <div ref={containerRef} className="size-full" aria-label={t("title")} role="application" />
+      </div>
 
       {mapState === "loading" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
