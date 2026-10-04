@@ -111,13 +111,13 @@ export function PricingStage() {
      per month, or 5071.56 per year"), so anyone multiplying by ten found an
      error. Rounding first, then multiplying, makes them reconcile exactly in
      every currency; OMR, where the rate is 1, is unchanged. */
-  /* The 25 OMR minimum and the 250 OMR maximum, applied in OMR BEFORE
+  /* The 15 OMR minimum and the 250 OMR maximum, applied in OMR BEFORE
      conversion — both are billing figures, so they bite on the currency the
      invoice is issued in, not on whatever the reader is browsing in. A
-     one-unit office reads 25.000 OMR here, is quoted 25.000 OMR in the funnel
-     and is billed 25.000 OMR by app.subscription_line_baisa: one number,
+     one-unit office reads 15.000 OMR here, is quoted 15.000 OMR in the funnel
+     and is billed 15.000 OMR by app.subscription_line_baisa: one number,
      three surfaces. The yearly line multiplies this by ten, landing on the
-     same 250 / 2,500 OMR annual figures the invoice carries. The site quotes
+     same 150 / 2,500 OMR annual figures the invoice carries. The site quotes
      the list price only; above 100 units the caption invites an offer. */
   const rawMonthly = PRICE_OMR * units
   const atMinimum = rawMonthly < MIN_MONTHLY_OMR

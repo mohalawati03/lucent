@@ -14,7 +14,7 @@
  * The October 2026 price list, stated once:
  *   • An ACTIVE unit: 950 baisa a month — the one figure the website shows.
  *   • An ARCHIVED unit: free. Never billed, never counted toward a bracket.
- *   • A month never costs less than 25 OMR, nor more than 250 OMR, whatever
+ *   • A month never costs less than 15 OMR, nor more than 250 OMR, whatever
  *     the count. The minimum applies even with no active unit at all.
  *   • Annual: pay ten months, use twelve — the two free months live in the
  *     number of months charged, never in a lower rate.
@@ -45,8 +45,8 @@ export const LIST_RATE_BAISA = 950
 export const ANNUAL_PREPAID_MONTHS = 10
 /** Months of SERVICE an annual term covers. */
 export const ANNUAL_MONTHS = 12
-/** The least a month of Lucent costs: 25.000 OMR. */
-export const MIN_MONTHLY_BAISA = 25_000
+/** The least a month of Lucent costs: 15.000 OMR (0068). */
+export const MIN_MONTHLY_BAISA = 15_000
 /** The most a month of Lucent costs, whatever the count: 250.000 OMR. */
 export const MAX_MONTHLY_BAISA = 250_000
 /** The annual minimum: ten monthly minimums, never twelve. */
@@ -90,7 +90,7 @@ export const cycleMonths = (cycle: BillingCycle): number =>
 export const paidMonths = (cycle: BillingCycle): number =>
   cycle === "annual" ? ANNUAL_PREPAID_MONTHS : 1
 
-/** The minimum under one full term: 25 OMR monthly, 250 OMR annual. */
+/** The minimum under one full term: 15 OMR monthly, 150 OMR annual. */
 export const subscriptionFloorBaisa = (cycle: BillingCycle): number =>
   cycle === "annual" ? MIN_ANNUAL_BAISA : MIN_MONTHLY_BAISA
 

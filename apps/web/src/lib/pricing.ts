@@ -14,12 +14,12 @@ export const YEARLY_PLAN_MONTHS = 10
 
 /**
  * The least and the most any month of Lucent costs, whatever the unit count:
- * 25.000 and 250.000 OMR (migration 0064). These are the OMR faces of the
+ * 15.000 and 250.000 OMR (migrations 0064 and 0068). These are the OMR faces of the
  * billing truth — lib/checkout/plan.ts and SQL's app.subscription_floor_baisa
  * / app.subscription_cap_baisa carry the same figures — so the marketing
  * pages, the checkout and the invoice quote one number.
  */
-export const MIN_MONTHLY_OMR = 25
+export const MIN_MONTHLY_OMR = 15
 export const MAX_MONTHLY_OMR = 250
 
 /**

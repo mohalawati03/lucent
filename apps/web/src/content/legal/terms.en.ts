@@ -54,7 +54,7 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: 'The Property & Rentals Management System is priced at OMR 0.950 (or its equivalent in the billing currency) per active unit per month; archived units are free, and a month is never billed below OMR 25.000 or above OMR 250.000. An "active unit" is a unit in which money is moving or work is happening in the current billing month, as the Refund & Cancellation Policy sets out. There are no setup fees and no charges per staff, owner, or tenant account.',
+          text: 'The Property & Rentals Management System is priced at OMR 0.950 (or its equivalent in the billing currency) per active unit per month; archived units are free, and a month is never billed below OMR 15.000 or above OMR 250.000. An "active unit" is a unit in which money is moving or work is happening in the current billing month, as the Refund & Cancellation Policy sets out. There are no setup fees and no charges per staff, owner, or tenant account.',
         },
         {
           type: "p",

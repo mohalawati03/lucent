@@ -14,7 +14,7 @@ export const refundEn = {
       blocks: [
         {
           type: "p",
-          text: "Lucent costs 0.950 OMR per active unit per month. Archived units are free, however many you keep, and never count toward the bill. A month never costs less than 25.000 OMR or more than 250.000 OMR, whatever your unit count. An annual subscription charges 10 months for 12 months of service. There are no setup, import or training fees.",
+          text: "Lucent costs 0.950 OMR per active unit per month. Archived units are free, however many you keep, and never count toward the bill. A month never costs less than 15.000 OMR or more than 250.000 OMR, whatever your unit count. An annual subscription charges 10 months for 12 months of service. There are no setup, import or training fees.",
         },
         {
           type: "p",

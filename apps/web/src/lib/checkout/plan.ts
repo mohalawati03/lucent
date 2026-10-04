@@ -4,7 +4,7 @@
  *
  * The October 2026 price list (migration 0064):
  * - An active unit: 950 baisa a month. Archived units are free.
- * - A month never costs less than 25 OMR, nor more than 250 OMR.
+ * - A month never costs less than 15 OMR, nor more than 250 OMR.
  * - Monthly plan: billed each month on the count taken on the 1st.
  * - Annual plan: ten months charged for twelve of service — two months free.
  *   One renewal date. That is 9500 baisa per unit per year.
@@ -20,8 +20,8 @@ export const UNIT_PRICE_BAISA = 950
 /** The yearly plan bills 10 of the 12 months (two months free). */
 export const ANNUAL_MONTHS_PAID = 10
 
-/** The least a month of Lucent costs: 25.000 OMR, whatever the unit count. */
-export const MIN_MONTHLY_BAISA = 25_000
+/** The least a month of Lucent costs: 15.000 OMR, whatever the unit count (0068). */
+export const MIN_MONTHLY_BAISA = 15_000
 
 /** The most a month of Lucent costs: 250.000 OMR, whatever the unit count. */
 export const MAX_MONTHLY_BAISA = 250_000
