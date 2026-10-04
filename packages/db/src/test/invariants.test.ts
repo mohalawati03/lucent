@@ -912,6 +912,8 @@ describe("the ladder each policy answers to", () => {
     map_tracks:
       "the founder's recorded drives on the field map (0069): Lucent's own survey data, no org_id, read only by app.is_platform_admin(), written only by map_track_upload / map_track_delete gated on app.require_affiliate_admin. Exercised by oman-map.test.ts",
     map_track_chunks: "as above: the drives' paths, chunk by chunk (0069)",
+    map_contacts:
+      "the people behind a surveyed building or office (0070): Lucent's own prospecting data, no org_id, read only by app.is_platform_admin(), written only by map_contact_upsert / map_contact_delete and the capture doors, all gated on app.require_affiliate_admin. Exercised by oman-map.test.ts",
   }
 
   const ORG_WIDE = ["has_org_role", "can_write_shared", "max_org_role"] as const

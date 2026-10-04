@@ -14,15 +14,17 @@ import {
   HouseIcon,
   KeyRoundIcon,
   LocateFixedIcon,
+  PlusIcon,
   StoreIcon,
   TagIcon,
+  XIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { POOR_ACCURACY_M, QUICK_KINDS, type BuildingKind, type Offers } from "@/lib/map/types"
 import { cn } from "@/lib/utils"
 
-import { Keypad } from "./keypad"
+import { groupPhone, Keypad } from "./keypad"
 import { MapSheet } from "./map-sheet"
 import type { GpsFix } from "./use-gps"
 
@@ -32,7 +34,10 @@ export type QuickDraft = {
   kind?: BuildingKind
   offers?: Offers
   businessType?: "rental" | "sales" | "both" | "unknown"
+  /** the number being typed on the keypad */
   phone?: string
+  /** numbers already entered (0070: a building may carry several) */
+  phones?: string[]
 }
 
 type Step = "locate" | "kind" | "offers" | "finish"
@@ -240,8 +245,43 @@ export function QuickCapture({
               .filter(Boolean)
               .join(" · ")}
           </p>
+          {(draft.phones ?? []).length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label={t("quick.numbersAdded")}>
+              {(draft.phones ?? []).map((p) => (
+                <li key={p}>
+                  <button
+                    type="button"
+                    onClick={() => setDraft((d) => ({ ...d, phones: (d.phones ?? []).filter((x) => x !== p) }))}
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-muted px-3 text-[15px] tabular-nums"
+                    aria-label={t("quick.removeNumber", { n: groupPhone(p) })}
+                  >
+                    <span dir="ltr">{groupPhone(p)}</span>
+                    <XIcon className="size-4 text-muted-foreground" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {numberOpen ? (
-            <Keypad value={draft.phone ?? ""} onChange={(phone) => setDraft((d) => ({ ...d, phone }))} />
+            <>
+              <Keypad value={draft.phone ?? ""} onChange={(phone) => setDraft((d) => ({ ...d, phone }))} />
+              <Button
+                type="button"
+                variant="secondary"
+                className="w-full"
+                disabled={(draft.phone ?? "").length < 8}
+                onClick={() =>
+                  setDraft((d) => ({
+                    ...d,
+                    phones: [...(d.phones ?? []).filter((x) => x !== d.phone), d.phone ?? ""],
+                    phone: "",
+                  }))
+                }
+              >
+                <PlusIcon className="size-4" aria-hidden />
+                {t("quick.anotherNumber")}
+              </Button>
+            </>
           ) : (
             <Button type="button" variant="secondary" size="lg" className="h-16 w-full text-lg" onClick={() => setNumberOpen(true)}>
               <HashIcon className="size-5" aria-hidden />

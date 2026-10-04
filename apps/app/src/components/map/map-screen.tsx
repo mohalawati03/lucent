@@ -361,7 +361,9 @@ export default function MapScreen({ transcription }: { transcription: boolean })
         const pinId =
           entry.op === "capture"
             ? String((entry.body.payload as { id?: string })?.id ?? "")
-            : String(entry.body.id ?? (entry.body.payload as { building_id?: string; office_id?: string })?.building_id ?? "")
+            : entry.op === "contact"
+              ? String(entry.body.building_id ?? entry.body.office_id ?? "")
+              : String(entry.body.id ?? (entry.body.payload as { building_id?: string; office_id?: string })?.building_id ?? "")
         if (selection && pinId === selection.id) setDetailRefresh((n) => n + 1)
         if (entry.op === "capture") {
           const r = response as (CaptureResult & { same_phone?: number }) | null
@@ -534,7 +536,12 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   }
 
   const onQuickSave = async (draft: QuickDraft) => {
-    const phone = draft.phone && draft.phone.length >= 8 ? draft.phone : undefined
+    // every number entered: the first two are the sign's, any more are contacts
+    const numbers = [...(draft.phones ?? []), ...(draft.phone && draft.phone.length >= 8 ? [draft.phone] : [])].filter(
+      (n, i, all) => all.indexOf(n) === i
+    )
+    const phone = numbers[0]
+    const extra = numbers.slice(2).map((n) => ({ id: newId(), phone: n }))
     if (draft.target === "office") {
       const fix = draft.fix ?? (await gps.fixNow())
       const where = fix ?? handleRef.current?.view().center
@@ -551,13 +558,22 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           gps_accuracy_m: fix?.accuracy ?? null,
           business_type: draft.businessType ?? "unknown",
           phone,
+          phone_2: numbers[1],
+          contacts: extra,
           captured_at: new Date().toISOString(),
         },
       })
     } else {
       const pin = await captureBuilding(
         "quick",
-        { kind: draft.kind ?? "unknown", offers: draft.offers ?? "unknown", sign_phone: phone, sign_present: phone ? true : undefined },
+        {
+          kind: draft.kind ?? "unknown",
+          offers: draft.offers ?? "unknown",
+          sign_phone: phone,
+          sign_phone_2: numbers[1],
+          sign_present: phone ? true : undefined,
+          contacts: extra,
+        },
         draft.fix
       )
       if (!pin) return
@@ -919,6 +935,13 @@ export default function MapScreen({ transcription }: { transcription: boolean })
             setSelection(sel)
           }}
           onDiscardPending={(sel) => void onDiscardPending(sel)}
+          onContactSave={(sel, contact) =>
+            void enqueue("contact", {
+              ...contact,
+              [sel.kind === "office" ? "office_id" : "building_id"]: sel.id,
+            })
+          }
+          onContactDelete={(_sel, id) => void enqueue("contact-delete", { id })}
         />
       )}
     </div>,

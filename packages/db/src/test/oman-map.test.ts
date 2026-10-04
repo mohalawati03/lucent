@@ -524,6 +524,133 @@ describe("a pin becomes a prospect", () => {
   })
 })
 
+describe("many contacts per pin (0070)", () => {
+  const contact = (fields: Record<string, unknown>) =>
+    asAdmin<{ id: string }>("select public.map_contact_upsert($1::jsonb) as r", [
+      JSON.stringify({ id: randomUUID(), ...fields }),
+    ])
+
+  it("moves a research pin to the call list the moment a contact is saved, and records it", async () => {
+    const { id } = await capture({ lat: 22.1, lng: 59.1 })
+    expect((await building(id)).status).toBe("no_contact_info")
+    await contact({ building_id: id, name: "Abu Khalid", role: "caretaker" })
+    const b = await building(id)
+    expect(b.status).toBe("not_contacted")
+    expect(b.contact_phone_count).toBe(0)
+    expect((await visits(id)).at(-1)).toEqual({ kind: "status", note: "no_contact_info → not_contacted" })
+  })
+
+  it("counts a contact's number as a number — on the pin, in the filter and on the ring", async () => {
+    const { id } = await capture({ lat: 22.2, lng: 59.2, kind: "residential" })
+    const c = await contact({ building_id: id, name: "Salim", phone: "9333 1111", email: "Salim@Example.com" })
+    expect((await building(id)).contact_phone_count).toBe(1)
+    const v = await asAdmin<{ items: { id: string; ph: boolean }[] }>(
+      "select public.map_viewport(59.19, 22.19, 59.21, 22.21, 16, $1::jsonb) as r",
+      [JSON.stringify({ has_phone: true })]
+    )
+    expect(v.items.find((i) => i.id === id)?.ph).toBe(true)
+
+    const detail = await asAdmin<{ contacts: { id: string; email: string; role: string }[] }>(
+      "select public.map_detail('building', $1::uuid) as r",
+      [id]
+    )
+    expect(detail.contacts).toHaveLength(1)
+    expect(detail.contacts[0]).toMatchObject({ id: c.id, email: "salim@example.com", role: "unknown" })
+
+    // off the pin: the count follows, the status does not go backwards
+    await asAdmin("select public.map_contact_delete($1::uuid) as r", [c.id])
+    const after = await building(id)
+    expect(after.contact_phone_count).toBe(0)
+    expect(after.status).toBe("not_contacted")
+  })
+
+  it("links buildings and offices through any of their numbers, sign or contact", async () => {
+    const a = await capture({ lat: 22.3, lng: 59.3, sign_phone: "9444 2222", name: "A" })
+    const b = await capture({ lat: 22.31, lng: 59.31, name: "B" })
+    await contact({ building_id: b.id, name: "the owner", phone: "+968 9444 2222" })
+    const office = await asAdmin<{ id: string }>("select public.map_capture_office($1::jsonb) as r", [
+      JSON.stringify({ lat: 22.32, lng: 59.32, name: "مكتب الشروق", phone: "94442222" }),
+    ])
+    const detail = await asAdmin<{ same_phone: { t: string; id: string }[] }>(
+      "select public.map_detail('building', $1::uuid) as r",
+      [a.id]
+    )
+    expect(detail.same_phone.map((s) => `${s.t}:${s.id}`).sort()).toEqual([`b:${b.id}`, `o:${office.id}`].sort())
+  })
+
+  it("finds a pin by a contact's name, email or number", async () => {
+    const { id } = await capture({ lat: 22.4, lng: 59.4 })
+    await contact({ building_id: id, name: "Rashid Al Harthy", phone: "7811 2233", email: "rashid@harthy.om" })
+    for (const q of ["Harthy", "rashid@", "781122"]) {
+      const hits = await asAdmin<{ id: string }[]>("select public.map_search($1) as r", [q])
+      expect(hits.map((h) => h.id), q).toContain(id)
+    }
+  })
+
+  it("takes a capture's extra numbers as contacts, once each, skipping what is not a contact", async () => {
+    const pin = randomUUID()
+    const c1 = randomUUID()
+    const payload = {
+      id: pin,
+      lat: 22.5,
+      lng: 59.5,
+      sign_phone: "91110001",
+      sign_phone_2: "91110002",
+      contacts: [{ id: c1, phone: "91110003" }, { id: randomUUID() }, { phone: "91110004" }, "nonsense"],
+    }
+    await capture(payload)
+    await capture(payload)
+    const rows = await svc((tx) =>
+      tx.query<{ phone: string }>("select phone from public.map_contacts where building_id = $1", [pin])
+    )
+    expect(rows).toEqual([{ phone: "91110003" }])
+    expect((await building(pin)).contact_phone_count).toBe(1)
+  })
+
+  it("turns a pin with only an emailed contact into a prospect, every contact in its notes", async () => {
+    const { id } = await capture({ lat: 22.6, lng: 59.6, name: "برج النور" })
+    await contact({ building_id: id, name: "Huda", role: "owner", email: "huda@noor.om" })
+    await contact({ building_id: id, name: "Faisal", role: "agent" })
+    const made = await asAdmin<{ id: string; linked: boolean }>(
+      "select public.map_convert_to_prospect('building', $1::uuid) as r",
+      [id]
+    )
+    const p = await svc((tx) =>
+      tx.query<Record<string, string | null>>("select name, phone, email, notes from public.prospects where id = $1", [
+        made.id,
+      ])
+    ).then((r) => r[0])
+    expect(p).toMatchObject({ name: "Huda", phone: null, email: "huda@noor.om" })
+    expect(p.notes).toContain("Huda · owner · huda@noor.om")
+    expect(p.notes).toContain("Faisal · agent")
+  })
+
+  it("refuses a bad email, an empty contact, and a contact moved to another pin", async () => {
+    const { id } = await capture({ lat: 22.7, lng: 59.7 })
+    const other = await capture({ lat: 22.71, lng: 59.71 })
+    await expect(contact({ building_id: id, email: "not-an-email" })).rejects.toThrow(/email address is not valid/)
+    await expect(contact({ building_id: id, notes: "nothing to reach" })).rejects.toThrow(/name, a number or an email/)
+    const c = await contact({ building_id: id, name: "x" })
+    await expect(
+      asAdmin("select public.map_contact_upsert($1::jsonb) as r", [JSON.stringify({ id: c.id, building_id: other.id, name: "x" })])
+    ).rejects.toThrow(/cannot move/)
+  })
+
+  it("is Lucent's admin's alone", async () => {
+    const { id } = await capture({ lat: 22.8, lng: 59.8 })
+    const c = await contact({ building_id: id, name: "private" })
+    for (const actor of [{ userId: world.a.owner.authId }, { role: "anon" as const }]) {
+      await expectDenied(world.db, actor, "select public.map_contact_upsert($1::jsonb)", [
+        JSON.stringify({ id: randomUUID(), building_id: id, name: "x" }),
+      ])
+      await expectDenied(world.db, actor, "select public.map_contact_delete($1::uuid)", [c.id])
+      const rows = await asRole(world.db, actor, (tx) => tx.query("select id from public.map_contacts")).catch(() => [])
+      expect(rows).toEqual([])
+    }
+    await expectDenied(world.db, aal1Admin(), "select public.map_contact_delete($1::uuid)", [c.id])
+  })
+})
+
 describe("drive tracks (0069)", () => {
   const TRACK = randomUUID()
   const CHUNK_1 = randomUUID()

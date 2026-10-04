@@ -19,7 +19,16 @@
  * session lapsed or two-factor is needed: the line stops until it is fixed.
  */
 
-export type OutboxOp = "capture" | "update" | "visit" | "media" | "delete" | "convert" | "track"
+export type OutboxOp =
+  | "capture"
+  | "update"
+  | "visit"
+  | "media"
+  | "delete"
+  | "convert"
+  | "track"
+  | "contact"
+  | "contact-delete"
 
 export type OutboxEntry = {
   key: string

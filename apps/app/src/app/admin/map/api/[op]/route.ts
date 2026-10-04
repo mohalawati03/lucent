@@ -337,6 +337,22 @@ export const POST = async (request: Request, ctx: { params: Promise<{ op: string
       return json(data)
     }
 
+    case "contact": {
+      // one person on a building or an office, added or edited (0070)
+      if (typeof body.id !== "string" || !UUID.test(body.id)) return json({ ok: false, error: "bad_request" }, 400)
+      const { data, error } = await supabase.rpc("map_contact_upsert", { p: body })
+      if (error) return fail(error)
+      return json(data)
+    }
+
+    case "contact-delete": {
+      const id = String(body.id ?? "")
+      if (!UUID.test(id)) return json({ ok: false, error: "bad_request" }, 400)
+      const { error } = await supabase.rpc("map_contact_delete", { p_id: id })
+      if (error) return fail(error)
+      return json({ ok: true })
+    }
+
     case "track-delete": {
       const id = String(body.id ?? "")
       if (!UUID.test(id)) return json({ ok: false, error: "bad_request" }, 400)

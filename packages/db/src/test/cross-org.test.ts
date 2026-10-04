@@ -113,6 +113,8 @@ describe("the table list under test", () => {
         // 0069: the founder's recorded drives on the same map.
         "map_tracks",
         "map_track_chunks",
+        // 0070: the contacts on a surveyed building or office.
+        "map_contacts",
       ].sort()
     )
   })

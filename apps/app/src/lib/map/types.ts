@@ -60,6 +60,21 @@ export const OFFERS = ["rent", "sale", "both", "unknown"] as const
 export type Offers = (typeof OFFERS)[number]
 
 export const CONTACT_ROLES = ["owner", "office", "caretaker", "unknown"] as const
+/** A contact on a pin (0070) has a wider set of roles than the sign's single contact. */
+export const PERSON_ROLES = ["owner", "office", "agent", "caretaker", "manager", "other", "unknown"] as const
+export type PersonRole = (typeof PERSON_ROLES)[number]
+
+export type MapContact = {
+  id: string
+  name: string | null
+  role: PersonRole
+  phone: string | null
+  phone_2: string | null
+  email: string | null
+  notes: string | null
+}
+
+export const isEmail = (value: string): boolean => /^[^@s]+@[^@s]+.[^@s]+$/.test(value)
 export const BUSINESS_TYPES = ["rental", "sales", "both", "unknown"] as const
 
 export const VISIT_KINDS = ["drive_by", "call", "whatsapp", "walk_in", "meeting", "note", "status"] as const
@@ -217,6 +232,8 @@ export type VisitRow = {
 }
 
 export type SamePhonePin = {
+  /** a building or, since 0070, an office whose number is on this pin */
+  t?: "b" | "o"
   id: string
   name: string | null
   status: MapStatus
@@ -233,6 +250,7 @@ export type MapDetail =
       office: { id: string; name: string | null; phone: string | null } | null
       visits: VisitRow[]
       same_phone: SamePhonePin[]
+      contacts: MapContact[]
       /** Signed URLs for the row's stored media, keyed by path. */
       media: Record<string, string>
     }
@@ -242,6 +260,7 @@ export type MapDetail =
       office: null
       visits: VisitRow[]
       same_phone: SamePhonePin[]
+      contacts: MapContact[]
       media: Record<string, string>
     }
 

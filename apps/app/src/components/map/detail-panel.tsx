@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import {
+  BriefcaseIcon,
   CheckIcon,
   ImagePlusIcon,
   MessageCircleIcon,
@@ -31,6 +32,7 @@ import {
   OFFERS,
   POOR_ACCURACY_M,
   type BuildingRow,
+  type MapContact,
   type MapDetail,
   type MapStatus,
   type OfficeRow,
@@ -38,6 +40,7 @@ import {
 import { cn } from "@/lib/utils"
 
 import { MapSheet } from "./map-sheet"
+import { ContactsSection } from "./contacts-section"
 import { ChoiceChip, StatusDot, StatusLabel } from "./status-ui"
 
 export type Selection = { kind: "building" | "office"; id: string; pending?: boolean }
@@ -208,6 +211,8 @@ export function DetailPanel({
   onAddPhoto,
   onSelect,
   onDiscardPending,
+  onContactSave,
+  onContactDelete,
 }: {
   selection: Selection
   refreshKey: number
@@ -220,6 +225,8 @@ export function DetailPanel({
   onAddPhoto: (sel: Selection, file: File) => void
   onSelect: (sel: Selection, at: { lat: number; lng: number }) => void
   onDiscardPending: (sel: Selection) => void
+  onContactSave: (sel: Selection, contact: MapContact) => void
+  onContactDelete: (sel: Selection, id: string) => void
 }) {
   const t = useTranslations("admin.map")
   const locale = useLocale() as Locale
@@ -230,6 +237,11 @@ export function DetailPanel({
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [converting, setConverting] = useState(false)
   const [note, setNote] = useState("")
+  // contacts added, edited or removed here, shown before the server answers
+  const [contactEdits, setContactEdits] = useState<{ saved: Record<string, MapContact>; deleted: string[] }>({
+    saved: {},
+    deleted: [],
+  })
   const photoInput = useRef<HTMLInputElement>(null)
 
   const [reloads, setReloads] = useState(0)
@@ -269,8 +281,29 @@ export function DetailPanel({
     onEdit(selection, p)
   }
 
-  const phone = building?.sign_phone ?? office?.phone ?? null
+  const contacts: MapContact[] = (() => {
+    const base = (detail?.contacts ?? []).map((c) => contactEdits.saved[c.id] ?? c)
+    const added = Object.values(contactEdits.saved).filter((c) => !base.some((b) => b.id === c.id))
+    return [...base, ...added].filter((c) => !contactEdits.deleted.includes(c.id))
+  })()
+  const contactPhone = contacts.map((c) => c.phone ?? c.phone_2).find((p): p is string => Boolean(p)) ?? null
+  const contactEmail = contacts.map((c) => c.email).find((e): e is string => Boolean(e)) ?? null
+
+  // the sign's number first; a contact's when the sign has none
+  const phone = building?.sign_phone ?? office?.phone ?? contactPhone
   const phone2 = building?.sign_phone_2 ?? office?.phone_2 ?? null
+  const reachable = Boolean(phone || contactEmail)
+
+  const saveContact = (contact: MapContact) => {
+    setContactEdits((e) => ({ ...e, saved: { ...e.saved, [contact.id]: contact } }))
+    // the database moves a pin with a contact to the call list; mirror it
+    if (row?.status === "no_contact_info") setPatch((p) => ({ ...p, status: "not_contacted" }))
+    onContactSave(selection, contact)
+  }
+  const deleteContact = (id: string) => {
+    setContactEdits((e) => ({ ...e, deleted: [...e.deleted, id] }))
+    onContactDelete(selection, id)
+  }
 
   const callTo = (number: string) => {
     onVisit(selection, { kind: "call" })
@@ -531,6 +564,16 @@ export function DetailPanel({
             </Section>
           )}
 
+          <ContactsSection
+            contacts={contacts}
+            onSave={saveContact}
+            onDelete={deleteContact}
+            onCall={(c, via) => {
+              onVisit(selection, { kind: via, note: c.name })
+              setAfterCall(true)
+            }}
+          />
+
           <Section title={t("detail.placeTitle")}>
             <Field label={t("fields.governorate")} value={row.governorate} editor={{ type: "text", max: 120 }} onSave={(v) => save({ governorate: v })} />
             <Field label={t("fields.wilayat")} value={row.wilayat} editor={{ type: "text", max: 120 }} onSave={(v) => save({ wilayat: v })} />
@@ -547,10 +590,14 @@ export function DetailPanel({
                   <li key={b.id}>
                     <button
                       type="button"
-                      onClick={() => onSelect({ kind: "building", id: b.id }, b)}
+                      onClick={() => onSelect({ kind: b.t === "o" ? "office" : "building", id: b.id }, b)}
                       className="flex w-full items-center gap-3 rounded-xl border border-border px-3 py-2.5 text-start hover:bg-muted"
                     >
-                      <StatusDot status={b.status} />
+                      {b.t === "o" ? (
+                        <BriefcaseIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                      ) : (
+                        <StatusDot status={b.status} />
+                      )}
                       <span className="min-w-0 flex-1 truncate">{b.name || t("detail.unnamed")}</span>
                       <span className="flex gap-1.5 text-sm text-muted-foreground">
                         {b.area && <bdi>{b.area}</bdi>}
@@ -678,12 +725,12 @@ export function DetailPanel({
                 </Link>
               </Button>
             ) : (
-              <Button type="button" onClick={convert} loading={converting} disabled={!online || !phone}>
+              <Button type="button" onClick={convert} loading={converting} disabled={!online || !reachable}>
                 <UserPlusIcon aria-hidden />
                 {t("detail.convert")}
               </Button>
             )}
-            {!row.prospect_id && !phone && <p className="text-center text-xs text-muted-foreground">{t("detail.convertNeedsPhone")}</p>}
+            {!row.prospect_id && !reachable && <p className="text-center text-xs text-muted-foreground">{t("detail.convertNeedsPhone")}</p>}
             <div className="grid grid-cols-2 gap-2">
               <Button type="button" variant="secondary" onClick={() => onMove(selection, row)}>
                 <MoveIcon aria-hidden />
