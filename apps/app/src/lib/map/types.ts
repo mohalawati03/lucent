@@ -74,7 +74,7 @@ export type MapContact = {
   notes: string | null
 }
 
-export const isEmail = (value: string): boolean => /^[^@s]+@[^@s]+.[^@s]+$/.test(value)
+export const isEmail = (value: string): boolean => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
 export const BUSINESS_TYPES = ["rental", "sales", "both", "unknown"] as const
 
 export const VISIT_KINDS = ["drive_by", "call", "whatsapp", "walk_in", "meeting", "note", "status"] as const

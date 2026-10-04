@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils"
 import { DetailPanel, type Selection } from "./detail-panel"
 import { startDrive, stopDrive, subscribeDrive, type DriveState } from "./drive-track"
 import { activeFilterCount, FiltersPanel } from "./filters-panel"
+import { entriesOfPin, entryPinId, pendingPins, releaseSentMedia, withQueuedItems } from "./local-pins"
 import type { LayerMode, MapHandle, MapView } from "./map-provider"
 import { MenuPanel } from "./menu-panel"
 import { planOfflineArea, saveOfflineArea } from "./offline-area"
@@ -74,7 +75,29 @@ import { useRecorder } from "./use-recorder"
 
 type Panel = null | "quick" | "filters" | "search" | "menu" | "outbox"
 
-type DupPrompt = { newId: string; existing: { t: "b" | "o"; id: string; name: string | null }; distance: number }
+type DupPrompt = {
+  newId: string
+  existing: { t: "b" | "o"; id: string; name: string | null }
+  distance: number
+  /** the numbers and people captured with the new pin: if it is the same building, they move over */
+  carry: Record<string, unknown>[]
+}
+
+/** Setting a place by hand under the crosshair, for quick capture's last step. */
+type Placing = { done: (place: { lat: number; lng: number } | null) => void }
+
+/** What a capture brought that is worth keeping if it turns out to be a pin already there. */
+const carried = (payload: Record<string, unknown>): Record<string, unknown>[] => {
+  const numbers = [payload.sign_phone, payload.sign_phone_2, payload.phone, payload.phone_2].filter(
+    (n): n is string => typeof n === "string" && n.trim() !== ""
+  )
+  const people = Array.isArray(payload.contacts) ? (payload.contacts as Record<string, unknown>[]) : []
+  // fresh ids: a contact already sent with the new pin cannot move to another
+  return [
+    ...numbers.filter((n) => !people.some((c) => c.phone === n)).map((n) => ({ id: newId(), phone: n })),
+    ...people.filter((c) => c && typeof c === "object").map((c) => ({ ...c, id: newId() })),
+  ]
+}
 
 const MUSCAT = { lat: 23.588, lng: 58.3829 }
 
@@ -143,6 +166,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   const [follow, setFollow] = useState(false)
   const [dup, setDup] = useState<DupPrompt | null>(null)
   const [moving, setMoving] = useState<Selection | null>(null)
+  const [placing, setPlacing] = useState<Placing | null>(null)
   const [drive, setDrive] = useState<DriveState>({ active: false, trackId: null, startedAt: null, distanceM: 0, live: [] })
   const [showDrives, setShowDrivesState] = useState<boolean>(() => readPref("lucent-map-drives", true))
   const gps = useGps()
@@ -151,7 +175,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   /** pins the duplicate guard has already asked about */
   const askedAbout = useRef(new Set<string>())
   /** a new pin the founder said was "the same building": its media goes to the old one */
-  const retarget = useRef(new Map<string, string>())
+  const retarget = useRef(new Map<string, { id: string; t: "b" | "o" }>())
 
   const setFilters = (f: MapFilters) => {
     setFiltersState(f)
@@ -402,13 +426,8 @@ export default function MapScreen({ transcription }: { transcription: boolean })
         if (entry.op === "track") return
         const v = handleRef.current?.view()
         if (v) setTimeout(() => loadView(v, true), 600)
-        const pinId =
-          entry.op === "capture"
-            ? String((entry.body.payload as { id?: string })?.id ?? "")
-            : entry.op === "contact"
-              ? String(entry.body.building_id ?? entry.body.office_id ?? "")
-              : String(entry.body.id ?? (entry.body.payload as { building_id?: string; office_id?: string })?.building_id ?? "")
-        if (selection && pinId === selection.id) setDetailRefresh((n) => n + 1)
+        const pinId = entryPinId(entry)
+        if (selection && (pinId === selection.id || entry.op === "contact-delete")) setDetailRefresh((n) => n + 1)
         if (entry.op === "capture") {
           const r = response as (CaptureResult & { same_phone?: number }) | null
           if (r?.same_phone && r.same_phone > 0) toast(t("samePhone.toast", { count: r.same_phone }))
@@ -416,7 +435,12 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           if (r?.created && r.nearby?.length > 0 && !askedAbout.current.has(r.id)) {
             askedAbout.current.add(r.id)
             const near = r.nearby[0]
-            setDup({ newId: r.id, existing: { t: near.t, id: near.id, name: near.name }, distance: near.distance_m })
+            setDup({
+              newId: r.id,
+              existing: { t: near.t, id: near.id, name: near.name },
+              distance: near.distance_m,
+              carry: carried((entry.body.payload ?? {}) as Record<string, unknown>),
+            })
           }
         }
       }),
@@ -424,27 +448,18 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   )
 
   // ── what goes on the map ────────────────────────────────────────────────
-  const pending: PinItem[] = useMemo(
-    () =>
-      outbox.entries
-        .filter((e) => e.op === "capture" && !e.failed)
-        .map((e) => {
-          const p = (e.body.payload ?? {}) as Record<string, unknown>
-          return {
-            t: e.body.kind === "office" ? "o" : "b",
-            id: String(p.id),
-            lat: Number(p.lat),
-            lng: Number(p.lng),
-            s: (p.sign_phone || p.phone ? "not_contacted" : "no_contact_info") as MapStatus,
-          } satisfies PinItem
-        }),
-    [outbox.entries]
-  )
+  // pins still on the phone where they now stand, and the server's pins with
+  // the moves and deletions still queued already applied
+  const pending: PinItem[] = useMemo(() => pendingPins(outbox.entries), [outbox.entries])
   const pendingIds = useMemo(() => new Set(pending.map((p) => p.id)), [pending])
+  const items = useMemo(() => withQueuedItems(data?.items ?? [], outbox.entries), [data, outbox.entries])
 
   useEffect(() => {
-    handleRef.current?.setItems(data?.items ?? [], pending)
-  }, [data, pending, mapState, mapGen])
+    handleRef.current?.setItems(items, pending)
+  }, [items, pending, mapState, mapGen])
+
+  // photos and voice notes shown from the phone are let go once they are sent
+  useEffect(() => releaseSentMedia(outbox.entries), [outbox.entries])
 
   useEffect(() => {
     handleRef.current?.setSelected(selection?.id ?? null)
@@ -521,7 +536,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   const nearestOnScreen = (at: { lat: number; lng: number }, except: string) => {
     let best: DupPrompt["existing"] | null = null
     let bestD = Infinity
-    for (const it of [...(data?.items ?? []), ...pending]) {
+    for (const it of [...items, ...pending]) {
       if (it.t === "c" || it.id === except) continue
       const d = distanceM(at, it)
       if (d <= DUPLICATE_RADIUS_M && d < bestD) {
@@ -567,14 +582,27 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     const near = nearestOnScreen(where, id)
     if (near) {
       askedAbout.current.add(id)
-      setDup({ newId: id, ...near })
+      setDup({ newId: id, ...near, carry: carried(payload) })
     }
     return { id }
   }
 
+  /** "Saved" — with a way straight into the new pin, to add its people, photos or place. */
+  const savedToast = (message: string, pin: { id: string; kind: Selection["kind"] }) =>
+    toast.success(message, {
+      action: {
+        label: t("quick.openPin"),
+        onClick: () => {
+          setPanel(null)
+          setSelection({ kind: pin.kind, id: pin.id })
+        },
+      },
+    })
+
   const attachMedia = async (pinId: string, kind: "voice" | "photo" | "office_photo", blob: Blob, name: string) => {
-    const target = retarget.current.get(pinId) ?? pinId
-    await enqueue("media", { kind, id: target, mediaId: newId(), name }, blob)
+    const moved = retarget.current.get(pinId)
+    const as = moved && kind !== "voice" ? (moved.t === "o" ? "office_photo" : "photo") : kind
+    await enqueue("media", { kind: as, id: moved?.id ?? pinId, mediaId: newId(), name }, blob)
   }
 
   const onVoice = async () => {
@@ -586,7 +614,10 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     const started = await recorder.start((blob, seconds) => {
       void pin.then((p) => {
         if (!p || !blob || seconds < 1) return
-        void attachMedia(p.id, "voice", blob, `voice.${audioExtension(blob.type)}`).then(() => toast.success(t("voice.done")))
+        void attachMedia(p.id, "voice", blob, `voice.${audioExtension(blob.type)}`).then(() => {
+          const moved = retarget.current.get(p.id)
+          savedToast(t("voice.done"), { id: moved?.id ?? p.id, kind: moved?.t === "o" ? "office" : "building" })
+        })
       })
     })
     const p = await pin
@@ -599,7 +630,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       const pin = await captureBuilding("photo", {}, fix ? { lat: fix.lat, lng: fix.lng, accuracy: fix.accuracy } : undefined)
       if (!pin) return
       await attachMedia(pin.id, "photo", blob, "photo.jpg")
-      toast.success(fix ? t("photo.savedExif") : t("photo.saved"))
+      savedToast(fix ? t("photo.savedExif") : t("photo.saved"), { id: pin.id, kind: "building" })
     } catch {
       toast.error(t("photo.failed"))
     }
@@ -611,7 +642,9 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       (n, i, all) => all.indexOf(n) === i
     )
     const phone = numbers[0]
-    const extra = numbers.slice(2).map((n) => ({ id: newId(), phone: n }))
+    // ...and after them, every person added on the last step
+    const contacts = [...numbers.slice(2).map((n) => ({ id: newId(), phone: n })), ...(draft.contacts ?? [])]
+    let pinId: string
     if (draft.target === "office") {
       const fix = draft.fix ?? (await gps.fixNow())
       const where = fix ?? handleRef.current?.view().center
@@ -619,17 +652,18 @@ export default function MapScreen({ transcription }: { transcription: boolean })
         toast.error(t("gps.none"))
         return
       }
+      pinId = newId()
       await enqueue("capture", {
         kind: "office",
         payload: {
-          id: newId(),
+          id: pinId,
           lat: where.lat,
           lng: where.lng,
           gps_accuracy_m: fix?.accuracy ?? null,
           business_type: draft.businessType ?? "unknown",
           phone,
           phone_2: numbers[1],
-          contacts: extra,
+          contacts,
           captured_at: new Date().toISOString(),
         },
       })
@@ -642,13 +676,18 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           sign_phone: phone,
           sign_phone_2: numbers[1],
           sign_present: phone ? true : undefined,
-          contacts: extra,
+          contacts,
         },
         draft.fix
       )
       if (!pin) return
+      pinId = pin.id
     }
-    toast.success(t("quick.saved"))
+    // the photos queue behind the pin, so they always arrive after it
+    for (const photo of draft.photos ?? []) {
+      await attachMedia(pinId, draft.target === "office" ? "office_photo" : "photo", photo.blob, "photo.jpg")
+    }
+    savedToast(t("quick.saved"), { id: pinId, kind: draft.target })
   }
 
   // ── the duplicate guard's answer ────────────────────────────────────────
@@ -656,19 +695,41 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     const d = dup
     setDup(null)
     if (!d || !same) return
-    retarget.current.set(d.newId, d.existing.id)
-    // queued media for the new pin goes to the one already there
+    const toOffice = d.existing.t === "o"
+    const pinKey = toOffice ? "office_id" : "building_id"
+    retarget.current.set(d.newId, { id: d.existing.id, t: d.existing.t })
+    // what is queued for the new pin goes to the one already there: photos,
+    // calls and notes, people. Its own edits are dropped with it.
+    const repoint = (body: Record<string, unknown>) => {
+      const rest = { ...body }
+      delete rest.building_id
+      delete rest.office_id
+      return { ...rest, [pinKey]: d.existing.id }
+    }
     await rewrite(
-      (e) => e.op === "media" && e.body.id === d.newId,
-      (e) => ({ ...e, body: { ...e.body, id: d.existing.id, kind: d.existing.t === "o" ? "office_photo" : e.body.kind } })
+      (e) => entryPinId(e) === d.newId && (e.op === "media" || e.op === "visit" || e.op === "contact"),
+      (e) =>
+        e.op === "media"
+          ? {
+              ...e,
+              body: { ...e.body, id: d.existing.id, kind: e.body.kind === "voice" ? "voice" : toOffice ? "office_photo" : "photo" },
+            }
+          : e.op === "visit"
+            ? { ...e, body: { ...e.body, payload: repoint((e.body.payload ?? {}) as Record<string, unknown>) } }
+            : { ...e, body: repoint(e.body) }
     )
-    const queued = outbox.entries.find((e) => e.op === "capture" && (e.body.payload as { id?: string })?.id === d.newId)
-    if (queued) await discard(queued.key)
-    else await enqueue("delete", { kind: "building", id: d.newId })
+    const own = outbox.entries.filter(
+      (e) => entryPinId(e) === d.newId && (e.op === "capture" || e.op === "update" || e.op === "convert" || e.op === "delete")
+    )
+    for (const e of own) await discard(e.key)
+    // already on the server: it is deleted there, which takes nothing it carried
+    if (!own.some((e) => e.op === "capture")) await enqueue("delete", { kind: "building", id: d.newId })
+    // the numbers and people captured with it move over, so nothing typed is lost
+    for (const contact of d.carry) await enqueue("contact", { ...contact, [pinKey]: d.existing.id })
     await enqueue("visit", {
       payload: {
         id: newId(),
-        [d.existing.t === "o" ? "office_id" : "building_id"]: d.existing.id,
+        [pinKey]: d.existing.id,
         kind: "drive_by",
         occurred_at: new Date().toISOString(),
       },
@@ -702,22 +763,41 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     setSelection(null)
     toast(t("detail.deleted"))
   }
+  /** A pin that never left the phone is simply forgotten, with everything queued behind it. */
   const onDiscardPending = async (sel: Selection) => {
-    const queued = outbox.entries.filter(
-      (e) => (e.op === "capture" && (e.body.payload as { id?: string })?.id === sel.id) || (e.op === "media" && e.body.id === sel.id)
-    )
-    for (const e of queued) await discard(e.key)
+    for (const e of entriesOfPin(outbox.entries, sel.id)) await discard(e.key)
     setSelection(null)
+    toast(t("detail.deleted"))
   }
   const confirmMove = () => {
     const h = handleRef.current
-    if (!moving || !h) return
+    if (!h) return
     const c = h.view().center
+    if (placing) {
+      placing.done({ lat: c.lat, lng: c.lng })
+      setPlacing(null)
+      return
+    }
+    if (!moving) return
     void enqueue("update", { kind: moving.kind, id: moving.id, patch: { lat: c.lat, lng: c.lng } })
     toast.success(t("move.done"))
     setSelection(moving)
     setMoving(null)
   }
+  const cancelMove = () => {
+    placing?.done(null)
+    setPlacing(null)
+    setMoving(null)
+  }
+
+  /** Quick capture hands the map over: the crosshair starts where its pin would go. */
+  const startPlacing = (at: { lat: number; lng: number } | null, done: Placing["done"]) => {
+    setFollow(false)
+    const h = handleRef.current
+    if (h && at) h.flyTo(at.lat, at.lng, Math.max(h.view().zoom, 18))
+    setPlacing({ done })
+  }
+  const crosshair = Boolean(moving || placing)
 
   // ── chrome ──────────────────────────────────────────────────────────────
   const waiting = outbox.entries.filter((e) => !e.failed).length
@@ -829,16 +909,16 @@ export default function MapScreen({ transcription }: { transcription: boolean })
         </div>
       </div>
 
-      {/* ── moving a pin: the crosshair is where it will land ── */}
-      {moving && (
+      {/* ── moving a pin, or placing a new one: the crosshair is where it will land ── */}
+      {crosshair && (
         <>
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <CrosshairIcon className="size-10 text-ink drop-shadow" aria-hidden />
           </div>
-          <div className="absolute inset-x-3 bottom-[max(env(safe-area-inset-bottom),1rem)] z-[65] flex flex-col gap-3 rounded-[1.5rem] bg-card p-4 shadow-xl">
+          <div className="absolute inset-x-3 bottom-[max(env(safe-area-inset-bottom),1rem)] z-[65] mx-auto flex max-w-md flex-col gap-3 rounded-[1.5rem] bg-card p-4 shadow-xl">
             <p className="text-sm">{t("move.hint")}</p>
             <div className="grid grid-cols-2 gap-2">
-              <Button type="button" variant="secondary" onClick={() => setMoving(null)}>
+              <Button type="button" variant="secondary" onClick={cancelMove}>
                 {t("move.cancel")}
               </Button>
               <Button type="button" onClick={confirmMove}>
@@ -850,7 +930,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       )}
 
       {/* ── the duplicate guard: asked, never blocking ── */}
-      {dup && !moving && (
+      {dup && !crosshair && (
         <div className="absolute inset-x-3 bottom-[calc(max(env(safe-area-inset-bottom),1rem)+9rem)] z-[66] mx-auto flex max-w-md flex-col gap-3 rounded-[1.5rem] bg-card p-4 shadow-xl" role="alertdialog">
           <p className="text-[15px] font-medium">{t("dup.question", { m: formatNumber(dup.distance, locale, 0) })}</p>
           <div className="grid grid-cols-2 gap-2">
@@ -865,7 +945,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       )}
 
       {/* ── the lower third: capture ── */}
-      {!moving && (
+      {!crosshair && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-4 pb-[max(env(safe-area-inset-bottom),1rem)]">
           <div className="flex w-full max-w-md items-end justify-between">
             <span className="w-16" />
@@ -954,7 +1034,14 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       />
 
       {panel === "quick" && (
-        <QuickCapture onClose={() => setPanel(null)} gpsFix={gps.fix} gpsError={gps.error} fixNow={gps.fixNow} onSave={onQuickSave} />
+        <QuickCapture
+          onClose={() => setPanel(null)}
+          gpsFix={gps.fix}
+          gpsError={gps.error}
+          fixNow={gps.fixNow}
+          onPlace={startPlacing}
+          onSave={onQuickSave}
+        />
       )}
       {panel === "filters" && (
         <FiltersPanel filters={filters} onChange={setFilters} onClose={() => setPanel(null)} statusCounts={statusCounts} />
@@ -989,10 +1076,12 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       )}
       {panel === "outbox" && <OutboxPanel state={outbox} onClose={() => setPanel(null)} />}
 
-      {selection && !panel && !moving && (
+      {selection && !panel && !crosshair && (
         <DetailPanel
           key={`${selection.kind}-${selection.id}`}
-          selection={selection}
+          // "still on the phone" is read live: the sheet turns into the server's copy the moment the pin arrives
+          selection={{ ...selection, pending: pendingIds.has(selection.id) }}
+          entries={outbox.entries}
           refreshKey={detailRefresh}
           online={outbox.online}
           onClose={() => setSelection(null)}

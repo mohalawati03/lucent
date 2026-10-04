@@ -48,7 +48,8 @@ export function ContactsSection({
   contacts: MapContact[]
   onSave: (contact: MapContact) => void
   onDelete: (id: string) => void
-  onCall: (contact: MapContact, via: "call" | "whatsapp") => void
+  /** absent while the pin is still being captured: there is nothing to log a call on yet */
+  onCall?: (contact: MapContact, via: "call" | "whatsapp") => void
 }) {
   const t = useTranslations("admin.map.contacts")
   const tr = useTranslations("admin.map.contactRole")
@@ -126,13 +127,15 @@ export function ContactsSection({
                   <span dir="ltr" className="min-w-0 flex-1 truncate text-sm tabular-nums">
                     {phone}
                   </span>
-                  <Button type="button" size="sm" asChild>
-                    <a href={telUrl(phone)} onClick={() => onCall(c, "call")}>
-                      <PhoneIcon aria-hidden />
-                      {t("call")}
-                    </a>
-                  </Button>
-                  {whatsappUrl(phone) && (
+                  {onCall && (
+                    <Button type="button" size="sm" asChild>
+                      <a href={telUrl(phone)} onClick={() => onCall(c, "call")}>
+                        <PhoneIcon aria-hidden />
+                        {t("call")}
+                      </a>
+                    </Button>
+                  )}
+                  {onCall && whatsappUrl(phone) && (
                     <Button type="button" size="sm" variant="secondary" asChild>
                       <a href={whatsappUrl(phone) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => onCall(c, "whatsapp")}>
                         <MessageCircleIcon aria-hidden />

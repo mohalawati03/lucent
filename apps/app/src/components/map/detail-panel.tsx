@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl"
 import {
   BriefcaseIcon,
   CheckIcon,
+  CloudUploadIcon,
   ImagePlusIcon,
   MessageCircleIcon,
   MoveIcon,
@@ -41,6 +42,8 @@ import { cn } from "@/lib/utils"
 
 import { MapSheet } from "./map-sheet"
 import { ContactsSection } from "./contacts-section"
+import { localDetail, queuedCapture, withQueued } from "./local-pins"
+import type { OutboxEntry } from "./outbox"
 import { ChoiceChip, StatusDot, StatusLabel } from "./status-ui"
 
 export type Selection = { kind: "building" | "office"; id: string; pending?: boolean }
@@ -201,6 +204,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function DetailPanel({
   selection,
+  entries,
   refreshKey,
   online,
   onClose,
@@ -215,6 +219,8 @@ export function DetailPanel({
   onContactDelete,
 }: {
   selection: Selection
+  /** the outbox: a pin still on the phone is read from it, and every pin shows what is still queued for it */
+  entries: OutboxEntry[]
   refreshKey: number
   online: boolean
   onClose: () => void
@@ -266,9 +272,19 @@ export function DetailPanel({
     return () => ctrl.abort()
   }, [selection.id, selection.kind, selection.pending, refreshKey, reloads])
 
-  const row = detail ? ({ ...detail.row, ...patch } as Row) : null
-  const building = isBuilding(detail) ? ({ ...detail.row, ...patch } as BuildingRow) : null
-  const office = detail?.kind === "office" ? ({ ...detail.row, ...patch } as OfficeRow) : null
+  // A pin still on the phone is read from its queued capture — and that copy
+  // is kept once the capture has gone, until the server's own copy is read,
+  // so the sheet never empties under a field being edited. Whatever is still
+  // queued for the pin (edits, people, notes, photos) is laid over either.
+  const capture = selection.pending ? queuedCapture(entries, selection.id) : null
+  const [phoneCopy, setPhoneCopy] = useState<{ from: OutboxEntry; detail: MapDetail } | null>(null)
+  if (capture && phoneCopy?.from !== capture) setPhoneCopy({ from: capture, detail: localDetail(capture) })
+  const base = detail ?? phoneCopy?.detail ?? (capture ? localDetail(capture) : null)
+  const view = base ? withQueued(base, entries) : null
+
+  const row = view ? ({ ...view.row, ...patch } as Row) : null
+  const building = isBuilding(view) ? ({ ...view.row, ...patch } as BuildingRow) : null
+  const office = view?.kind === "office" ? ({ ...view.row, ...patch } as OfficeRow) : null
 
   const save = (p: Patch) => {
     setPatch((prev) => {
@@ -282,9 +298,9 @@ export function DetailPanel({
   }
 
   const contacts: MapContact[] = (() => {
-    const base = (detail?.contacts ?? []).map((c) => contactEdits.saved[c.id] ?? c)
-    const added = Object.values(contactEdits.saved).filter((c) => !base.some((b) => b.id === c.id))
-    return [...base, ...added].filter((c) => !contactEdits.deleted.includes(c.id))
+    const known = (view?.contacts ?? []).map((c) => contactEdits.saved[c.id] ?? c)
+    const added = Object.values(contactEdits.saved).filter((c) => !known.some((b) => b.id === c.id))
+    return [...known, ...added].filter((c) => !contactEdits.deleted.includes(c.id))
   })()
   const contactPhone = contacts.map((c) => c.phone ?? c.phone_2).find((p): p is string => Boolean(p)) ?? null
   const contactEmail = contacts.map((c) => c.email).find((e): e is string => Boolean(e)) ?? null
@@ -308,7 +324,7 @@ export function DetailPanel({
   const callTo = (number: string) => {
     onVisit(selection, { kind: "call" })
     setAfterCall(true)
-    window.location.href = telUrl(number)
+    window.location.assign(telUrl(number))
   }
   const whatsappTo = (number: string) => {
     const url = whatsappUrl(number)
@@ -353,21 +369,6 @@ export function DetailPanel({
     } else toast.error(json.status === "unavailable" ? t("detail.transcriptUnavailable") : t("detail.transcriptFailed"))
   }
 
-  // ── pending: still on the phone ─────────────────────────────────────────
-  if (selection.pending) {
-    return (
-      <MapSheet open onClose={onClose} title={t("detail.pendingTitle")}>
-        <p className="pt-1 text-sm text-muted-foreground">{t("detail.pendingBody")}</p>
-        <div className="flex gap-2 pt-4">
-          <Button type="button" variant="danger" onClick={() => onDiscardPending(selection)}>
-            <Trash2Icon aria-hidden />
-            {t("detail.discard")}
-          </Button>
-        </div>
-      </MapSheet>
-    )
-  }
-
   const title = row
     ? row.name || (selection.kind === "office" ? t("detail.office") : t("detail.unnamed"))
     : selection.kind === "office"
@@ -381,12 +382,23 @@ export function DetailPanel({
       onClose={onClose}
       title={<span className="flex min-w-0 items-center gap-2 truncate">{title}</span>}
     >
-      {state === "loading" && <p className="py-6 text-center text-sm text-muted-foreground">{t("detail.loading")}</p>}
+      {state === "loading" && !row && <p className="py-6 text-center text-sm text-muted-foreground">{t("detail.loading")}</p>}
       {state === "offline" && !row && <p className="py-6 text-center text-sm text-muted-foreground">{t("detail.offline")}</p>}
-      {state === "missing" && <p className="py-6 text-center text-sm text-muted-foreground">{t("detail.missing")}</p>}
+      {state === "missing" && !row && <p className="py-6 text-center text-sm text-muted-foreground">{t("detail.missing")}</p>}
 
       {row && (
         <div className="flex flex-col">
+          {/* still on the phone: everything works, the changes queue behind it */}
+          {selection.pending && (
+            <div className="mb-3 flex items-start gap-2.5 rounded-2xl bg-muted/70 p-3 text-sm">
+              <CloudUploadIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <p>
+                <span className="font-medium">{t("detail.pendingTitle")}</span>
+                {" — "}
+                <span className="text-muted-foreground">{t("detail.pendingEditable")}</span>
+              </p>
+            </div>
+          )}
           {/* who and where, at a glance */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
             <StatusLabel status={row.status} className="font-medium" />
@@ -582,11 +594,11 @@ export function DetailPanel({
             <Field label={t("fields.notes")} value={row.notes} editor={{ type: "textarea" }} onSave={(v) => save({ notes: v })} />
           </Section>
 
-          {detail && detail.same_phone.length > 0 && (
-            <Section title={t("detail.samePhoneTitle", { count: detail.same_phone.length })}>
+          {view && view.same_phone.length > 0 && (
+            <Section title={t("detail.samePhoneTitle", { count: view.same_phone.length })}>
               <p className="pb-2 text-sm text-muted-foreground">{t("detail.samePhoneBody")}</p>
               <ul className="flex flex-col gap-1.5">
-                {detail.same_phone.map((b) => (
+                {view.same_phone.map((b) => (
                   <li key={b.id}>
                     <button
                       type="button"
@@ -612,15 +624,15 @@ export function DetailPanel({
           )}
 
           <Section title={t("detail.mediaTitle")}>
-            {building?.voice_note_path && detail?.media[building.voice_note_path] && (
+            {building?.voice_note_path && view?.media[building.voice_note_path] && (
               <div className="flex flex-col gap-2 pb-3">
-                <audio controls preload="none" src={detail.media[building.voice_note_path]} className="w-full" />
+                <audio controls preload="none" src={view.media[building.voice_note_path]} className="w-full" />
                 {building.voice_transcript ? (
                   <p className="rounded-xl bg-muted/70 p-3 text-[15px] leading-relaxed">{building.voice_transcript}</p>
                 ) : (
                   <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
                     <span>{t(`detail.transcript.${building.transcript_status}`)}</span>
-                    {(building.transcript_status === "failed" || building.transcript_status === "unavailable") && online && (
+                    {(building.transcript_status === "failed" || building.transcript_status === "unavailable") && online && !selection.pending && (
                       <Button type="button" size="sm" variant="secondary" onClick={retryTranscript}>
                         <RefreshCwIcon aria-hidden />
                         {t("detail.retry")}
@@ -633,10 +645,10 @@ export function DetailPanel({
             {row.photos.length > 0 && (
               <div className="grid grid-cols-3 gap-2 pb-3">
                 {row.photos.map((p) =>
-                  detail?.media[p] ? (
-                    <a key={p} href={detail.media[p]} target="_blank" rel="noopener noreferrer" className="block aspect-square overflow-hidden rounded-xl bg-muted">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL, not a static asset */}
-                      <img src={detail.media[p]} alt="" className="size-full object-cover" loading="lazy" />
+                  view?.media[p] ? (
+                    <a key={p} href={view.media[p]} target="_blank" rel="noopener noreferrer" className="block aspect-square overflow-hidden rounded-xl bg-muted">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL (or the phone's own copy), not a static asset */}
+                      <img src={view.media[p]} alt="" className="size-full object-cover" loading="lazy" />
                     </a>
                   ) : null
                 )}
@@ -674,18 +686,8 @@ export function DetailPanel({
                 variant="secondary"
                 disabled={note.trim().length === 0}
                 onClick={() => {
+                  // shown from the outbox the moment it is queued
                   onVisit(selection, { kind: "note", note: note.trim() })
-                  setDetail((d) =>
-                    d
-                      ? ({
-                          ...d,
-                          visits: [
-                            { id: `local-${Date.now()}`, kind: "note", occurred_at: new Date().toISOString(), outcome: null, note: note.trim() },
-                            ...d.visits,
-                          ],
-                        } as MapDetail)
-                      : d
-                  )
                   setNote("")
                 }}
               >
@@ -693,7 +695,7 @@ export function DetailPanel({
               </Button>
             </div>
             <ol className="flex flex-col gap-2">
-              {(detail?.visits ?? []).map((v) => (
+              {(view?.visits ?? []).map((v) => (
                 <li key={v.id} className="flex gap-3 text-sm">
                   <span className="w-24 shrink-0 tabular-nums text-muted-foreground">{formatDate(v.occurred_at, locale)}</span>
                   <span className="min-w-0">
@@ -727,12 +729,15 @@ export function DetailPanel({
                 </Link>
               </Button>
             ) : (
-              <Button type="button" onClick={convert} loading={converting} disabled={!online || !reachable}>
+              <Button type="button" onClick={convert} loading={converting} disabled={!online || !reachable || selection.pending}>
                 <UserPlusIcon aria-hidden />
                 {t("detail.convert")}
               </Button>
             )}
             {!row.prospect_id && !reachable && <p className="text-center text-xs text-muted-foreground">{t("detail.convertNeedsPhone")}</p>}
+            {!row.prospect_id && reachable && selection.pending && (
+              <p className="text-center text-xs text-muted-foreground">{t("detail.convertAfterSend")}</p>
+            )}
             <div className="grid grid-cols-2 gap-2">
               <Button type="button" variant="secondary" onClick={() => onMove(selection, row)}>
                 <MoveIcon aria-hidden />
@@ -741,7 +746,7 @@ export function DetailPanel({
               <Button
                 type="button"
                 variant={confirmDelete ? "danger" : "secondary"}
-                onClick={() => (confirmDelete ? onDelete(selection) : setConfirmDelete(true))}
+                onClick={() => (confirmDelete ? (selection.pending ? onDiscardPending(selection) : onDelete(selection)) : setConfirmDelete(true))}
               >
                 <Trash2Icon aria-hidden />
                 {confirmDelete ? t("detail.deleteConfirm") : t("detail.delete")}
