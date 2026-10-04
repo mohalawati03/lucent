@@ -83,8 +83,8 @@ describe("a caller who is not a platform admin", () => {
     for (const actor of [orgAOwner(), noOrg()]) {
       const summary = await callFrom(actor, "select * from public.admin_metrics_summary()", [])
       expect(summary).toMatch(/platform admin|insufficient/i)
-      const growth = await callFrom(actor, "select * from public.admin_units_growth($1)", [12])
-      expect(growth).toMatch(/platform admin|insufficient/i)
+      const figures = await callFrom(actor, "select public.admin_business_summary()", [])
+      expect(figures).toMatch(/platform admin|insufficient/i)
     }
   })
 
@@ -156,70 +156,46 @@ describe("the metrics an admin may read", () => {
         "orgs_read_only",
         "orgs_total",
         "orgs_trial",
-        "units_under_management",
       ].sort()
     )
 
-    // The money now comes from public.org_products (the §4 billing source of
-    // truth), not organizations.billed_units: each of the three world orgs holds
-    // one ACTIVE 'property' product billing 24 units on the monthly cycle.
-    // 24 × 950 = 22.800 sits above the 15 OMR monthly minimum (0068), so each
-    // bills 22.800 and MRR = 3 × 22,800; units under management = 3 × 24.
-    // Sourcing it here is what makes it reconcile with what invoicing prices.
-    expect(n(row.mrr_baisa)).toBe(3 * 22_800)
+    // The money comes from public.org_products, the very rows the invoice
+    // prices from: every world office is on the rental plan, monthly, 49.000.
+    // A paying client is active or in grace (0071); the read-only office has
+    // stopped paying, so MRR = 2 × 49.000.
+    expect(n(row.mrr_baisa)).toBe(2 * 49_000)
     expect(n(row.arr_baisa)).toBe(n(row.mrr_baisa) * 12)
-    expect(n(row.units_under_management)).toBe(72)
     expect(n(row.orgs_total)).toBe(3)
     expect(n(row.orgs_active)).toBe(2)
     expect(n(row.orgs_read_only)).toBe(1)
   })
 
-  it("returns the units-under-management growth series across all orgs", async () => {
-    const rows = await asRole(world.db, admin(), (tx) =>
-      tx.query<{ bucket_month: string; units: unknown }>(
-        "select * from public.admin_units_growth($1)",
-        [12]
-      )
-    )
-    expect(rows.length).toBeGreaterThan(0)
-    // One snapshot per org this month, summed: 3 × 24.
-    expect(rows.reduce((sum, r) => sum + n(r.units), 0)).toBe(72)
-  })
-
   it("recomputes MRR from org_products, so it reconciles with what is invoiced", async () => {
-    // The proof the money is now sourced from public.org_products (what
-    // generate_subscription_invoice prices from) and NOT organizations.billed_units,
-    // which nothing keeps in sync: move one active property row's billed_quantity
-    // under service_role and the headline figures move by exactly what the
-    // invoice would: 24 units bill 24 × 950 = 22.800, 30 bill 30 × 950 = 28.500
-    // (0064, 0068), so the month moves by 5.700.
-    const addedUnits = 6
-    const monthDelta = 30 * 950 - 24 * 950
-
+    // Move one office from the rental plan to the sales plan, annual, under
+    // service_role: the headline moves by exactly what the invoices would —
+    // 49.000 a month out, 290.000 ÷ 12 = 24.167 a month in.
     const before = await asRole(world.db, admin(), (tx) =>
       tx.query<Record<string, unknown>>("select * from public.admin_metrics_summary()")
     ).then((r) => r[0])
 
     await svc((tx) =>
       tx.query(
-        "update public.org_products set billed_quantity = $2 where org_id = $1 and product = 'property'",
-        [world.a.id, 24 + addedUnits]
+        "update public.org_products set plan = 'sales', billing_cycle = 'annual' where org_id = $1 and product = 'property'",
+        [world.a.id]
       )
     )
     try {
       const after = await asRole(world.db, admin(), (tx) =>
         tx.query<Record<string, unknown>>("select * from public.admin_metrics_summary()")
       ).then((r) => r[0])
-
-      // MRR up by the month's delta, ARR by 12× that, units 1-for-1.
-      expect(n(after.mrr_baisa) - n(before.mrr_baisa)).toBe(monthDelta)
-      expect(n(after.arr_baisa) - n(before.arr_baisa)).toBe(monthDelta * 12)
-      expect(n(after.units_under_management) - n(before.units_under_management)).toBe(addedUnits)
+      const delta = 24_167 - 49_000
+      expect(n(after.mrr_baisa) - n(before.mrr_baisa)).toBe(delta)
+      expect(n(after.arr_baisa) - n(before.arr_baisa)).toBe(delta * 12)
     } finally {
       // Restore the fixture so later suites see the untouched world.
       await svc((tx) =>
         tx.query(
-          "update public.org_products set billed_quantity = 24 where org_id = $1 and product = 'property'",
+          "update public.org_products set plan = 'rental', billing_cycle = 'monthly' where org_id = $1 and product = 'property'",
           [world.a.id]
         )
       )

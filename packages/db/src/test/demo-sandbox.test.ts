@@ -150,7 +150,7 @@ describe("the copy is faithful", () => {
     "units", "contracts", "cheques", "rent_charges", "payments", "payment_allocations",
     "payment_submissions", "expenses", "utility_bills", "maintenance_requests",
     "unit_sale_listings", "unit_sale_offers", "unit_sale_installments", "documents",
-    "invitations", "share_links", "unit_count_snapshots", "subscription_invoices",
+    "invitations", "share_links", "subscription_invoices",
     "subscription_invoice_lines", "dashboard_org_metrics", "dashboard_metric_daily",
     // 0063: the unit holdings, the sales side and the developers
     "unit_owners", "unit_availability_log", "unit_photos", "sale_commissions",

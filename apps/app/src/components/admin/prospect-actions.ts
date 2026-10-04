@@ -20,7 +20,7 @@ export type ProspectFields = {
   email: string
   area: string
   unit_count: string
-  interest: string
+  plan_interest: string
   current_system: string
   source: string
   stage: string

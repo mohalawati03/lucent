@@ -10,9 +10,9 @@ import { createAdminClient } from "@/lib/supabase/admin"
 
 /**
  * The renewal-invoice cron (§11): 30 days before an org's renewal, generate ONE
- * invoice (one line per active product, priced by the 0064 meter: the bracket or
- * agreed rate within the 25 / 250 OMR monthly minimum and maximum, an annual
- * term ten months for twelve) and email the owner.
+ * invoice (0071: one flat line — the plan, the period and its price; an annual
+ * plan is ten months for twelve, an agreed or old price where one holds) and
+ * email the owner.
  * Runs daily; each day it sweeps the orgs whose renewal falls inside the next
  * 30 days and issues any that have not been issued yet.
  *

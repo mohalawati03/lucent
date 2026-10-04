@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 
 import type { Locale } from "@/i18n/config"
+import { flushAdminNotifications } from "@/lib/billing/admin-notify"
 import {
   buildDunningEmail,
   subscriptionEndedEmail,
@@ -18,7 +19,9 @@ import { createAdminClient } from "@/lib/supabase/admin"
  *   • escalating reminders on grace days 0, 3 and 7,
  *   • a final warning on day 10 (the "manual call" flag), and
  *   • at day 14, public.run_billing_grace_sweep() drops the org to read_only —
- *     data fully visible, nothing editable, never locked out, never deleted. That
+ *     data fully visible, nothing editable, never locked out, never deleted. The
+ *     same sweep ends a free week that ran out (0071) and queues the founder's
+ *     day-5 and day-7 reminders, which leave by email at the end of this run. That
  *     one state change is all it takes: app.org_is_writable() (0006) already
  *     refuses every write for read_only, so the whole customer app flips with no
  *     extra work.
@@ -163,6 +166,10 @@ const run = async (request: Request) => {
     }
   }
 
+  // The free-week reminders the sweep queued (0071), to the founder now —
+  // the morning of their day — rather than on the next hourly flush.
+  const alerts = await flushAdminNotifications()
+
   return NextResponse.json({
     ok: true,
     channel: channel.name,
@@ -171,6 +178,7 @@ const run = async (request: Request) => {
     movedToReadOnly: flipped,
     cancelled,
     cancellationNoticed,
+    alerts,
   })
 }
 

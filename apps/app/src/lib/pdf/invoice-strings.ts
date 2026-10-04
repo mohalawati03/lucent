@@ -28,22 +28,10 @@ export type InvoicePdfStrings = {
   billedTo: string
   crNo: string
   vatNo: string
-  columns: { product: string; units: string; rate: string; period: string; amount: string }
-  perUnitMonth: string
-  /** 0064: the sentences under a line that explain how it was reached. */
-  working: {
-    counted: (values: { units: string; date: string; rate: string; subtotal: string }) => string
-    archivedFree: (count: string) => string
-    agreedRate: string
-    minimumApplied: (floor: string) => string
-    maximumApplied: (cap: string) => string
-    annual: (paid: string) => string
-    restored: string
-    midterm: (months: string) => string
-    rampUnits: (earning: string, total: string) => string
-    rampSaving: (amount: string) => string
-  }
-  totals: { subtotal: string; discount: string; rampCredit: string; tax: string; total: string }
+  columns: { product: string; period: string; amount: string }
+  /** 0071: the line names the plan and the cycle — nothing is counted. */
+  planLabel: (plan: "sales" | "rental", cycle: "monthly" | "annual" | null) => string
+  totals: { subtotal: string; discount: string; tax: string; total: string }
   vatNote: string
   statusLabel: (status: string) => string
   productLabel: (product: string) => string
@@ -77,28 +65,13 @@ export const buildInvoicePdfStrings = (locale: Locale, messages: Messages): Invo
     vatNo: t("vatNo"),
     columns: {
       product: t("columns.product"),
-      units: t("columns.units"),
-      rate: t("columns.rate"),
       period: t("columns.period"),
       amount: t("columns.amount"),
     },
-    perUnitMonth: t("perUnitMonth"),
-    working: {
-      counted: (values) => t("working.counted", values),
-      archivedFree: (count) => t("working.archivedFree", { count }),
-      agreedRate: t("working.agreedRate"),
-      minimumApplied: (floor) => t("working.minimumApplied", { floor }),
-      maximumApplied: (cap) => t("working.maximumApplied", { cap }),
-      annual: (paid) => t("working.annual", { paid }),
-      restored: t("working.restored"),
-      midterm: (months) => t("working.midterm", { months }),
-      rampUnits: (earning, total) => t("working.rampUnits", { earning, total }),
-      rampSaving: (amount) => t("working.rampSaving", { amount }),
-    },
+    planLabel: (plan, cycle) => (cycle ? `${t(`plans.${plan}`)} · ${t(`cycles.${cycle}`)}` : t(`plans.${plan}`)),
     totals: {
       subtotal: t("totals.subtotal"),
       discount: t("totals.discount"),
-      rampCredit: t("totals.rampCredit"),
       tax: t("totals.tax"),
       total: t("totals.total"),
     },

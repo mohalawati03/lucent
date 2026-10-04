@@ -27,11 +27,14 @@ import {
 } from "@/components/property/dashboard/shell/period"
 import { KpiStripSkeleton } from "@/components/property/dashboard/shell/skeletons"
 import { NpsPrompt } from "@/components/referral/nps-prompt"
+import { SalesOverview } from "@/components/sales/sales-overview"
 import { EmptyState } from "@/components/shared/empty-state"
 import { resolveLocale } from "@/i18n/locale"
 import { hasProductRole, PRODUCT, requireSessionUser } from "@/lib/auth"
 import { displayName } from "@/lib/format"
+import { hasModule } from "@/lib/modules"
 import { readOnboarding } from "@/lib/onboarding/read-state"
+import { getOrgContext } from "@/lib/org"
 import { hasDemoClaim, hasSandboxClaim } from "@/lib/demo"
 import { isNpsPromptEligible } from "@/lib/referral/eligibility"
 import { createServerSupabase } from "@/lib/supabase/server"
@@ -145,6 +148,22 @@ export default async function WorkspaceDashboard({
       : tHome("denied")
     : null
 
+  // 0071: an office on the sales plan sees the sales side only — no
+  // collections, cheques or occupancy — so its root is the sales overview.
+  const org = await getOrgContext()
+  if (!hasModule(org?.modules, "rental")) {
+    return (
+      <div className="flex w-full flex-col gap-3 lg:gap-2.5">
+        {deniedNotice && (
+          <p role="status" className="rounded-card bg-card px-6 py-4 text-base text-foreground">
+            {deniedNotice}
+          </p>
+        )}
+        <SalesOverview locale={locale} />
+      </div>
+    )
+  }
+
   const { period, building, bandFilters } = resolveFilters(params)
 
   // The stat cards and the list cards are whole-org by design (precompute +
@@ -197,11 +216,7 @@ export default async function WorkspaceDashboard({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-0 grow">
           <Suspense fallback={<GreetingBandSkeleton />}>
-            <GreetingBand
-              isManager={isManager}
-              isOwner={hasProductRole(user, PRODUCT, "owner")}
-              locale={locale}
-            />
+            <GreetingBand isManager={isManager} locale={locale} />
           </Suspense>
         </div>
         {isManager && (

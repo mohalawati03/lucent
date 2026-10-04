@@ -20,7 +20,7 @@ import { deleteProspect, saveProspect, type ProspectFields } from "./prospect-ac
 
 const STAGES = ["lead", "contacted", "demo", "proposal", "won", "lost"] as const
 const SOURCES = ["website", "instagram", "call_in", "whatsapp", "referral", "walk_in", "field_map", "other"] as const
-const INTERESTS = ["rental", "sales", "both"] as const
+const PLANS = ["sales", "rental", "unknown"] as const
 const SYSTEMS = ["excel", "notebook", "software", "nothing"] as const
 
 const fieldClass = cn(
@@ -35,7 +35,7 @@ const blank = (): ProspectFields => ({
   email: "",
   area: "",
   unit_count: "",
-  interest: "",
+  plan_interest: "unknown",
   current_system: "",
   source: "call_in",
   stage: "lead",
@@ -50,7 +50,7 @@ const fromProspect = (p: Prospect): ProspectFields => ({
   email: p.email ?? "",
   area: p.area ?? "",
   unit_count: p.unit_count === null ? "" : String(p.unit_count),
-  interest: p.interest ?? "",
+  plan_interest: p.plan_interest ?? "unknown",
   current_system: p.current_system ?? "",
   source: p.source,
   stage: p.stage,
@@ -149,7 +149,7 @@ export function ProspectDialog({
     </label>
   )
 
-  const choice = (key: keyof ProspectFields, values: readonly string[], optional: boolean) => (
+  const choice = (key: keyof ProspectFields, values: readonly string[], optional: boolean, hint?: string) => (
     <label className="flex flex-col gap-1.5 text-sm font-medium" htmlFor={`${id}-${key}`}>
       {t(`fields.${key}`)}
       <select id={`${id}-${key}`} value={fields[key]} onChange={set(key)} className={fieldClass}>
@@ -160,6 +160,7 @@ export function ProspectDialog({
           </option>
         ))}
       </select>
+      {hint ? <span className="text-xs font-normal text-muted-foreground">{hint}</span> : null}
     </label>
   )
 
@@ -202,7 +203,7 @@ export function ProspectDialog({
             {text("email", { type: "email", dir: "ltr", inputMode: "email" })}
             {text("area")}
             {text("unit_count", { dir: "ltr", inputMode: "numeric" })}
-            {choice("interest", INTERESTS, true)}
+            {choice("plan_interest", PLANS, false, t("planQuestion"))}
             {choice("current_system", SYSTEMS, true)}
             {choice("source", SOURCES, false)}
             {choice("stage", STAGES, false)}

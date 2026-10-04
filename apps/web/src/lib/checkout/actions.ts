@@ -16,7 +16,8 @@ import {
 } from "@/lib/checkout/gateway"
 import { recordAndAttach } from "@/lib/checkout/attach"
 import { createPayPalOrder, paypalConfigured } from "@/lib/checkout/paypal"
-import { baisaToOmr, totalBaisa } from "@/lib/checkout/plan"
+import { baisaToOmr, totalBaisa, type PlanCycle, type PlanKey } from "@/lib/checkout/plan"
+import { provisionFreeWeek } from "@/lib/checkout/provision"
 import {
   checkoutRequestSchema,
   detailsSchema,
@@ -29,12 +30,37 @@ import { isRateLimited } from "@/lib/rate-limit"
 export type DetailsActionState =
   | { status: "idle" }
   | { status: "error"; error: "validation"; fields: Record<string, string> }
+  // 0071: the free week refused — this email has had one, or the brake held
+  | { status: "error"; error: "trialUsed" | "busy" }
+
+/** The form's fields, read the same way by every action that receives them. */
+const requestFields = (formData: FormData) => ({
+  plan: formData.get("plan"),
+  cycle: formData.get("cycle"),
+  trial: formData.get("trial"),
+  officeName: formData.get("officeName"),
+  subdomain: formData.get("subdomain"),
+  contactName: formData.get("contactName"),
+  email: formData.get("email"),
+  phone: formData.get("phone"),
+  ref: formData.get("ref") ?? undefined,
+})
+
+/** What a charge says it is for: "Lucent Property Management — monthly". */
+const PLAN_NAMES = { sales: "Property Sales", rental: "Property Management" } as const
+const chargeDescription = (plan: PlanKey, cycle: PlanCycle) =>
+  `Lucent ${PLAN_NAMES[plan]} — ${cycle === "annual" ? "yearly (two months free)" : "monthly"}`
 
 /**
  * Server half of the details step's validation (the client mirrors the same
  * zod schema on blur). On success the visitor is redirected onward to the
  * checkout step with the whole request carried in the URL — the flow keeps
  * no server session, so a refresh or a shared link lands on the same state.
+ *
+ * THE FREE WEEK (0071) ends here instead: the request is recorded and the
+ * platform asked to open the office now — no card, no payment step. One
+ * free week per email address (the platform's rule, said back here), and a
+ * brake on how many one address can start in a day.
  */
 export async function submitDetails(
   _prev: DetailsActionState,
@@ -47,16 +73,7 @@ export async function submitDetails(
     redirect({ href: "/subscribe/success", locale })
   }
 
-  const parsed = checkoutRequestSchema.safeParse({
-    plan: formData.get("plan"),
-    units: formData.get("units"),
-    officeName: formData.get("officeName"),
-    subdomain: formData.get("subdomain"),
-    contactName: formData.get("contactName"),
-    email: formData.get("email"),
-    phone: formData.get("phone"),
-    ref: formData.get("ref") ?? undefined,
-  })
+  const parsed = checkoutRequestSchema.safeParse(requestFields(formData))
 
   if (!parsed.success) {
     const fields: Record<string, string> = {}
@@ -67,20 +84,25 @@ export async function submitDetails(
     return { status: "error", error: "validation", fields }
   }
 
+  if (parsed.data.trial) {
+    const headerList = await headers()
+    const ip = (headerList.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
+    if (isRateLimited(`trial:${ip}`, { limit: 5, windowMs: 24 * 60 * 60 * 1000 })) {
+      return { status: "error", error: "busy" }
+    }
+    const requestId = await recordAndAttach(parsed.data, locale)
+    const outcome = requestId ? await provisionFreeWeek(requestId) : "pending"
+    if (outcome === "trialUsed") return { status: "error", error: "trialUsed" }
+    // started, or recorded and on its way (the platform's hourly sweep):
+    // either way the invitation is coming to the address they gave
+    redirect({
+      href: { pathname: "/subscribe/success", query: { trial: "1", subdomain: parsed.data.subdomain } },
+      locale,
+    })
+  }
+
   redirect({
-    href: {
-      pathname: "/subscribe/checkout",
-      query: {
-        plan: parsed.data.plan,
-        units: String(parsed.data.units),
-        officeName: parsed.data.officeName,
-        subdomain: parsed.data.subdomain,
-        contactName: parsed.data.contactName,
-        email: parsed.data.email,
-        phone: parsed.data.phone,
-        ...(parsed.data.ref ? { ref: parsed.data.ref } : {}),
-      },
-    },
+    href: { pathname: "/subscribe/checkout", query: requestQuery(parsed.data) },
     locale,
   })
   return { status: "idle" } // unreachable — redirect() throws
@@ -153,7 +175,7 @@ type ActionLocale = Awaited<ReturnType<typeof getLocale>>
 /**
  * Everything the two payment actions do IDENTICALLY before a charge exists:
  * re-validate the whole request from the form's hidden fields (the browser
- * is never trusted with the plan, the unit count or the price), take the
+ * is never trusted with the plan, the cycle or the price), take the
  * same brake, record the same row, and build the same charge body.
  *
  * Returns null when the attempt must start over — the CALLER redirects,
@@ -164,19 +186,12 @@ type ActionLocale = Awaited<ReturnType<typeof getLocale>>
  * the one shared brake. Null when the attempt must start over.
  */
 async function validatePayment(formData: FormData): Promise<CheckoutRequest | null> {
-  const parsed = checkoutRequestSchema.safeParse({
-    plan: formData.get("plan"),
-    units: formData.get("units"),
-    officeName: formData.get("officeName"),
-    subdomain: formData.get("subdomain"),
-    contactName: formData.get("contactName"),
-    email: formData.get("email"),
-    phone: formData.get("phone"),
-    ref: formData.get("ref") ?? undefined,
-  })
+  const parsed = checkoutRequestSchema.safeParse(requestFields(formData))
 
   // Hidden fields only fail if the form was tampered with — start over.
   if (!parsed.success) return null
+  // Paying is never a free week, whatever a field says.
+  parsed.data.trial = false
 
   /* The public actions that create real gateway objects get the same brake
      as the contact form (a replay loop would otherwise mint unbounded
@@ -200,7 +215,7 @@ async function prepareCharge(
   if (!request) return null
   const parsed = { data: request }
 
-  const { plan, units, officeName, subdomain, contactName, email, phone } =
+  const { plan, cycle, officeName, subdomain, contactName, email, phone } =
     parsed.data
 
   /* Live mode must not be invisible to the founder's own data: without this
@@ -216,19 +231,19 @@ async function prepareCharge(
   return {
     request: parsed.data,
     charge: {
-      amountBaisa: totalBaisa(plan, units),
-      description: `Lucent Property & Rentals — ${units} units, ${plan} plan`,
+      amountBaisa: totalBaisa(plan, cycle),
+      description: chargeDescription(plan, cycle),
       customer: { name: contactName, email, phone },
       redirectUrl: SITE_URL + getPathname({ locale, href: "/subscribe/success" }),
       metadata: {
         office_name: officeName,
         subdomain,
-        plan_cycle: plan,
-        units: String(units),
+        plan,
+        plan_cycle: cycle,
         locale,
-        // For the record: monthly = units x 0.950 OMR within the 25 / 250 OMR
-        // monthly minimum and maximum; annual = that month x 10 (12 served).
-        amount_omr: baisaToOmr(totalBaisa(plan, units)),
+        // For the record (0071): the plan's flat price for one period — a
+        // year is ten months' price for twelve.
+        amount_omr: baisaToOmr(totalBaisa(plan, cycle)),
         ...(requestId ? { request_id: requestId } : {}),
         ...(parsed.data.ref ? { referral_code: parsed.data.ref } : {}),
       },
@@ -270,8 +285,8 @@ export async function beginPayPal(formData: FormData): Promise<void> {
   let approveUrl: string | null = null
   try {
     const order = await createPayPalOrder({
-      amountBaisa: totalBaisa(request.plan, request.units),
-      description: `Lucent Property & Rentals — ${request.units} units, ${request.plan} plan`,
+      amountBaisa: totalBaisa(request.plan, request.cycle),
+      description: chargeDescription(request.plan, request.cycle),
       customId: requestId,
       referenceId: request.subdomain,
       returnUrl: `${localized("/subscribe/paypal")}?${query}`,

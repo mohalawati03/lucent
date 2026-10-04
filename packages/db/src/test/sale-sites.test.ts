@@ -91,27 +91,7 @@ describe("a property listed on its own is not a rental vacancy", () => {
     expect(n(queue.units_vacant)).toBe(before.queue)
   })
 
-  it("still counts toward the bill, as a unit listed for sale", async () => {
-    const { unitId } = await site("standalone")
-    const future = new Date(Date.now() + 80 * 86_400_000).toISOString()
-    await service("select public.take_unit_snapshot($1::timestamptz)", [future])
-    const [snapshot] = await service<{ unit_count: number }>(
-      "select unit_count from public.unit_count_snapshots where org_id = $1 and counted_at = $2::timestamptz",
-      [world.a.id, future]
-    )
-    const [expected] = await service<{ c: number }>(
-      `select count(*)::int as c from public.units
-        where org_id = $1 and deleted_at is null and archived_at is null
-          and type::text not in ('billboard', 'parking', 'antenna', 'atm', 'vending')`,
-      [world.a.id]
-    )
-    expect(n(snapshot.unit_count)).toBe(n(expected.c))
-    const [mine] = await service<{ c: number }>("select count(*)::int as c from public.units where id = $1", [unitId])
-    expect(n(mine.c)).toBe(1)
-  })
-})
 
-describe("a whole building's own rent is its yield", () => {
   it("falls back to the building's annual rent when no single contract covers it", async () => {
     const buildingId = randomUUID()
     const unitId = randomUUID()

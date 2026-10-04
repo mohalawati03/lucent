@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config"
 import type { ProductRole, SessionUser } from "@/lib/auth"
 import { displayName } from "@/lib/format"
+import { ALL_MODULES, type OrgModule } from "@/lib/modules"
 import { orgDisplayName, type OrgContext } from "@/lib/org"
 
 export type WorkspaceChrome = {
@@ -28,6 +29,8 @@ export type WorkspaceChrome = {
   avatarUrl: string | null
   propertyRole: ProductRole | null
   isReadOnly: boolean
+  /** What the office sees (0071): its plan's module, or both. */
+  modules: OrgModule[]
 }
 
 /**
@@ -55,4 +58,6 @@ export const workspaceChrome = (
   avatarUrl: user.avatarUrl ?? null,
   propertyRole: user.roles.property ?? null,
   isReadOnly: org.isReadOnly,
+  // a context encoded before 0071 carries no list: it shows everything
+  modules: org.modules ?? [...ALL_MODULES],
 })

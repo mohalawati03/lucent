@@ -37,7 +37,6 @@ const ABOVE_STAFF = [
   "audit_log",
   "subscription_invoices",
   "subscription_invoice_lines",
-  "unit_count_snapshots",
   "payment_webhook_events",
   "payment_gateway_connections",
   "invitations",
@@ -243,13 +242,13 @@ describe("manager", () => {
     const message = await expectDenied(
       world.db,
       manager(),
-      `update public.organizations set billed_units = 0, subscription_status = 'active'
+      `update public.organizations set trial_ends_at = now(), subscription_status = 'active'
         where id = $1`,
       [world.a.id]
     )
     expect(message).toMatch(/permission denied/i)
 
-    for (const table of ["subscription_invoices", "subscription_invoice_lines", "unit_count_snapshots"]) {
+    for (const table of ["subscription_invoices", "subscription_invoice_lines"]) {
       const rows = await asRole(world.db, manager(), (tx) =>
         tx.query(`select org_id from public.${table} where org_id = $1`, [world.a.id])
       )
@@ -331,7 +330,7 @@ describe("owner", () => {
   })
 
   it("reads the billing surface", async () => {
-    for (const table of ["subscription_invoices", "subscription_invoice_lines", "unit_count_snapshots"]) {
+    for (const table of ["subscription_invoices", "subscription_invoice_lines"]) {
       const rows = await asRole(world.db, owner(), (tx) =>
         tx.query(`select org_id from public.${table} where org_id = $1`, [world.a.id])
       )

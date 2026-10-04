@@ -463,7 +463,7 @@
         "items": {
           "q1": {
             "q": "What exactly is Lucent?",
-            "a": "Property and rental management for real estate offices in the Gulf: units, leases, rent collection, maintenance, owner statements, and portals for tenants and owners, in Arabic and English, under your company's own brand."
+            "a": "Software for real estate offices in the Gulf, in two plans: one for offices that sell property — listings, a public website under your name, clients and commissions, and a developer portal — and one for offices that manage rentals for owners — units, leases, rent and cheques, maintenance, owner statements, and portals for tenants and owners. In Arabic and English, under your company's own brand."
           },
           "q2": {
             "q": "Is it available today?",
@@ -513,11 +513,11 @@
         "items": {
           "q1": {
             "q": "How much does Lucent cost?",
-            "a": "0.950 OMR per active unit per month, billed monthly or yearly; the yearly plan covers 12 months at the price of 10, so two months are free. Archived units are free. A month never costs less than 15.000 OMR or more than 250.000 OMR, whatever your unit count. There are no setup, import or training fees and no charges per staff or tenant account. For a portfolio over 100 units, contact us for a dedicated offer."
+            "a": "Two plans, each a flat price with everything unlimited. Property Sales, for offices that sell property: 29 OMR a month, or 290 OMR a year. Property Management, for offices that manage rentals for owners: 49 OMR a month, or 490 OMR a year. The yearly price covers 12 months for the price of 10, so two months are free, and every plan starts with a free week, no card needed."
           },
           "q2": {
             "q": "What does the price include?",
-            "a": "Everything: all features, unlimited staff, owner, and tenant accounts, both languages, your branding and domain, and support. There is no higher tier holding features back."
+            "a": "Everything your plan does: unlimited units, buildings, users, owners, tenants, clients and storage, both languages, your branding and domain, and support. There is no higher tier holding features back."
           },
           "q3": {
             "q": "Which currency are we billed in?",
@@ -525,31 +525,35 @@
           },
           "q4": {
             "q": "Do prices rise later?",
-            "a": "Your rate never changes in the middle of a term you have paid for, and any price change is notified in writing at least 60 days before it takes effect, never applied silently."
+            "a": "Your price never changes in the middle of a term you have paid for, and a yearly subscription keeps its price to the end of its term. Any price change is notified in writing at least 60 days before it takes effect, never applied silently."
           },
           "q5": {
             "q": "Can we cancel?",
-            "a": "Yes. Subscriptions run for the agreed term and can be cancelled for the next one. The refund and cancellation policy sets out the details."
+            "a": "Monthly, at any time. Yearly, with a full refund within 30 days."
           },
           "q6": {
-            "q": "What counts as an active unit?",
-            "a": "A unit where money is moving or work is happening: rented; vacant and listed for rent; listed for sale; reserved; sold with the buyer still paying instalments; or sold with the handover or paperwork still pending. A sold unit whose instalments are still being collected counts as active, because those payments are tracked every month. A unit becomes archived, and free, once nothing is happening in it: sold and fully paid with nothing outstanding, withdrawn by its owner, or no longer managed by your office."
+            "q": "Is there a limit on the number of units or buildings?",
+            "a": "No. Everything is unlimited on both plans."
           },
           "q7": {
-            "q": "Is there a limit on archived units?",
-            "a": "No. Archived units are unlimited and free, and their full history stays searchable and exportable."
+            "q": "What if my office both sells and manages rentals?",
+            "a": "Contact us and we will arrange both for you."
           },
           "q8": {
-            "q": "What if all my units are sold?",
-            "a": "You pay the minimum only, 15.000 OMR a month, and your record stays complete."
+            "q": "Do I pay for sold or old units?",
+            "a": "No. The archive is free and unlimited."
           },
           "q9": {
-            "q": "Can I archive a unit to reduce my bill?",
-            "a": "Only if nothing is happening in it. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived, and the platform tells you which of these is stopping it."
+            "q": "Are there setup fees?",
+            "a": "No. Setup, migration and training are free."
           },
           "q10": {
-            "q": "Do I pay for vacant units?",
-            "a": "Yes. A unit listed for rent or for sale is an active unit, and the platform keeps track of how long it has been vacant, the enquiries and the viewings. Archived units (sold or ended) are always free."
+            "q": "How many users can I add?",
+            "a": "As many as you need — there is no limit."
+          },
+          "q11": {
+            "q": "Is there a free trial?",
+            "a": "Yes: a full week on the plan you choose, with no card. We move your existing records across for free, so the week runs on your own data."
           }
         }
       },
@@ -614,54 +618,51 @@
   "subscribe": {
     "meta": {
       "title": "Subscribe",
-      "description": "Choose monthly or yearly billing, set your unit count, and start Lucent for your office: 0.950 OMR per active unit per month, archived units free, everything included."
+      "description": "Choose your plan, Property Sales or Property Management, monthly or yearly, and start with a free week, no card needed."
     },
     "steps": {
       "plan": "Plan",
       "details": "Details",
-      "payment": "Payment"
+      "payment": "Payment",
+      "start": "Start"
     },
     "plan": {
       "eyebrow": "Subscribe",
-      "title": "Choose how you'd like to pay.",
-      "lede": "One price with everything included: 0.950 OMR per active unit per month, and archived units are free. Pick a billing cycle, set your portfolio size, and see the whole figure before you commit.",
+      "title": "Choose your plan.",
+      "lede": "Two plans, each a flat price with everything unlimited. Pick a billing cycle and the plan that fits your office, and start with a free week, no card needed.",
       "cycleLabel": "Billing cycle",
       "monthly": {
         "title": "Monthly",
-        "perUnit": "0.950 OMR per unit, per month",
-        "minimum": "Minimum 15.000 OMR a month",
         "total": "<f>{amount} OMR</f> per month",
-        "note": "Charged each month until you cancel. No setup fees, and cancelling keeps your access to the end of the paid month with no further charges.",
-        "blurb": "Pay as you go, month by month.",
-        "points": {
-          "p1": "Everything included, no setup fees",
-          "p2": "Cancel anytime - access to the month's end",
-          "p3": "Your invoice follows your real unit count"
-        }
+        "note": "Charged on the same date each month until you cancel. No setup fees, and cancelling keeps your access to the end of the paid month.",
+        "blurb": "Pay as you go, month by month."
       },
       "annual": {
         "title": "Yearly",
         "free": "Two months free",
         "saves": "You save {amount} OMR a year",
-        "perUnit": "9.500 OMR per unit, per year",
-        "minimum": "Minimum 150.000 OMR a year",
         "total": "<f>{amount} OMR</f> per year",
-        "note": "Pay for 10 months, use it for 12. Renews each year until you cancel, with one renewal date for the whole year.",
+        "note": "Pay for 10 months, use it for 12. One renewal date for the whole year, and a full refund within 30 days.",
         "blurb": "Ten months' price for the whole year.",
-        "badge": "Best value",
-        "points": {
-          "p1": "Everything included, no setup fees",
-          "p2": "Two months free every year",
-          "p3": "One renewal date for the whole year"
-        }
+        "badge": "Best value"
       },
-      "units": {
-        "label": "Units under management",
-        "hint": "From 1 to 100 active units, with a minimum bill of 15.000 OMR a month; archived units are free. Managing more than 100? Contact us for a dedicated large-portfolio offer."
+      "srTotals": "{plan}: {monthly} OMR per month, or {annual} OMR per year.",
+      "planLabel": "What does your office do?",
+      "plans": {
+        "sales": {
+          "name": "Property Sales",
+          "for": "We sell property"
+        },
+        "rental": {
+          "name": "Property Management",
+          "for": "We manage rentals for owners"
+        },
+        "price": "{month} OMR a month · {year} a year",
+        "hint": "Both plans include everything unlimited. Doing both? Contact us and we will arrange both."
       },
-      "recheck": "Unit counts are re-checked on the 1st of each month, so your invoice follows what you actually manage.",
-      "srTotals": "{count, select, 1 {1 unit} other {{count} units}}: {monthly} OMR per month, or {annual} OMR per year.",
-      "continue": "Continue"
+      "trialNote": "Every plan starts with a free week: seven days, no card. We move your data for free.",
+      "startTrial": "Start your free week",
+      "payNow": "Subscribe now"
     },
     "details": {
       "meta": {
@@ -699,8 +700,10 @@
         "phone": "Please enter a phone number so we can reach you.",
         "phoneInvalid": "That doesn't look like an Omani number. Please check it.",
         "plan": "Your plan selection didn't arrive with the form.",
-        "units": "Your plan selection didn't arrive with the form.",
-        "referralCode": "That doesn't look like a referral code — it's 6 to 12 letters and numbers."
+        "referralCode": "That doesn't look like a referral code — it's 6 to 12 letters and numbers.",
+        "cycle": "Your plan selection didn't arrive with the form.",
+        "trialUsed": "This email has already had its free week. You can subscribe straight away, and everything you typed is kept.",
+        "busy": "Too many free weeks were started from here today. Please try again tomorrow, or write to us."
       },
       "availability": {
         "checking": "Checking availability…",
@@ -715,7 +718,10 @@
       "optional": "(optional)",
       "referral": {
         "applied": "Referral code <c>{code}</c> applied."
-      }
+      },
+      "ledeTrial": "Five fields start your free week: they name your workspace, give it its address, and tell us where to send your invitation.",
+      "submitTrial": "Start my free week",
+      "payInstead": "Continue to payment instead"
     },
     "summary": {
       "title": "Your order",
@@ -724,31 +730,30 @@
         "monthly": "Monthly",
         "annual": "Yearly"
       },
-      "rate": "Rate",
-      "rateValue": {
-        "monthly": "0.950 OMR per unit, per month",
-        "annual": "9.500 OMR per unit, per year"
-      },
-      "units": "Units",
-      "unitsValue": "{count, select, 1 {1 unit} other {{count} units}}",
       "total": "Total",
       "totalValue": {
         "monthly": "<f>{amount} OMR</f> per month",
         "annual": "<f>{amount} OMR</f> per year"
       },
-      "minimum": {
-        "monthly": "A minimum of 15.000 OMR a month applies at this size.",
-        "annual": "A minimum of 150.000 OMR a year applies at this size."
-      },
       "note": {
-        "monthly": "Unit counts are re-checked on the 1st of each month; there is no mid-month proration.",
-        "annual": "Pay for 10 months, use it for 12: two months free, and one renewal date."
+        "monthly": "Charged on the same date each month; cancel at any time.",
+        "annual": "Pay for 10 months, use it for 12: two months free, one renewal date, and a full refund within 30 days.",
+        "trial": "No card today. Subscribe whenever you are ready, and your data stays exactly as you left it."
       },
       "office": "Office",
       "workspace": "Workspace",
       "contact": "Contact",
       "email": "Email",
-      "phone": "Phone"
+      "phone": "Phone",
+      "plans": {
+        "sales": "Property Sales",
+        "rental": "Property Management"
+      },
+      "billing": "Billing",
+      "titleTrial": "Your free week",
+      "trial": "Free week",
+      "trialValue": "{days} days, no card",
+      "then": "Then"
     },
     "checkout": {
       "meta": {
@@ -810,15 +815,29 @@
         "s3": {
           "title": "The invoice",
           "body": "Your invoice arrives in Omani Rial, and onboarding begins."
+        },
+        "t1": {
+          "title": "Your invitation",
+          "body": "Open the email we just sent and set up your owner account. The link is yours alone."
+        },
+        "t2": {
+          "title": "A call during the week",
+          "body": "We call you during the week to help you settle in and to hear what you think."
+        },
+        "t3": {
+          "title": "Subscribe when ready",
+          "body": "Subscribe from Settings, then Subscription, whenever you are ready. If you don't, the workspace becomes read-only, and nothing is lost."
         }
-      }
+      },
+      "trialTitle": "Your free week has started.",
+      "trialBody": "Check your email: your invitation to sign in is on its way. Seven days, everything in your plan, no card."
     },
-    "pricingCta": "Start your subscription"
+    "pricingCta": "Start your free week"
   },
   "property": {
     "meta": {
       "title": "Property and Rental Management for the Gulf",
-      "description": "The Lucent platform: units, leases, rent collection, maintenance, and tenant portals in Arabic and English, at 0.950 OMR per active unit per month with archived units free, under your company's own brand."
+      "description": "The Lucent platform for real estate offices, in Arabic and English under your company's own brand: Property Sales from 29 OMR a month, Property Management from 49 OMR a month, everything unlimited, with a free week to start."
     },
     "heroSection": {
       "eyebrow": "The Lucent platform",
@@ -914,42 +933,17 @@
     },
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "One price. Archived units are free.",
-      "unit": "per active unit, per month",
-      "example": "<l1>A portfolio of {count, select, 1 {1 unit} other {{count} units}}: {monthly} per month,</l1><l2> or {yearly} per year with <free>two months free</free>.</l2>",
-      "slider": {
-        "label": "Portfolio size",
-        "units": "{count, select, 1 {1 unit} other {{count} units}}"
-      },
+      "title": "Two plans. Everything unlimited.",
       "billedIn": "Prices shown are approximate conversions. Invoicing is in Omani Rial (OMR).",
       "includes": {
-        "i1": "All features",
-        "i2": "All staff, owner, and tenant accounts",
-        "i3": "Arabic & English",
-        "i4": "Your branding and domain",
-        "i5": "Support included"
+        "i1": "Unlimited units and buildings",
+        "i2": "Unlimited users and staff",
+        "i3": "Unlimited owners, tenants and clients",
+        "i4": "Unlimited storage",
+        "i5": "No setup, migration or training fees"
       },
-      "finePrint": "Billed monthly, or yearly with <free>two months free</free>: 12 months at the price of 10. An \"active unit\" is one where something is happening: rented, listed for rent or sale, reserved, or sold with instalments or paperwork still pending. Archived units are free, however many you keep. A month never costs less than 15.000 OMR or more than 250.000 OMR. No setup, import or training fees. No per-staff or per-tenant charges. Prices exclude VAT where applicable.",
-      "caption": {
-        "minimum": "Minimum applied: 15.000 OMR a month.",
-        "maximum": "Maximum applied: 250.000 OMR a month, whatever the count.",
-        "large": "A portfolio over 100 units? <contact>Contact us</contact> for a dedicated offer."
-      },
-      "vacancy": "An empty unit is the one costing you money. Lucent tells you how long it's been empty, who enquired, and who viewed it — which is exactly what you're paying for.",
-      "archived": {
-        "label": "Archived units",
-        "units": "{count} units",
-        "caption": "Archived units add nothing to your bill — however many you keep."
-      },
-      "examples": {
-        "title": "What the bill comes to",
-        "active": "Active units",
-        "archived": "Archived units",
-        "monthly": "Monthly",
-        "yearly": "Yearly",
-        "minimum": "(the minimum)",
-        "note": "Archived units never count toward the bill — however many there are."
-      },
+      "finePrint": "Billed monthly, or yearly with <free>two months free</free>: 12 months at the price of 10. Everything is unlimited on both plans, archived units are free, and nothing is ever counted. No setup, migration or training fees. Prices exclude VAT where applicable.",
+      "vacancy": "An empty unit is the one costing you money. Lucent tells you how long it's been empty, who enquired, and who viewed it.",
       "compare": {
         "title": "How Lucent compares",
         "feature": "What you get",
@@ -958,21 +952,52 @@
         "yes": "Included",
         "no": "Not offered",
         "rows": {
-          "minimum": "Minimum number of units",
-          "archived": "Archived units",
-          "setup": "Setup fees",
+          "users": "Users",
+          "buildings": "Buildings",
+          "storage": "Storage",
           "cheques": "Post-dated cheques",
           "brand": "Fully under your office's name",
+          "listings": "Public property listings site",
           "developer": "Developer portal",
-          "listings": "Public property listings site"
+          "setup": "Setup fees"
         },
         "values": {
+          "unlimitedUsers": "Unlimited",
+          "unlimited": "Unlimited",
           "none": "None",
-          "free": "Free",
-          "mostHave": "Most have one",
-          "counted": "Counted",
-          "common": "Common",
-          "limited": "Limited"
+          "usersLimited": "Limited (25 or fewer)",
+          "lowerTiers": "Limited on lower tiers",
+          "limitedF": "Limited",
+          "limitedM": "Limited",
+          "common": "Common"
+        }
+      },
+      "perYear": "per year · <free>two months free</free>",
+      "orMonthly": "(or <m>{amount}</m> a month)",
+      "trialLine": "Free one-week trial · No card needed · We move your data for free",
+      "plans": {
+        "sales": {
+          "name": "Property Sales",
+          "for": "For offices that sell property",
+          "f1": "A website for your listings, under your office's name",
+          "f2": "Every property linked to the agent responsible",
+          "f3": "A client database, with commissions tracked",
+          "f4": "The developer portal — every unit's status, live",
+          "f5": "Unlimited properties, units and staff",
+          "f6": "Archived units are free",
+          "f7": "No setup or training fees"
+        },
+        "rental": {
+          "name": "Property Management",
+          "for": "For offices that manage rentals for owners",
+          "f1": "Post-dated cheques tracked, with their status",
+          "f2": "Contract expiry alerts",
+          "f3": "The owner portal — income, expenses and net income",
+          "f4": "The tenant portal — lease, rent and maintenance requests",
+          "f5": "Building expenses, shared out across the owners",
+          "f6": "Unlimited buildings, units, owners and tenants",
+          "f7": "Archived units are free",
+          "f8": "No setup or training fees"
         }
       }
     },
@@ -1169,11 +1194,11 @@
       },
       "whatIs": {
         "q": "What exactly is it?",
-        "a": "Lucent is property and rental management software for real estate offices in the Gulf. It holds your buildings, units, tenants, contracts, rent, cheques, maintenance and reports in one place, in Arabic and English, under your own brand."
+        "a": "Lucent is software for real estate offices in the Gulf, in two plans: one for offices that sell property, and one for offices that manage rentals for owners. It holds your buildings, units, listings, clients, tenants, contracts, rent, cheques, maintenance and reports in one place, in Arabic and English, under your own brand."
       },
       "whatIsDifferent": {
         "q": "How is it different?",
-        "a": "One price covers every feature, so there is no tier that hides reports or portals behind a bigger plan. Arabic is a first language here rather than a translation, and everything your owners and tenants touch carries your company's name instead of ours."
+        "a": "Each plan's one price covers everything that kind of office does, so there is no tier hiding reports or portals behind a bigger plan. Arabic is a first language here rather than a translation, and everything your owners and tenants touch carries your company's name instead of ours."
       },
       "whatIsLive": {
         "q": "Is it available today?",
@@ -1185,7 +1210,7 @@
       },
       "whoForSize": {
         "q": "We manage only a few buildings",
-        "a": "That is welcome. There is no minimum unit count: you pay for the units you actually manage, with a minimum bill of 15.000 OMR a month. Smaller offices usually finish setup fastest, because there is less history to bring across."
+        "a": "That is welcome. The price is flat and nothing is counted, so a small office pays its plan's price and has everything unlimited. Smaller offices usually finish setup fastest, because there is less history to bring across."
       },
       "whoForRoles": {
         "q": "Who on our team uses it?",
@@ -1209,23 +1234,15 @@
       },
       "pricing": {
         "q": "Pricing and plans",
-        "a": "One price with everything included: 0.950 OMR per active unit per month, and archived units (sold and fully paid, withdrawn, or no longer managed) are free. A month never costs less than 15.000 OMR or more than 250.000 OMR. No setup fee, no charge for staff, owner or tenant accounts, and no feature locked behind a higher tier."
-      },
-      "pricingUnit": {
-        "q": "What counts as a unit?",
-        "a": "An active unit is one under your management in the current month: an apartment, shop, office, warehouse or villa. A building itself is not billed, only the units inside it that you look after."
+        "a": "Two plans, each a flat price with everything unlimited: Property Sales, for offices that sell property, at 29 OMR a month or 290 a year; and Property Management, for offices that manage rentals for owners, at 49 OMR a month or 490 a year. Archived units are free, there is no setup fee, and every plan starts with a free week, no card needed."
       },
       "pricingCycle": {
         "q": "Monthly or yearly?",
-        "a": "Monthly billing counts your active units on the first of each month and invoices that count. The yearly plan charges twelve months at the price of ten, so 100 units cost 95.000 OMR a month, or 950.000 OMR for a full year."
-      },
-      "pricingMore": {
-        "q": "What if we add units later?",
-        "a": "On monthly billing they simply appear in the next first-of-month count, and nothing is charged mid-month. On the yearly plan an addition is invoiced for the months left until your renewal date, and only when it comes to more than 20 OMR."
+        "a": "Monthly is charged on the same date each month. Yearly is one payment of ten months' price for twelve months, so two months are free: 290 OMR for Property Sales, 490 OMR for Property Management."
       },
       "pricingRefund": {
         "q": "Refunds and cancellation",
-        "a": "A new yearly subscription can be refunded in full within its first 30 days. Monthly payments are not refunded because each one is a 30 day commitment, and you can cancel in one click at any time, keeping access until the paid period ends."
+        "a": "Monthly can be cancelled at any time, keeping access to the end of the paid month; there are no partial refunds. A new yearly subscription can be refunded in full within its first 30 days."
       },
       "pricingPay": {
         "q": "How do we pay?",
@@ -1233,7 +1250,7 @@
       },
       "pricingExtras": {
         "q": "Are there hidden costs?",
-        "a": "None. Onboarding, moving your existing records across, training, updates, support, both portals and your own branding all sit inside the same per unit price, and we tell you before anything changes it."
+        "a": "None. Onboarding, moving your existing records across, training, updates, support, the portals and your own branding all sit inside your plan's one price, and we tell you at least 60 days before anything changes it."
       },
       "platform": {
         "q": "Using the platform",
@@ -1402,6 +1419,18 @@
       "talkHours": {
         "q": "When are you available?",
         "a": "During Omani working hours, Sunday to Thursday, with urgent matters watched outside them. Anything that stops rent being collected is treated as urgent whenever it arrives."
+      },
+      "pricingPlans": {
+        "q": "Which plan suits us?",
+        "a": "If your office sells property, Property Sales: your listings on a website under your name, every property linked to its agent, clients and commissions, and the developer portal. If it manages rentals for owners, Property Management: post-dated cheques, contract alerts, and portals for owners and tenants. If you do both, tell us and we will arrange both."
+      },
+      "pricingTrial": {
+        "q": "Can we try it first?",
+        "a": "Yes: a free week on the plan you choose, with no card. We move your existing records across for free, so the week runs on your own data. If you don't subscribe, the workspace simply becomes read-only, and nothing is lost."
+      },
+      "pricingLimits": {
+        "q": "Is there a limit on units?",
+        "a": "No. Units, buildings, users, owners, tenants and storage are unlimited on both plans, and archived units are free. Nothing is ever counted."
       }
     }
   },

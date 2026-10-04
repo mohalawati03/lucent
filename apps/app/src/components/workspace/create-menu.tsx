@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { BanknoteIcon, FileTextIcon, PlusIcon, UsersIcon, WrenchIcon } from "lucide-react"
+import { BanknoteIcon, FileTextIcon, PlusIcon, TagIcon, UserSearchIcon, UsersIcon, WrenchIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import {
@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown"
 import { Tooltip } from "@/components/ui/tooltip"
+import { hasModule, type OrgModule } from "@/lib/modules"
 import { cn } from "@/lib/utils"
 
 import { HEADER_CIRCLE, HEADER_GLYPH } from "./rail-metrics"
@@ -49,13 +50,17 @@ export const QUICK_ADD_EVENT = "lucent:quick-add"
  */
 
 const ITEMS = [
-  { key: "tenant", href: "/tenants/new", Icon: UsersIcon },
-  { key: "contract", href: "/contracts/new", Icon: FileTextIcon },
-  { key: "payment", href: "/payments/new", Icon: BanknoteIcon },
-  { key: "maintenance", href: "/maintenance/new", Icon: WrenchIcon },
-] as const
+  { key: "tenant", href: "/tenants/new", Icon: UsersIcon, module: "rental" },
+  { key: "contract", href: "/contracts/new", Icon: FileTextIcon, module: "rental" },
+  { key: "payment", href: "/payments/new", Icon: BanknoteIcon, module: "rental" },
+  { key: "maintenance", href: "/maintenance/new", Icon: WrenchIcon, module: "rental" },
+  // 0071: an office that sells creates listings and buyers, not tenancies
+  { key: "listing", href: "/sales/new", Icon: TagIcon, module: "sales" },
+  { key: "buyer", href: "/buyers/new", Icon: UserSearchIcon, module: "sales" },
+] as const satisfies readonly { key: string; href: string; Icon: unknown; module: OrgModule }[]
 
-export const CreateMenu = () => {
+export const CreateMenu = ({ modules }: { modules?: readonly OrgModule[] }) => {
+  const items = ITEMS.filter((item) => hasModule(modules, item.module))
   const t = useTranslations("chrome")
   const tq = useTranslations("quickAdd")
   const router = useRouter()
@@ -127,7 +132,7 @@ export const CreateMenu = () => {
             cost is a row that cannot be middle-clicked into a new tab; it is
             noted in the report as a gap in the primitive rather than papered
             over with a second, forked menu item here. */}
-        {ITEMS.map(({ key, href, Icon }) => (
+        {items.map(({ key, href, Icon }) => (
           <DropdownMenuItem
             key={key}
             icon={<Icon aria-hidden />}

@@ -40,8 +40,7 @@ const cancelledStaff = () => ({ userId: world.b.staff.authId, email: world.b.sta
 
 const PLATFORM_COLUMNS: readonly [string, string][] = [
   ["subscription_status", "'trial'"],
-  ["billed_units", "0"],
-  ["unit_rate_baisa", "0"],
+  ["current_period_end", "now() + interval '10 years'"],
   ["slug", "'beta-estates'"],
   ["custom_domain", "'portal.alpha.test'"],
   ["currency", "'AED'"],
@@ -111,7 +110,7 @@ describe("the organisation row", () => {
   it("is guarded by trigger as well as by grant", async () => {
     await world.db.exec("grant update on public.organizations to authenticated")
     try {
-      for (const column of ["subscription_status", "slug", "billed_units", "custom_domain"]) {
+      for (const column of ["subscription_status", "slug", "trial_ends_at", "custom_domain"]) {
         const value = PLATFORM_COLUMNS.find(([name]) => name === column)?.[1]
         const message = await expectDenied(
           world.db,
@@ -127,7 +126,7 @@ describe("the organisation row", () => {
       // The same statement from the platform side is the legitimate one.
       const billed = await asRole(world.db, { role: "service_role" }, (tx) =>
         tx.query(
-          `update public.organizations set billed_units = 30, subscription_status = 'past_due'
+          `update public.organizations set trial_ends_at = now() + interval '3 days', subscription_status = 'past_due'
             where id = $1 returning id`,
           [world.a.id]
         )

@@ -21,7 +21,7 @@
  * the richness (still 60 answers) is carried by depth instead of breadth.
  *
  *   about    — what it is, who it suits, why offices move, is it live
- *   pricing  — the per unit price and the five questions that follow it
+ *   pricing  — the two plans and the five questions that follow them
  *   platform — setting up, what it holds, portals, languages, security
  *   talk     — WhatsApp, reply times, and booking a walkthrough
  *
@@ -56,9 +56,10 @@ export const CHAT_IDS = [
   "switchTechnical",
 
   /* ── 2. Pricing and plans ─────────────────────────────────────────── */
-  "pricingUnit",
+  "pricingPlans",
+  "pricingTrial",
   "pricingCycle",
-  "pricingMore",
+  "pricingLimits",
   "pricingRefund",
   "pricingPay",
   "pricingExtras",
@@ -157,7 +158,7 @@ export const CHAT_TREE: Record<ChatNodeId, ChatNode> = {
   whatIsLive: { next: ["start", "talkWalkthrough", "whySwitch"] },
 
   whoFor: { next: ["whoForSize", "whoForRoles", "platformAreas"] },
-  whoForSize: { next: ["pricingUnit", "startSetupTime"] },
+  whoForSize: { next: ["pricingPlans", "startSetupTime"] },
   whoForRoles: { next: ["securityRoles", "portals"] },
 
   /* the objections live UNDER "why offices switch" rather than in a
@@ -173,16 +174,19 @@ export const CHAT_TREE: Record<ChatNodeId, ChatNode> = {
   /* ── 2. Pricing and plans ─────────────────────────────────────────── */
   pricing: {
     next: [
-      "pricingUnit",
+      "pricingPlans",
+      "pricingTrial",
       "pricingCycle",
-      "pricingMore",
+      "pricingLimits",
       "pricingRefund",
-      "pricingPay",
     ],
   },
-  pricingUnit: { next: ["pricingCycle", "pricingExtras"] },
-  pricingCycle: { next: ["pricingMore", "pricingRefund"] },
-  pricingMore: { next: ["pricingCycle", "pricingUnit"] },
+  pricingPlans: { next: ["pricingCycle", "pricingTrial"] },
+  /* the free week answers "can we try it?", and the move of their records
+     is the next thing an office asks before trying */
+  pricingTrial: { next: ["startImport", "pricingPlans"] },
+  pricingCycle: { next: ["pricingRefund", "pricingPay"] },
+  pricingLimits: { next: ["pricingExtras", "pricingPlans"] },
   pricingRefund: { next: ["pricingPay", "talkWalkthrough"] },
   pricingPay: { next: ["pricingExtras", "pricingRefund"] },
   /* "are there hidden costs?" is the exact moment a visitor is bracing for

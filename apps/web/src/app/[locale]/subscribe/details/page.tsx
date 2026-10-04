@@ -9,7 +9,7 @@ import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Link, redirect } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
-import { firstParam, planSelectionSchema } from "@/lib/checkout/schema"
+import { firstParam, planSelectionSchema, selectionQuery } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
 import { REF_CODE, REF_COOKIE, parseRefCookie } from "@/lib/referral"
 
@@ -29,7 +29,8 @@ export async function generateMetadata({
 /**
  * Step two: the office behind the subscription. The plan selection arrives
  * in the URL, is validated server-side here (a broken link restarts the
- * flow calmly), and travels onward through the form's hidden fields.
+ * flow calmly), and travels onward through the form's hidden fields. For
+ * the free week (0071) this is the last step: its submit starts the week.
  */
 export default async function SubscribeDetailsPage({
   params,
@@ -44,12 +45,14 @@ export default async function SubscribeDetailsPage({
   const sp = await searchParams
   const parsed = planSelectionSchema.safeParse({
     plan: firstParam(sp.plan),
-    units: firstParam(sp.units),
+    cycle: firstParam(sp.cycle),
+    trial: firstParam(sp.trial),
   })
   if (!parsed.success) {
     redirect({ href: "/subscribe", locale })
   }
-  const { plan, units } = parsed.data!
+  const selection = parsed.data!
+  const { plan, cycle, trial } = selection
 
   // A partner's link remembered for this browser (0047), and any code typed
   // here before (a visitor who stepped back from checkout).
@@ -68,13 +71,13 @@ export default async function SubscribeDetailsPage({
         <div className="animate-hero-enter">
           <SubscribeSteps
             current={2}
-            labels={[t("steps.plan"), t("steps.details"), t("steps.payment")]}
+            labels={[t("steps.plan"), t("steps.details"), trial ? t("steps.start") : t("steps.payment")]}
           />
           <SectionHeading
             as="h1"
             eyebrow={t("details.eyebrow")}
             title={t("details.title")}
-            lede={t("details.lede")}
+            lede={trial ? t("details.ledeTrial") : t("details.lede")}
             ledger={false}
             className="mt-10"
           />
@@ -84,10 +87,10 @@ export default async function SubscribeDetailsPage({
       <Section innerClassName="pt-2 pb-24 sm:pt-4 sm:pb-32">
         <div className="mx-auto grid max-w-4xl items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
           <div>
-            <OrderSummary plan={plan} units={units} />
+            <OrderSummary plan={plan} cycle={cycle} trial={trial} />
             <p className="mt-3 text-center text-sm lg:text-start">
               <Link
-                href={{ pathname: "/subscribe", query: { plan, units: String(units) } }}
+                href={{ pathname: "/subscribe", query: selectionQuery(selection) }}
                 className="text-lumen hover:text-foreground underline decoration-from-font underline-offset-4 transition-colors"
               >
                 {t("details.changePlan")}
@@ -97,7 +100,8 @@ export default async function SubscribeDetailsPage({
           <div className="glass rounded-2xl p-6 sm:p-8">
             <DetailsForm
               plan={plan}
-              units={units}
+              cycle={cycle}
+              trial={trial}
               linkedCode={linked?.code ?? null}
               typedCode={typed && REF_CODE.test(typed) ? typed.toUpperCase() : null}
             />

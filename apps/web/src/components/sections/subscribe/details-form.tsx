@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useActionState, useState } from "react"
+import { flushSync } from "react-dom"
 
 import { useTranslations } from "next-intl"
 
@@ -21,7 +22,7 @@ import {
   type DetailsActionState,
   type SubdomainCheckResult,
 } from "@/lib/checkout/actions"
-import type { PlanCycle } from "@/lib/checkout/plan"
+import type { PlanCycle, PlanKey } from "@/lib/checkout/plan"
 import { detailsSchema, WORKSPACE_ROOT_DOMAIN } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
 
@@ -62,15 +63,22 @@ type Availability = "idle" | "checking" | SubdomainCheckResult["state"]
  * whether its slug is free — an advisory line under the field, never a
  * wall: only a confirmed "taken" holds the submit, and an unreachable
  * check degrades to a promise to confirm availability by hand.
+ *
+ * The free week (0071) ends here: submitting starts it, with no payment
+ * step. An email that has already had one is told so, and offered the paid
+ * start with everything it typed kept.
  */
 export function DetailsForm({
   plan,
-  units,
+  cycle,
+  trial,
   linkedCode = null,
   typedCode = null,
 }: {
-  plan: PlanCycle
-  units: number
+  plan: PlanKey
+  cycle: PlanCycle
+  /** The free week: this form's submit starts it, no payment step. */
+  trial: boolean
   /** A partner code this browser arrived with by LINK (0047) — first touch,
       so it is applied as-is and no field is offered to override it. */
   linkedCode?: string | null
@@ -82,6 +90,15 @@ export function DetailsForm({
   const [state, formAction, pending] = useActionState(submitDetails, {
     status: "idle",
   } as DetailsActionState)
+
+  // The free week, until the visitor takes the paid start instead (an email
+  // that has had its week already). The form keeps everything they typed.
+  const [asTrial, setAsTrial] = useState(trial)
+  const formRef = React.useRef<HTMLFormElement>(null)
+  const payInstead = () => {
+    flushSync(() => setAsTrial(false))
+    formRef.current?.requestSubmit()
+  }
 
   // "" = validated clean on blur; undefined = untouched
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({})
@@ -168,7 +185,7 @@ export function DetailsForm({
   const errorFor = (field: string): string | undefined => {
     const client = clientErrors[field]
     if (client !== undefined) return client ? t(`errors.${client}`) : undefined
-    const server = state.status === "error" ? state.fields?.[field] : undefined
+    const server = state.status === "error" && state.error === "validation" ? state.fields[field] : undefined
     return server ? t(`errors.${server}`) : undefined
   }
 
@@ -179,10 +196,12 @@ export function DetailsForm({
     return ids.length ? ids.join(" ") : undefined
   }
 
-  // Only possible if the hidden plan/units were tampered with — the calm way
+  // Only possible if the hidden plan/cycle were tampered with — the calm way
   // out is back to the start of the flow.
   const planBroken =
-    state.status === "error" && (state.fields.plan || state.fields.units)
+    state.status === "error" && state.error === "validation" && (state.fields.plan || state.fields.cycle)
+  const trialUsed = state.status === "error" && state.error === "trialUsed" && asTrial
+  const busy = state.status === "error" && state.error === "busy"
 
   const requiredMark = (
     <span aria-hidden="true" className="text-lumen">
@@ -265,7 +284,7 @@ export function DetailsForm({
   }
 
   return (
-    <form action={formAction} onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} action={formAction} onSubmit={handleSubmit} noValidate>
       <FieldGroup>
         {field("officeName", { autoComplete: "organization" })}
         <Field data-invalid={!!errorFor("subdomain") || undefined}>
@@ -327,7 +346,7 @@ export function DetailsForm({
             {/* Own domains ride with the YEARLY plan. A monthly visitor is
                 told so plainly rather than quoted a price they cannot buy —
                 the sentence becomes a reason to take the year. */}
-            {t.rich(plan === "annual" ? "customDomain" : "customDomainMonthly", {
+            {t.rich(cycle === "annual" ? "customDomain" : "customDomainMonthly", {
               contact: (chunks) => <Link href="/contact">{chunks}</Link>,
             })}
           </FieldDescription>
@@ -389,7 +408,8 @@ export function DetailsForm({
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <input type="hidden" name="plan" value={plan} />
-        <input type="hidden" name="units" value={units} />
+        <input type="hidden" name="cycle" value={cycle} />
+        <input type="hidden" name="trial" value={asTrial ? "1" : "0"} />
 
         {planBroken ? (
           <p className="text-destructive text-sm">
@@ -400,6 +420,20 @@ export function DetailsForm({
           </p>
         ) : null}
 
+        {trialUsed ? (
+          <div role="alert" className="text-sm">
+            <p className="text-destructive">{t("errors.trialUsed")}</p>
+            <Button type="button" variant="outline" className="mt-3 w-full" onClick={payInstead} disabled={pending}>
+              {t("payInstead")}
+            </Button>
+          </div>
+        ) : null}
+        {busy ? (
+          <p role="alert" className="text-destructive text-sm">
+            {t("errors.busy")}
+          </p>
+        ) : null}
+
         <Button
           type="submit"
           variant="luminous"
@@ -407,7 +441,7 @@ export function DetailsForm({
           className="w-full"
           disabled={pending}
         >
-          {pending ? t("submitting") : t("submit")}
+          {pending ? t("submitting") : asTrial ? t("submitTrial") : t("submit")}
         </Button>
       </FieldGroup>
     </form>

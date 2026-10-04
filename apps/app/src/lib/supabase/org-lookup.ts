@@ -1,5 +1,6 @@
 import { LUCENT_ACCENT, LUCENT_PRIMARY } from "@/lib/brand"
 import { publicEnv } from "@/lib/env"
+import { ALL_MODULES, modulesFor, type OrgModule } from "@/lib/modules"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 /**
@@ -40,6 +41,10 @@ export type OrgContext = {
    *  not customer data: safe to carry in the branding blob. */
   phone: string | null
   email: string | null
+  /** What the office SEES (0071): its plan's module, or both when Lucent
+   *  arranged both. The rail, the create menu, the dashboard and the proxy's
+   *  path check all read this one list. */
+  modules: OrgModule[]
 }
 
 /** Set by the proxy on every request; forged values are stripped there. */
@@ -331,7 +336,7 @@ type SubscriptionStatus = "trial" | "active" | "past_due" | "read_only" | "cance
  * on every single request, so it carries only what a page actually reads. The
  * billing surface (§11) queries the organisations row directly when it lands.
  */
-const toContext = (row: OrgRow): OrgContext => {
+const toContext = (row: OrgRow, modules: OrgModule[]): OrgContext => {
   const status = row.subscription_status as SubscriptionStatus
   const isDemo = row.is_demo === true
   const isSandbox = isDemo && row.demo_sandbox === true
@@ -361,7 +366,25 @@ const toContext = (row: OrgRow): OrgContext => {
     isSandbox,
     phone: row.phone,
     email: row.email,
+    modules,
   }
+}
+
+/**
+ * The office's plan, read beside its row (0071). Any failure — a transport
+ * blip, a database from before 0071 — shows both modules: hiding an office's
+ * own work from it is the one failure that must never happen.
+ */
+const fetchModules = async (orgId: string): Promise<OrgModule[]> => {
+  const { data, error } = await createAdminClient()
+    .from("org_products")
+    .select("plan, both_modules")
+    .eq("org_id", orgId)
+    .eq("product", "property")
+    .maybeSingle()
+  if (error || !data) return [...ALL_MODULES]
+  const row = data as { plan?: unknown; both_modules?: unknown }
+  return modulesFor(row.plan, row.both_modules)
 }
 
 const fetchOrg = async (
@@ -394,7 +417,7 @@ const fetchOrg = async (
     return { org: null, cacheable: true }
   }
 
-  return { org: toContext(row), cacheable: true }
+  return { org: toContext(row, await fetchModules(row.id)), cacheable: true }
 }
 
 /**

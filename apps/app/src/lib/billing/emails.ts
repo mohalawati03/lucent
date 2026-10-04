@@ -5,7 +5,7 @@ import { createTranslator } from "next-intl"
 import type { Locale } from "@/i18n/config"
 import { formatDate, formatMoney } from "@/lib/format"
 
-import type { BillingCycle } from "./pricing"
+import type { BillingCycle, Plan } from "./pricing"
 
 /**
  * The subscription-billing emails (§11, §8.13): the renewal invoice notice and
@@ -102,11 +102,12 @@ export const buildDunningEmail = (
 // A checkout request is a form submission from the marketing site: an office
 // asking to subscribe, before any org row exists. Two mails come out of it —
 // the founder's heads-up (below, English only: internal mail for one reader)
-// and the customer's confirmation (buildCheckoutConfirmationEmail, EN+AR
-// through the same billing.email i18n pattern as every other customer mail).
 // The builders only build; dispatch stays with sendAdminNotification /
 // processNewCheckoutRequests in ./dispatch.ts, behind the NotificationChannel
 // that no-ops without RESEND_API_KEY.
+
+/** The plans' names in the founder's English mail (0071). */
+const PLAN_NAMES_EN: Record<Plan, string> = { sales: "Property Sales", rental: "Property Management" }
 
 /**
  * The founder's heads-up when a new checkout request lands. Deliberately
@@ -121,8 +122,10 @@ export const adminNewCheckoutRequest = (input: {
   phone: string | null
   officeName: string | null
   cycle: BillingCycle
-  units: number
-  totalBaisa: number
+  /** 0071: null on a request written before the flat plans. */
+  plan: Plan | null
+  trial: boolean
+  totalBaisa: number | null
   requestedAt: string | null
 }): EmailContent => {
   const who = input.officeName?.trim() || input.name
@@ -133,7 +136,9 @@ export const adminNewCheckoutRequest = (input: {
   const lines = [
     `${input.name}${input.officeName?.trim() ? ` · ${input.officeName.trim()}` : ""}`,
     contact,
-    `Plan: ${input.cycle} · ${input.units} units · ${formatMoney(input.totalBaisa, "en")} ${per}`,
+    `Plan: ${input.plan ? PLAN_NAMES_EN[input.plan] : "not chosen"} · ${input.cycle}` +
+      (input.totalBaisa === null ? "" : ` · ${formatMoney(input.totalBaisa, "en")} ${per}`) +
+      (input.trial ? " · FREE WEEK (no payment taken)" : ""),
     `Received: ${formatDate(input.requestedAt, "en")}`,
     "Review it on the admin Subscribers page.",
   ].filter(Boolean)
@@ -197,39 +202,6 @@ export const adminPaymentEvent = (input: {
 }
 
 /**
- * The customer's "we received your request" confirmation, mailed after a
- * checkout request is submitted. EN+AR through the billing.email.checkout
- * namespace, exactly like the invoice and dunning mail. Deliberately carries NO
- * computed amount: pricing conversation happens with the team before any
- * invoice is issued, so no figure here can ever contradict the ledger. Builder
- * only — dispatch is left to the same seam as the rest of billing mail.
- */
-export const buildCheckoutConfirmationEmail = (
-  locale: Locale,
-  messages: Messages,
-  input: { name: string; officeName: string | null; cycle: BillingCycle; units: number }
-): EmailContent => {
-  const t = createTranslator({
-    locale,
-    messages,
-    namespace: "billing.email.checkout",
-  }) as unknown as LooseTranslator
-
-  const office = input.officeName?.trim() || t("yourOffice")
-  const plan = t(input.cycle === "annual" ? "planAnnual" : "planMonthly")
-  const subject = t("subject")
-  const heading = t("greeting", { name: input.name })
-  const body = t("body", { office })
-  const planLine = t("planLine", { plan, units: input.units })
-  const noPayment = t("noPayment")
-  const closing = t("closing")
-
-  const html = shell(locale, heading, [body, planLine, noPayment, closing].map(escapeHtml))
-  const text = `${heading}\n\n${body}\n${planLine}\n${noPayment}\n\n${closing}`
-  return { subject, html, text }
-}
-
-/**
  * The owner's welcome after provisioning: their workspace exists at
  * {slug}.lucentsuite.com and this one link seats them as its owner. Written in
  * the language the customer checked out in (the request row's locale), through
@@ -245,8 +217,10 @@ export const buildWorkspaceInviteEmail = (
     orgName: string
     slug: string
     inviteUrl: string
+    plan: Plan
     cycle: BillingCycle
-    units: number
+    /** 0071: the free week's last day, when the office starts on one. */
+    trialEndsAt: string | null
   }
 ): EmailContent => {
   const t = createTranslator({
@@ -262,9 +236,13 @@ export const buildWorkspaceInviteEmail = (
   // inside dir="ltr" spans under an RTL shell.
   const addressLine = t("addressLine")
   const planLine = t("planLine", {
-    plan: t(input.cycle === "annual" ? "planAnnual" : "planMonthly"),
-    units: input.units,
+    plan: t(`plan_${input.plan}`),
+    cycle: t(input.cycle === "annual" ? "planAnnual" : "planMonthly"),
   })
+  // The free week says when it ends and that nothing was taken (0071).
+  const trialLine = input.trialEndsAt
+    ? t("trialLine", { date: formatDate(input.trialEndsAt, locale) })
+    : null
   const expiry = t("expiry")
   const closing = t("closing")
 
@@ -290,12 +268,15 @@ export const buildWorkspaceInviteEmail = (
     escapeHtml(body),
     `${escapeHtml(addressLine)} <span dir="ltr">${escapeHtml(workspaceHost)}</span>`,
     escapeHtml(planLine),
+    ...(trialLine ? [escapeHtml(trialLine)] : []),
     button + linkFallback,
     escapeHtml(expiry),
     escapeHtml(closing),
   ])
   const text =
-    `${heading}\n\n${body}\n${addressLine} ${workspaceHost}\n${planLine}\n\n` +
+    `${heading}\n\n${body}\n${addressLine} ${workspaceHost}\n${planLine}\n` +
+    (trialLine ? `${trialLine}\n` : "") +
+    "\n" +
     `${t("acceptButton")}: ${input.inviteUrl}\n\n${expiry}\n${closing}`
   return { subject, html, text }
 }

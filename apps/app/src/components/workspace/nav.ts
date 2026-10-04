@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 
 import type { ProductRole } from "@/lib/auth"
+import { hasModule, moduleForPath, type OrgModule } from "@/lib/modules"
 
 /** The shape every nav glyph has. Same spelling as status-chip's icon type. */
 type IconType = typeof Building2Icon
@@ -37,6 +38,9 @@ export type NavItem = {
    *  route (NavLink `exact`), so Overview does not stay lit on every page. */
   exact?: boolean
 }
+
+/** The module an item belongs to (0071): the same table the proxy enforces. */
+const moduleOf = (item: NavItem): OrgModule | null => moduleForPath(item.href)
 
 /**
  * THE RAIL'S STRUCTURE (§5).
@@ -140,17 +144,28 @@ export const propertyNavGroups: NavItem[][] = [
 /** Flat, in rail order: what the top bar's page title matches a path against. */
 export const propertyNav: NavItem[] = propertyNavGroups.flat()
 
-export const navFor = (items: NavItem[], role: ProductRole | null) =>
-  role === null ? [] : items.filter((item) => !item.roles || item.roles.includes(role))
+/**
+ * The items one role may reach, in an office that sees `modules` (0071): the
+ * other module is hidden entirely, never shown locked. No list means "both",
+ * so a caller that predates the plans keeps the whole rail.
+ */
+export const navFor = (items: NavItem[], role: ProductRole | null, modules?: readonly OrgModule[]) =>
+  role === null
+    ? []
+    : items.filter((item) => {
+        if (item.roles && !item.roles.includes(role)) return false
+        const side = moduleOf(item)
+        return side === null || hasModule(modules, side)
+      })
 
 /**
  * The rail's groups for one role, with any group the role empties dropped —
  * otherwise a staff member gets a hairline with nothing under it where the
  * financial cluster would have been.
  */
-export const navGroupsFor = (role: ProductRole | null): NavItem[][] =>
+export const navGroupsFor = (role: ProductRole | null, modules?: readonly OrgModule[]): NavItem[][] =>
   propertyNavGroups
-    .map((group) => navFor(group, role))
+    .map((group) => navFor(group, role, modules))
     .filter((group) => group.length > 0)
 
 /*
@@ -182,7 +197,7 @@ const CLUSTER_PLAN: { key: string; Icon: IconType; hrefs: string[] }[] = [
 const SOLO_AFTER_CLUSTERS = ["/maintenance"]
 const DATA_CLUSTER = { key: "nav.groupData", Icon: ChartColumnIcon, hrefs: ["/reports", "/import"] }
 
-export const railEntriesFor = (role: ProductRole | null): RailEntry[] => {
+export const railEntriesFor = (role: ProductRole | null, modules?: readonly OrgModule[]): RailEntry[] => {
   const overview = itemByHref.get("/")
   const settings = itemByHref.get("/settings")
   const entries: RailEntry[] = []
@@ -190,18 +205,20 @@ export const railEntriesFor = (role: ProductRole | null): RailEntry[] => {
   for (const plan of CLUSTER_PLAN) {
     const items = navFor(
       plan.hrefs.map((href) => itemByHref.get(href)).filter((x): x is NavItem => Boolean(x)),
-      role
+      role,
+      modules
     )
     if (items.length) entries.push({ kind: "cluster", key: plan.key, Icon: plan.Icon, items })
   }
   for (const href of SOLO_AFTER_CLUSTERS) {
     const solo = itemByHref.get(href)
-    if (solo && navFor([solo], role).length) entries.push({ kind: "link", item: solo })
+    if (solo && navFor([solo], role, modules).length) entries.push({ kind: "link", item: solo })
   }
   {
     const items = navFor(
       DATA_CLUSTER.hrefs.map((href) => itemByHref.get(href)).filter((x): x is NavItem => Boolean(x)),
-      role
+      role,
+      modules
     )
     if (items.length)
       entries.push({ kind: "cluster", key: DATA_CLUSTER.key, Icon: DATA_CLUSTER.Icon, items })

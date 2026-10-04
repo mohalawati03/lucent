@@ -5,9 +5,10 @@ import { FreeInk } from "@/components/motion/free-ink"
 import { SilkVeil } from "@/components/motion/silk-veil"
 import {
   baisaToOmr,
-  isBelowMinimum,
+  TRIAL_DAYS,
   totalBaisa,
   type PlanCycle,
+  type PlanKey,
 } from "@/lib/checkout/plan"
 import { WORKSPACE_ROOT_DOMAIN, type CheckoutDetails } from "@/lib/checkout/schema"
 import { cn } from "@/lib/utils"
@@ -24,25 +25,26 @@ import { cn } from "@/lib/utils"
  * Server component; every figure arrives as a literal Western-digit string
  * and keeps dir="ltr" so nothing reorders under RTL. The ink renders in
  * its resting, already-drawn state here — the draw was step one's moment.
+ *
+ * 0071: the order is a plan, a cycle and a flat price — nothing counted. A
+ * free week reads "free for seven days, then" that price, with no card.
  */
 export async function OrderSummary({
   plan,
-  units,
+  cycle,
+  trial,
   details,
 }: {
-  plan: PlanCycle
-  units: number
+  plan: PlanKey
+  cycle: PlanCycle
+  trial: boolean
   details?: CheckoutDetails
 }) {
   const t = await getTranslations("subscribe.summary")
   const planT = await getTranslations("subscribe.plan")
 
-  const amount = baisaToOmr(totalBaisa(plan, units))
-  const annual = plan === "annual"
-  /* whether the FLOOR, not the per-unit rate, set the total above — the rate
-     row below reads "0.950 OMR per unit" and would mislead a small office
-     straight into payment if the minimum went unsaid here too */
-  const floored = isBelowMinimum(plan, units)
+  const amount = baisaToOmr(totalBaisa(plan, cycle))
+  const annual = cycle === "annual"
 
   const row = (label: string, value: React.ReactNode, ltr = false) => (
     <div className="flex items-baseline justify-between gap-4">
@@ -77,7 +79,7 @@ export async function OrderSummary({
       {/* the same traveling beam that marked the chosen card on step one */}
       <BorderBeam className="z-10" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-h3">{t("title")}</h2>
+        <h2 className="text-h3">{trial ? t("titleTrial") : t("title")}</h2>
         {annual && (
           <span className="text-sm">
             <FreeInk drawn reduced>
@@ -87,22 +89,14 @@ export async function OrderSummary({
         )}
       </div>
       <dl className="relative mt-5 space-y-3 text-sm">
-        {row(t("plan"), t(`cycle.${plan}`))}
-        {row(t("rate"), t(`rateValue.${plan}`))}
-        {row(t("units"), t("unitsValue", { count: String(units) }))}
+        {row(t("plan"), t(`plans.${plan}`))}
+        {row(t("billing"), t(`cycle.${cycle}`))}
+        {trial ? row(t("trial"), t("trialValue", { days: String(TRIAL_DAYS) })) : null}
       </dl>
-      {/* the same quiet note step one showed, carried through to the last
-          page before payment: at this count the minimum is the price, and
-          the rate row above is not the whole story */}
-      {floored ? (
-        <p className="text-muted-foreground relative mt-2 text-xs">
-          {t(`minimum.${plan}`)}
-        </p>
-      ) : null}
       <div className="border-border-subtle relative mt-5 flex items-baseline justify-between gap-4 border-t pt-4">
-        <span className="text-sm font-medium">{t("total")}</span>
+        <span className="text-sm font-medium">{trial ? t("then") : t("total")}</span>
         <span className="text-end text-sm">
-          {t.rich(`totalValue.${plan}`, {
+          {t.rich(`totalValue.${cycle}`, {
             amount,
             f: (chunks) => (
               <span
@@ -115,10 +109,10 @@ export async function OrderSummary({
           })}
         </span>
       </div>
-      {/* the plan's one honest footnote: the monthly snapshot, or the
-          10-for-12 year with its single renewal date */}
+      {/* the plan's one honest footnote: month by month, or the 10-for-12
+          year with its refund window — and for the free week, no card */}
       <p className="text-muted-foreground relative mt-3 text-xs leading-relaxed">
-        {t(`note.${plan}`)}
+        {trial ? t("note.trial") : t(`note.${cycle}`)}
       </p>
 
       {details ? (

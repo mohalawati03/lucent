@@ -8,9 +8,9 @@ import {
   getTaskQueueCached,
   type QueueRow,
 } from "@/lib/dashboard"
-import { formatDate, formatMoney } from "@/lib/format"
+import { formatMoney } from "@/lib/format"
 
-import { QUEUE_META, queueMessageValues } from "../queue/queue-meta"
+import { QUEUE_META } from "../queue/queue-meta"
 import { CARD_WASH_HOVER } from "./card"
 
 /**
@@ -57,12 +57,9 @@ import { CARD_WASH_HOVER } from "./card"
  */
 export const GreetingBand = async ({
   isManager,
-  isOwner = false,
   locale,
 }: {
   isManager: boolean
-  /** 0064: the owner also hears, here, that their per-unit rate is about to rise. */
-  isOwner?: boolean
   locale: Locale
 }) => {
   const t = await getTranslations("property.dashboard.greeting")
@@ -71,7 +68,7 @@ export const GreetingBand = async ({
 
   // A failed queue read must never take this band (or the page) down: it simply
   // states the day. The needs-attention card renders the error itself.
-  const rows: QueueRow[] = await getTaskQueueCached(isManager, isOwner).catch(() => [])
+  const rows: QueueRow[] = await getTaskQueueCached(isManager).catch(() => [])
 
   const visible = rows.filter((row) => row.count > 0)
   const totalItems = visible.reduce((sum, row) => sum + row.count, 0)
@@ -84,14 +81,10 @@ export const GreetingBand = async ({
   const dueWeekCount = metrics ? metrics.dueWeekCount : 0
 
   const leadLabel = lead
-    ? tQueue(
-        `item.${QUEUE_META[lead.key].msg}`,
-        queueMessageValues(
-          lead,
-          (iso) => formatDate(iso, locale),
-          (baisa) => formatMoney(baisa, locale)
-        )
-      )
+    ? tQueue(`item.${QUEUE_META[lead.key].msg}`, {
+        count: lead.count,
+        n: String(lead.count),
+      })
     : null
   /* What the lead item does NOT cover. The chip used to open with the bare
      queue total — "52 · 3 cheques bounced" — and the founder could not tell

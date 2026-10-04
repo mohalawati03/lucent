@@ -6,7 +6,7 @@ import { SubscribeSteps } from "@/components/sections/subscribe/steps"
 import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
 import type { Locale } from "@/i18n/routing"
-import { clampUnits, isPlanCycle } from "@/lib/checkout/plan"
+import { isPlanCycle, isPlanKey } from "@/lib/checkout/plan"
 import { firstParam } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
 
@@ -20,9 +20,9 @@ export async function generateMetadata({
 }
 
 /**
- * Step one of the public checkout: choose the cycle, set the unit count,
- * watch the figure. The chooser's state rides the URL (?plan=&units=), so
- * "Change plan" from later steps returns here with nothing forgotten.
+ * Step one of the public checkout: choose the cycle and the plan, watch the
+ * figure. The chooser's state rides the URL (?plan=&cycle=), so "Change
+ * plan" from later steps returns here with nothing forgotten.
  */
 export default async function SubscribePage({
   params,
@@ -40,7 +40,7 @@ export default async function SubscribePage({
   // than bouncing a visitor who merely edited the address bar.
   const sp = await searchParams
   const rawPlan = firstParam(sp.plan)
-  const rawUnits = Number.parseInt(firstParam(sp.units) ?? "", 10)
+  const rawCycle = firstParam(sp.cycle)
 
   return (
     <main id="main" className="flex-1">
@@ -69,8 +69,8 @@ export default async function SubscribePage({
 
       <Section width="narrow" innerClassName="pt-2 pb-24 sm:pt-4 sm:pb-32">
         <PlanChooser
-          initialPlan={isPlanCycle(rawPlan) ? rawPlan : undefined}
-          initialUnits={Number.isFinite(rawUnits) ? clampUnits(rawUnits) : undefined}
+          initialCycle={isPlanCycle(rawCycle) ? rawCycle : undefined}
+          initialPlan={isPlanKey(rawPlan) ? rawPlan : undefined}
         />
       </Section>
     </main>

@@ -14,6 +14,9 @@ import { firstParam, isWorkspaceSlug, WORKSPACE_ROOT_DOMAIN } from "@/lib/checko
 import { pageMetadata } from "@/lib/metadata"
 
 const NEXT_STEPS = ["s1", "s2", "s3"] as const
+/* the free week's own order of things (0071): the invitation, the call that
+   asks how the week went, and the subscription when they are ready */
+const TRIAL_STEPS = ["t1", "t2", "t3"] as const
 
 export async function generateMetadata({
   params,
@@ -40,6 +43,9 @@ export async function generateMetadata({
  * details rebuilt from the charge itself. A Tap API blip fails OPEN with a
  * loud log — bouncing a customer who just paid is the worse error. Stub
  * arrivals carry no tap_id and skip all of this.
+ *
+ * THE FREE WEEK (0071) lands here from the details form with ?trial=1: no
+ * payment to verify, its own words, and its own three next steps.
  */
 export default async function SubscribeSuccessPage({
   params,
@@ -54,6 +60,7 @@ export default async function SubscribeSuccessPage({
   const sp = await searchParams
   const tapId = firstParam(sp.tap_id)
   const paypalOrder = firstParam(sp.paypal_order)
+  const freeWeek = firstParam(sp.trial) === "1"
 
   /* The workspace-address line's source depends on which world sent the
      visitor here: live mode reads it out of the VERIFIED charge's metadata
@@ -68,7 +75,12 @@ export default async function SubscribeSuccessPage({
      the order's own reference. An order that did not complete is somebody
      typing the URL — they start over. A PayPal blip fails open, as Tap's
      does, because bouncing a customer who just paid is the worse error. */
-  if (paypalOrder && paypalConfigured()) {
+  if (freeWeek) {
+    const querySlug = firstParam(sp.subdomain)
+    if (querySlug && isWorkspaceSlug(querySlug)) {
+      workspaceSlug = querySlug
+    }
+  } else if (paypalOrder && paypalConfigured()) {
     let incomplete = false
     try {
       const order = await getPayPalOrder(paypalOrder)
@@ -104,8 +116,8 @@ export default async function SubscribeSuccessPage({
         href: {
           pathname: "/subscribe/checkout",
           query: {
-            plan: failed.metadata.plan_cycle ?? "monthly",
-            units: failed.metadata.units ?? "",
+            plan: failed.metadata.plan ?? "",
+            cycle: failed.metadata.plan_cycle ?? "monthly",
             officeName: failed.metadata.office_name ?? "",
             subdomain: failed.metadata.subdomain ?? "",
             contactName: failed.customer.name,
@@ -154,9 +166,9 @@ export default async function SubscribeSuccessPage({
       >
         <div className="animate-hero-enter flex flex-col items-center text-center">
           <LucentMarkHero className="text-primary dark:text-ice size-16" />
-          <h1 className="text-h1 mt-8">{t("title")}</h1>
+          <h1 className="text-h1 mt-8">{freeWeek ? t("trialTitle") : t("title")}</h1>
           <p className="text-lede text-muted-foreground mt-4 max-w-xl text-balance">
-            {t("body")}
+            {freeWeek ? t("trialBody") : t("body")}
           </p>
           {workspaceSlug ? (
             <p className="text-muted-foreground mt-4 max-w-xl text-sm leading-relaxed text-balance">
@@ -179,7 +191,7 @@ export default async function SubscribeSuccessPage({
           stagger={0.07}
           className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-3 md:gap-5"
         >
-          {NEXT_STEPS.map((step, index) => (
+          {(freeWeek ? TRIAL_STEPS : NEXT_STEPS).map((step, index) => (
             <StaggerItem key={step} className="h-full">
               <div className="glass h-full rounded-2xl p-6 text-center">
                 <span

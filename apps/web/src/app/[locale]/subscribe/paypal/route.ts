@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/metadata"
  */
 export const dynamic = "force-dynamic"
 
-const FIELDS = ["plan", "units", "officeName", "subdomain", "contactName", "email", "phone", "ref"] as const
+const FIELDS = ["plan", "cycle", "officeName", "subdomain", "contactName", "email", "phone", "ref"] as const
 
 export async function GET(
   request: NextRequest,

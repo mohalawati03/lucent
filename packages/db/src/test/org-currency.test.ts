@@ -75,15 +75,15 @@ const createCleanOrg = async (): Promise<CleanOrg> => {
   await svc(async (tx) => {
     await tx.query(
       `insert into public.organizations
-         (id, name_en, name_ar, slug, subscription_status, billed_units, unit_rate_baisa)
-       values ($1, 'Clean Estates', 'نظيف العقارية', $2, 'active', 0, 950)`,
+         (id, name_en, name_ar, slug, subscription_status)
+       values ($1, 'Clean Estates', 'نظيف العقارية', $2, 'active')`,
       [orgId, `clean-${tag}`]
     )
     await tx.query("insert into public.org_settings (org_id) values ($1)", [orgId])
     await tx.query(
       `insert into public.org_products
-         (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-       values ($1, 'property', 'active', 0, 950, now())`,
+         (org_id, product, status, plan, activated_at)
+       values ($1, 'property', 'active', 'rental', now())`,
       [orgId]
     )
 
@@ -323,8 +323,8 @@ describe("an owner whose ledger is empty", () => {
   it("leaves the hostname and the billing block exactly where they were", async () => {
     const target = await createCleanOrg()
     const before = await svc((tx) =>
-      tx.query<{ slug: string; subscription_status: string; unit_rate_baisa: string }>(
-        "select slug, subscription_status, unit_rate_baisa from public.organizations where id = $1",
+      tx.query<{ slug: string; subscription_status: string; trial_ends_at: string | null }>(
+        "select slug, subscription_status, trial_ends_at from public.organizations where id = $1",
         [target.orgId]
       )
     ).then((r) => r[0])
@@ -334,8 +334,8 @@ describe("an owner whose ledger is empty", () => {
     )
 
     const after = await svc((tx) =>
-      tx.query<{ slug: string; subscription_status: string; unit_rate_baisa: string }>(
-        "select slug, subscription_status, unit_rate_baisa from public.organizations where id = $1",
+      tx.query<{ slug: string; subscription_status: string; trial_ends_at: string | null }>(
+        "select slug, subscription_status, trial_ends_at from public.organizations where id = $1",
         [target.orgId]
       )
     ).then((r) => r[0])
@@ -427,7 +427,7 @@ describe("the organizations guard trigger", () => {
     for (const sql of [
       "update public.organizations set slug = 'stolen-host' where id = $1",
       "update public.organizations set subscription_status = 'active' where id = $1",
-      "update public.organizations set unit_rate_baisa = 1 where id = $1",
+      "update public.organizations set trial_ends_at = now() where id = $1",
     ]) {
       const message = await expectDenied(world.db, { userId: clean.owner }, sql, [clean.orgId])
       expect(message).toMatch(/permission denied|Lucent|insufficient/i)

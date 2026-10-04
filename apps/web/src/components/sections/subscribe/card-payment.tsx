@@ -196,9 +196,9 @@ export function CardPayment({
 
   /* The same figure the order summary prints, from the same integer baisa —
      Tap wants it as a decimal number in the transaction currency. The
-     server re-derives the real amount from the plan and the unit count
+     server re-derives the real amount from the plan and the cycle
      regardless: this copy is what the SDK shows, never what is charged. */
-  const amount = Number(baisaToOmr(totalBaisa(request.plan, request.units)))
+  const amount = Number(baisaToOmr(totalBaisa(request.plan, request.cycle)))
   const arabic = locale === "ar"
 
   React.useEffect(() => {

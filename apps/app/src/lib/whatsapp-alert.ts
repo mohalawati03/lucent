@@ -8,7 +8,7 @@ import "server-only"
  * the only kind a business may send to a number that has not written to it in
  * the last 24 hours. The template is made once in WhatsApp Manager with four
  * body variables, in this order: the person's name, their office, their phone,
- * and what they told us (units, area, interest). .env.example has the wording.
+ * and what they told us (units, area, plan). .env.example has the wording.
  *
  * Dormant until WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID and WHATSAPP_ALERT_TO
  * are all set. Quiet in every failure: by the time it runs the enquiry is in
@@ -28,17 +28,19 @@ export type EnquiryForAlert = {
   phone?: string
   unit_count?: string
   area?: string
+  /** 0071: sales or rental — "interest" is an older form's word for it. */
+  plan_interest?: string
   interest?: string
 }
 
 const WORDS = {
   en: {
     units: (count: string) => `${count} units`,
-    interest: { rental: "Rentals", sales: "Sales", both: "Rentals and sales" } as Record<string, string>,
+    plan: { rental: "Manages rentals", sales: "Sells property", both: "Sells and manages rentals" } as Record<string, string>,
   },
   ar: {
     units: (count: string) => `${count} وحدة`,
-    interest: { rental: "الإيجارات", sales: "المبيعات", both: "الإيجارات والمبيعات" } as Record<string, string>,
+    plan: { rental: "إدارة الأملاك", sales: "بيع العقارات", both: "بيع العقارات وإدارة الأملاك" } as Record<string, string>,
   },
 }
 
@@ -58,7 +60,9 @@ export const enquiryVariables = (enquiry: EnquiryForAlert, language: string): st
   const details = [
     enquiry.unit_count ? words.units(enquiry.unit_count) : "",
     enquiry.area ?? "",
-    enquiry.interest ? (words.interest[enquiry.interest] ?? enquiry.interest) : "",
+    ((plan) => (plan && plan !== "unknown" ? (words.plan[plan] ?? plan) : ""))(
+      enquiry.plan_interest ?? enquiry.interest
+    ),
   ]
     .map((part) => part.trim())
     .filter(Boolean)

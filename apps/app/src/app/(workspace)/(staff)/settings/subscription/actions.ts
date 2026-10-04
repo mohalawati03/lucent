@@ -38,13 +38,16 @@ const rpcMissing = (error: { code?: string | null }): boolean =>
  * target is sensible), then the owner test, then the writable-workspace test.
  * Returns the refusal to hand back, or null to proceed.
  */
-const ownerGate = async (): Promise<SubscriptionActionResult | null> => {
+const ownerGate = async (opts: { allowReadOnly?: boolean } = {}): Promise<SubscriptionActionResult | null> => {
   const user = await requireProductRole("property", "staff")
   if (!hasProductRole(user, "property", "owner")) {
     return { ok: false, error: "forbidden" }
   }
   const org = await getOrgContext()
-  if (org?.isReadOnly) return { ok: false, error: "readOnly" }
+  // Paying is how a read-only office gets out (a free week that ran out, a
+  // lapsed renewal), so the invoice door alone stays open while read-only. The
+  // demo office stays shut either way: the RPC refuses to invoice it.
+  if (org?.isReadOnly && !(opts.allowReadOnly && !org.isDemo)) return { ok: false, error: "readOnly" }
   return null
 }
 
@@ -55,7 +58,7 @@ const ownerGate = async (): Promise<SubscriptionActionResult | null> => {
  * twice does not issue twice.
  */
 export async function generateRenewalInvoice(): Promise<SubscriptionActionResult> {
-  const refused = await ownerGate()
+  const refused = await ownerGate({ allowReadOnly: true })
   if (refused) return refused
 
   const supabase = await createServerSupabase()

@@ -10,7 +10,7 @@ import { PropertyHero } from "@/components/sections/property/property-hero"
 import { JsonLd } from "@/components/shared/json-ld"
 import type { Locale } from "@/i18n/routing"
 import { pageMetadata, SITE_URL } from "@/lib/metadata"
-import { PROPERTY_PRICE_OMR } from "@/lib/pricing"
+import { PLAN_PRICES_OMR } from "@/lib/pricing"
 
 export async function generateMetadata({
   params,
@@ -36,7 +36,7 @@ export default async function ProductPage({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: (["q1", "q2", "q3", "q4", "q5"] as const).map((key) => ({
+    mainEntity: (["q1", "q2", "q3", "q4", "q5", "q6"] as const).map((key) => ({
       "@type": "Question",
       name: faq(`${key}.q`),
       acceptedAnswer: { "@type": "Answer", text: faq(`${key}.a`) },
@@ -50,12 +50,14 @@ export default async function ProductPage({
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: `${SITE_URL}/${locale}/product`,
-    offers: {
+    // 0071: two flat plans, each its own offer at its monthly price
+    offers: (["sales", "rental"] as const).map((plan) => ({
       "@type": "Offer",
-      price: PROPERTY_PRICE_OMR.toFixed(3),
+      name: pricing(`plans.${plan}.name`),
+      price: PLAN_PRICES_OMR[plan].monthly.toFixed(3),
       priceCurrency: "OMR",
-      description: pricing("unit"),
-    },
+      description: pricing(`plans.${plan}.for`),
+    })),
   }
 
   return (

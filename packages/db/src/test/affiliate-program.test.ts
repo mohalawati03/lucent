@@ -50,7 +50,7 @@ const checkoutRequest = async (opts: {
   email: string
   phone?: string
   cycle: "monthly" | "annual"
-  units: number
+  plan: "sales" | "rental"
   slug: string
   referralCode?: string
 }) => {
@@ -58,12 +58,12 @@ const checkoutRequest = async (opts: {
   await asRole(world.db, { role: "anon" }, (tx) =>
     tx.query(
       `insert into public.checkout_requests
-         (id, requested_slug, office_name, contact_name, email, phone, plan_cycle, units, locale,
+         (id, requested_slug, office_name, contact_name, email, phone, plan_cycle, plan, locale,
           referral_code, referral_source)
        values ($1, $2, $3, 'Ahmed Al Balushi', $4, $5, $6, $7, 'en', $8, $9)`,
       [
         id, opts.slug, `Office ${opts.slug}`, opts.email, opts.phone ?? "+96890000000",
-        opts.cycle, opts.units, opts.referralCode ?? null, opts.referralCode ? "code" : null,
+        opts.cycle, opts.plan, opts.referralCode ?? null, opts.referralCode ? "code" : null,
       ]
     )
   )
@@ -78,12 +78,12 @@ const attach = (requestId: string, code: string, extra?: { ip?: string; device?:
     )
   ).then((rows) => rows[0].r)
 
-const provision = (requestId: string, slug: string, cycle: "monthly" | "annual", units: number, ref: string) =>
+const provision = (requestId: string, slug: string, cycle: "monthly" | "annual", plan: "sales" | "rental", ref: string) =>
   svc((tx) =>
     tx.query<{ r: { org_id: string } }>(
       `select public.provision_subscription($1, $2, 'Referred EN', 'مُحال', $3, $4,
               $5::public.billing_cycle, 'en'::public.language_code, $6) as r`,
-      [requestId, slug, `${slug}@client.test`, units, cycle, ref]
+      [requestId, slug, `${slug}@client.test`, plan, cycle, ref]
     )
   ).then((rows) => rows[0].r.org_id)
 
@@ -195,7 +195,7 @@ describe("clicks", () => {
 
 describe("referrals", () => {
   it("appear the moment a client reaches checkout with the code", async () => {
-    const req = await checkoutRequest({ email: "client1@office.test", cycle: "monthly", units: 30, slug: "ref-monthly" })
+    const req = await checkoutRequest({ email: "client1@office.test", cycle: "monthly", plan: "sales", slug: "ref-monthly" })
     const result = await attach(req, partner.code)
     expect(result.attached).toBe(true)
     const ref = await referralFor(req)
@@ -203,9 +203,9 @@ describe("referrals", () => {
   })
 
   it("count a retried checkout as the same client, not a second referral", async () => {
-    const first = await checkoutRequest({ email: "retry@office.test", cycle: "monthly", units: 10, slug: "retry-one" })
+    const first = await checkoutRequest({ email: "retry@office.test", cycle: "monthly", plan: "sales", slug: "retry-one" })
     await attach(first, partner.code)
-    const second = await checkoutRequest({ email: "retry@office.test", cycle: "monthly", units: 10, slug: "retry-two" })
+    const second = await checkoutRequest({ email: "retry@office.test", cycle: "monthly", plan: "sales", slug: "retry-two" })
     await attach(second, partner.code)
     const rows = await svc((tx) =>
       tx.query("select id from public.affiliate_referrals where prospect_email = 'retry@office.test'")
@@ -214,7 +214,7 @@ describe("referrals", () => {
   })
 
   it("record a self-referral as void and tell Lucent", async () => {
-    const req = await checkoutRequest({ email: partner.email, cycle: "annual", units: 50, slug: "self-ref" })
+    const req = await checkoutRequest({ email: partner.email, cycle: "annual", plan: "sales", slug: "self-ref" })
     const result = await attach(req, partner.code)
     expect(result.void).toBe(true)
     const ref = await referralFor(req)
@@ -230,14 +230,14 @@ describe("referrals", () => {
       email: "someone-else@office.test",
       phone: partner.phone.replace("+968", "00968"),
       cycle: "annual",
-      units: 50,
+      plan: "sales",
       slug: "self-ref-phone",
     })
     expect((await attach(req, partner.code)).void).toBe(true)
   })
 
   it("flag a referral from the partner's own network", async () => {
-    const req = await checkoutRequest({ email: "neighbour@office.test", cycle: "monthly", units: 10, slug: "same-net" })
+    const req = await checkoutRequest({ email: "neighbour@office.test", cycle: "monthly", plan: "sales", slug: "same-net" })
     await attach(req, partner.code, { ip: "ip-salma" })
     const ref = await referralFor(req)
     expect(ref.flags).toContain("same_network")
@@ -255,41 +255,41 @@ describe("referrals", () => {
 
 describe("the commission", () => {
   it("is never earned on a monthly subscription", async () => {
-    const req = await checkoutRequest({ email: "monthly@office.test", cycle: "monthly", units: 40, slug: "monthly-client" })
+    const req = await checkoutRequest({ email: "monthly@office.test", cycle: "monthly", plan: "sales", slug: "monthly-client" })
     await attach(req, partner.code)
-    await provision(req, "monthly-client", "monthly", 40, "chg_monthly_1")
+    await provision(req, "monthly-client", "monthly", "sales", "chg_monthly_1")
     const ref = await referralFor(req)
     expect(ref).toMatchObject({ status: "subscribed" })
     expect(await commissionFor(ref.id)).toBeUndefined()
   })
 
   it("is 15% of the first annual payment's net, capped at 50 OMR, payable a month later", async () => {
-    // 10 units annual pays the yearly minimum (0068): 150.000 OMR → 15% = 22.500 OMR.
-    const small = await checkoutRequest({ email: "small@office.test", cycle: "annual", units: 10, slug: "annual-small" })
+    // The sales plan, annual (0071): 290.000 OMR → 15% = 43.500 OMR.
+    const small = await checkoutRequest({ email: "small@office.test", cycle: "annual", plan: "sales", slug: "annual-small" })
     await attach(small, partner.code)
-    await provision(small, "annual-small", "annual", 10, "chg_annual_small")
+    await provision(small, "annual-small", "annual", "sales", "chg_annual_small")
     const smallRef = await referralFor(small)
     const smallCom = await commissionFor(smallRef.id)
     expect(smallRef.status).toBe("converted")
-    expect(n(smallCom.gross_baisa)).toBe(150000)
+    expect(n(smallCom.gross_baisa)).toBe(290000)
     expect(n(smallCom.rate_bps)).toBe(1500)
-    expect(n(smallCom.amount_baisa)).toBe(22500)
+    expect(n(smallCom.amount_baisa)).toBe(43500)
     expect(smallCom.status).toBe("pending")
     const held = new Date(String(smallCom.eligible_at)).getTime() - new Date(String(smallCom.payment_cleared_at)).getTime()
     expect(held / 86_400_000).toBeGreaterThanOrEqual(28)
 
-    // 100 units annual = 950.000 OMR (0064) → 15% = 142.500 OMR → capped at 50.000.
-    const big = await checkoutRequest({ email: "big@office.test", cycle: "annual", units: 100, slug: "annual-big" })
+    // The rental plan, annual = 490.000 OMR (0071) → 15% = 73.500 OMR → capped at 50.000.
+    const big = await checkoutRequest({ email: "big@office.test", cycle: "annual", plan: "rental", slug: "annual-big" })
     await attach(big, partner.code)
-    await provision(big, "annual-big", "annual", 100, "chg_annual_big")
+    await provision(big, "annual-big", "annual", "rental", "chg_annual_big")
     const bigCom = await commissionFor((await referralFor(big)).id)
     expect(n(bigCom.amount_baisa)).toBe(50000)
   })
 
   it("follows what actually reached Lucent once the gateway settles", async () => {
-    const req = await checkoutRequest({ email: "paypal@office.test", cycle: "annual", units: 10, slug: "annual-paypal" })
+    const req = await checkoutRequest({ email: "paypal@office.test", cycle: "annual", plan: "sales", slug: "annual-paypal" })
     await attach(req, partner.code)
-    await provision(req, "annual-paypal", "annual", 10, "CAPTURE-PAYPAL-1")
+    await provision(req, "annual-paypal", "annual", "sales", "CAPTURE-PAYPAL-1")
     // PayPal kept 4.4% + a fixed fee: 65.000 OMR arrived as 61.500.
     await svc((tx) =>
       tx.query(
@@ -302,9 +302,9 @@ describe("the commission", () => {
   })
 
   it("keeps the rate it was written with when the gateway settles after a rate change", async () => {
-    const req = await checkoutRequest({ email: "legacy@office.test", cycle: "annual", units: 10, slug: "annual-legacy" })
+    const req = await checkoutRequest({ email: "legacy@office.test", cycle: "annual", plan: "sales", slug: "annual-legacy" })
     await attach(req, partner.code)
-    await provision(req, "annual-legacy", "annual", 10, "CAPTURE-LEGACY-1")
+    await provision(req, "annual-legacy", "annual", "sales", "CAPTURE-LEGACY-1")
     const ref = await referralFor(req)
     // A commission written while the programme paid 20% (before 0050).
     await svc((tx) =>
@@ -324,12 +324,12 @@ describe("the commission", () => {
 
   it("is attached from the request row itself when the server-to-server call never landed", async () => {
     const req = await checkoutRequest({
-      email: "fallback@office.test", cycle: "annual", units: 10, slug: "annual-fallback", referralCode: partner.code,
+      email: "fallback@office.test", cycle: "annual", plan: "sales", slug: "annual-fallback", referralCode: partner.code,
     })
-    await provision(req, "annual-fallback", "annual", 10, "chg_fallback")
+    await provision(req, "annual-fallback", "annual", "sales", "chg_fallback")
     const ref = await referralFor(req)
     expect(ref).toMatchObject({ status: "converted", source: "code" })
-    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(22500)
+    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(43500)
   })
 
   it("becomes payable only once its month has passed, and only for an active partner and office", async () => {
@@ -461,9 +461,9 @@ describe("Lucent's admin", () => {
   })
 
   it("approves a pending commission early, with a reason", async () => {
-    const req = await checkoutRequest({ email: "early@office.test", cycle: "annual", units: 10, slug: "annual-early" })
+    const req = await checkoutRequest({ email: "early@office.test", cycle: "annual", plan: "sales", slug: "annual-early" })
     await attach(req, partner.code)
-    await provision(req, "annual-early", "annual", 10, "chg_annual_early")
+    await provision(req, "annual-early", "annual", "sales", "chg_annual_early")
     const com = await commissionFor((await referralFor(req)).id)
     expect(com.status).toBe("pending")
     await asRole(world.db, aal2Admin(), (tx) =>
@@ -541,9 +541,9 @@ describe("Lucent's admin", () => {
   })
 
   it("voids a referral with its unpaid commission, and suspends a partner", async () => {
-    const req = await checkoutRequest({ email: "fraud@office.test", cycle: "annual", units: 10, slug: "annual-fraud" })
+    const req = await checkoutRequest({ email: "fraud@office.test", cycle: "annual", plan: "sales", slug: "annual-fraud" })
     await attach(req, rival.code)
-    await provision(req, "annual-fraud", "annual", 10, "chg_fraud")
+    await provision(req, "annual-fraud", "annual", "sales", "chg_fraud")
     const ref = await referralFor(req)
     await asRole(world.db, aal2Admin(), (tx) =>
       tx.query("select public.admin_referral_void($1, 'charge-back from the card issuer')", [ref.id])

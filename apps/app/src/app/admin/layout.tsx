@@ -86,7 +86,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/map", label: tNav("map") },
     { href: "/admin/organizations", label: tNav("organizations") },
     { href: "/admin/cancellations", label: tNav("cancellations") },
-    { href: "/admin/review", label: tNav("review") },
     { href: "/admin/subscribers", label: tNav("subscribers") },
     { href: "/admin/affiliates", label: tNav("affiliates") },
     { href: "/admin/notifications", label: tNav("notifications") },

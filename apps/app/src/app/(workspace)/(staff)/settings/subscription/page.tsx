@@ -26,12 +26,7 @@ import {
   invoiceStatusTone,
   subscriptionStatusTone,
 } from "@/lib/billing/display"
-import {
-  LIST_RATE_BAISA,
-  meterMonth,
-  paidMonths,
-  type BillingCycle,
-} from "@/lib/billing/pricing"
+import { isPlan, type BillingCycle, type Plan } from "@/lib/billing/pricing"
 import { paypalConfigured } from "@/lib/billing/paypal"
 import { tapConfigured } from "@/lib/billing/subscription-tap"
 import { formatDate } from "@/lib/format"
@@ -54,8 +49,6 @@ export async function generateMetadata(): Promise<Metadata> {
 type BillingRow = {
   subscription_status?: string | null
   billing_cycle?: string | null
-  billed_units?: number | string | null
-  unit_rate_baisa?: number | string | null
   trial_ends_at?: string | null
   current_period_start?: string | null
   current_period_end?: string | null
@@ -73,31 +66,15 @@ type InvoiceRow = {
   issued_at: string | null
 }
 
-/** 0064's public.subscription_meter(): this month's meter, and the next 1st's. */
-type MeterRow = {
-  basis_active: number
-  live_active: number
-  billed_archived: number | null
-  live_archived: number
-  counted_at: string | null
-  rate_baisa: number
-  rate_source: "bracket" | "custom"
-  custom_rate_until: string | null
-  next_rate_baisa: number
-  floor_baisa: number
-  cap_baisa: number
-  month_baisa: number
-  paid_months: number
-  next_count_on: string
-  rate_rise: boolean
-  // 0066: the ramp-up offer
-  counted_active?: number | null
-  ramp_active?: boolean
-  ramp_full_price_from?: string | null
-  ramp_days_left?: number | null
-  ramp_month_now?: number | null
-  ramp_month_after?: number | null
-  ramp_saving_baisa?: number | null
+/** 0071's org_product_billing: the plan, its price, and the price the next invoice bills. */
+type PlanRow = {
+  plan?: string | null
+  both_modules?: boolean | null
+  price_baisa?: number | string | null
+  custom_price_baisa?: number | string | null
+  legacy_price_until?: string | null
+  current_price_baisa?: number | string | null
+  renewal_price_baisa?: number | string | null
 }
 
 const num = (v: number | string | null | undefined): number => {
@@ -165,86 +142,65 @@ export default async function SubscriptionSettingsPage({
   const cycle: BillingCycle =
     billing?.billing_cycle === "annual" ? "annual" : "monthly"
 
-  // 0064: the meter, as the database runs it — this month's count, the rate it
-  // got (bracket or agreed), the minimum and the maximum, and the next 1st.
-  // Absent (a database before 0064, or no subscription row), the page prices
-  // the billed count at list terms instead, as it always did.
-  const { data: meterData } = await supabase.rpc("subscription_meter")
-  const meter = (meterData as MeterRow | null) ?? null
-  const units = meter ? num(meter.basis_active) : num(billing?.billed_units)
-  // A demo office is a public showroom: without the meter it is priced at the
-  // list rate, never a bracket (0065 does the same in SQL).
+  // 0071: the plan and its price, as the invoice will bill it.
+  const { data: planData } = await supabase
+    .from("org_product_billing")
+    .select("*")
+    .eq("org_id", user.orgId)
+    .eq("product", "property")
+    .maybeSingle()
+  const planRow = (planData as PlanRow | null) ?? null
+  const plan: Plan = isPlan(planRow?.plan) ? planRow.plan : "rental"
   const isDemo = (await getOrgContext())?.isDemo === true
-  const fallback = isDemo ? meterMonth(units, { customRateBaisa: LIST_RATE_BAISA }) : meterMonth(units)
-  const rateBaisa = meter ? num(meter.rate_baisa) : fallback.rateBaisa
-  const monthBaisa = meter ? num(meter.month_baisa) : fallback.amountBaisa
-  const floorBaisa = meter ? num(meter.floor_baisa) : fallback.floorBaisa
-  const capBaisa = meter ? num(meter.cap_baisa) : fallback.capBaisa
-  const subtotalBaisa = units * rateBaisa
-  const periodBaisa = monthBaisa * (meter ? num(meter.paid_months) : paidMonths(cycle))
-  const archivedUnits = meter ? num(meter.live_archived) : 0
+  const priceBaisa = num(planRow?.current_price_baisa ?? planRow?.price_baisa)
+  const renewalBaisa = num(planRow?.renewal_price_baisa ?? priceBaisa)
+  const listBaisa = num(planRow?.price_baisa)
+  const agreed = planRow?.custom_price_baisa != null
+  const oldTermsUntil =
+    planRow?.legacy_price_until && renewalBaisa !== priceBaisa ? planRow.legacy_price_until : null
+
   // 0041 may not be applied yet: an absent column simply reads "not cancelling".
   const pendingCancel = billing?.cancel_at_period_end === true
   const periodEndLabel = formatDate(billing?.current_period_end, locale)
+  // A free week has no paid period: it is a trial while it runs, and a
+  // read-only office with no period once it has run out (0071).
+  const inFreeWeek = status === "trial" || (status === "read_only" && !billing?.current_period_end)
 
-  const canRenew = (status === "active" || status === "past_due") && !pendingCancel
+  const priceText = (baisa: number) =>
+    t(cycle === "annual" ? "facts.priceAnnual" : "facts.priceMonthly", {
+      amount: formatSubscriptionMoney(baisa, locale),
+    })
 
   const facts: { label: string; value: string }[] = [
+    {
+      label: t("facts.plan"),
+      value: planRow?.both_modules
+        ? t("facts.planWithBoth", { plan: t(`facts.plan_${plan}`) })
+        : t(`facts.plan_${plan}`),
+    },
     {
       label: t("facts.cycle"),
       value: cycle === "annual" ? t("facts.cycleAnnual") : t("facts.cycleMonthly"),
     },
     {
-      label: t("facts.activeUnits"),
-      value:
-        meter?.ramp_active && cycle === "monthly"
-          ? t("facts.rampUnits", {
-              earning: String(units),
-              total: String(num(meter.counted_active ?? meter.live_active)),
-            })
-          : meter && num(meter.live_active) !== units
-            ? t("facts.activeUnitsToday", { counted: String(units), today: String(num(meter.live_active)) })
-            : String(units),
+      label: t("facts.price"),
+      value: oldTermsUntil
+        ? t("facts.oldTerms", {
+            price: priceText(priceBaisa),
+            date: formatDate(oldTermsUntil, locale),
+            next: formatSubscriptionMoney(renewalBaisa, locale),
+          })
+        : agreed
+          ? t("facts.agreedPrice", { price: priceText(priceBaisa) })
+          : priceText(priceBaisa || listBaisa),
     },
-    { label: t("facts.archivedUnits"), value: t("facts.archivedFree", { count: String(archivedUnits) }) },
-    {
-      label: t("facts.unitRate"),
-      value:
-        meter?.rate_source === "custom"
-          ? t("facts.agreedRate", {
-              rate: formatSubscriptionMoney(rateBaisa, locale),
-              until: meter.custom_rate_until ? formatDate(meter.custom_rate_until, locale) : "—",
-            })
-          : formatSubscriptionMoney(rateBaisa, locale),
-    },
-    {
-      label: t("facts.monthAmount"),
-      value:
-        subtotalBaisa < floorBaisa
-          ? t("facts.minimumApplied", { amount: formatSubscriptionMoney(monthBaisa, locale) })
-          : subtotalBaisa > capBaisa
-            ? t("facts.maximumApplied", { amount: formatSubscriptionMoney(monthBaisa, locale) })
-            : formatSubscriptionMoney(monthBaisa, locale),
-    },
-    {
-      label: t("facts.periodAmount"),
-      value: formatSubscriptionMoney(periodBaisa, locale),
-    },
-    {
-      label: t("facts.limits"),
-      value: `${formatSubscriptionMoney(floorBaisa, locale)} – ${formatSubscriptionMoney(capBaisa, locale)}`,
-    },
-    {
-      label: t("facts.currentPeriod"),
-      value: `${formatDate(billing?.current_period_start, locale)} – ${formatDate(billing?.current_period_end, locale)}`,
-    },
-    {
-      label: status === "trial" ? t("facts.trialEnds") : t("facts.renews"),
-      value: formatDate(
-        status === "trial" ? billing?.trial_ends_at : billing?.current_period_end,
-        locale
-      ),
-    },
+    inFreeWeek
+      ? { label: t("facts.trialEnds"), value: formatDate(billing?.trial_ends_at, locale) }
+      : {
+          label: t("facts.currentPeriod"),
+          value: `${formatDate(billing?.current_period_start, locale)} – ${formatDate(billing?.current_period_end, locale)}`,
+        },
+    ...(inFreeWeek ? [] : [{ label: t("facts.renews"), value: formatDate(billing?.current_period_end, locale) }]),
   ]
 
   // Whether Lucent's own Tap account is wired up decides if "Pay online"
@@ -255,6 +211,9 @@ export default async function SubscriptionSettingsPage({
   const payByPayPal = paypalConfigured()
   const payOnline = payByCard || payByPayPal
   const hasOpenInvoice = invoices.some((i) => PAYABLE.has(i.status))
+  const canRenew = (status === "active" || status === "past_due") && !pendingCancel
+  // the first invoice of a free week, once — after that the table's Pay button
+  const canSubscribe = inFreeWeek && !hasOpenInvoice && !isDemo
 
   // The quiet, dismiss-less banners the pay routes redirect back to. A wrong
   // param renders nothing rather than an empty band.
@@ -322,34 +281,23 @@ export default async function SubscriptionSettingsPage({
             ))}
           </dl>
 
-          {/* 0064: the warning before a rate rises — the live count has
-              fallen into a dearer bracket, so the next 1st's count prices every
-              unit higher. Said in the brand's wash, the cancellation band's
-              register: a fact to act on, not an alarm. */}
-          {/* 0066: the ramp-up while it runs — and, in its last 30 days, the
-              warning that keeps a bill that doubles from surprising anyone. */}
-          {meter?.ramp_active && meter.ramp_full_price_from && (
+          {/* 0071: the free week — running, or run out and read-only until the
+              first invoice is paid. Said in the brand's wash, the cancellation
+              band's register: a fact to act on, not an alarm. */}
+          {inFreeWeek && (
             <p role="status" className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-brand-ink">
-              {num(meter.ramp_days_left) <= 30
-                ? t("rampEnding", {
-                    date: formatDate(meter.ramp_full_price_from, locale),
-                    after: formatSubscriptionMoney(num(meter.ramp_month_after), locale),
-                    now: formatSubscriptionMoney(num(meter.ramp_month_now), locale),
+              {status === "trial"
+                ? t.rich("freeWeek", {
+                    date: formatDate(billing?.trial_ends_at, locale),
+                    price: priceText(priceBaisa || listBaisa),
+                    d: (chunks) => <span dir="ltr">{chunks}</span>,
                   })
-                : t(cycle === "annual" ? "rampActiveAnnual" : "rampActive", {
-                    date: formatDate(meter.ramp_full_price_from, locale),
-                    saving: formatSubscriptionMoney(num(meter.ramp_saving_baisa), locale),
-                  })}
+                : t("freeWeekEnded")}
             </p>
           )}
-
-          {meter?.rate_rise && (
+          {status === "read_only" && !inFreeWeek && (
             <p role="status" className="rounded-lg bg-brand-wash px-4 py-3 text-sm text-brand-ink">
-              {t("rateRise", {
-                count: String(num(meter.live_active)),
-                rate: String(num(meter.next_rate_baisa)),
-                date: formatDate(meter.next_count_on, locale),
-              })}
+              {t("readOnlyUntilPaid")}
             </p>
           )}
 
@@ -366,7 +314,12 @@ export default async function SubscriptionSettingsPage({
               <ResumeButton />
             </div>
           ) : (
-            <SubscriptionActions canRenew={canRenew} periodEndLabel={periodEndLabel} />
+            <SubscriptionActions
+              canRenew={canRenew}
+              canSubscribe={canSubscribe}
+              canCancel={!inFreeWeek}
+              periodEndLabel={periodEndLabel}
+            />
           )}
         </CardContent>
       </Card>

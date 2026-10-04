@@ -7,11 +7,9 @@ import {
   FileBadgeIcon,
   FileClockIcon,
   Grid3x3Icon,
-  HourglassIcon,
   IdCardIcon,
   MessageCircleQuestionIcon,
   SignpostIcon,
-  TrendingUpIcon,
   WrenchIcon,
 } from "lucide-react"
 
@@ -59,10 +57,6 @@ const META: Record<string, NotificationMeta> = {
   // is operational, told apart by its icon.
   listing_enquiry: { Icon: MessageCircleQuestionIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
   availability_changed: { Icon: Grid3x3Icon, plate: "bg-muted", ink: "text-muted-foreground" },
-  // 0064: a nudge about the office's own bill, before it changes — the brand wash
-  billing_rate_rise: { Icon: TrendingUpIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
-  // 0066: the ramp-up ending — the same nudge
-  billing_ramp_ending: { Icon: HourglassIcon, plate: "bg-brand-wash", ink: "text-brand-ink" },
 }
 
 const FALLBACK: NotificationMeta = {

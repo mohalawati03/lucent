@@ -402,43 +402,19 @@ const addInvitations = (ctx: DemoContext): void => {
  * rather than imported: the seed is a database package and stays free of the
  * app's sources.
  */
-const listMonth = (active: number) => {
-  const rate = 950
-  const subtotal = active * rate
-  return {
-    rate,
-    subtotal,
-    amount: Math.min(Math.max(subtotal, 25_000), 250_000),
-    floorApplied: subtotal < 25_000,
-    capApplied: subtotal > 250_000,
-  }
-}
+/**
+ * Lucent's own invoices to the demo office (0071): one flat line each — the
+ * rental plan, the month, 49 OMR. Nothing is counted.
+ */
+const PLAN_MONTH_BAISA = 49_000
 
 const addSubscription = (ctx: DemoContext): void => {
-  const { today, orgId, units } = ctx
-  const unitCount = units.length
-
-  // The 1st-of-month snapshot Lucent bills from, walked backwards so the
-  // platform admin's units-under-management chart has a slope.
-  for (let monthsAgo = 11; monthsAgo >= 0; monthsAgo -= 1) {
-    const countedAt = startOfMonth(addMonths(today, -monthsAgo))
-    ctx.rows.unit_count_snapshots.push({
-      id: seedId("unit_count_snapshot", orgId, monthsAgo),
-      org_id: orgId,
-      counted_at: isoStamp(countedAt, 0, 5),
-      unit_count: Math.max(24, unitCount - monthsAgo * 9),
-      note: monthsAgo === 11 ? "First month after onboarding" : null,
-      created_at: isoStamp(countedAt, 0, 5),
-      updated_at: isoStamp(countedAt, 0, 5),
-    })
-  }
+  const { today, orgId } = ctx
 
   for (let monthsAgo = 2; monthsAgo >= 0; monthsAgo -= 1) {
     const periodStart = startOfMonth(addMonths(today, -monthsAgo))
     const periodEnd = addMonths(periodStart, 1)
-    const quantity = Math.max(24, unitCount - monthsAgo * 9)
-    const month = listMonth(quantity)
-    const amount = month.amount
+    const amount = PLAN_MONTH_BAISA
     const invoiceId = seedId("subscription_invoice", orgId, monthsAgo)
     const paid = monthsAgo > 0
 
@@ -470,25 +446,15 @@ const addSubscription = (ctx: DemoContext): void => {
       org_id: orgId,
       invoice_id: invoiceId,
       product: "property",
-      quantity,
-      unit_rate_baisa: month.rate,
+      quantity: 1,
+      unit_rate_baisa: amount,
       period_start: isoDate(periodStart),
       period_end: isoDate(periodEnd),
       amount_baisa: amount,
       tax_baisa: 0,
-      description: `Lucent Property - ${quantity} active units × ${month.rate} baisa/mo`,
-      line_kind: "subscription",
-      active_units: quantity,
-      archived_units: 0,
-      counted_at: isoStamp(periodStart, 0, 5),
-      bracket_rate_baisa: month.rate,
-      rate_source: "bracket",
-      monthly_subtotal_baisa: month.subtotal,
-      floor_baisa: 25_000,
-      cap_baisa: 250_000,
-      floor_applied: month.floorApplied,
-      cap_applied: month.capApplied,
-      paid_months: 1,
+      description: `Lucent — Property Management · monthly · ${isoDate(periodStart)} to ${isoDate(periodEnd)}`,
+      plan: "rental",
+      billing_cycle: "monthly",
       created_at: isoStamp(periodStart, 6, 0),
       updated_at: isoStamp(periodStart, 6, 0),
     })

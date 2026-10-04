@@ -47,7 +47,9 @@
       "tenant": "New tenant",
       "contract": "New contract",
       "payment": "New payment",
-      "maintenance": "New maintenance request"
+      "maintenance": "New maintenance request",
+      "listing": "New listing",
+      "buyer": "New buyer"
     }
   },
   "auth": {
@@ -323,9 +325,7 @@
           "readyToDeposit": "{count, plural, one {# cheque ready to deposit} other {# cheques ready to deposit}}",
           "expiringContracts": "{count, plural, one {# contract expiring within 30 days} other {# contracts expiring within 30 days}}",
           "maintenanceOpen": "{count, plural, one {# maintenance request open} other {# maintenance requests open}}",
-          "vacantUnits": "{count, plural, one {# unit vacant over 30 days} other {# units vacant over 30 days}}",
-          "rateRise": "Heads-up: active units fell to {units}. Your rate is recalculated to {rate} baisa on {date}",
-          "rampEnding": "Your ramp-up offer ends on {date}: your bill becomes {after} instead of {now}"
+          "vacantUnits": "{count, plural, one {# unit vacant over 30 days} other {# units vacant over 30 days}}"
         },
         "verb": {
           "bouncedCheques": "Follow up",
@@ -333,9 +333,7 @@
           "readyToDeposit": "Mark deposited",
           "expiringContracts": "Renew",
           "maintenanceOpen": "Assign",
-          "vacantUnits": "View",
-          "rateRise": "See your subscription",
-          "rampEnding": "See your subscription"
+          "vacantUnits": "View"
         },
         "totalItems": "{count, plural, one {# item in total} other {# items in total}}"
       },
@@ -2494,26 +2492,21 @@
       "archive": {
         "archive": "Archive unit",
         "restore": "Restore unit",
-        "archived": "Unit archived. It keeps its whole history and is no longer billed.",
-        "restored": "Unit restored to the active count. If it was archived before this month, the rest of the month is billed pro rata.",
+        "archived": "Unit archived. It keeps its whole history.",
+        "restored": "Unit restored to your working view.",
         "failed": "Something went wrong. Please try again.",
         "refused": {
-          "live_tenancy": "A let unit can't be archived. End the contract first.",
-          "open_listing": "A listed or reserved unit can't be archived.",
-          "charge_this_month": "Can't archive this month: a charge was raised on the unit.",
+          "live_tenancy": "Can't archive: the unit has an active tenancy, and archiving it would hide a live contract. End the contract first.",
+          "open_listing": "Can't archive: the unit is listed for sale, and archiving it would hide an open listing. Close the listing first.",
           "failed": "Something went wrong. Please try again.",
-          "reason_required": "Say why the unit is being archived.",
-          "scheduled_instalment": "Can't archive: {count, plural, one {a sale instalment is} other {{n} sale instalments are}} still to collect on this unit.",
-          "scheduled_cheque": "Can't archive: {count, plural, one {a cheque is} other {{n} cheques are}} scheduled on this unit.",
-          "scheduled_payment": "Can't archive: {count, plural, one {a rent payment is} other {{n} rent payments are}} still scheduled or owed on this unit.",
-          "published_listing": "Can't archive: the unit is on your public listings site.",
-          "reserved": "A listed or reserved unit can't be archived.",
-          "tenant_portal": "Can't archive: the tenant still has an active portal account. Remove their portal access on the tenant's page first.",
-          "ancillary_contract": "Can't archive: an ancillary income contract is active."
+          "scheduled_instalment": "Can't archive: {count, plural, one {a sale instalment is} other {{n} sale instalments are}} still to collect on this unit, and archiving it would hide them.",
+          "scheduled_cheque": "Can't archive: {count, plural, one {a cheque is} other {{n} cheques are}} still to clear on this unit, and archiving it would hide them.",
+          "scheduled_payment": "Can't archive: {count, plural, one {a rent payment is} other {{n} rent payments are}} still scheduled or owed on this unit, and archiving it would hide them.",
+          "reason_too_long": "Keep the note under 500 characters."
         },
         "dialogTitle": "Archive this unit",
-        "dialogBody": "An archived unit is one where nothing is happening any more. It keeps its whole history and is free. A unit with a tenancy, an open sale listing, or any scheduled payment, instalment or cheque cannot be archived.",
-        "reasonLabel": "Why is it being archived?",
+        "dialogBody": "An archived unit leaves your working view and keeps its whole history. A unit with an active tenancy, an open sale listing, or payments still scheduled — cheques, instalments or rent — can't be archived, because archiving it would hide them from you.",
+        "reasonLabel": "Why is it being archived? (optional)",
         "reasons": {
           "sold_paid": "Sold and fully paid",
           "withdrawn": "Withdrawn by the owner",
@@ -3053,7 +3046,7 @@
         "status": {
           "trial": "Trial",
           "active": "Active",
-          "past_due": "Past due",
+          "past_due": "Grace period",
           "read_only": "Read-only",
           "cancelled": "Cancelled"
         },
@@ -3061,21 +3054,18 @@
           "cycle": "Billing cycle",
           "cycleMonthly": "Monthly",
           "cycleAnnual": "Annual (two months free)",
-          "unitRate": "Rate per active unit / month",
-          "periodAmount": "Amount per period",
           "currentPeriod": "Current period",
           "renews": "Renews",
           "trialEnds": "Trial ends",
-          "activeUnits": "Active units",
-          "activeUnitsToday": "{counted} counted on the 1st · {today} today",
-          "archivedUnits": "Archived units",
-          "archivedFree": "{count} · free",
-          "agreedRate": "{rate} · agreed rate until {until}",
-          "monthAmount": "This month",
-          "minimumApplied": "{amount} · minimum applied",
-          "maximumApplied": "{amount} · maximum applied",
-          "limits": "Monthly minimum – maximum",
-          "rampUnits": "{earning} earning of {total} active (ramp-up offer)"
+          "plan": "Plan",
+          "plan_sales": "Property Sales",
+          "plan_rental": "Property Management",
+          "planWithBoth": "{plan}, with sales and rentals together",
+          "price": "Price",
+          "priceMonthly": "{amount} a month",
+          "priceAnnual": "{amount} a year (two months free)",
+          "agreedPrice": "{price} · your agreed price",
+          "oldTerms": "{price} until {date} on your current terms, then {next}"
         },
         "endsNotice": "Your subscription ends on <d>{date}</d>. Everything stays as it is until then.",
         "renew": "Renew early",
@@ -3105,7 +3095,8 @@
           "resumed": "Welcome back — your subscription continues as before.",
           "unavailable": "This is not available yet. Please try again later.",
           "readOnly": "This workspace is read only right now.",
-          "error": "That did not work. Please try again."
+          "error": "That did not work. Please try again.",
+          "subscribed": "Your first invoice is ready below."
         },
         "invoices": {
           "title": "Invoices",
@@ -3136,10 +3127,10 @@
           "notPayable": "This invoice does not need a payment.",
           "demoPay": "Payments are switched off in the demo — nothing here is ever charged."
         },
-        "rateRise": "Heads-up: your active units dropped to {count}. Your rate will be recalculated to {rate} baisa on {date}.",
-        "rampActive": "Ramp-up offer: until {date} you're billed only for units that are earning. This month it saves you {saving}.",
-        "rampActiveAnnual": "Ramp-up offer: until {date}, each month's saving on units that aren't earning ({saving} this month) is credited to your renewal.",
-        "rampEnding": "Your ramp-up offer ends on {date}. Your bill will be {after} instead of {now}."
+        "freeWeek": "Your free week runs until <d>{date}</d>. Subscribe whenever you are ready to keep going — {price}.",
+        "freeWeekEnded": "Your free week has ended, and your workspace is read-only: everything is still here and can be exported. Subscribe to pick up where you left off.",
+        "readOnlyUntilPaid": "Your workspace is read-only until the open invoice is paid. Everything is still here and can be exported, and editing returns the moment it is paid.",
+        "subscribe": "Subscribe"
       }
     },
     "onboarding": {
@@ -4232,14 +4223,6 @@
       "availability_changed": {
         "label": "Developer update",
         "hint": "A developer marked one of your listed units available, reserved or sold."
-      },
-      "billing_rate_rise": {
-        "label": "Rate change",
-        "hint": "Your active units fell into a higher per-unit rate, which applies from the next 1st. Sent to owners."
-      },
-      "billing_ramp_ending": {
-        "label": "Ramp-up ending",
-        "hint": "Your ramp-up offer ends within 30, 14 or 3 days, and the bill returns to full price. Sent to owners."
       }
     },
     "prefs": {
@@ -4274,7 +4257,6 @@
       "affiliates": "Partners",
       "notifications": "Notifications",
       "prospects": "Prospects",
-      "review": "Review",
       "map": "Map"
     },
     "chrome": {
@@ -4285,8 +4267,6 @@
     "metrics": {
       "title": "Platform overview",
       "description": "What Lucent runs and earns across every organisation.",
-      "unitsHeadline": "Units under management",
-      "unitsHint": "The number Lucent grows on: units, not logos.",
       "mrr": "Monthly recurring revenue",
       "arr": "Annual recurring revenue",
       "totalOrgs": "Organizations",
@@ -4298,22 +4278,14 @@
       "statusDonutAria": "Clients by status: {active} active, {trial} on trial, {pastDue} past due, {readOnly} read only, {cancelled} cancelled.",
       "statusDonutEmpty": "Your clients will appear here as they join.",
       "statusDonutEmptyAria": "No clients yet.",
-      "growthTitle": "Units under management over time",
-      "growthSeries": "Units",
-      "growthMonthCol": "Month",
-      "growthAria": "Units under management by month",
-      "growthEmptyTitle": "No history yet",
-      "growthEmptyBody": "The growth series fills in once the monthly unit snapshot has run at least once.",
       "clientsGlance": "Clients at a glance",
       "seeClients": "See all clients",
-      "activeClients": "Active clients",
-      "activeOfTotal": "{active} of {total} clients",
       "scopeLabel": "Scope",
       "scopeAllClients": "All clients",
       "asOfLabel": "Updated",
       "loadErrorTitle": "Metrics unavailable",
       "loadError": "The metrics could not be loaded. Refresh the page, and if it persists check that your platform-admin access is still active.",
-      "pipeline": "Pipeline at 0.950"
+      "pipeline": "Open pipeline"
     },
     "revenue": {
       "title": "This month",
@@ -4325,17 +4297,6 @@
       "atRiskHint": "Expected money that is neither collected nor covered by a prepaid year.",
       "collected": "Collected",
       "collectedHint": "Subscription invoices paid since the month began.",
-      "planTitle": "Monthly vs annual",
-      "planMonthly": "Monthly",
-      "planAnnual": "Annual",
-      "planOrgs": "{count, plural, one {# client} other {# clients}}",
-      "planUnits": "Billed units",
-      "donutTitle": "Units by plan",
-      "donutUnit": "units",
-      "donutTotalLabel": "Total billed units",
-      "donutAria": "Billed units by plan: {monthly} monthly, {annual} annual.",
-      "donutEmpty": "Billed units will appear here once your first plan is running.",
-      "donutEmptyAria": "No billed units yet.",
       "collectionLabel": "Collected of expected",
       "collectionOf": "of {amount}",
       "collectionEmpty": "Nothing due yet this month.",
@@ -4343,16 +4304,17 @@
       "meterLockedIn": "Due, covered by an annual plan",
       "ofExpected": "{percent} of expected",
       "ofExpectedAmount": "of {amount} expected",
-      "onAnnual": "{n} on annual terms",
       "noBillingYet": "No billing data yet",
       "attentionTitle": "Needs attention",
       "attentionEmpty": "Nothing needs your attention right now.",
       "pendingCancellations": "{count, plural, one {# pending cancellation} other {# pending cancellations}}",
       "newRequests": "{count, plural, one {# new checkout request} other {# new checkout requests}}",
-      "newOrgs": "{count, plural, one {# new client this month} other {# new clients this month}}",
-      "toReview": "{count, plural, one {{n} account to review} other {{n} accounts to review}}",
       "mapReview": "{count, plural, one {{n} map capture to review} other {{n} map captures to review}}",
-      "mapResearch": "{count, plural, one {{n} building needs a number} other {{n} buildings need a number}}"
+      "mapResearch": "{count, plural, one {{n} building needs a number} other {{n} buildings need a number}}",
+      "trialsDay5": "{count, plural, one {{n} free week at day 5} other {{n} free weeks at day 5}}",
+      "trialsDay7": "{count, plural, one {{n} free week on its last day} other {{n} free weeks on their last day}}",
+      "trialsEnded": "{count, plural, one {{n} free week ended unpaid} other {{n} free weeks ended unpaid}}",
+      "trialsNoCall": "{count, plural, one {{n} free week with no decision call} other {{n} free weeks with no decision call}}"
     },
     "status": {
       "trial": "Trial",
@@ -4368,7 +4330,6 @@
       "colName": "Client",
       "colOwner": "Owner contact",
       "colStatus": "Status",
-      "colUnits": "Units",
       "colCycle": "Billing",
       "colPeriodEnd": "Renews",
       "colAmount": "Monthly value",
@@ -4383,7 +4344,11 @@
       "filteredEmptyTitle": "No clients match",
       "filteredEmptyBody": "Clients exist but the current filters hide them. Clear a filter or the search to see them all again.",
       "emptyTitle": "No clients yet",
-      "emptyBody": "Create the first organisation to bring an office onto Lucent."
+      "emptyBody": "Create the first organisation to bring an office onto Lucent.",
+      "colPlan": "Plan",
+      "filterPlan": "Filter by plan",
+      "planSales": "Sales",
+      "planRental": "Rental"
     },
     "productActions": {
       "enable": "Enable",
@@ -4440,11 +4405,9 @@
     "detail": {
       "back": "All organizations",
       "summary": "Subscription summary",
-      "billedUnits": "Billed units",
-      "unitRate": "Rate per unit",
       "cycle": "Billing cycle",
       "created": "Created",
-      "trialEnds": "Trial ends",
+      "trialEnds": "Free week ends",
       "periodEnds": "Renews",
       "graceEnds": "Grace ends",
       "pendingCancel": "Cancels at period end",
@@ -4460,7 +4423,10 @@
       "noProductsBody": "This organisation has no workspace subscription row yet. It is provisioned during onboarding before it can be switched here.",
       "invoicesTitle": "Subscription invoices",
       "invoicesDescription": "Lucent's own invoices to this organisation.",
-      "activityNote": "Last-login and in-app activity are the organisation's own data and are readable only during a live, audited support session, never on this cross-org surface."
+      "activityNote": "Last-login and in-app activity are the organisation's own data and are readable only during a live, audited support session, never on this cross-org surface.",
+      "plan": "Plan",
+      "price": "Price",
+      "monthlyEquivalent": "Monthly equivalent"
     },
     "invoices": {
       "number": "Invoice",
@@ -4480,7 +4446,7 @@
     },
     "subscribers": {
       "title": "Subscribers",
-      "description": "Checkout requests from the website and every live subscription, in one place.",
+      "description": "The goal, the free weeks, the website's signups and every subscription, in one place.",
       "requestsTitle": "Checkout requests",
       "requestsDescription": "Requests submitted through the website, newest first.",
       "requestsUnavailable": "Checkout requests are not provisioned in this database yet (migration 0038). They appear here once the migration is applied; nothing else on this page is affected.",
@@ -4490,8 +4456,7 @@
       "colOffice": "Office",
       "colSlug": "Workspace address",
       "colPlan": "Plan",
-      "colUnits": "Units",
-      "colTotal": "Total",
+      "colTotal": "Price",
       "colStatus": "Status",
       "colDate": "Received",
       "colActions": "Actions",
@@ -4512,12 +4477,29 @@
       "subsEmptyBody": "Organisations appear here once the first one is created.",
       "colOrg": "Organization",
       "colCycle": "Billing",
-      "colBilledUnits": "Billed units",
       "colPeriod": "Current period",
       "colAmount": "Amount",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
-      "periodValue": "{start} to {end}"
+      "periodValue": "{start} to {end}",
+      "trialsTitle": "Free weeks",
+      "trialsDescription": "Every office in its free week or just out of it, soonest end first. Book each one's decision call here; day 5 and day 7 remind you.",
+      "trialsEmptyTitle": "No free weeks",
+      "trialsEmptyBody": "An office that signs up for its free week appears here at once.",
+      "conversion": "{converted} of {finished} finished free weeks became paying — {percent}.",
+      "conversionNone": "No free week has finished yet, so there is no conversion rate.",
+      "colDay": "Day",
+      "colEnds": "Ends",
+      "colCall": "Decision call",
+      "trialDay": "Day {n}",
+      "trialDaysLeft": "{count, plural, one {{n} day left} other {{n} days left}}",
+      "trialLastDay": "Last day",
+      "trialEnded": "Ended unpaid",
+      "planNotChosen": "No plan chosen",
+      "freeWeek": "Free week",
+      "colMonthly": "Monthly value",
+      "oldPriceUntil": "old terms until {date}",
+      "agreedPrice": "agreed price"
     },
     "cancellations": {
       "title": "Cancellations",
@@ -4553,7 +4535,7 @@
     "provision": {
       "trigger": "Provision",
       "title": "Provision workspace",
-      "description": "Create this customer's organisation, issue and settle their first invoice, and email the owner their invitation — one act, all of it.",
+      "description": "Create this customer's office and email the owner their invitation. A paid start also issues its first invoice, settled; a free week issues nothing.",
       "office": "Office name",
       "ownerEmail": "Owner email",
       "slug": "Subdomain",
@@ -4562,7 +4544,6 @@
       "slugTakenHint": "Already taken by another organisation.",
       "slugReservedHint": "Reserved by Lucent and cannot be used.",
       "slugFormatHint": "2-63 lowercase letters, numbers and hyphens; must start and end with a letter or number.",
-      "units": "Billed units",
       "cycle": "Billing cycle",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
@@ -4570,7 +4551,7 @@
       "provisioning": "Provisioning...",
       "cancel": "Cancel",
       "close": "Close",
-      "fieldsRequired": "Fill in the office name, owner email, subdomain and a positive unit count.",
+      "fieldsRequired": "Fill in the office name, owner email and subdomain, and choose a plan.",
       "error": "Could not provision the workspace. Nothing was created; check the log and try again.",
       "errorSlugTaken": "That subdomain is taken. Choose another and try again.",
       "errorSlugInvalid": "That subdomain cannot be used. Check the format and try another.",
@@ -4581,7 +4562,13 @@
       "successAlready": "This request was already provisioned; the organisation exists and no second invitation was minted.",
       "emailedLine": "The owner's invitation has been emailed.",
       "notEmailedLine": "The owner's invitation email did not leave — re-invite the owner from their organisation's team screen.",
-      "openOrg": "Open organization"
+      "openOrg": "Open organization",
+      "plan": "Plan",
+      "planSales": "Property Sales",
+      "planRental": "Property Management",
+      "trial": "Free week — no payment taken",
+      "trialHint": "The office turns read-only after seven days unless its first invoice is paid. One free week per email address.",
+      "errorTrialUsed": "This email has already had its free week. Untick the free week to start a paid subscription."
     },
     "dismiss": {
       "trigger": "Dismiss",
@@ -4734,11 +4721,11 @@
         "prospect": "Prospect",
         "contact": "Contact",
         "units": "Units",
-        "interest": "Interest",
         "source": "Source",
         "stage": "Stage",
         "next": "Next action",
-        "actions": "Actions"
+        "actions": "Actions",
+        "plan": "Plan"
       },
       "fields": {
         "name": "Name",
@@ -4747,12 +4734,12 @@
         "email": "Email",
         "area": "Area",
         "unit_count": "Units",
-        "interest": "Interest",
         "current_system": "Current system",
         "source": "Source",
         "stage": "Stage",
         "next_action_date": "Next action",
-        "notes": "Notes"
+        "notes": "Notes",
+        "plan_interest": "Sells or manages?"
       },
       "stage": {
         "lead": "Lead",
@@ -4772,11 +4759,6 @@
         "other": "Other",
         "field_map": "Field map"
       },
-      "interest": {
-        "rental": "Rental",
-        "sales": "Sales",
-        "both": "Rental and sales"
-      },
       "current_system": {
         "excel": "Excel",
         "notebook": "Notebook",
@@ -4788,142 +4770,13 @@
         "contact": "Add a phone number or an email.",
         "email": "That email address is not valid."
       },
-      "forecastLine": "{count, plural, one {# open prospect} other {# open prospects}}, {units} units: {amount} a month at the 0.950 list price, minimum and maximum applied."
-    },
-    "brackets": {
-      "title": "Revenue and the rate ladder",
-      "description": "Monthly recurring revenue against the two goals, and where each client's active count sits on the private rate ladder. The ladder is never shown to clients.",
-      "mrr": "MRR",
-      "goal": "Goal: {amount} a month",
-      "ofGoal": "{percent} of the way",
-      "range": "{from}–{to} units",
-      "rangeOpen": "{from}+ units",
-      "rateEach": "{rate} a unit",
-      "clients": "{count, plural, one {{n} client} other {{n} clients}}",
-      "units": "{n} active units",
-      "nearTitle": "About to cross a line",
-      "nearBelow": "{units} units · {gap} short of {line}, where the rate drops",
-      "nearAbove": "{units} units · {gap} above {line}; at {line} or fewer the rate rises"
-    },
-    "rate": {
-      "sectionTitle": "Agreed rate",
-      "sectionBody": "A negotiated per-unit rate outside the ladder, always with its reason. The month stays within {floor} and {cap}.",
-      "none": "None: the list price and its brackets apply.",
-      "agreedUntil": "{rate} a unit until {until}",
-      "agreedOpen": "{rate} a unit, with no end date",
-      "set": "Set agreed rate",
-      "change": "Change agreed rate",
-      "title": "Agreed rate",
-      "body": "Replaces the bracket rate for every active unit. Leave the end date empty for an open-ended agreement; from that day the list price applies again.",
-      "rateLabel": "Rate per active unit (OMR)",
-      "reasonLabel": "Reason (required)",
-      "reasonPlaceholder": "e.g. three-year agreement, signed 2026-10-01",
-      "untilLabel": "Last day it applies (optional)",
-      "untilHint": "The list price applies from this day.",
-      "clear": "Remove agreed rate",
-      "cancel": "Cancel",
-      "save": "Save",
-      "saving": "Saving…",
-      "errors": {
-        "reason": "Write why this client pays a different rate.",
-        "rate": "Enter the rate in OMR, up to three decimals.",
-        "until": "The end date must be a future day.",
-        "failed": "Could not save. Try again."
+      "forecastLine": "{count, plural, one {# open prospect} other {# open prospects}}: {amount} a month at each one's plan — {sales} selling at 29, {rental} managing rentals at 49, {unknown} not asked yet at 39.",
+      "plan_interest": {
+        "sales": "Sells property",
+        "rental": "Manages rentals",
+        "unknown": "Not asked yet"
       },
-      "unitsToday": "{counted} counted · {today} today",
-      "sourceBracket": "bracket",
-      "sourceCustom": "agreed",
-      "month": "This month"
-    },
-    "ramp": {
-      "sectionTitle": "Ramp-up offer",
-      "sectionBody": "For a client hesitating over vacant units: for 1 to 6 months only units actually earning are billed. Granted once, ever; never published.",
-      "none": "Not granted.",
-      "state": {
-        "upcoming": "{months} months from {start}; full price from {until}.",
-        "active": "Running: {months} months from {start}; full price from {until}.",
-        "ended": "Ended: {months} months from {start}; full price since {until}."
-      },
-      "savingNow": "Defers {amount} this month.",
-      "grant": "Grant ramp-up offer",
-      "title": "Ramp-up offer",
-      "body": "Only units actually earning are billed (let, sold on instalments, reserved), with the 15 OMR minimum and the 250 OMR maximum as always. Full price returns on the 1st after the last month. An annual client still pays the year up front; the saving is credited at renewal.",
-      "monthsLabel": "Length",
-      "months": "{count, plural, one {1 month} other {{n} months}}",
-      "startLabel": "Starts",
-      "reasonLabel": "Reason (required)",
-      "reasonPlaceholder": "e.g. hesitating over 40 vacant units at signing",
-      "onceNote": "Granted once per office, ever. A permanent discount is an agreed rate instead.",
-      "cancel": "Cancel",
-      "saving": "Saving…",
-      "confirm": "Grant",
-      "errors": {
-        "reason": "Write why this client gets the offer.",
-        "already": "This office has had its ramp-up; it is granted once.",
-        "months": "A ramp-up runs 1 to 6 months.",
-        "failed": "Could not save. Try again."
-      },
-      "listTitle": "Ramp-up offers",
-      "listDescription": "Every ramp-up granted, what the running ones defer this month, and whether the ended ones kept the client at full price.",
-      "activeCount": "Running",
-      "deferred": "Deferred this month",
-      "retention": "Kept at full price",
-      "retentionOf": "{kept} of {ended} ended",
-      "colClient": "Client",
-      "colMonths": "Months",
-      "colStarted": "Started",
-      "colFullPrice": "Full price from",
-      "colState": "State",
-      "colSaving": "Deferred this month",
-      "running": "Running",
-      "upcoming": "Not started",
-      "endedKept": "Ended · kept",
-      "endedLost": "Ended · not kept"
-    },
-    "review": {
-      "title": "Account review",
-      "description": "Quiet flags on how accounts use the archive. A flag is a question, not an accusation: most are an old office with a long history. Nothing here blocks anything or emails anyone; mark it reviewed and it stays quiet until its number doubles.",
-      "unavailable": "The review flags are not on this database yet (migration 0066).",
-      "emptyTitle": "Nothing to review",
-      "emptyBody": "Every account's archive looks like an ordinary office's.",
-      "reviewed": "Reviewed",
-      "done": "Marked reviewed.",
-      "failed": "Could not save. Try again.",
-      "flags": {
-        "archive_ratio": {
-          "title": "Mostly archive",
-          "why": "More than ten archived units for every active one, and over 50 archived."
-        },
-        "bulk_archive": {
-          "title": "Bulk archive",
-          "why": "20 or more units archived within 24 hours."
-        },
-        "archived_activity": {
-          "title": "Activity on archived units",
-          "why": "Documents uploaded, or owner or tenant records edited, on archived units in the last 30 days."
-        },
-        "dormant_heavy_use": {
-          "title": "Busy account, nearly all archived",
-          "why": "15 or more sign-ins in 30 days while 95% or more of the units are archived."
-        },
-        "floor_with_scale": {
-          "title": "Minimum bill at scale",
-          "why": "Billed at the 15 OMR minimum while holding 200 or more archived units."
-        },
-        "relisting": {
-          "title": "Archived and restored, repeatedly",
-          "why": "A unit archived and restored more than twice in six months."
-        }
-      },
-      "figures": {
-        "active": "Active units",
-        "archived": "Archived units",
-        "archived_24h": "Archived in 24 hours",
-        "documents": "Documents added",
-        "record_edits": "Record edits",
-        "sign_ins_30d": "Sign-ins in 30 days",
-        "units": "Units"
-      }
+      "planQuestion": "Ask: «أنتم تبيعون ولا تديرون؟»"
     },
     "map": {
       "title": "Field map",
@@ -5374,12 +5227,104 @@
       "kmAway": "{km} km",
       "allAreas": "all areas",
       "whatsappTitle": "Today's route — {place} — {count} stops"
+    },
+    "plan": {
+      "sectionTitle": "Plan and price",
+      "sectionBody": "The plan decides what the office sees, and the price follows the plan and cycle. A change reaches the price on the next invoice — never mid-period.",
+      "planSales": "Property Sales",
+      "planRental": "Property Management",
+      "withBoth": "{plan} · both modules",
+      "planPrices": "{month} OMR a month · {year} a year",
+      "pricePer": "{amount} {cycle, select, annual {a year} other {a month}}",
+      "priceAgreed": "{price} · agreed (list {list})",
+      "priceOld": "{price} until {date} on per-unit terms, then {next}",
+      "change": "Change plan",
+      "planTitle": "Change plan",
+      "planBody": "The office sees its new module at once. The price moves with the next invoice — never mid-period. Changing the cycle ends any agreed or old price.",
+      "planLabel": "Plan",
+      "cycleLabel": "Billing cycle",
+      "cycleMonthly": "Monthly",
+      "cycleAnnual": "Annual (two months free)",
+      "bothModules": "Both modules",
+      "bothModulesHint": "Lucent arranged sales and rentals together: the office sees both and pays its plan's price.",
+      "reasonLabel": "Reason (required)",
+      "planReasonPlaceholder": "e.g. the office now manages rentals as well",
+      "priceSet": "Set agreed price",
+      "priceChange": "Change agreed price",
+      "priceTitle": "Agreed price",
+      "priceBody": "A negotiated price for each {cycle, select, annual {year} other {month}}, always with its reason. The list price is {list} OMR. Remove it to return the office to the list price.",
+      "priceLabel": "Price per {cycle, select, annual {year} other {month}} (OMR)",
+      "priceReasonPlaceholder": "e.g. reference client — testimonial agreed",
+      "belowFloor": "Below the internal floor of {floor} OMR a year — kept for the first three reference clients, in exchange for a testimonial. Never published.",
+      "clearPrice": "Remove agreed price",
+      "extend": "Extend free week",
+      "extendTitle": "Extend the free week",
+      "extendBody": "Adds days to the free week — and reopens one that has run out. Not for an office that has paid.",
+      "daysLabel": "Days to add",
+      "extendReasonPlaceholder": "e.g. decision call moved to Thursday",
+      "callLabel": "Decision call",
+      "callHint": "The day you call to hear their decision. Day 5 and day 7 of the free week remind you.",
+      "callSave": "Save",
+      "callSaved": "Saved",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "errors": {
+        "twoFactor": "Confirm your two-factor sign-in first.",
+        "reason": "Write the reason.",
+        "price": "Enter the price in OMR, up to three decimals.",
+        "plan": "Choose a plan.",
+        "cycle": "Choose a billing cycle.",
+        "days": "Between 1 and 60 days.",
+        "date": "Pick a valid date.",
+        "paid": "This office has paid — it has a subscription, not a free week.",
+        "failed": "Could not save. Try again."
+      }
+    },
+    "goal": {
+      "title": "Toward {goal} a month",
+      "description": "MRR is each paying client's monthly price — an annual plan's ÷ 12. A free week counts nothing until it pays.",
+      "mrr": "Monthly recurring revenue",
+      "ofGoal": "{percent} of {goal}",
+      "neededTitle": "Clients to the goal",
+      "needed_sales": "on sales",
+      "needed_rental": "on rental",
+      "needed_mixed": "mixed",
+      "neededCaption": "{sales} on sales · {rental} on rental · or a mix",
+      "about": "~{n}",
+      "reached": "The goal is reached.",
+      "reachedShort": "Reached",
+      "plan_sales": "Property Sales",
+      "plan_rental": "Property Management",
+      "clients": "{count, plural, one {{n} client} other {{n} clients}}",
+      "planMrr": "{amount} a month",
+      "arr": "Annual recurring revenue",
+      "newMonth": "New this month",
+      "churnedMonth": "Churned this month",
+      "netMonth": "Net change",
+      "trialsTitle": "Free weeks",
+      "seeTrials": "See all free weeks",
+      "trialsRunning": "Running",
+      "trialsEnding": "Ending within 2 days",
+      "trialsNoCall": "No decision call",
+      "trialsConversion": "Became paying",
+      "trialsEmpty": "No free week is running. A new one appears here the moment an office signs up.",
+      "dayOf": "day {n} of 7",
+      "lastDay": "last day",
+      "callOn": "call {date}",
+      "noCall": "no call booked",
+      "planDonutTitle": "Paying clients by plan",
+      "planDonutUnit": "clients",
+      "planDonutTotalLabel": "Paying clients",
+      "planDonutAria": "Paying clients by plan: {sales} on sales, {rental} on rental.",
+      "planDonutEmpty": "Paying clients will appear here by plan.",
+      "planDonutEmptyAria": "No paying clients yet."
     }
   },
   "billing": {
     "invoice": {
       "documentTitle": "Subscription Invoice",
-      "documentSubtitle": "Lucent Property subscription",
+      "documentSubtitle": "Lucent subscription",
       "issuer": {
         "name": "Lucent",
         "tagline": "Property management software",
@@ -5393,19 +5338,15 @@
       "crNo": "CR No.",
       "vatNo": "VAT No.",
       "columns": {
-        "product": "Product",
-        "units": "Active units",
-        "rate": "Rate",
+        "product": "Plan",
         "period": "Period",
         "amount": "Amount"
       },
-      "perUnitMonth": "per unit / month",
       "totals": {
         "subtotal": "Subtotal",
         "discount": "Discount",
         "tax": "Tax",
-        "total": "Total due",
-        "rampCredit": "Ramp-up credit"
+        "total": "Total due"
       },
       "vatNote": "VAT is not applied: residential rent management is VAT-exempt in Oman.",
       "statuses": {
@@ -5429,17 +5370,13 @@
         "poweredBy": "Lucent · lucentsuite.com",
         "page": "Page {n} of {total}"
       },
-      "working": {
-        "counted": "{units} active units, counted on {date}, × {rate} = {subtotal} a month",
-        "archivedFree": "{count} archived units: free",
-        "agreedRate": "The rate is your agreed rate.",
-        "minimumApplied": "Minimum applied: a month is never billed below {floor}.",
-        "maximumApplied": "Maximum applied: a month is never billed above {cap}, whatever the unit count.",
-        "annual": "× {paid} months charged for 12 months of service (two months free).",
-        "restored": "Restored from the archive during the month: the rest of that month, pro rata.",
-        "midterm": "Units added during the annual term: what they add to a month × {months} months to renewal.",
-        "rampUnits": "Ramp-up offer: {earning} earning units billed of {total} active.",
-        "rampSaving": "Ramp-up offer: you saved {amount} this month."
+      "plans": {
+        "sales": "Property Sales",
+        "rental": "Property Management"
+      },
+      "cycles": {
+        "monthly": "monthly",
+        "annual": "annual (two months free)"
       }
     },
     "email": {
@@ -5459,28 +5396,20 @@
         "finalWarning": "If the balance is not settled before the grace period ends, your account moves to read-only: your data stays fully visible, but changes are paused until payment is received. Your account is never locked or deleted.",
         "closing": "If you have already paid, please disregard this message."
       },
-      "checkout": {
-        "subject": "We received your Lucent request",
-        "greeting": "Dear {name},",
-        "yourOffice": "your office",
-        "body": "Thank you for your interest in Lucent. We received the subscription request for {office}, and our team will be in touch shortly to complete the setup.",
-        "planLine": "Requested plan: {plan}, {units} units.",
-        "planMonthly": "Monthly",
-        "planAnnual": "Annual (two months free)",
-        "noPayment": "Nothing is due yet. We will confirm the details with you before any invoice is issued.",
-        "closing": "Thank you for choosing Lucent."
-      },
       "workspaceInvite": {
         "subject": "Your Lucent workspace for {org} is ready",
         "greeting": "Dear {org} team,",
         "body": "Welcome to Lucent. Your workspace has been set up and is ready for you.",
         "addressLine": "Your workspace address:",
-        "planLine": "Your plan: {plan}, {units} units.",
-        "planMonthly": "Monthly",
-        "planAnnual": "Annual (two months free)",
+        "planLine": "Your plan: {plan}, {cycle}.",
+        "planMonthly": "monthly",
+        "planAnnual": "annual (two months free)",
         "acceptButton": "Accept invitation",
         "expiry": "This link is personal and single-use, and it expires in 14 days — please do not forward it. Opening it sets up your owner account.",
-        "closing": "Thank you for choosing Lucent."
+        "closing": "Thank you for choosing Lucent.",
+        "plan_sales": "Property Sales",
+        "plan_rental": "Property Management",
+        "trialLine": "Your free week runs until {date}. Nothing has been charged — subscribe from Settings, Subscription, whenever you are ready."
       },
       "ended": {
         "subject": "Your Lucent subscription has ended",
@@ -7157,6 +7086,20 @@
         "developer": "Developer",
         "system": "Automatic"
       }
+    },
+    "overview": {
+      "listed": "On the market",
+      "underOffer": "{count, plural, =0 {None under offer} one {# under offer} other {# under offer}}",
+      "soldThisMonth": "Sold this month",
+      "salesCount": "{count, plural, =0 {No sales yet this month} one {# sale} other {# sales}}",
+      "commissions": "Commissions pending",
+      "commissionsCaption": "Earned, not yet collected",
+      "latestTitle": "Latest listings",
+      "buyersTitle": "Active buyers",
+      "seeAll": "See all",
+      "noListings": "No listings yet. Add the first one from New listing.",
+      "noBuyers": "No active buyers yet.",
+      "budgetUpTo": "Up to {amount}"
     }
   },
   "publicSite": {

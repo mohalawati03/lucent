@@ -2,7 +2,11 @@ import { NextResponse } from "next/server"
 
 import { flushAdminNotifications } from "@/lib/billing/admin-notify"
 import { processNewCheckoutRequests } from "@/lib/billing/dispatch"
-import { sweepCapturedCheckoutCharges, sweepPayPalCheckouts } from "@/lib/billing/provisioning"
+import {
+  sweepCapturedCheckoutCharges,
+  sweepFreeWeekRequests,
+  sweepPayPalCheckouts,
+} from "@/lib/billing/provisioning"
 
 /**
  * The hourly checkout sweep, two acts through one CRON_SECRET-guarded door:
@@ -20,7 +24,8 @@ import { sweepCapturedCheckoutCharges, sweepPayPalCheckouts } from "@/lib/billin
  *    page's nudge fires once and Tap has no webhook registered, so without
  *    this sweep a nudge lost in transit would leave a paid request unserved.
  *    It degrades on its own (no TAP_SECRET_KEY, a Tap failure) to a note and
- *    never breaks the notify act.
+ *    never breaks the notify act. The free week has its own backstop
+ *    (0071): a no-card request still standing is provisioned the same way.
  *
  * Configure in apps/app/vercel.json:
  *   { "path": "/api/cron/checkout-notify", "schedule": "0 * * * *" }
@@ -39,12 +44,14 @@ const run = async (request: Request) => {
   // PayPal's backstop (0047), and any of Lucent's own notifications whose
   // email has not left yet — each degrades to a note on its own.
   const paypal = await sweepPayPalCheckouts()
+  const freeWeek = await sweepFreeWeekRequests()
   const alerts = await flushAdminNotifications()
   return NextResponse.json({
-    ok: notify.ok && provision.ok && paypal.ok,
+    ok: notify.ok && provision.ok && paypal.ok && freeWeek.ok,
     notify,
     provision,
     paypal,
+    freeWeek,
     alerts,
   })
 }

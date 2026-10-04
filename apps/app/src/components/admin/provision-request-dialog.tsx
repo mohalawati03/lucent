@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import type { Plan } from "@/lib/billing/pricing"
 import { cn } from "@/lib/utils"
 
 import {
@@ -25,21 +26,27 @@ import {
  * the admin rarely meets the RPC's refusal. The dialog stays open on success
  * and becomes the receipt: the new organisation's link and whether the
  * owner's invitation email actually left.
+ *
+ * 0071: the request names a plan and whether it asked for the free week; the
+ * admin can change either. A request from before the flat plans names no plan
+ * and the admin picks one — nothing is preselected for it.
  */
 export function ProvisionRequestDialog({
   requestId,
   requestedSlug,
   officeName,
   ownerEmail,
-  units,
+  plan,
   cycle,
+  trial,
 }: {
   requestId: string
   requestedSlug: string | null
   officeName: string | null
   ownerEmail: string | null
-  units: number
+  plan: Plan | null
   cycle: "monthly" | "annual"
+  trial: boolean
 }) {
   const t = useTranslations("admin.provision")
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -105,7 +112,9 @@ export function ProvisionRequestDialog({
                 ? t("errorUnavailable")
                 : result.error === "notRequested"
                   ? t("errorNotRequested")
-                  : t("error")
+                  : result.error === "trialUsed"
+                    ? t("errorTrialUsed")
+                    : t("error")
       )
     })
   }
@@ -249,21 +258,25 @@ export function ProvisionRequestDialog({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className={fieldClass}>
-                <label htmlFor={`prov-units-${requestId}`} className={labelClass}>
-                  {t("units")}
-                </label>
-                <Input
-                  id={`prov-units-${requestId}`}
-                  name="units"
-                  type="number"
-                  min={1}
-                  step={1}
-                  required
-                  dir="ltr"
-                  defaultValue={units > 0 ? String(units) : ""}
-                />
-              </div>
+              <fieldset className={fieldClass}>
+                <legend className={labelClass}>{t("plan")}</legend>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="plan"
+                      value="sales"
+                      required
+                      defaultChecked={plan === "sales"}
+                    />
+                    {t("planSales")}
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input type="radio" name="plan" value="rental" defaultChecked={plan === "rental"} />
+                    {t("planRental")}
+                  </label>
+                </div>
+              </fieldset>
               <fieldset className={fieldClass}>
                 <legend className={labelClass}>{t("cycle")}</legend>
                 <div className="flex gap-4 pt-1 text-sm">
@@ -288,6 +301,14 @@ export function ProvisionRequestDialog({
                 </div>
               </fieldset>
             </div>
+
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" name="trial" defaultChecked={trial} className="mt-1" />
+              <span className="flex flex-col gap-0.5">
+                <span className="font-medium">{t("trial")}</span>
+                <span className="text-xs text-muted-foreground">{t("trialHint")}</span>
+              </span>
+            </label>
 
             {error && (
               <p role="alert" className="text-xs text-destructive-ink">

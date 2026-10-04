@@ -77,10 +77,8 @@ const styles = StyleSheet.create({
   tRow: { flexDirection: "row", paddingVertical: 8, paddingHorizontal: 10, borderTopWidth: 1, borderColor: BORDER },
   tCell: { fontSize: 9 },
   colProduct: { flexGrow: 1, flexBasis: 0 },
-  colUnits: { width: 54 },
-  colRate: { width: 92 },
-  colPeriod: { width: 120 },
-  colAmount: { width: 86 },
+  colPeriod: { width: 140 },
+  colAmount: { width: 96 },
 
   /* alignItems is set per-render, not here: the stack has to stand under
      the amount column, which mirrors with the sheet (see the usage below). */
@@ -94,7 +92,6 @@ const styles = StyleSheet.create({
   grandValue: { fontSize: 15, fontWeight: 600 },
 
   note: { fontSize: 8, color: MUTED, marginTop: 14 },
-  working: { fontSize: 8, color: MUTED, paddingHorizontal: 10, paddingBottom: 3, marginTop: -3 },
 
   footer: {
     position: "absolute",
@@ -112,35 +109,12 @@ const styles = StyleSheet.create({
 })
 
 /**
- * The sentences under one invoice line (0064). A line written before 0064
- * carries none of the working, and prints none.
+ * What one line says (0071): the plan and its cycle — the period and the
+ * amount stand in their own columns, and nothing is counted. A line from
+ * before the flat plans prints what it said about itself when it was issued.
  */
-const workingLines = (line: InvoicePdfLine, strings: InvoicePdfStrings, locale: Locale): string[] => {
-  if (line.kind === "restored") return [strings.working.restored]
-  if (line.kind === "midterm") return [strings.working.midterm(String(line.paidMonths ?? "—"))]
-  if (line.activeUnits === null) return []
-  const out = [
-    strings.working.counted({
-      units: String(line.activeUnits),
-      date: formatDate(line.countedAt ?? line.periodStart, locale),
-      rate: money(line.unitRateBaisa, locale),
-      subtotal: money(line.monthlySubtotalBaisa ?? line.activeUnits * line.unitRateBaisa, locale),
-    }),
-  ]
-  if (line.archivedUnits !== null) out.push(strings.working.archivedFree(String(line.archivedUnits)))
-  if (line.rateSource === "custom") out.push(strings.working.agreedRate)
-  if (line.floorApplied && line.floorBaisa !== null)
-    out.push(strings.working.minimumApplied(money(line.floorBaisa, locale)))
-  if (line.capApplied && line.capBaisa !== null)
-    out.push(strings.working.maximumApplied(money(line.capBaisa, locale)))
-  if ((line.paidMonths ?? 1) > 1) out.push(strings.working.annual(String(line.paidMonths)))
-  if (line.rampActive) {
-    if (line.earningUnits !== null && line.totalActiveUnits !== null)
-      out.push(strings.working.rampUnits(String(line.earningUnits), String(line.totalActiveUnits)))
-    out.push(strings.working.rampSaving(money(line.rampSavingBaisa ?? 0, locale)))
-  }
-  return out
-}
+const lineLabel = (line: InvoicePdfLine, strings: InvoicePdfStrings): string =>
+  line.plan ? strings.planLabel(line.plan, line.cycle) : (line.description ?? strings.productLabel(line.product))
 
 type Layout = {
   rowDir: "row" | "row-reverse"
@@ -235,12 +209,6 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
             <Text style={[styles.tHeadCell, styles.colProduct, { textAlign: startAlign, color: branding.primaryForeground }]}>
               {strings.columns.product}
             </Text>
-            <Text style={[styles.tHeadCell, styles.colUnits, { textAlign: endAlign, color: branding.primaryForeground }]}>
-              {strings.columns.units}
-            </Text>
-            <Text style={[styles.tHeadCell, styles.colRate, { textAlign: endAlign, color: branding.primaryForeground }]}>
-              {strings.columns.rate}
-            </Text>
             <Text style={[styles.tHeadCell, styles.colPeriod, { textAlign: startAlign, color: branding.primaryForeground }]}>
               {strings.columns.period}
             </Text>
@@ -253,13 +221,7 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
             <View key={i} style={{ backgroundColor: i % 2 === 1 ? ZEBRA : "#ffffff" }} wrap={false}>
             <View style={[styles.tRow, { flexDirection: rowDir }]}>
               <Text style={[styles.tCell, styles.colProduct, { textAlign: startAlign }]}>
-                {strings.productLabel(line.product)}
-              </Text>
-              <Text style={[styles.tCell, styles.colUnits, { textAlign: endAlign }]}>
-                {String(line.quantity)}
-              </Text>
-              <Text style={[styles.tCell, styles.colRate, { textAlign: endAlign }]}>
-                {money(line.unitRateBaisa, locale)}
+                {lineLabel(line, strings)}
               </Text>
               <Text style={[styles.tCell, styles.colPeriod, { textAlign: startAlign }]}>
                 {formatDate(line.periodStart, locale)} – {formatDate(line.periodEnd, locale)}
@@ -268,14 +230,6 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
                 {money(line.amountBaisa, locale)}
               </Text>
             </View>
-            {/* 0064: how the line was reached, in the client's language — the
-                count and its date, the rate, the archived units (free), and
-                the minimum or maximum when one decided the month. */}
-            {workingLines(line, strings, locale).map((sentence, j) => (
-              <Text key={j} style={[styles.working, { textAlign: startAlign }]}>
-                {sentence}
-              </Text>
-            ))}
             </View>
           ))}
         </View>
@@ -289,8 +243,8 @@ export const InvoiceDocument = ({ locale, strings, data, branding }: Props) => {
             </View>
             {data.discountBaisa > 0 ? (
               <View style={[styles.totalLine, { flexDirection: rowDir }]}>
-                {/* 0066: the only discount Lucent issues is an annual ramp-up's credit */}
-                <Text style={styles.totalLabel}>{strings.totals.rampCredit}</Text>
+                {/* a credit on an invoice from before 0071; flat plans issue none */}
+                <Text style={styles.totalLabel}>{strings.totals.discount}</Text>
                 <Text style={styles.totalValue}>−{money(data.discountBaisa, locale)}</Text>
               </View>
             ) : null}

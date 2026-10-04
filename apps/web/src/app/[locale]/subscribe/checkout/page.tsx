@@ -18,6 +18,7 @@ import {
   checkoutRequestSchema,
   firstParam,
   planSelectionSchema,
+  selectionQuery,
 } from "@/lib/checkout/schema"
 import { pageMetadata } from "@/lib/metadata"
 
@@ -64,7 +65,8 @@ export default async function SubscribeCheckoutPage({
   const sp = await searchParams
   const raw = {
     plan: firstParam(sp.plan),
-    units: firstParam(sp.units),
+    cycle: firstParam(sp.cycle),
+    trial: firstParam(sp.trial),
     officeName: firstParam(sp.officeName),
     subdomain: firstParam(sp.subdomain),
     contactName: firstParam(sp.contactName),
@@ -74,21 +76,19 @@ export default async function SubscribeCheckoutPage({
   }
 
   const parsed = checkoutRequestSchema.safeParse(raw)
-  if (!parsed.success) {
+  // A free week has no payment step (0071): its details form starts it.
+  if (!parsed.success || parsed.data.trial) {
     // Send a broken link back to the deepest step its params still support.
-    const planOnly = planSelectionSchema.safeParse({ plan: raw.plan, units: raw.units })
+    const planOnly = planSelectionSchema.safeParse({ plan: raw.plan, cycle: raw.cycle, trial: raw.trial })
     redirect({
       href: planOnly.success
-        ? {
-            pathname: "/subscribe/details",
-            query: { plan: planOnly.data.plan, units: String(planOnly.data.units) },
-          }
+        ? { pathname: "/subscribe/details", query: selectionQuery(planOnly.data) }
         : "/subscribe",
       locale,
     })
   }
   const request = parsed.data!
-  const { plan, units } = request
+  const { plan, cycle } = request
 
   const stubbed = gatewayMode() === "stub"
   if (stubbed) {
@@ -107,7 +107,7 @@ export default async function SubscribeCheckoutPage({
      the server, from the same integer baisa the summary prints — and shown
      before anyone clicks. */
   const paypal = paypalConfigured()
-    ? { usd: usdFromCents(baisaToUsdCents(totalBaisa(plan, units))) }
+    ? { usd: usdFromCents(baisaToUsdCents(totalBaisa(plan, cycle))) }
     : null
 
   const t = await getTranslations("subscribe")
@@ -136,7 +136,7 @@ export default async function SubscribeCheckoutPage({
 
       <Section innerClassName="pt-2 pb-24 sm:pt-4 sm:pb-32">
         <div className="mx-auto grid max-w-4xl items-start gap-8 lg:grid-cols-2 lg:gap-10">
-          <OrderSummary plan={plan} units={units} details={request} />
+          <OrderSummary plan={plan} cycle={cycle} trial={false} details={request} />
 
           {stubbed ? (
             /* the honest card: no imitation checkout, no dead form — the

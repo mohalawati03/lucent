@@ -244,25 +244,6 @@ describe("income sources are not units", () => {
     expect(await totals()).toEqual({ total_units: 2, vacant_units: 2 })
   })
 
-  it("are left out of the monthly count the bill is raised from", async () => {
-    await newUnit({ type: "atm" })
-    await newUnit({ type: "vending" })
-    const future = new Date(Date.now() + 70 * 86_400_000).toISOString()
-    await service("select public.take_unit_snapshot($1::timestamptz)", [future])
-
-    const [snapshot] = await service<{ unit_count: number }>(
-      `select unit_count from public.unit_count_snapshots
-        where org_id = $1 and counted_at = $2::timestamptz`,
-      [world.a.id, future]
-    )
-    const [expected] = await service<{ c: number }>(
-      `select count(*)::int as c from public.units
-        where org_id = $1 and deleted_at is null and archived_at is null
-          and type::text not in ('billboard', 'parking', 'antenna', 'atm', 'vending')`,
-      [world.a.id]
-    )
-    expect(n(snapshot.unit_count)).toBe(n(expected.c))
-  })
 
   it("are left out of the Overview's occupancy", async () => {
     await newUnit({ type: "billboard", status: "occupied" })

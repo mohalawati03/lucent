@@ -306,8 +306,6 @@ const addOrganisation = (ctx: DemoContext): void => {
     // UPDATE stamps rows that predate it; this is the flag's home from now on.
     is_demo: true,
     billing_cycle: "monthly",
-    billed_units: 142,
-    unit_rate_baisa: 950,
     trial_ends_at: isoStamp(addDays(today, -318)),
     current_period_start: isoStamp(periodStart),
     current_period_end: isoStamp(periodEnd),
@@ -338,8 +336,11 @@ const addOrganisation = (ctx: DemoContext): void => {
     org_id: orgId,
     product: "property",
     status: "active",
-    billed_quantity: 142,
-    unit_rate_baisa: 950,
+    // 0071: the demo office is on the rental plan and shows BOTH sides — it is
+    // the showroom for the whole product, sales included.
+    plan: "rental",
+    price_baisa: 49_000,
+    both_modules: true,
     billing_cycle: "monthly",
     activated_at: isoStamp(addDays(today, -318)),
     current_period_start: isoStamp(periodStart),

@@ -869,13 +869,6 @@ describe("the ladder each policy answers to", () => {
       "one trail for the whole office. THE SENTENCE THAT USED TO BE HERE ENDED '…app.can_read_audit_entity gates each row by the ladder of the entity it witnesses', which is the same unverified claim catalogue-invariants.test.ts made about the same table, and R6-1 lived in the gap between them: neither list checked that the ladder that function names is the ladder the BASE TABLE uses. audit-ladder.test.ts now derives the audited entity_types from pg_trigger and requires, by execution across the whole seeded cast, that the readers of an entity's audit rows are a subset of the readers of the row it witnesses",
     subscription_invoices: "Lucent's billing of the office (§11), owner-only",
     subscription_invoice_lines: "as above",
-    unit_count_snapshots: "as above: what Lucent bills on",
-    subscription_adjustments:
-      "as above: what the office owes Lucent between two invoices (0064) — a unit restored from the archive mid-month, units added to an annual term — owner-only, written only by Lucent's billing functions",
-    sign_in_events:
-      "a person's workspace sign-ins (0066): no org_id, keyed to the person; written only by record_sign_in() for the caller's own sign-in, and the one read policy is app.is_platform_admin() — Lucent's own reading of how an account is used, for the quiet review flags. Exercised by ramp-and-archive.test.ts",
-    account_flag_reviews:
-      "Lucent's review notes ABOUT an office (0066), keyed by subject_org_id like demo_sandboxes: not the office's data and never theirs to read — the one read policy is app.is_platform_admin(), written only by admin_review_account_flag. Exercised by ramp-and-archive.test.ts",
     payment_gateway_connections:
       "the office's merchant account (§8.5.1), owner-only — one account, not one per product",
     payment_webhook_events: "the raw callbacks from that one account",
@@ -1068,7 +1061,9 @@ describe("the ladder each policy answers to", () => {
     expect(
       switcher
         .map((r) => r.attname)
-        .filter((name) => /^(billed_quantity|unit_rate_baisa|billing_cycle)$/.test(name)),
+        .filter((name) =>
+          /^(billing_cycle|plan|price_baisa|custom_price_baisa|legacy_price_baisa|legacy_price_until|discount_reason|decision_call_on|trial_started_at|converted_at|both_modules)$/.test(name)
+        ),
       "org_products now hands every member of the office Lucent's commercial terms with it, and the exception rested on it not doing that"
     ).toEqual([])
 

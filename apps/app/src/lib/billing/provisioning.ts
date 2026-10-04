@@ -13,7 +13,7 @@ import {
 import { flushAdminNotifications } from "./admin-notify"
 import { adminPaymentEvent, buildWorkspaceInviteEmail } from "./emails"
 import { capturePayPalOrder, getPayPalOrder, paypalConfigured } from "./paypal"
-import { subscriptionLineBaisa, type BillingCycle } from "./pricing"
+import { planPriceBaisa, type BillingCycle, type Plan } from "./pricing"
 import { paypalSettlement, recordSettlement, tapSettlement, type Settlement } from "./settlement"
 import { listRecentCharges, tapConfigured } from "./subscription-tap"
 
@@ -69,6 +69,8 @@ export type ProvisionFailureCode =
   | "slugInvalid"
   | "slugTaken"
   | "ownerEmailMissing"
+  /** 0071: this email has already had its free week. */
+  | "trialUsed"
   | "unavailable"
   | "server"
 
@@ -90,8 +92,13 @@ export type ProvisionInput = {
    */
   auto: boolean
   /** Admin-dialog overrides; the request row's own values otherwise. */
-  units?: number | null
+  plan?: Plan | null
   cycle?: BillingCycle | null
+  /**
+   * 0071: the free week — no money moved, no invoice, read-only after seven
+   * days unless the first invoice is paid. Never with a paymentReference.
+   */
+  trial?: boolean | null
   ownerEmail?: string | null
   officeName?: string | null
   /**
@@ -165,12 +172,21 @@ export const provisionCheckoutRequest = async (
     console.error(`[billing:provision] request ${input.requestId} carries no owner email`)
     return { ok: false, code: "ownerEmailMissing" }
   }
-  const units = input.units ?? request.units
-  if (!Number.isInteger(units) || units <= 0) {
-    console.error(`[billing:provision] request ${input.requestId} has no positive unit count`)
-    return { ok: false, code: "server" }
+  // A request from before the flat plans names no plan; every office then
+  // was a rental one (0071's backfill reads the same).
+  const plan: Plan = input.plan ?? request.plan ?? "rental"
+  if (!input.plan && !request.plan) {
+    console.warn(`[billing:provision] request ${input.requestId} names no plan; provisioning it as rental`)
   }
   const cycle: BillingCycle = input.cycle ?? request.cycle
+  // A payment reference means money moved: never a free week, whatever the row says.
+  const trial = !input.paymentReference && (input.trial ?? request.trial)
+  // The automatic doors either carry a payment or provision a free week the
+  // visitor asked for. Neither: nobody paid, and nothing opens.
+  if (input.auto && !input.paymentReference && !trial) {
+    console.error(`[billing:provision] request ${input.requestId} carries no payment and asked for no free week`)
+    return { ok: false, code: "notRequested" }
+  }
   const locale = request.locale
 
   // ── the slug ────────────────────────────────────────────────────────────────
@@ -211,10 +227,11 @@ export const provisionCheckoutRequest = async (
       p_name_en: officeName,
       p_name_ar: officeName,
       p_owner_email: ownerEmail,
-      p_units: units,
+      p_plan: plan,
       p_cycle: cycle,
       p_language: locale,
       p_payment_reference: input.paymentReference ?? null,
+      p_trial: trial,
     })
 
     if (!error) {
@@ -226,6 +243,10 @@ export const provisionCheckoutRequest = async (
         `[billing:provision] provision_subscription not deployed (pre-0041); request ${input.requestId} left standing`
       )
       return { ok: false, code: "unavailable" }
+    }
+    if (error.hint === "trial_used") {
+      console.warn(`[billing:provision] request ${input.requestId}: ${ownerEmail} has had its free week`)
+      return { ok: false, code: "trialUsed" }
     }
     if (error.code === "23505") {
       // unique_violation: taken, or claimed in the race window after the probe.
@@ -255,7 +276,7 @@ export const provisionCheckoutRequest = async (
     await recordSettlement(
       input.paymentReference,
       input.settlement === "tap"
-        ? tapSettlement(subscriptionLineBaisa(units, cycle))
+        ? tapSettlement(planPriceBaisa(plan, cycle))
         : input.settlement
     )
   }
@@ -280,8 +301,9 @@ export const provisionCheckoutRequest = async (
         orgName: officeName,
         slug,
         inviteUrl,
+        plan,
         cycle,
-        units,
+        trialEndsAt: trial ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() : null,
       })
       const channel = resolveEmailChannel()
       const result = await channel.send({ to: ownerEmail, ...email })
@@ -303,12 +325,13 @@ export const provisionCheckoutRequest = async (
     await sendAdminNotification(
       adminPaymentEvent({
         orgName: officeName,
-        event: "Workspace provisioned",
-        amountBaisa: subscriptionLineBaisa(units, cycle),
+        event: trial ? "Free week started" : "Workspace provisioned",
+        amountBaisa: trial ? null : planPriceBaisa(plan, cycle),
         invoiceNumber: null,
         occurredAt: new Date().toISOString(),
         detail:
-          `${slug}.${rootDomain} · owner ${ownerEmail} · ${cycle} · ${units} units` +
+          `${slug}.${rootDomain} · owner ${ownerEmail} · ${plan} · ${cycle}` +
+          (trial ? " · free week, no payment taken — set the decision call" : "") +
           (input.paymentReference ? ` · ref ${input.paymentReference}` : "") +
           (emailed ? "" : " · INVITATION EMAIL NOT SENT"),
       })
@@ -480,6 +503,62 @@ export const sweepPayPalCheckouts = async (): Promise<{
       }
     } catch (caught) {
       console.error(`[billing:paypal-sweep] order ${row.payment_order_id}`, caught)
+    }
+  }
+  return { ok: true, checked: rows.length, provisioned }
+}
+
+/**
+ * The free week's backstop (0071), beside the two payment ones above. The
+ * website's no-card signup records the request and nudges
+ * /api/internal/provision once; a nudge lost to a closed tab or a transient
+ * 5xx would leave the visitor waiting for an invitation that never comes. So
+ * every request still 'requested' that asked for a free week in the last 72
+ * hours is provisioned here through the same idempotent door. The database
+ * allows one free week per email address: a request from an address that
+ * has had one is left standing for the founder to see, and not retried.
+ */
+export const sweepFreeWeekRequests = async (): Promise<{
+  ok: boolean
+  checked: number
+  provisioned: number
+  note?: string
+}> => {
+  const admin = createAdminClient()
+  const { data, error } = await admin
+    .from("checkout_requests")
+    .select("id, email")
+    .eq("status", "requested")
+    .eq("trial", true)
+    .gte("created_at", new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString())
+    .limit(50)
+  if (error) {
+    // 42703 before 0071: no request can ask for a free week yet.
+    if (error.code !== "42703") console.error("[billing:free-week-sweep]", error.message)
+    return { ok: true, checked: 0, provisioned: 0, note: "checkout_requests unavailable" }
+  }
+
+  const rows = (data ?? []) as { id: string; email: string | null }[]
+  // The addresses among these that already had their week: asked once, here.
+  const emails = [...new Set(rows.map((row) => (row.email ?? "").toLowerCase()).filter(Boolean))]
+  const used = new Set<string>()
+  if (emails.length > 0) {
+    const { data: had } = await admin
+      .from("checkout_requests")
+      .select("email")
+      .eq("status", "provisioned")
+      .eq("trial", true)
+      .in("email", emails)
+    for (const row of (had ?? []) as { email: string | null }[]) used.add((row.email ?? "").toLowerCase())
+  }
+
+  let provisioned = 0
+  for (const row of rows) {
+    if (used.has((row.email ?? "").toLowerCase())) continue
+    const outcome = await provisionCheckoutRequest({ requestId: row.id, auto: true })
+    if (outcome.ok && !outcome.already) provisioned += 1
+    if (!outcome.ok) {
+      console.error(`[billing:free-week-sweep] request ${row.id} not provisioned: ${outcome.code}`)
     }
   }
   return { ok: true, checked: rows.length, provisioned }

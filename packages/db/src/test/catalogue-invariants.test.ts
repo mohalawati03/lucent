@@ -108,14 +108,14 @@ const seedTwoOrganisations = async () => {
       await tx.query(
         `insert into public.organizations
            (id, name_en, name_ar, slug, cr_number, phone, email, governorate,
-            subscription_status, billed_units, unit_rate_baisa)
-         values ($1, $2, 'منظمة', $3, $4, '+968 2400 0000', $5, 'Muscat', 'active', 10, 950)`,
+            subscription_status)
+         values ($1, $2, 'منظمة', $3, $4, '+968 2400 0000', $5, 'Muscat', 'active')`,
         [org.id, org.slug, org.slug, `CR-${org.slug}`, `office@${org.slug}.test`]
       )
       await tx.query(
         `insert into public.org_products
-           (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-         values ($1, 'property', 'active', 10, 950, now())`,
+           (org_id, product, status, plan, activated_at)
+         values ($1, 'property', 'active', 'rental', now())`,
         [org.id]
       )
       await tx.query(
@@ -499,13 +499,7 @@ describe("a function a client token can call that takes an id", () => {
     "public.generate_subscription_invoice(uuid,date)":
       "billing.test.ts (billing authorisation and isolation): an org owner handed generate_subscription_invoice another org's id, refused because it asserts app.is_billing_caller() (service role or platform admin) first, so no invoice or line is written; a service-role/admin caller builds one invoice with one line per active product at exact baisa",
     "public.archive_unit(uuid,text)":
-      "price-list.test.ts (0064): org B's manager handed archive_unit one of org A's units with a reason is refused because the unit is resolved inside app.current_org_id() before anything is written, so org A's unit stays active; a missing reason is refused, staff are refused by the manager ladder, and every guard names its reason",
-    "public.admin_grant_ramp_up(uuid,integer,text,date)":
-      "ramp-and-archive.test.ts (0066): an org owner handed admin_grant_ramp_up their own and another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() before reading anything, leaving the subscription untouched; an admin without a reason, or for 7 months, is refused, and a second grant to the same office is refused",
-    "public.admin_review_account_flag(uuid,text,numeric)":
-      "ramp-and-archive.test.ts (0066): an org owner handed admin_review_account_flag another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() first, so no review is written; an admin's review quiets the flag until its number doubles",
-    "public.admin_set_custom_rate(uuid,bigint,text,date)":
-      "price-list.test.ts (0064): an org owner handed admin_set_custom_rate their own and another org's id is refused with insufficient_privilege because it asserts app.is_platform_admin() before reading anything, leaving the negotiated rate untouched; an admin without a reason is refused, and an admin with one sets the rate the next invoice bills",
+      "two-plans.test.ts (0071): org B's manager handed archive_unit one of org A's units is refused because the unit is resolved inside app.current_org_id() before anything is written, so org A's unit stays active; staff are refused by the manager ladder, and each refusal of the one guardrail names its code",
     "public.mark_subscription_past_due(uuid,text)":
       "billing.test.ts (billing authorisation and isolation): an org owner handed mark_subscription_past_due another org's id, refused because it asserts app.is_billing_caller() first, leaving subscription_status untouched; a billing caller opens the 14-day grace window",
     "public.cancel_subscription(uuid,text,timestamp with time zone)":
@@ -517,7 +511,7 @@ describe("a function a client token can call that takes an id", () => {
     "public.set_commission_status(uuid,text)":
       "sales-module.test.ts (0059): org B's manager handed set_commission_status one of org A's commission ids is refused because the row is matched inside app.current_org_id(), leaving it pending; staff are refused by the manager ladder; an unknown status is refused; a manager marks it collected",
     "public.complete_unit_sale(uuid,bigint,uuid,uuid,boolean)":
-      "price-list.test.ts (0064): org B's manager handed complete_unit_sale one of org A's listings with the keep-managing answer is refused because the listing is resolved inside app.current_org_id(), so the listing stays open and no answer is written; a manager of the office completes a sale and the answer lands on the listing",
+      "two-plans.test.ts (0071, from 0064): org B's manager handed complete_unit_sale one of org A's listings with the keep-managing answer is refused because the listing is resolved inside app.current_org_id(), so the listing stays open and no answer is written; a manager of the office completes a sale and the answer lands on the listing",
     "public.complete_unit_sale(uuid,bigint,uuid,uuid)":
       "sales-module.test.ts (0059): org B's manager handed complete_unit_sale one of org A's listings is refused because the listing is resolved inside app.current_org_id(), and a closing agent from another office is refused by app.is_colleague(); a manager completes a sale and the commission splits exactly between the listing and closing agents",
     "public.developer_set_availability(uuid,text,text)":
@@ -550,7 +544,15 @@ describe("a function a client token can call that takes an id", () => {
       "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_delete a real pin's and a real office's id are refused by app.require_affiliate_admin, and the pin stays on the map",
     "public.map_convert_to_prospect(text,uuid)":
       "oman-map.test.ts (0067): an office owner, an office manager, a tenant and a visitor each handed map_convert_to_prospect a real pin's and a real office's id are refused by app.require_affiliate_admin before a prospect is minted; an aal2 admin converts a pin with a number, and a second pin with the same number joins the same prospect",
-    "public.provision_subscription(uuid,text,text,text,text,integer,billing_cycle,language_code,text)":
+    "public.admin_set_plan(uuid,text,billing_cycle,boolean,text)":
+      "two-plans.test.ts (0071): an office owner handed admin_set_plan their own and another office's id, and an aal1 admin, are refused with insufficient_privilege because it asserts app.is_platform_admin() and app.session_is_aal2() before reading anything, so both offices keep their plan; an aal2 admin without a reason or with an unknown plan is refused",
+    "public.admin_set_custom_price(uuid,bigint,text)":
+      "two-plans.test.ts (0071): an office owner handed admin_set_custom_price their own and another office's id, and an aal1 admin, are refused with insufficient_privilege because it asserts app.is_platform_admin() and app.session_is_aal2() first, leaving the price untouched; an aal2 admin without a reason is refused, and one with a reason sets the price the next invoice bills",
+    "public.admin_extend_trial(uuid,integer,text)":
+      "two-plans.test.ts (0071): an office owner handed admin_extend_trial another office's id and an aal1 admin are refused with insufficient_privilege before anything is read; an aal2 admin is refused 0 and 61 days, a missing reason and an office that has paid, and revives a free week that ran out",
+    "public.admin_set_decision_call(uuid,date)":
+      "two-plans.test.ts (0071): an office owner handed admin_set_decision_call their own and another office's id is refused with insufficient_privilege because it asserts app.is_platform_admin() and app.session_is_aal2() first; the date an aal2 admin sets is Lucent's alone — the owner reads null through org_product_billing",
+    "public.provision_subscription(uuid,text,text,text,text,text,billing_cycle,language_code,text,boolean)":
       "founder-command-center.test.ts (0041's lifecycle doors): an org owner and a no-org session each handed provision_subscription a checkout request, refused with insufficient_privilege because it asserts app.is_billing_caller() before reading the request, so no organisation, invoice or owner invitation is minted — the slug they asked for stays unclaimed",
   }
 
@@ -1316,7 +1318,7 @@ describe("what a client token can read, column by column", () => {
    * grant plus public.org_branding, and this is the rule that keeps it.
    */
   const COMMERCIAL =
-    /^(subscription_status|billed_units|unit_rate_baisa|billing_cycle|trial_ends_at|grace_period_ends_at|current_period_start|current_period_end|slug|custom_domain|billed_quantity)$/i
+    /^(subscription_status|billing_cycle|trial_ends_at|grace_period_ends_at|current_period_start|current_period_end|slug|custom_domain|price_baisa|custom_price_baisa|legacy_price_baisa|legacy_price_until|decision_call_on|both_modules)$/i
 
   it("tells a portal identity nothing about what the office pays Lucent", async () => {
     const rows = await readableColumns()
@@ -1445,7 +1447,6 @@ describe("the shape of a client SELECT grant", () => {
       "raw provider callbacks, owner-only and read-only to every client. The credentials that signed them live on payment_gateway_connections, which is column-enumerated",
     subscription_invoice_lines: "Lucent's billing of the office (§11), owner-only",
     subscription_invoices: "as above: the office reads its own invoices whole",
-    unit_count_snapshots: "what Lucent bills on, owner-only, append-only",
     user_product_roles:
       "the join between the two ladders: org, user, product, role and who granted it. There is nothing on the row to withhold, and the office reading its own roster is §4",
     users:
@@ -1480,7 +1481,7 @@ describe("the shape of a client SELECT grant", () => {
     {
       label: "Lucent's commercial terms",
       pattern:
-        /^(subscription_status|billed_units|unit_rate_baisa|billing_cycle|trial_ends_at|grace_period_ends_at|current_period_start|current_period_end|slug|custom_domain|billed_quantity)$/i,
+        /^(subscription_status|billing_cycle|trial_ends_at|grace_period_ends_at|current_period_start|current_period_end|slug|custom_domain|price_baisa|custom_price_baisa|legacy_price_baisa|legacy_price_until|decision_call_on|both_modules)$/i,
       portalOnly: true,
     },
   ]
@@ -1719,10 +1720,6 @@ describe("the audit trail over customer data", () => {
       tier: "a",
       why: "the raw provider callback, inserted once under service_role and never edited: it is already the immutable record of what the gateway said.",
     },
-    unit_count_snapshots: {
-      tier: "a",
-      why: "append-only by construction — it exists to be the record of what Lucent billed on, and nothing updates a snapshot.",
-    },
     organizations: {
       tier: "b",
       why: "the office's own row, whose platform columns are guarded by public.guard_organization_platform_columns() rather than by a policy, because with-check sees only the new row.",
@@ -1736,14 +1733,6 @@ describe("the audit trail over customer data", () => {
       why: "Lucent's billing of the office (§11): written by the platform, read by the office's owner.",
     },
     subscription_invoice_lines: { tier: "b", why: "as subscription_invoices above." },
-    unit_archive_events: {
-      tier: "b",
-      why: "it IS a trail (0066): every archive and restore of a unit, written only by the units trigger under definer rights — no client write grant reaches it — and read by the office's managers.",
-    },
-    subscription_adjustments: {
-      tier: "b",
-      why: "as subscription_invoices above (0064): money the office owes Lucent between two invoices, written only by the billing functions (unarchive_unit, run_midterm_billing, the invoice core) under definer rights — no client write grant reaches it — and read by the office's owner.",
-    },
     org_settings: {
       tier: "b",
       why: "the numbering counters, protected by something stronger than a trail: public.guard_org_numbering() refuses a rewind onto issued numbers from ANY role, service_role and the migration owner included.",

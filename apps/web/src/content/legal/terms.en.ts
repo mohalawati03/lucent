@@ -5,7 +5,7 @@ import type { LegalDoc } from "./types"
 export const termsEn = {
   slug: "terms",
   title: "Terms & Conditions",
-  updated: company.effectiveDate,
+  updated: "2026-10-04",
   intro: `These terms govern the subscription services provided by ${company.legalName} ("Lucent") and your use of this website. By subscribing to a Lucent service, your institution agrees to them.`,
   sections: [
     {
@@ -18,7 +18,6 @@ export const termsEn = {
             `"Lucent" (also "we" and "us") means ${company.legalName}, Commercial Registration No. ${company.crNumber}, registered at ${company.address}.`,
             '"Service" means the Lucent software-as-a-service systems, beginning with the Property & Rentals Management System, provided by subscription.',
             '"Customer" (also "you") means the institution that subscribes to the Service.',
-            '"Active unit" means a unit under the Customer\'s management in the current billing month.',
             '"Order" means the written or electronic agreement under which the Customer subscribes, including any agreed onboarding work.',
           ],
         },
@@ -54,15 +53,15 @@ export const termsEn = {
       blocks: [
         {
           type: "p",
-          text: 'The Property & Rentals Management System is priced at OMR 0.950 (or its equivalent in the billing currency) per active unit per month; archived units are free, and a month is never billed below OMR 15.000 or above OMR 250.000. An "active unit" is a unit in which money is moving or work is happening in the current billing month, as the Refund & Cancellation Policy sets out. There are no setup fees and no charges per staff, owner, or tenant account.',
+          text: "The Service is offered in two plans, each at a flat price (or its equivalent in the billing currency): Property Sales, for offices that sell property, at OMR 29 a month or OMR 290 a year; and Property Management, for offices that manage rentals for owners, at OMR 49 a month or OMR 490 a year. Each plan includes unlimited units, buildings, users, owners, tenants, clients and storage; archived units are free, and there are no setup, migration or training fees.",
         },
         {
           type: "p",
-          text: "Fees are invoiced monthly, or annually in advance where the Customer selects the annual plan, in which case twelve months of service are charged at the price of ten months. Invoicing is based on the number of active units, unless the Order states otherwise. Where value-added tax or other taxes apply under the laws of the Sultanate of Oman, they are stated separately on the invoice and payable in addition to the fees.",
+          text: "Fees are invoiced monthly, or annually in advance where the Customer selects the annual plan, in which case twelve months of service are charged at the price of ten months. Each invoice is one flat charge for the period, and nothing is counted; a negotiated price, where one is agreed, is recorded in the Order. Where value-added tax or other taxes apply under the laws of the Sultanate of Oman, they are stated separately on the invoice and payable in addition to the fees.",
         },
         {
           type: "p",
-          text: "Billing is based on the status of units recorded in the system. Lucent may review unit status and correct invoices retroactively for up to 3 months where records are found to be inaccurate. The client receives written notice before any correction.",
+          text: "A change of plan reaches the price from the next billing period, never in the middle of one. Prices change only with at least 60 days' written notice, never in the middle of a term already paid for, and never retroactively.",
         },
       ],
     },

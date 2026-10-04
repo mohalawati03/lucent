@@ -37,7 +37,7 @@ export const privacyEn = {
           type: "list",
           items: [
             "Form submissions: your name, organization, email address, phone number, the system you are interested in, and any message you write.",
-            "Subscription requests: your office name, contact person, email, phone number, and the plan and unit count you chose.",
+            "Subscription requests: your office name, contact person, email, phone number, and the plan and billing cycle you chose.",
             "Preferences: your language (Arabic or English) and theme choice, stored in your browser. The only cookie this site sets is the language-memory cookie; it identifies no one.",
             "Aggregate usage statistics: page views and referrers, collected without cookies or cross-site identifiers (Vercel Web Analytics).",
             "Technical logs: standard server logs such as IP address, browser type, and pages requested, kept for security and reliability.",

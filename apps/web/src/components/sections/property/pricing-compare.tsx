@@ -1,31 +1,34 @@
 import { getTranslations } from "next-intl/server"
 
-/* The comparison (founder doc §6): on what Lucent does, never on being
-   cheaper — at 0.950 it is not, and a prospect who checks would stop
-   believing everything else on the page. A tick is a word for screen
-   readers ("included"), a dash is "not offered". */
-const ROWS = ["minimum", "archived", "setup", "cheques", "brand", "developer", "listings"] as const
+/* The comparison (the pricing doc, 0071): on what Lucent does, never on being
+   cheaper — every row is true of Lucent and of what an office meets
+   elsewhere. A tick is a word for screen readers ("included"), a dash is
+   "not offered". */
+const ROWS = ["users", "buildings", "storage", "cheques", "brand", "listings", "developer", "setup"] as const
 
 type Cell = { kind: "text"; key: string } | { kind: "yes" } | { kind: "no" }
 
 const LUCENT: Record<(typeof ROWS)[number], Cell> = {
-  minimum: { kind: "text", key: "none" },
-  archived: { kind: "text", key: "free" },
-  setup: { kind: "text", key: "none" },
+  // Arabic agrees the word with its row: users غير محدودين, the rest غير محدودة
+  users: { kind: "text", key: "unlimitedUsers" },
+  buildings: { kind: "text", key: "unlimited" },
+  storage: { kind: "text", key: "unlimited" },
   cheques: { kind: "yes" },
   brand: { kind: "yes" },
-  developer: { kind: "yes" },
   listings: { kind: "yes" },
+  developer: { kind: "yes" },
+  setup: { kind: "text", key: "none" },
 }
 
 const OTHERS: Record<(typeof ROWS)[number], Cell> = {
-  minimum: { kind: "text", key: "mostHave" },
-  archived: { kind: "text", key: "counted" },
-  setup: { kind: "text", key: "common" },
+  users: { kind: "text", key: "usersLimited" },
+  buildings: { kind: "text", key: "lowerTiers" },
+  storage: { kind: "text", key: "limitedF" },
   cheques: { kind: "no" },
-  brand: { kind: "text", key: "limited" },
-  developer: { kind: "no" },
+  brand: { kind: "text", key: "limitedM" },
   listings: { kind: "no" },
+  developer: { kind: "no" },
+  setup: { kind: "text", key: "common" },
 }
 
 export async function PricingCompare() {

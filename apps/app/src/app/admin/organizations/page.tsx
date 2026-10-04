@@ -2,18 +2,18 @@ import { getTranslations } from "next-intl/server"
 
 import { ClientsRegister, type ClientRow } from "@/components/admin/clients-register"
 import { CreateOrgDialog } from "@/components/admin/create-org-dialog"
-import { listOrganizations, listSubscriptionMeters } from "@/components/admin/data"
+import { listOrganizations, subscriptionOf } from "@/components/admin/data"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
-import { meterMonth, paidMonths } from "@/lib/billing/pricing"
+import { monthlyEquivalentBaisa } from "@/lib/billing/pricing"
 import { displayName, formatDate, formatMoney } from "@/lib/format"
 
 /**
  * The Clients register (§11, reframed by 0042): every client Lucent serves,
  * with the commercial facts AND the person to call — owner contact off the
- * 0042 directory with the checkout request as fallback, cycle, units, status,
+ * 0042 directory with the checkout request as fallback, plan, cycle, status,
  * renewal date and the monthly value of the account. Filtering (status, cycle,
  * free text over name / address / owner) happens in the browser inside
  * ClientsRegister: the server formats every row once, in the reader's locale,
@@ -28,36 +28,34 @@ export default async function AdminOrganizationsPage() {
   const locale = (await resolveLocale()) as Locale
   const t = await getTranslations("admin.orgs")
   const tDetail = await getTranslations("admin.detail")
+  const tPlan = await getTranslations("admin.plan")
 
-  const [orgs, meters] = await Promise.all([listOrganizations(), listSubscriptionMeters()])
-
-  const nf = new Intl.NumberFormat(
-    locale === "ar" ? "ar-OM-u-nu-latn" : "en-OM"
-  )
+  const orgs = await listOrganizations()
 
   const rows: ClientRow[] = orgs.map((org) => {
     const ownerName = org.ownerContact
       ? displayName(org.ownerContact.name, org.ownerContact.nameAr, locale)
       : ""
+    const sub = subscriptionOf(org)
+    const plan = sub?.plan ?? "rental"
+    const planName = tPlan(plan === "sales" ? "planSales" : "planRental")
     return {
       id: org.id,
       name: displayName(org.nameEn, org.nameAr, locale),
       slug: org.slug,
       status: org.status,
       cycle: org.billingCycle,
-      unitsLabel: nf.format(org.billedUnits),
+      plan,
+      planLabel: sub?.bothModules ? tPlan("withBoth", { plan: planName }) : planName,
       periodEnd: formatDate(org.currentPeriodEnd, locale),
-      // The monthly-equivalent worth of the account, off the meter (0064):
-      // the bracket or agreed rate, the 25 / 250 OMR minimum and maximum, and
-      // an annual term's ten paid months spread over twelve. A database
-      // without the meter prices the billed count at list terms.
-      monthlyEquivalent: t("amountPerMonth", {
-        amount: formatMoney(
-          meters?.get(org.id)?.mrrBaisa ??
-            Math.round((meterMonth(org.billedUnits).amountBaisa * paidMonths(org.billingCycle)) / (org.billingCycle === "annual" ? 12 : 1)),
-          locale
-        ),
-      }),
+      // The monthly-equivalent worth of the account (0071): its price, an
+      // annual one ÷ 12 — what the MRR sums. A free week is worth nothing yet.
+      monthlyEquivalent:
+        org.status === "trial" || !sub
+          ? "—"
+          : t("amountPerMonth", {
+              amount: formatMoney(monthlyEquivalentBaisa(sub.currentPriceBaisa, sub.billingCycle), locale),
+            }),
       ownerName: ownerName === "" ? null : ownerName,
       ownerEmail: org.ownerContact?.email ?? null,
       ownerPhone: org.ownerContact?.phone ?? null,

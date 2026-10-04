@@ -8,7 +8,7 @@ import { resolveEmailChannel } from "@/lib/notifications/channel"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 import { adminNewCheckoutRequest, type EmailContent, type Messages } from "./emails"
-import { subscriptionLineBaisa } from "./pricing"
+import { isPlan, planPriceBaisa, type Plan } from "./pricing"
 
 /**
  * Shared plumbing for the billing crons: loading a language's message tree once,
@@ -99,7 +99,10 @@ export type CheckoutRequestRecord = {
   phone: string | null
   officeName: string | null
   cycle: CheckoutRequestCycle
-  units: number
+  /** 0071: the plan the visitor chose; null on a request from before the flat plans. */
+  plan: Plan | null
+  /** 0071: a free week asked for — no card, no payment. */
+  trial: boolean
   status: string
   /** The language the visitor checked out in — what provisioning stamps on the
    *  org and what the owner-invitation email is written in. */
@@ -114,11 +117,6 @@ export type CheckoutRequestRecord = {
 
 const text = (value: unknown): string | null =>
   typeof value === "string" && value.trim() !== "" ? value : null
-
-const count = (value: unknown): number => {
-  const n = Number(value)
-  return Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : 0
-}
 
 /**
  * A deliberately loose reading of a checkout_requests row. The 0038 migration
@@ -136,13 +134,11 @@ export const looseCheckoutRequest = (row: Record<string, unknown>): CheckoutRequ
   officeName:
     text(row.office_name) ?? text(row.office) ?? text(row.company_name) ?? text(row.company),
   cycle:
-    (text(row.plan_cycle) ??
-      text(row.billing_cycle) ??
-      text(row.plan) ??
-      text(row.cycle)) === "annual"
+    (text(row.plan_cycle) ?? text(row.billing_cycle) ?? text(row.cycle)) === "annual"
       ? "annual"
       : "monthly",
-  units: count(row.units ?? row.unit_count ?? row.units_count),
+  plan: isPlan(row.plan) ? row.plan : null,
+  trial: row.trial === true,
   status: text(row.status) ?? "new",
   locale: text(row.locale) === "ar" ? "ar" : "en",
   createdAt: text(row.created_at) ?? text(row.submitted_at) ?? text(row.inserted_at),
@@ -206,8 +202,9 @@ export const processNewCheckoutRequests = async (): Promise<{
       phone: row.phone,
       officeName: row.officeName,
       cycle: row.cycle,
-      units: row.units,
-      totalBaisa: subscriptionLineBaisa(row.units, row.cycle),
+      plan: row.plan,
+      trial: row.trial,
+      totalBaisa: row.plan ? planPriceBaisa(row.plan, row.cycle) : null,
       requestedAt: row.createdAt,
     })
     const result = await sendAdminNotification(content)

@@ -13,6 +13,7 @@ import type { ProductRole } from "@/lib/auth"
 import { LucentMark } from "@/components/auth/lucent-signature"
 
 import { NavLink } from "./nav-link"
+import type { OrgModule } from "@/lib/modules"
 import { railEntriesFor } from "./nav"
 import { OrgMark } from "./org-mark"
 import { RailCluster } from "./rail-cluster"
@@ -78,6 +79,8 @@ export type RailChrome = {
    * their path and no role is ever synthesised on their behalf.
    */
   propertyRole?: ProductRole | null
+  /** STAFF ONLY, like the role: the modules the office sees (0071). */
+  modules?: OrgModule[]
 }
 
 /**
@@ -147,7 +150,7 @@ export const WorkspaceSidebar = async ({
      render never calls railEntriesFor and never reads a role off the chrome. */
   const entries: RailDestination[] =
     destinations ??
-    railEntriesFor(chrome.propertyRole ?? null).map((entry) =>
+    railEntriesFor(chrome.propertyRole ?? null, chrome.modules).map((entry) =>
       entry.kind === "link"
         ? {
             kind: "link" as const,

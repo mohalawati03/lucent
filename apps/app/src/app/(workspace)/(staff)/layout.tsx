@@ -86,7 +86,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
   // Translated here, on the server: the client component that matches the path
   // holds no message catalogue of its own.
   const titleRoutes: { href: string; label: string; exact?: boolean }[] = [
-    ...navFor(propertyNav, chrome.propertyRole).map((item) => ({
+    ...navFor(propertyNav, chrome.propertyRole, chrome.modules).map((item) => ({
       href: item.href,
       label: tProperty(item.key),
       exact: item.exact,
@@ -227,7 +227,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
                   <div className="flex shrink-0 items-center gap-3">
                     {canCreate && (
                       <span data-tour="create" className="flex">
-                        <CreateMenu />
+                        <CreateMenu modules={chrome.modules} />
                       </span>
                     )}
                     {chrome.propertyRole && (

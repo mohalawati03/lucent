@@ -29,11 +29,8 @@ type Supabase = Awaited<ReturnType<typeof createServerSupabase>>
  * overdue rent always above expiring contracts and vacancies.
  */
 
-/**
- * Urgency order, top to bottom (§8.1) — the rows the counts RPC answers; the
- * owner's rate warning (0064) is placed among them apart, after the money rows.
- */
-const ORDER: Exclude<QueueKey, "rate_rise" | "ramp_ending">[] = [
+/** Urgency order, top to bottom (§8.1). */
+const ORDER: QueueKey[] = [
   "bounced_cheques",
   "overdue_rent",
   "ready_to_deposit",
@@ -68,9 +65,6 @@ const ORDER: Exclude<QueueKey, "rate_rise" | "ramp_ending">[] = [
  *     plain ?status=expiring shows only rows the job has already transitioned.
  */
 const HREF: Record<QueueKey, string | null> = {
-  // 0064/0066: the owner's Subscription tab, where the meter and the warnings live
-  rate_rise: "/settings/subscription",
-  ramp_ending: "/settings/subscription",
   bounced_cheques: "/cheques?status=bounced",
   overdue_rent: "/contracts?overdue=1",
   ready_to_deposit: "/cheques?status=pending&ready=1",
@@ -104,64 +98,9 @@ const TOTAL_OF: Partial<Record<QueueKey, keyof TotalsRow>> = {
   ready_to_deposit: "ready_to_deposit_baisa",
 }
 
-/** 0064/0066's public.subscription_meter(), the fields the warnings need. */
-type MeterRow = {
-  rate_rise: boolean
-  live_active: number
-  next_rate_baisa: number
-  next_count_on: string
-  ramp_active?: boolean
-  ramp_days_left?: number | null
-  ramp_full_price_from?: string | null
-  ramp_month_now?: number | null
-  ramp_month_after?: number | null
-}
-
-/**
- * The owner's billing warnings, read from one meter: the rate about to rise
- * (0064 §3.3 — the live count has fallen into a dearer bracket) and the
- * ramp-up offer ending within 30 days (0066 — a bill that doubles without
- * warning is how a client is lost in month four). Owner only — the
- * subscription is the owner's — and a failed or older read adds no row.
- * Amounts travel as baisa strings; the surface formats them.
- */
-const ownerBillingRows = async (supabase: Supabase): Promise<QueueRow[]> => {
-  const { data, error } = await supabase.rpc("subscription_meter")
-  const meter = (data as MeterRow | null) ?? null
-  if (error || !meter) return []
-  const rows: QueueRow[] = []
-  if (meter.ramp_active && meter.ramp_full_price_from && Number(meter.ramp_days_left) <= 30) {
-    rows.push({
-      key: "ramp_ending",
-      count: 1,
-      totalBaisa: null,
-      href: HREF.ramp_ending,
-      params: {
-        date: meter.ramp_full_price_from,
-        afterBaisa: String(Number(meter.ramp_month_after ?? 0)),
-        nowBaisa: String(Number(meter.ramp_month_now ?? 0)),
-      },
-    })
-  }
-  if (meter.rate_rise) {
-    rows.push({
-      key: "rate_rise",
-      count: 1,
-      totalBaisa: null,
-      href: HREF.rate_rise,
-      params: {
-        units: String(Number(meter.live_active)),
-        rate: String(Number(meter.next_rate_baisa)),
-        date: meter.next_count_on,
-      },
-    })
-  }
-  return rows
-}
-
 export const getTaskQueue = async (
   supabase: Supabase,
-  options: { isManager: boolean; isOwner?: boolean }
+  options: { isManager: boolean }
 ): Promise<QueueRow[]> => {
   const { data: countsData, error: countsError } = await supabase.rpc("dashboard_queue_counts")
   if (countsError) throw new Error(countsError.message)
@@ -176,7 +115,7 @@ export const getTaskQueue = async (
     totals = (Array.isArray(totalsData) ? totalsData[0] : totalsData) as TotalsRow | null
   }
 
-  const rows: QueueRow[] = ORDER.map((key) => {
+  return ORDER.map((key) => {
     const totalKey = TOTAL_OF[key]
     const totalBaisa =
       options.isManager && totals && totalKey ? Number(totals[totalKey] ?? 0) : null
@@ -194,11 +133,4 @@ export const getTaskQueue = async (
       href,
     }
   })
-
-  // The owner's warnings rank after the two problems already costing money
-  // (bounced cheques, overdue rent): each is a deadline, not yet a loss.
-  if (options.isOwner) {
-    rows.splice(2, 0, ...(await ownerBillingRows(supabase)))
-  }
-  return rows
 }

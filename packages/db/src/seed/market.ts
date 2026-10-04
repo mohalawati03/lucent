@@ -972,11 +972,4 @@ export const fillColumnDefaults = (ctx: DemoContext): void => {
       }
     }
   }
-
-  // The bill counts active units (0051/0056): not income sources, not archived.
-  const active = ctx.rows.units.filter(
-    (u) => !INCOME_TYPES.includes(String(u.type)) && !u.archived_at && !u.deleted_at
-  ).length
-  for (const org of ctx.rows.organizations) org.billed_units = active
-  for (const product of ctx.rows.org_products) product.billed_quantity = active
 }

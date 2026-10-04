@@ -8,6 +8,7 @@ import { StatusBadge } from "@/components/admin/status-badge"
 import { EmptyState } from "@/components/shared/empty-state"
 import { Badge } from "@/components/ui/badge"
 import { SearchInput } from "@/components/ui/search-input"
+import type { Plan } from "@/lib/billing/pricing"
 import { cn } from "@/lib/utils"
 import type { SubscriptionStatus } from "@/components/admin/data"
 
@@ -19,7 +20,7 @@ import type { SubscriptionStatus } from "@/components/admin/data"
  * filtering in the browser costs nothing, keeps every keystroke off the
  * network, and leaves the data layer exactly as auditable as it was.
  *
- * The filters are a status pill-group, a cycle toggle and one debounced text
+ * The filters are a status pill-group, a plan and a cycle toggle and one debounced text
  * search over name, address and owner contact. A filter that hides every row
  * says so with the FILTERED empty state — rows exist, they are excluded —
  * never with the "no clients yet" one (§12's two empties).
@@ -32,8 +33,10 @@ export type ClientRow = {
   slug: string
   status: SubscriptionStatus
   cycle: "monthly" | "annual"
+  /** 0071: the plan, and its name with "both modules" when Lucent arranged both. */
+  plan: Plan
+  planLabel: string
   /** Formatted strings, locale already applied. */
-  unitsLabel: string
   periodEnd: string
   monthlyEquivalent: string
   ownerName: string | null
@@ -58,6 +61,8 @@ const STATUS_FILTERS = [
 ] as const
 
 const CYCLE_FILTERS = ["all", "monthly", "annual"] as const
+
+const PLAN_FILTERS = ["all", "sales", "rental"] as const
 
 const th =
   "sticky top-0 z-10 border-b border-border bg-card px-3 py-2 text-start text-xs font-semibold text-muted-foreground"
@@ -84,12 +89,14 @@ export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
   const [status, setStatus] =
     React.useState<(typeof STATUS_FILTERS)[number]>("all")
   const [cycle, setCycle] = React.useState<(typeof CYCLE_FILTERS)[number]>("all")
+  const [plan, setPlan] = React.useState<(typeof PLAN_FILTERS)[number]>("all")
   const [query, setQuery] = React.useState("")
 
   const needle = query.trim().toLowerCase()
   const filtered = rows.filter((row) => {
     if (status !== "all" && row.status !== status) return false
     if (cycle !== "all" && row.cycle !== cycle) return false
+    if (plan !== "all" && row.plan !== plan) return false
     if (needle === "") return true
     return [
       row.name,
@@ -127,6 +134,19 @@ export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
               className={pillClass(status === key)}
             >
               {key === "all" ? t("filterAll") : tStatus(key)}
+            </button>
+          ))}
+        </div>
+        <div role="group" aria-label={t("filterPlan")} className="flex flex-wrap gap-1">
+          {PLAN_FILTERS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={plan === key}
+              onClick={() => setPlan(key)}
+              className={pillClass(plan === key)}
+            >
+              {key === "all" ? t("filterAll") : key === "sales" ? t("planSales") : t("planRental")}
             </button>
           ))}
         </div>
@@ -175,10 +195,10 @@ export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
                   {t("colOwner")}
                 </th>
                 <th scope="col" className={th}>
-                  {t("colCycle")}
+                  {t("colPlan")}
                 </th>
-                <th scope="col" className={cn(th, "text-end")}>
-                  {t("colUnits")}
+                <th scope="col" className={th}>
+                  {t("colCycle")}
                 </th>
                 <th scope="col" className={th}>
                   {t("colStatus")}
@@ -246,17 +266,13 @@ export function ClientsRegister({ rows }: { rows: ClientRow[] }) {
                       <span className="text-xs text-muted-foreground">—</span>
                     )}
                   </td>
+                  <td className={cn(td, "text-sm text-foreground")}>{row.planLabel}</td>
                   <td className={td}>
                     <Badge variant="outline">
                       {row.cycle === "annual"
                         ? t("cycleAnnual")
                         : t("cycleMonthly")}
                     </Badge>
-                  </td>
-                  <td className={cn(td, "text-end")}>
-                    <span className="numeric tabular-nums text-foreground">
-                      {row.unitsLabel}
-                    </span>
                   </td>
                   <td className={td}>
                     <div className="flex flex-col items-start gap-1">

@@ -9,8 +9,9 @@ import {
   provisionCheckoutRequest,
   type ProvisionFailureCode,
 } from "@/lib/billing/provisioning"
-import type { BillingCycle } from "@/lib/billing/pricing"
+import { isPlan, type BillingCycle } from "@/lib/billing/pricing"
 import { publicEnv } from "@/lib/env"
+import { forgetOrg } from "@/lib/supabase/org-lookup"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 import type { ProductKey, SubscriptionStatus } from "./data"
@@ -257,6 +258,7 @@ export type ProvisionRequestResult =
         | "slugTaken"
         | "slugInvalid"
         | "notRequested"
+        | "trialUsed"
         | "unavailable"
         | "server"
     }
@@ -270,6 +272,7 @@ const PROVISION_ERROR: Record<
   slugInvalid: "slugInvalid",
   slugTaken: "slugTaken",
   ownerEmailMissing: "fields",
+  trialUsed: "trialUsed",
   unavailable: "unavailable",
   server: "server",
 }
@@ -292,11 +295,13 @@ export async function provisionRequest(
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase()
   const officeName = String(formData.get("officeName") ?? "").trim()
   const ownerEmail = String(formData.get("ownerEmail") ?? "").trim()
-  const units = Number(formData.get("units") ?? 0)
+  const plan = String(formData.get("plan") ?? "")
   const cycle: BillingCycle =
     String(formData.get("cycle") ?? "monthly") === "annual" ? "annual" : "monthly"
+  // 0071: the free week, no money moved — or a paid start (a bank transfer)
+  const trial = String(formData.get("trial") ?? "") === "on"
 
-  if (!requestId || !slug || !officeName || !ownerEmail || !Number.isInteger(units) || units <= 0) {
+  if (!requestId || !slug || !officeName || !ownerEmail || !isPlan(plan)) {
     return { ok: false, error: "fields" }
   }
 
@@ -304,8 +309,9 @@ export async function provisionRequest(
     requestId,
     slugOverride: slug,
     auto: false,
-    units,
+    plan,
     cycle,
+    trial,
     ownerEmail,
     officeName,
   })
@@ -384,108 +390,125 @@ export async function markInvoicePaid(
   return { ok: true }
 }
 
-/**
- * A negotiated per-unit rate on a client's subscription (0064), or none: an
- * empty rate clears it and the client returns to the list and its brackets.
- * The reason is required — the record must say why a client pays less than
- * the list — and an end date, when given, must be ahead. The database checks
- * every one of these again (public.admin_set_custom_rate).
- */
-export async function setCustomRate(
-  orgId: string,
-  rateOmr: string,
-  reason: string,
-  until: string
-): Promise<ActionResult> {
-  const blocked = await requireStepUp()
-  if (blocked) return blocked
-
-  const raw = rateOmr.trim()
-  let rateBaisa: number | null = null
-  if (raw !== "") {
-    if (!/^\d+(\.\d{1,3})?$/.test(raw)) return { ok: false, error: "rate" }
-    const [whole, fraction = ""] = raw.split(".")
-    rateBaisa = Number(whole) * 1000 + Number(fraction.padEnd(3, "0"))
-    if (!Number.isSafeInteger(rateBaisa)) return { ok: false, error: "rate" }
-  }
-  const why = reason.trim()
-  if (rateBaisa !== null && why === "") return { ok: false, error: "reason" }
-  const end = until.trim()
-  if (end !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(end)) return { ok: false, error: "until" }
-
-  const supabase = await createServerSupabase()
-  const { error } = await supabase.rpc("admin_set_custom_rate", {
-    p_org_id: orgId,
-    p_rate_baisa: rateBaisa,
-    p_reason: rateBaisa === null ? null : why,
-    p_until: rateBaisa === null || end === "" ? null : end,
-  })
-  if (error) {
-    if (error.hint === "reason_required") return { ok: false, error: "reason" }
-    if (/future day/.test(error.message)) return { ok: false, error: "until" }
-    return { ok: false, error: error.message }
-  }
-
-  revalidateOrg(orgId)
-  revalidatePath("/admin/subscribers")
-  return { ok: true }
+/** "29.000" or "390" → baisa; null for an empty field; NaN for anything else. */
+const omrToBaisa = (raw: string): number | null => {
+  const value = raw.trim()
+  if (value === "") return null
+  if (!/^\d+(\.\d{1,3})?$/.test(value)) return Number.NaN
+  const [whole, fraction = ""] = value.split(".")
+  const baisa = Number(whole) * 1000 + Number(fraction.padEnd(3, "0"))
+  return Number.isSafeInteger(baisa) ? baisa : Number.NaN
 }
 
 /**
- * Grant the ramp-up offer (0066): 1–6 months from a start day, with the reason
- * required. Once per office, ever — the database refuses a second grant.
+ * The office's plan and cycle (0071), and whether Lucent arranged both sides
+ * for it. The module it sees switches at once; the price moves with the next
+ * invoice — nothing mid-period. A change of cycle ends any negotiated or old
+ * per-unit price. public.admin_set_plan checks every one of these again.
  */
-export async function grantRampUp(
+export async function setPlan(
   orgId: string,
-  months: number,
-  start: string,
+  plan: string,
+  cycle: string,
+  bothModules: boolean,
   reason: string
 ): Promise<ActionResult> {
   const blocked = await requireStepUp()
   if (blocked) return blocked
 
+  if (!isPlan(plan)) return { ok: false, error: "plan" }
+  if (cycle !== "monthly" && cycle !== "annual") return { ok: false, error: "cycle" }
   const why = reason.trim()
   if (why === "") return { ok: false, error: "reason" }
-  if (!Number.isInteger(months) || months < 1 || months > 6) return { ok: false, error: "months" }
-  const day = start.trim()
-  if (day !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, error: "start" }
 
   const supabase = await createServerSupabase()
-  const { error } = await supabase.rpc("admin_grant_ramp_up", {
+  const { error } = await supabase.rpc("admin_set_plan", {
     p_org_id: orgId,
-    p_months: months,
+    p_plan: plan,
+    p_cycle: cycle,
+    p_both_modules: bothModules,
     p_reason: why,
-    p_start: day === "" ? null : day,
   })
-  if (error) {
-    if (error.hint === "already_granted") return { ok: false, error: "already" }
-    if (error.hint === "reason_required") return { ok: false, error: "reason" }
-    if (error.hint === "months") return { ok: false, error: "months" }
-    return { ok: false, error: error.message }
-  }
+  if (error) return { ok: false, error: error.message }
+
+  // the office's rail follows its plan: its cached context must go too
+  forgetOrg(orgId)
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
+  return { ok: true }
+}
+
+/**
+ * A negotiated price for one period of the office's cycle (§3.4), or none: an
+ * empty price returns the office to its plan's list price. Never without the
+ * reason. (The internal floor for reference clients is the dialog's warning,
+ * never a rule a client sees.)
+ */
+export async function setCustomPrice(
+  orgId: string,
+  priceOmr: string,
+  reason: string
+): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const priceBaisa = omrToBaisa(priceOmr)
+  if (Number.isNaN(priceBaisa)) return { ok: false, error: "price" }
+  const why = reason.trim()
+  if (priceBaisa !== null && why === "") return { ok: false, error: "reason" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_set_custom_price", {
+    p_org_id: orgId,
+    p_price_baisa: priceBaisa,
+    p_reason: priceBaisa === null ? null : why,
+  })
+  if (error) return { ok: false, error: error.message }
 
   revalidateOrg(orgId)
   revalidatePath("/admin/subscribers")
   return { ok: true }
 }
 
-/** "Reviewed": the flag goes quiet at today's number, until it doubles (0066). */
-export async function reviewAccountFlag(
-  orgId: string,
-  flag: string,
-  metric: number
-): Promise<ActionResult> {
+/** More days for a free week — and a run-out one back to life (0071). */
+export async function extendTrial(orgId: string, days: number, reason: string): Promise<ActionResult> {
   const blocked = await requireStepUp()
   if (blocked) return blocked
 
+  if (!Number.isInteger(days) || days < 1 || days > 60) return { ok: false, error: "days" }
+  const why = reason.trim()
+  if (why === "") return { ok: false, error: "reason" }
+
   const supabase = await createServerSupabase()
-  const { error } = await supabase.rpc("admin_review_account_flag", {
+  const { error } = await supabase.rpc("admin_extend_trial", {
     p_org_id: orgId,
-    p_flag: flag,
-    p_metric: metric,
+    p_days: days,
+    p_reason: why,
+  })
+  if (error) return { ok: false, error: /has a subscription/.test(error.message) ? "paid" : error.message }
+
+  forgetOrg(orgId)
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
+  return { ok: true }
+}
+
+/** The founder's decision call with a trial office (§3), or none. */
+export async function setDecisionCall(orgId: string, day: string): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+
+  const value = day.trim()
+  if (value !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return { ok: false, error: "date" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_set_decision_call", {
+    p_org_id: orgId,
+    p_on: value === "" ? null : value,
   })
   if (error) return { ok: false, error: error.message }
-  revalidatePath("/admin/review")
-  revalidatePath("/admin")
+
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
   return { ok: true }
 }

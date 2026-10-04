@@ -39,7 +39,6 @@ export const TABLE_ORDER = [
   "documents",
   "notifications",
   "invitations",
-  "unit_count_snapshots",
   "subscription_invoices",
   "subscription_invoice_lines",
   "audit_log",

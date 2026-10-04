@@ -5,6 +5,7 @@ import {
   type CheckoutRequestRecord,
 } from "@/lib/billing/dispatch"
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config"
+import { isPlan, type Plan } from "@/lib/billing/pricing"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -67,7 +68,6 @@ const num = (value: unknown): number => {
 export type AdminMetrics = {
   mrrBaisa: number
   arrBaisa: number
-  unitsUnderManagement: number
   orgsTotal: number
   orgsTrial: number
   orgsActive: number
@@ -90,7 +90,6 @@ export const getAdminMetrics = async (): Promise<AdminMetrics | null> => {
   return {
     mrrBaisa: num(row.mrr_baisa),
     arrBaisa: num(row.arr_baisa),
-    unitsUnderManagement: num(row.units_under_management),
     orgsTotal: num(row.orgs_total),
     orgsTrial: num(row.orgs_trial),
     orgsActive: num(row.orgs_active),
@@ -101,21 +100,65 @@ export const getAdminMetrics = async (): Promise<AdminMetrics | null> => {
   }
 }
 
-export type UnitsGrowthPoint = { month: string; units: number }
+// ── the founder's business figures (0071) ─────────────────────────────────────
 
-export const getUnitsGrowth = async (
-  months = 12
-): Promise<UnitsGrowthPoint[]> => {
+export type BusinessSummary = {
+  clients: { sales: number; rental: number; total: number }
+  mrrBaisa: number
+  arrBaisa: number
+  mrrByPlan: { sales: number; rental: number }
+  newMonth: number
+  churnedMonth: number
+  netMonth: number
+  goalBaisa: number
+  goalPct: number
+  needed: { sales: number; rental: number; mixed: number }
+  trials: {
+    running: number
+    endingSoon: number
+    withoutCall: number
+    converted: number
+    finished: number
+    conversionPct: number | null
+  }
+}
+
+/**
+ * Clients by plan, MRR and ARR, new and churned this month, MRR against the
+ * 800 OMR goal and the clients still needed to reach it, and the trials —
+ * one admin_business_summary() round trip (0071). Null before 0071 or on any
+ * failure, and the pages leave the figures out quietly.
+ */
+export const getBusinessSummary = async (): Promise<BusinessSummary | null> => {
   const supabase = await createServerSupabase()
-  const { data, error } = await supabase.rpc("admin_units_growth", {
-    p_months: months,
-  })
-  if (error || !data) return []
-
-  return (data as Record<string, unknown>[]).map((row) => ({
-    month: String(row.bucket_month),
-    units: num(row.units),
-  }))
+  const { data, error } = await supabase.rpc("admin_business_summary")
+  if (error || !data) return null
+  const row = data as Record<string, unknown>
+  const obj = (value: unknown) => (value && typeof value === "object" ? (value as Record<string, unknown>) : {})
+  const clients = obj(row.clients)
+  const byPlan = obj(row.mrr_by_plan)
+  const needed = obj(row.needed)
+  const trials = obj(row.trials)
+  return {
+    clients: { sales: num(clients.sales), rental: num(clients.rental), total: num(clients.total) },
+    mrrBaisa: num(row.mrr_baisa),
+    arrBaisa: num(row.arr_baisa),
+    mrrByPlan: { sales: num(byPlan.sales), rental: num(byPlan.rental) },
+    newMonth: num(row.new_month),
+    churnedMonth: num(row.churned_month),
+    netMonth: num(row.net_month),
+    goalBaisa: num(row.goal_baisa),
+    goalPct: num(row.goal_pct),
+    needed: { sales: num(needed.sales), rental: num(needed.rental), mixed: num(needed.mixed) },
+    trials: {
+      running: num(trials.running),
+      endingSoon: num(trials.ending_soon),
+      withoutCall: num(trials.without_call),
+      converted: num(trials.converted),
+      finished: num(trials.finished),
+      conversionPct: trials.conversion_pct === null || trials.conversion_pct === undefined ? null : num(trials.conversion_pct),
+    },
+  }
 }
 
 // ── revenue summary (0042 command center) ────────────────────────────────────
@@ -128,8 +171,6 @@ export type RevenueSummary = {
   atRiskMonthBaisa: number
   monthlyOrgs: number
   annualOrgs: number
-  monthlyUnits: number
-  annualUnits: number
   newOrgsMonth: number
   pendingCancellations: number
   cancelledMonth: number
@@ -161,8 +202,6 @@ export const getRevenueSummary = async (): Promise<RevenueSummary | null> => {
     atRiskMonthBaisa: num(row.at_risk_month_baisa),
     monthlyOrgs: num(row.monthly_orgs),
     annualOrgs: num(row.annual_orgs),
-    monthlyUnits: num(row.monthly_units),
-    annualUnits: num(row.annual_units),
     newOrgsMonth: num(row.new_orgs_month),
     pendingCancellations: num(row.pending_cancellations),
     cancelledMonth: num(row.cancelled_month),
@@ -340,11 +379,25 @@ export const parseCancellationReason = (
 export type OrgProduct = {
   product: ProductKey
   status: SubscriptionStatus
-  billedQuantity: number
-  unitRateBaisa: number
+  /** 0071: the plan, its list price for one period, and what it bills now. */
+  plan: Plan
+  bothModules: boolean
+  priceBaisa: number
+  customPriceBaisa: number | null
+  /** Lucent's own note on a negotiated price — the admin's alone. */
+  discountReason: string | null
+  /** An office's per-unit price, held until its date (§7). */
+  legacyPriceBaisa: number | null
+  legacyPriceUntil: string | null
+  currentPriceBaisa: number
+  renewalPriceBaisa: number
   billingCycle: "monthly" | "annual"
   activatedAt: string | null
   cancelledAt: string | null
+  trialStartedAt: string | null
+  /** The founder's decision call with a trial office (§3). */
+  decisionCallOn: string | null
+  convertedAt: string | null
 }
 
 export type AdminOrg = {
@@ -354,8 +407,6 @@ export type AdminOrg = {
   nameAr: string
   status: SubscriptionStatus
   billingCycle: "monthly" | "annual"
-  billedUnits: number
-  unitRateBaisa: number
   trialEndsAt: string | null
   currentPeriodStart: string | null
   currentPeriodEnd: string | null
@@ -390,8 +441,6 @@ type BillingRow = {
   slug: string
   subscription_status: string
   billing_cycle: string
-  billed_units: number | string
-  unit_rate_baisa: number | string
   trial_ends_at: string | null
   current_period_start: string | null
   current_period_end: string | null
@@ -410,25 +459,56 @@ type ProductRow = {
   org_id: string
   product: string
   status: string
-  billed_quantity: number | string
-  unit_rate_baisa: number | string
+  plan: string | null
+  both_modules: boolean | null
+  price_baisa: number | string | null
+  custom_price_baisa: number | string | null
+  discount_reason: string | null
+  legacy_price_baisa: number | string | null
+  legacy_price_until: string | null
+  current_price_baisa: number | string | null
+  renewal_price_baisa: number | string | null
   billing_cycle: string
   activated_at: string | null
   cancelled_at: string | null
+  trial_started_at: string | null
+  decision_call_on: string | null
+  converted_at: string | null
 }
+
+// One literal, not a concatenation: the client parses a literal select's columns
+// into its row type, and a widened string reads as a parse error.
+const PRODUCT_SELECT =
+  "org_id, product, status, plan, both_modules, price_baisa, custom_price_baisa, discount_reason, legacy_price_baisa, legacy_price_until, current_price_baisa, renewal_price_baisa, billing_cycle, activated_at, cancelled_at, trial_started_at, decision_call_on, converted_at"
 
 const cycleOf = (value: string): "monthly" | "annual" =>
   value === "annual" ? "annual" : "monthly"
 
+const maybeNum = (value: unknown): number | null => (value === null || value === undefined ? null : num(value))
+
 const toProduct = (row: ProductRow): OrgProduct => ({
   product: row.product as ProductKey,
   status: row.status as SubscriptionStatus,
-  billedQuantity: num(row.billed_quantity),
-  unitRateBaisa: num(row.unit_rate_baisa),
+  plan: isPlan(row.plan) ? row.plan : "rental",
+  bothModules: row.both_modules === true,
+  priceBaisa: num(row.price_baisa),
+  customPriceBaisa: maybeNum(row.custom_price_baisa),
+  discountReason: row.discount_reason,
+  legacyPriceBaisa: maybeNum(row.legacy_price_baisa),
+  legacyPriceUntil: row.legacy_price_until,
+  currentPriceBaisa: num(row.current_price_baisa ?? row.price_baisa),
+  renewalPriceBaisa: num(row.renewal_price_baisa ?? row.current_price_baisa ?? row.price_baisa),
   billingCycle: cycleOf(row.billing_cycle),
   activatedAt: row.activated_at,
   cancelledAt: row.cancelled_at,
+  trialStartedAt: row.trial_started_at,
+  decisionCallOn: row.decision_call_on,
+  convertedAt: row.converted_at,
 })
+
+/** The office's one subscription row (product 'property'), when it has one. */
+export const subscriptionOf = (org: Pick<AdminOrg, "products">): OrgProduct | null =>
+  org.products.find((p) => p.product === "property") ?? null
 
 /**
  * Every organisation, merged from the billing view (the commercial columns),
@@ -453,16 +533,14 @@ export const listOrganizations = async (opts?: {
       supabase
         .from("org_billing")
         .select(
-          "id, slug, subscription_status, billing_cycle, billed_units, unit_rate_baisa, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
+          "id, slug, subscription_status, billing_cycle, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
         ),
       supabase
         .from("organizations")
         .select("id, name_en, name_ar, default_language, created_at"),
       supabase
         .from("org_product_billing")
-        .select(
-          "org_id, product, status, billed_quantity, unit_rate_baisa, billing_cycle, activated_at, cancelled_at"
-        ),
+        .select(PRODUCT_SELECT),
       listOwnerDirectory(),
       opts && "intents" in opts
         ? Promise.resolve(opts.intents ?? null)
@@ -523,8 +601,6 @@ export const listOrganizations = async (opts?: {
       nameAr: name?.name_ar ?? row.slug,
       status: row.subscription_status as SubscriptionStatus,
       billingCycle: cycleOf(row.billing_cycle),
-      billedUnits: num(row.billed_units),
-      unitRateBaisa: num(row.unit_rate_baisa),
       trialEndsAt: row.trial_ends_at,
       currentPeriodStart: row.current_period_start,
       currentPeriodEnd: row.current_period_end,
@@ -560,7 +636,7 @@ export const getOrganization = async (
     supabase
       .from("org_billing")
       .select(
-        "id, slug, subscription_status, billing_cycle, billed_units, unit_rate_baisa, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
+        "id, slug, subscription_status, billing_cycle, trial_ends_at, current_period_start, current_period_end, grace_period_ends_at"
       )
       .eq("id", id)
       .maybeSingle(),
@@ -571,9 +647,7 @@ export const getOrganization = async (
       .maybeSingle(),
     supabase
       .from("org_product_billing")
-      .select(
-        "org_id, product, status, billed_quantity, unit_rate_baisa, billing_cycle, activated_at, cancelled_at"
-      )
+      .select(PRODUCT_SELECT)
       .eq("org_id", id),
     // Its own query, not columns on the main org_billing read: the view gains
     // these two with 0041, and naming them in the shared select would 400 the
@@ -653,8 +727,6 @@ export const getOrganization = async (
     nameAr: nameRow?.name_ar ?? row.slug,
     status: row.subscription_status as SubscriptionStatus,
     billingCycle: cycleOf(row.billing_cycle),
-    billedUnits: num(row.billed_units),
-    unitRateBaisa: num(row.unit_rate_baisa),
     trialEndsAt: row.trial_ends_at,
     currentPeriodStart: row.current_period_start,
     currentPeriodEnd: row.current_period_end,
@@ -769,211 +841,72 @@ export const listCheckoutRequests = async (): Promise<
 
 // ── the meter, per client (0064) ─────────────────────────────────────────────
 
-/**
- * One client's meter as public.admin_subscription_meters() reads it: the count
- * this month bills (basis) beside today's live count, the rate it got and
- * where from (the private bracket, or an agreed rate), the month, and the
- * monthly equivalent the MRR sums (an annual term's ten paid months spread
- * over twelve). Demo offices never appear.
- */
-export type SubscriptionMeter = {
+// ── the free weeks (0071) ─────────────────────────────────────────────────────
+
+const DAY_MS = 86_400_000
+
+/** A moment's calendar day in Muscat (UTC+4 all year), for counting days as the office lives them. */
+const muscatDay = (ms: number): number => Math.floor((ms + 4 * 3_600_000) / DAY_MS)
+
+export type Trial = {
   orgId: string
   slug: string
   nameEn: string
   nameAr: string
-  status: SubscriptionStatus
+  plan: Plan
   cycle: "monthly" | "annual"
-  basisActive: number
-  liveActive: number
-  rateBaisa: number
-  rateSource: "bracket" | "custom"
-  monthBaisa: number
-  mrrBaisa: number
-}
-
-type MeterRow = {
-  org_id: string
-  slug: string
-  name_en: string
-  name_ar: string
-  status: string
-  cycle: string
-  basis_active: number | string | null
-  live_active: number | string | null
-  rate_baisa: number | string | null
-  rate_source: string | null
-  month_baisa: number | string | null
-  mrr_baisa: number | string | null
+  startedAt: string | null
+  endsAt: string | null
+  /** Day N of the free week by the Muscat calendar — the signup day is day 1. */
+  day: number | null
+  /**
+   * Whole Muscat days left after today: 2 on day 5, 0 on day 7 (the last day),
+   * negative once the week has run out. Counted back from the END, as the
+   * reminders are (0071's sweep), so an extended week reminds before its new end.
+   */
+  daysLeft: number | null
+  /** The founder's reminder this week is at: day 5, day 7, or past them. */
+  stage: "running" | "day5" | "day7" | "ended"
+  decisionCallOn: string | null
 }
 
 /**
- * Every client's meter, keyed by org. `null` — distinct from an empty map —
- * when the RPC is not on this database yet (pre-0064): the callers then fall
- * back to pricing the billed count at list terms.
+ * Every office in its free week, or whose free week ran out without a payment
+ * (read-only, no paid period yet): the founder's calls to make. Derived from
+ * the organisation register so it carries names, plans and contacts with no
+ * extra round trip. Soonest end first.
  */
-export const listSubscriptionMeters = async (): Promise<Map<string, SubscriptionMeter> | null> => {
-  const supabase = await createServerSupabase()
-  const { data, error } = await supabase.rpc("admin_subscription_meters")
-  if (error) return null
-  const meters = new Map<string, SubscriptionMeter>()
-  for (const row of (data ?? []) as MeterRow[]) {
-    meters.set(row.org_id, {
-      orgId: row.org_id,
-      slug: row.slug,
-      nameEn: row.name_en,
-      nameAr: row.name_ar,
-      status: row.status as SubscriptionStatus,
-      cycle: cycleOf(row.cycle),
-      basisActive: num(row.basis_active),
-      liveActive: num(row.live_active),
-      rateBaisa: num(row.rate_baisa),
-      rateSource: row.rate_source === "custom" ? "custom" : "bracket",
-      monthBaisa: num(row.month_baisa),
-      mrrBaisa: num(row.mrr_baisa),
+export const trialsOf = (orgs: AdminOrg[], now = Date.now()): Trial[] =>
+  orgs
+    .filter((org) => org.status === "trial" || (org.status === "read_only" && !org.currentPeriodEnd))
+    .map((org) => {
+      const sub = subscriptionOf(org)
+      const ends = org.trialEndsAt ? new Date(org.trialEndsAt).getTime() : null
+      const started = sub?.trialStartedAt ? new Date(sub.trialStartedAt).getTime() : null
+      const daysLeft = ends === null ? null : muscatDay(ends) - muscatDay(now) - 1
+      const ended = org.status === "read_only" || (ends !== null && ends <= now)
+      return {
+        orgId: org.id,
+        slug: org.slug,
+        nameEn: org.nameEn,
+        nameAr: org.nameAr,
+        plan: sub?.plan ?? "rental",
+        cycle: sub?.billingCycle ?? org.billingCycle,
+        startedAt: sub?.trialStartedAt ?? null,
+        endsAt: org.trialEndsAt,
+        day: started === null ? null : muscatDay(now) - muscatDay(started) + 1,
+        daysLeft,
+        stage: ended
+          ? "ended"
+          : daysLeft !== null && daysLeft <= 0
+            ? "day7"
+            : daysLeft !== null && daysLeft <= 2
+              ? "day5"
+              : "running",
+        decisionCallOn: sub?.decisionCallOn ?? null,
+      } satisfies Trial
     })
-  }
-  return meters
-}
-
-/** The agreed-rate terms on a client's subscription record (0064). */
-export type SubscriptionTerms = {
-  customRateBaisa: number | null
-  discountReason: string | null
-  customRateUntil: string | null
-  floorBaisa: number
-  capBaisa: number
-}
-
-/** One client's terms, read through the admin-gated org_product_billing view. */
-export const getSubscriptionTerms = async (orgId: string): Promise<SubscriptionTerms | null> => {
-  const supabase = await createServerSupabase()
-  const { data, error } = await supabase
-    .from("org_product_billing")
-    .select("custom_rate_baisa, discount_reason, custom_rate_until, floor_baisa, cap_baisa")
-    .eq("org_id", orgId)
-    .eq("product", "property")
-    .maybeSingle()
-  if (error || !data) return null
-  const row = data as {
-    custom_rate_baisa: number | string | null
-    discount_reason: string | null
-    custom_rate_until: string | null
-    floor_baisa: number | string | null
-    cap_baisa: number | string | null
-  }
-  return {
-    customRateBaisa: row.custom_rate_baisa === null ? null : num(row.custom_rate_baisa),
-    discountReason: row.discount_reason,
-    customRateUntil: row.custom_rate_until,
-    floorBaisa: num(row.floor_baisa),
-    capBaisa: num(row.cap_baisa),
-  }
-}
-
-// ── the ramp-up offer (0066) ─────────────────────────────────────────────────
-
-export type RampUp = {
-  orgId: string
-  slug: string
-  nameEn: string
-  nameAr: string
-  cycle: "monthly" | "annual"
-  months: number
-  startedAt: string
-  fullPriceFrom: string
-  reason: string
-  state: "upcoming" | "active" | "ended"
-  /** What the ramp defers this month (active only). */
-  savingBaisa: number | null
-  /** Ended only: still subscribed, with a paid full-price invoice since. */
-  retained: boolean | null
-}
-
-type RampUpRow = {
-  org_id: string
-  slug: string
-  name_en: string
-  name_ar: string
-  cycle: string
-  months: number | string
-  started_at: string
-  full_price_from: string
-  reason: string | null
-  state: string
-  saving_baisa: number | string | null
-  retained: boolean | null
-}
-
-/** Every ramp-up ever granted; null when the RPC is not on this database. */
-export const listRampUps = async (): Promise<RampUp[] | null> => {
-  const supabase = await createServerSupabase()
-  const { data, error } = await supabase.rpc("admin_ramp_ups")
-  if (error) return null
-  return ((data ?? []) as RampUpRow[]).map((row) => ({
-    orgId: row.org_id,
-    slug: row.slug,
-    nameEn: row.name_en,
-    nameAr: row.name_ar,
-    cycle: cycleOf(row.cycle),
-    months: num(row.months),
-    startedAt: row.started_at,
-    fullPriceFrom: row.full_price_from,
-    reason: row.reason ?? "",
-    state: row.state === "ended" ? "ended" : row.state === "upcoming" ? "upcoming" : "active",
-    savingBaisa: row.saving_baisa === null ? null : num(row.saving_baisa),
-    retained: row.retained,
-  }))
-}
-
-// ── the quiet review flags (0066) ────────────────────────────────────────────
-
-export const ACCOUNT_FLAGS = [
-  "archive_ratio",
-  "bulk_archive",
-  "archived_activity",
-  "dormant_heavy_use",
-  "floor_with_scale",
-  "relisting",
-] as const
-export type AccountFlagKey = (typeof ACCOUNT_FLAGS)[number]
-
-export type AccountFlag = {
-  orgId: string
-  slug: string
-  nameEn: string
-  nameAr: string
-  flag: AccountFlagKey
-  metric: number
-  detail: Record<string, number>
-}
-
-type AccountFlagRow = {
-  org_id: string
-  slug: string
-  name_en: string
-  name_ar: string
-  flag: string
-  metric: number | string
-  detail: Record<string, number | string> | null
-}
-
-/** Raised, unreviewed flags; null when the RPC is not on this database. */
-export const listAccountFlags = async (): Promise<AccountFlag[] | null> => {
-  const supabase = await createServerSupabase()
-  const { data, error } = await supabase.rpc("admin_account_flags")
-  if (error) return null
-  return ((data ?? []) as AccountFlagRow[])
-    .filter((row) => (ACCOUNT_FLAGS as readonly string[]).includes(row.flag))
-    .map((row) => ({
-      orgId: row.org_id,
-      slug: row.slug,
-      nameEn: row.name_en,
-      nameAr: row.name_ar,
-      flag: row.flag as AccountFlagKey,
-      metric: num(row.metric),
-      detail: Object.fromEntries(Object.entries(row.detail ?? {}).map(([k, v]) => [k, num(v)])),
-    }))
-}
+    .sort((a, z) => (a.endsAt ?? "").localeCompare(z.endsAt ?? ""))
 
 export type MapSummary = { pinned: number; review: number; research: number; toCall: number; overdue: number }
 

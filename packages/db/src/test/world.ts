@@ -138,8 +138,8 @@ const buildOrg = (spec: OrgSpec) => {
     [
       `insert into public.organizations
          (id, name_en, name_ar, slug, cr_number, phone, email, governorate,
-          subscription_status, billed_units, unit_rate_baisa)
-       values ($1, $2, $3, $4, $5, '+968 2400 0000', $6, 'Muscat', $7, 24, 950)`,
+          subscription_status)
+       values ($1, $2, $3, $4, $5, '+968 2400 0000', $6, 'Muscat', $7)`,
       [org.id, spec.nameEn, spec.nameAr, spec.slug, `CR-${p}-1001`, `office@${p}.test`, spec.subscriptionStatus],
     ],
     [
@@ -148,8 +148,8 @@ const buildOrg = (spec: OrgSpec) => {
     ],
     [
       `insert into public.org_products
-         (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-       values ($1, 'property', 'active', 24, 950, now())`,
+         (org_id, product, status, plan, activated_at)
+       values ($1, 'property', 'active', 'rental', now())`,
       [org.id],
     ],
 
@@ -234,19 +234,6 @@ const buildOrg = (spec: OrgSpec) => {
        values ($1, $2, $3, 'property', 24, 650, $4, $5, 15600, 'Lucent Property')`,
       [invoiceLineId, org.id, org.invoiceId, isoDate(-30), isoDate(0)],
     ],
-    [
-      "insert into public.unit_count_snapshots (org_id, unit_count, note) values ($1, 24, 'seed')",
-      [org.id],
-    ],
-    // 0064: a unit restored from the archive mid-month, already billed on the
-    // seed invoice (so no later invoice in the suite picks it up again).
-    [
-      `insert into public.subscription_adjustments
-         (org_id, kind, units, rate_baisa, amount_baisa, period_from, period_to, invoice_id)
-       values ($1, 'restored', 1, 950, 475, $2, $3, $4)`,
-      [org.id, isoDate(-15), isoDate(0), org.invoiceId],
-    ],
-
     // The step-6 dashboard precompute (0015). One summary row per org and one
     // point-in-time history row a month back, so the cross-org isolation loop
     // has a fixture in both tables to prove a foreign session cannot read.
@@ -301,12 +288,6 @@ const buildOrg = (spec: OrgSpec) => {
           area_sqm, status, market_rent_baisa)
        values ($1, $2, $3, '101', 1, 'apartment', 2, 2, 120, 'occupied', 500000)`,
       [org.unitId, org.id, org.buildingId],
-    ],
-    // 0066: the trail of archives and restores — one past restore of unit 101
-    [
-      `insert into public.unit_archive_events (org_id, unit_id, action)
-       values ($1, $2, 'restored')`,
-      [org.id, org.unitId],
     ],
     [
       `insert into public.contracts
@@ -575,8 +556,8 @@ export const addSecondProduct = async (world: World): Promise<CrossProductActors
   await asRole(world.db, { role: "service_role" }, async (tx) => {
     await tx.query(
       `insert into public.org_products
-         (org_id, product, status, billed_quantity, unit_rate_baisa, activated_at)
-       values ($1, 'daycare', 'active', 40, 900, now())`,
+         (org_id, product, status, activated_at)
+       values ($1, 'daycare', 'active', now())`,
       [world.a.id]
     )
 
@@ -623,9 +604,6 @@ export const CUSTOMER_TABLES = [
   "org_settings",
   "subscription_invoices",
   "subscription_invoice_lines",
-  "subscription_adjustments",
-  "unit_count_snapshots",
-  "unit_archive_events",
   "users",
   "user_product_roles",
   "org_products",

@@ -8,58 +8,37 @@ import { BorderBeam } from "@/components/motion/border-beam"
 import { FreeInk } from "@/components/motion/free-ink"
 import { SilkVeil } from "@/components/motion/silk-veil"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Slider } from "@/components/ui/slider"
 import { Link } from "@/i18n/navigation"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 import {
+  annualSavingBaisa,
   baisaToOmr,
-  clampUnits,
+  PLAN_KEYS,
   totalBaisa,
-  UNITS_MAX,
   type PlanCycle,
+  type PlanKey,
 } from "@/lib/checkout/plan"
 import { cn } from "@/lib/utils"
-
-const UNITS_DEFAULT = 100
-const SLIDER_STEP = 10
-/* The track opens at zero so the first step lands on a round ten, but a
-   subscription of nothing is not a thing: clampUnits lifts a dragged zero
-   to one, which sits a thumb's width from the same end. */
-const SLIDER_MIN = 0
-/* The self-serve ceiling (lib/checkout/plan.ts): above 100 active units an
-   office talks to us for a large-portfolio offer, which the hint under the
-   control says, so the track ends where the checkout does. */
-const SLIDER_MAX = UNITS_MAX
-
-/** Eastern Arabic (٠-٩) and Extended Arabic-Indic (۰-۹) digits → ASCII. */
-const normalizeDigits = (value: string) =>
-  value
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-
-/* the contact form's field spotlight, worn by the units input */
-const inputClass =
-  "h-11 bg-background/60 text-center transition-[color,box-shadow] focus-visible:border-ice focus-visible:ring-ice/25 focus-visible:shadow-[0_0_0_1px_var(--ice),0_0_18px_-4px_var(--glow-1)] dark:bg-input/20"
 
 /**
  * Step one of the subscribe flow: the two cycles side by side as glass
  * cards (native radios underneath, so the keyboard gets grouping and arrow
- * keys for free), a portfolio-size control, and totals that follow the
- * count live. Every figure is derived from integer baisa — the PRICING
- * TRUTH lives in lib/checkout/plan.ts — and rendered as a literal
- * Western-digit string in both locales, dir="ltr" so "487.500" never
- * reorders under RTL.
+ * keys for free), the plan — an office that sells, or one that manages
+ * rentals (0071) — and figures that follow the plan live. Every figure is
+ * derived from integer baisa — the PRICING TRUTH lives in
+ * lib/checkout/plan.ts — and rendered as a literal Western-digit string in
+ * both locales, dir="ltr" so "490.000" never reorders under RTL. The free
+ * week is the first way in; paying now is the second.
  */
 export function PlanChooser({
-  initialPlan = "annual",
-  initialUnits = UNITS_DEFAULT,
+  initialCycle = "annual",
+  initialPlan = "rental",
 }: {
   /** The YEARLY cycle greets the visitor pre-chosen (founder, reversing
    *  the earlier nothing-selected rest); a deep link still restores its
-   *  own plan, and null remains legal for any future resting state. */
-  initialPlan?: PlanCycle | null
-  initialUnits?: number
+   *  own cycle, and null remains legal for any future resting state. */
+  initialCycle?: PlanCycle | null
+  initialPlan?: PlanKey
 }) {
   const t = useTranslations("subscribe.plan")
   const reduced = useReducedMotionSafe()
@@ -72,33 +51,18 @@ export function PlanChooser({
     return () => window.clearTimeout(timer)
   }, [])
 
-  const [cycle, setCycle] = React.useState<PlanCycle | null>(initialPlan)
+  const [cycle, setCycle] = React.useState<PlanCycle | null>(initialCycle)
   /* which card the pointer is over — the beam runs on hover and must stay
      mounted into the click so its expansion starts where the light is */
   const [hovered, setHovered] = React.useState<PlanCycle | null>(null)
-  const [units, setUnits] = React.useState(() => clampUnits(initialUnits))
-  // the input's draft while typing — committed (and clamped) on blur, so a
-  // half-typed "1" is never snapped to 10 mid-thought
-  const [draft, setDraft] = React.useState<string | null>(null)
+  const [plan, setPlan] = React.useState<PlanKey>(initialPlan)
 
-  const monthly = baisaToOmr(totalBaisa("monthly", units))
-  const annualTotal = baisaToOmr(totalBaisa("annual", units))
-  /* what the annual cycle actually saves at this count: twelve monthly
-     invoices against the ten-month year, in integer baisa first so the
-     figure reconciles exactly with the two cards above it */
-  const savedYearly = baisaToOmr(totalBaisa("monthly", units) * 12 - totalBaisa("annual", units))
-
-  const commitDraft = () => {
-    if (draft === null) return
-    const parsed = Number.parseInt(normalizeDigits(draft), 10)
-    setUnits(Number.isFinite(parsed) ? clampUnits(parsed) : units)
-    setDraft(null)
-  }
-
-  const setCount = (value: number) => {
-    setUnits(clampUnits(value))
-    setDraft(null)
-  }
+  const monthly = baisaToOmr(totalBaisa(plan, "monthly"))
+  const annualTotal = baisaToOmr(totalBaisa(plan, "annual"))
+  /* what the annual cycle saves on this plan: twelve monthly invoices
+     against the ten-month year, in integer baisa first so the figure
+     reconciles exactly with the two cards above it */
+  const savedYearly = baisaToOmr(annualSavingBaisa(plan))
 
   /* one big figure inside a translated sentence: the message decides where
      the amount sits ("<f>487.500</f> OMR…" / "…ريال عماني"), the tag styles
@@ -211,8 +175,10 @@ export function PlanChooser({
         <span className="text-muted-foreground relative mt-1 block text-sm">
           {t(`${value}.blurb`)}
         </span>
+        {/* the plan the figure below is for — it follows the choice under
+            the cards, the way the unit count once did */}
         <span className="text-muted-foreground relative mt-4 block text-sm">
-          {t(`${value}.perUnit`)}
+          {t(`plans.${plan}.name`)}
         </span>
         <span className="text-muted-foreground relative mt-5 block text-sm whitespace-nowrap">
           {t.rich(`${value}.total`, {
@@ -222,8 +188,8 @@ export function PlanChooser({
         </span>
         {annual ? (
           /* the arithmetic spelled out: what two months free actually saves
-             at THIS unit count, following the slider live — plain lumen,
-             the design the founder asked back */
+             on THIS plan, following the plan choice live — plain lumen, the
+             design the founder asked back */
           <span className="text-lumen relative mt-2 block text-sm font-medium">
             {t("annual.saves", { amount: savedYearly })}
           </span>
@@ -255,51 +221,54 @@ export function PlanChooser({
         </div>
       </fieldset>
 
-      {/* the portfolio-size control — the number the whole page turns on */}
-      <div className="glass mt-5 rounded-2xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <label htmlFor="subscribe-units" className="text-sm font-medium">
-            {t("units.label")}
-          </label>
-          <Input
-            id="subscribe-units"
-            dir="ltr"
-            inputMode="numeric"
-            autoComplete="off"
-            value={draft ?? String(units)}
-            onChange={(event) => setDraft(event.target.value)}
-            onBlur={commitDraft}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") commitDraft()
-            }}
-            aria-describedby="subscribe-units-hint"
-            className={cn(inputClass, "w-24")}
-          />
-        </div>
-        <Slider
-          value={[units]}
-          min={SLIDER_MIN}
-          max={SLIDER_MAX}
-          step={SLIDER_STEP}
-          onValueChange={(value) => setCount(value[0] ?? UNITS_DEFAULT)}
-          aria-label={t("units.label")}
-          className="mt-5 [&_[data-slot=slider-range]]:bg-ice [&_[data-slot=slider-thumb]]:border-ice"
-        />
-        <div className="text-muted-foreground mt-2 flex justify-between text-xs">
-          <span dir="ltr">{SLIDER_MIN}</span>
-          <span dir="ltr">{SLIDER_MAX}</span>
-        </div>
-        <p id="subscribe-units-hint" className="text-muted-foreground mt-4 text-xs">
-          {t("units.hint")}
+      {/* the plan — the choice the whole page turns on (0071): an office
+          that sells, or one that manages rentals for owners. Native radios
+          under the labels, the same way the cycle cards are built. */}
+      <fieldset className="glass mt-5 rounded-2xl p-6 sm:p-8">
+        <legend className="sr-only">{t("planLabel")}</legend>
+        <p aria-hidden="true" className="text-sm font-medium">
+          {t("planLabel")}
         </p>
-        {/* the honest quiet line: counts are re-checked on the 1st */}
-        <p className="text-muted-foreground mt-1.5 text-xs">{t("recheck")}</p>
-      </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {PLAN_KEYS.map((key) => (
+            <label
+              key={key}
+              className={cn(
+                "bg-background/40 relative flex cursor-pointer flex-col rounded-xl border p-4 transition-[border-color,box-shadow] duration-300 dark:bg-input/20",
+                "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                plan === key
+                  ? "border-ice shadow-[0_0_18px_-6px_var(--glow-1)]"
+                  : "border-input hover:border-ice/60"
+              )}
+            >
+              <input
+                type="radio"
+                name="plan-key"
+                value={key}
+                checked={plan === key}
+                onChange={() => setPlan(key)}
+                className="sr-only"
+              />
+              <span className="font-medium">{t(`plans.${key}.name`)}</span>
+              <span className="text-muted-foreground mt-1 text-sm">{t(`plans.${key}.for`)}</span>
+              <span className="text-muted-foreground mt-3 text-sm tabular-nums">
+                {t("plans.price", {
+                  month: baisaToOmr(totalBaisa(key, "monthly")),
+                  year: baisaToOmr(totalBaisa(key, "annual")),
+                })}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className="text-muted-foreground mt-4 text-xs">{t("plans.hint")}</p>
+        {/* the free week, said where the choice is made */}
+        <p className="text-muted-foreground mt-1.5 text-xs">{t("trialNote")}</p>
+      </fieldset>
 
       {/* one live region for both totals, so a screen reader hears the
-          arithmetic without either card shouting on every slider tick */}
+          figures change with the plan without either card shouting */}
       <p aria-live="polite" className="sr-only">
-        {t("srTotals", { count: String(units), monthly, annual: annualTotal })}
+        {t("srTotals", { plan: t(`plans.${plan}.name`), monthly, annual: annualTotal })}
       </p>
 
       <div className="mt-10 text-center">
@@ -308,23 +277,36 @@ export function PlanChooser({
             header CTA's quiet pulse rides along — same invitation, same
             breath. */}
         {cycle ? (
-          <span className="cta-pulse block rounded-full sm:inline-flex sm:w-auto">
-            <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            {/* the free week first (0071): seven days, no card */}
+            <span className="cta-pulse block w-full rounded-full sm:inline-flex sm:w-auto">
+              <Button variant="luminous" size="xl" className="w-full sm:w-auto" asChild>
+                <Link
+                  href={{
+                    pathname: "/subscribe/details",
+                    query: { plan, cycle, trial: "1" },
+                  }}
+                >
+                  {t("startTrial")}
+                </Link>
+              </Button>
+            </span>
+            <Button variant="outline" size="xl" className="w-full sm:w-auto" asChild>
               <Link
                 href={{
                   pathname: "/subscribe/details",
-                  query: { plan: cycle, units: String(units) },
+                  query: { plan, cycle },
                 }}
               >
-                {t("continue")}
+                {t("payNow")}
               </Link>
             </Button>
-          </span>
+          </div>
         ) : (
           /* nothing chosen yet (the resting default): the action waits,
              visibly present but quiet, until a cycle is picked */
           <Button variant="luminous" size="xl" className="w-full sm:w-auto" disabled>
-            {t("continue")}
+            {t("startTrial")}
           </Button>
         )}
       </div>

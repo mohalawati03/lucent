@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 
 import { missingPublicEnv } from "@/lib/env"
+import { hasModule, moduleForPath } from "@/lib/modules"
 import {
   ADMIN_PATH_PREFIX,
   ORG_CONTEXT_HEADER,
@@ -249,6 +250,20 @@ export default async function proxy(request: NextRequest) {
   }
 
   const org = await resolveOrgByHost(host, revision)
+
+  // The other module's pages, reached by a typed or old address (0071): the
+  // office's plan hides them in the rail, and the address answers the same —
+  // the dashboard, not a locked page.
+  const side = moduleForPath(path)
+  if (org && side && !hasModule(org.modules, side)) {
+    const url = request.nextUrl.clone()
+    url.pathname = "/"
+    url.search = ""
+    const response = NextResponse.redirect(url)
+    applyCookies(response)
+    return response
+  }
+
   if (org) requestHeaders.set(ORG_CONTEXT_HEADER, encodeOrgContext(org))
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })

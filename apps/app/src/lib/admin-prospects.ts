@@ -1,6 +1,6 @@
 import "server-only"
 
-import { listMonthBaisa } from "@/lib/billing/pricing"
+import { MIXED_MONTH_BAISA, PLAN_PRICES_BAISA } from "@/lib/billing/pricing"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -27,7 +27,8 @@ export const PROSPECT_SOURCES = [
 ] as const
 export type ProspectSource = (typeof PROSPECT_SOURCES)[number]
 
-export const PROSPECT_INTERESTS = ["rental", "sales", "both"] as const
+/** 0071: the one qualifying question — "أنتم تبيعون ولا تديرون؟" — or not asked yet. */
+export const PROSPECT_PLANS = ["sales", "rental", "unknown"] as const
 export const PROSPECT_SYSTEMS = ["excel", "notebook", "software", "nothing"] as const
 
 export type Prospect = {
@@ -40,7 +41,7 @@ export type Prospect = {
   email: string | null
   area: string | null
   unit_count: number | null
-  interest: (typeof PROSPECT_INTERESTS)[number] | null
+  plan_interest: (typeof PROSPECT_PLANS)[number]
   current_system: (typeof PROSPECT_SYSTEMS)[number] | null
   message: string | null
   source: ProspectSource
@@ -62,23 +63,21 @@ export const listProspects = async (): Promise<Prospect[] | null> => {
 }
 
 /**
- * The open pipeline at today's list price (0064, the update §7): every prospect
- * still in play — neither won nor lost — that told us its unit count, each at
- * one month of 0.950 a unit within the 25 / 250 OMR minimum and maximum.
- * Prospects with no count are counted but add nothing, rather than a guess.
+ * The open pipeline at the plans' prices (0071): every prospect still in play
+ * — neither won nor lost — at one month of the plan it was asked about: 29 OMR
+ * for an office that sells, 49 for one that manages rentals, and the two's
+ * average, 39, for one not asked yet.
  */
 export const pipelineForecast = (
   prospects: Prospect[]
-): { open: number; units: number; monthBaisa: number } => {
-  let open = 0
-  let units = 0
-  let monthBaisa = 0
+): { open: number; sales: number; rental: number; unknown: number; monthBaisa: number } => {
+  const forecast = { open: 0, sales: 0, rental: 0, unknown: 0, monthBaisa: 0 }
   for (const p of prospects) {
     if (p.stage === "won" || p.stage === "lost") continue
-    open += 1
-    if (p.unit_count === null || p.unit_count <= 0) continue
-    units += p.unit_count
-    monthBaisa += listMonthBaisa(p.unit_count)
+    forecast.open += 1
+    const plan = p.plan_interest === "sales" || p.plan_interest === "rental" ? p.plan_interest : "unknown"
+    forecast[plan] += 1
+    forecast.monthBaisa += plan === "unknown" ? MIXED_MONTH_BAISA : PLAN_PRICES_BAISA[plan].monthly
   }
-  return { open, units, monthBaisa }
+  return forecast
 }

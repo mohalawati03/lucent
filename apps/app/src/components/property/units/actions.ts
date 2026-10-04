@@ -271,28 +271,28 @@ export async function restoreUnit(id: string): Promise<{ ok: boolean }> {
   return { ok: true }
 }
 
-/** Why archiving was refused, in the database's own words (0064/0066's hints). */
+/**
+ * Why archiving was refused, in the database's own words (0071's hints): the
+ * one guardrail — a live tenancy, an open listing, payments still scheduled —
+ * or a note past its 500 characters.
+ */
 const ARCHIVE_REFUSALS = [
-  "reason_required",
-  "ancillary_contract",
   "live_tenancy",
+  "open_listing",
   "scheduled_cheque",
   "scheduled_instalment",
   "scheduled_payment",
-  "charge_this_month",
-  "published_listing",
-  "open_listing",
-  "reserved",
-  "tenant_portal",
+  "reason_too_long",
 ] as const
 export type ArchiveRefusal = (typeof ARCHIVE_REFUSALS)[number] | "failed"
 
 /**
- * Archive a unit (0051, re-ruled by 0064): no money moving and no work
- * happening, so it keeps its history and is never billed. A reason is
- * required. The database enforces the rule — no tenancy, no open listing, no
- * scheduled cheque, instalment or rent, no charge this month — and names the
- * one that applies in the error's hint, which is handed back for the dialog.
+ * Archive a unit (0051; organisational only since 0071): it leaves the
+ * office's working view and keeps its whole history. The reason is the
+ * office's own note, kept if given. The database holds the one guardrail — no
+ * live tenancy, no open listing, no cheque, instalment or rent still
+ * scheduled, because archiving would hide them — and names the one that
+ * applies in the error's hint, which is handed back for the dialog.
  */
 export async function archiveUnit(
   id: string,
@@ -302,10 +302,9 @@ export async function archiveUnit(
   const org = await getOrgContext()
   if (org?.isReadOnly) return { ok: false, reason: "failed", count: 0 }
   const why = String(reason ?? "").trim().slice(0, 500)
-  if (!why) return { ok: false, reason: "reason_required", count: 0 }
 
   const supabase = await createServerSupabase()
-  const { error } = await supabase.rpc("archive_unit", { p_unit_id: id, p_reason: why })
+  const { error } = await supabase.rpc("archive_unit", { p_unit_id: id, p_reason: why || null })
   if (error) {
     const hint = error.hint as ArchiveRefusal | undefined
     if (hint && (ARCHIVE_REFUSALS as readonly string[]).includes(hint)) {
@@ -321,11 +320,7 @@ export async function archiveUnit(
   return { ok: true }
 }
 
-/**
- * Bring an archived unit back into the active count (0051). 0064: active at
- * once — a unit archived before this month is billed for the rest of it, pro
- * rata, on the next invoice (the database records that, not this action).
- */
+/** Bring an archived unit back into the office's working view (0051), at once. */
 export async function unarchiveUnit(id: string): Promise<{ ok: boolean }> {
   await requireProductRole("property", "manager")
   const org = await getOrgContext()

@@ -17,6 +17,12 @@ import {
  * PROVISION_WEBHOOK_SECRET as a bearer, and the same secret lives in both
  * apps' environments.
  *
+ * THE FREE WEEK (0071) has no payment to verify: the caller sends
+ * {trial_request_id}, and only a standing request that itself asked for a
+ * free week opens anything — provision_subscription allows one per email
+ * address, and the owner's invitation goes to that address, so the office
+ * opens only for whoever reads that inbox.
+ *
  * NOTHING IN THE BODY IS TRUSTED. The caller sends only {tap_id}; the charge
  * is retrieved from Tap under OUR secret key, and only a CAPTURED charge whose
  * metadata carries a request_id provisions anything. So a forged or replayed
@@ -65,7 +71,15 @@ export const POST = async (request: Request) => {
   const body = (await request.json().catch(() => null)) as {
     tap_id?: unknown
     paypal_order_id?: unknown
+    trial_request_id?: unknown
   } | null
+
+  // ── the free week (0071): the request row must ask for one itself ──────────
+  const freeWeekId = typeof body?.trial_request_id === "string" ? body.trial_request_id : ""
+  if (freeWeekId) {
+    const outcome = await provisionCheckoutRequest({ requestId: freeWeekId, auto: true })
+    return answer(outcome, freeWeekId, "free week")
+  }
 
   // ── PayPal (0047): the order, from PayPal itself — never the caller's word ──
   const paypalOrderId = typeof body?.paypal_order_id === "string" ? body.paypal_order_id : ""

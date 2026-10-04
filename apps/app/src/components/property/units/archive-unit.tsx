@@ -16,14 +16,13 @@ import { Textarea } from "@/components/ui/textarea"
 import { archiveUnit, unarchiveUnit } from "./actions"
 
 /**
- * Archive or restore a unit, from the record page's menu (0051, re-ruled by
- * 0064). Archived means NO MONEY MOVING AND NO WORK HAPPENING — the unit keeps
- * its whole history and is never billed. A manual archive needs a reason; the
- * database refuses a unit with a tenancy, an open sale listing, any scheduled
- * cheque, instalment or rent, or a charge this month, and the toast says which,
- * so the office knows what to finish first. Restoring is one click: the unit
- * is active at once (and, if it was archived before this month, billed for
- * the rest of it, pro rata).
+ * Archive or restore a unit, from the record page's menu (0051). Archiving is
+ * the office's own housekeeping (0071): the unit leaves the working view and
+ * keeps its whole history, and nothing about the subscription changes. The
+ * reason is optional. The database refuses a unit with an active tenancy, an
+ * open sale listing, or payments still scheduled — cheques, instalments, rent
+ * — because archiving would hide them, and the dialog says which, so the
+ * office knows what to finish first. Restoring is one click.
  *
  * The reason dialog lives OUTSIDE the menu (ArchiveUnitDialog, rendered by the
  * page): a dialog mounted inside a dropdown would unmount the moment the menu
@@ -93,14 +92,18 @@ export const ArchiveUnitDialog = ({ id }: { id: string }) => {
   }, [id])
 
   const trimmed = note.trim()
-  const ready = code !== null && (code !== "other" || trimmed.length > 0)
+  // a reason is the office's own note: none at all is fine, "something else" says what
+  const ready = code !== "other" || trimmed.length > 0
 
   const submit = () =>
     start(async () => {
-      if (!code) return
       // The reason is kept in the words the office chose, in its own language.
       const reason =
-        code === "other" ? trimmed : trimmed ? `${t(`reasons.${code}`)} — ${trimmed}` : t(`reasons.${code}`)
+        code === null || code === "other"
+          ? trimmed
+          : trimmed
+            ? `${t(`reasons.${code}`)} — ${trimmed}`
+            : t(`reasons.${code}`)
       const result = await archiveUnit(id, reason)
       if (!result.ok) {
         setError(t(`refused.${result.reason}`, { count: result.count, n: String(result.count) }))

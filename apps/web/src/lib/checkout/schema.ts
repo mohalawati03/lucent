@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { PLAN_CYCLES, UNITS_MAX, UNITS_MIN } from "@/lib/checkout/plan"
+import { PLAN_CYCLES, PLAN_KEYS } from "@/lib/checkout/plan"
 
 /**
  * Shared between the details form (client blur validation), the Server
@@ -16,14 +16,17 @@ const normalizeDigits = (value: string) =>
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
 
-/** The chooser's outcome: which cycle, and how many units. */
+/**
+ * The chooser's outcome (0071): which plan — the office sells, or manages
+ * rentals — which cycle, and whether it starts with the free week. In a URL
+ * the free week is `trial=1`; anything else is a paid start.
+ */
 export const planSelectionSchema = z.object({
-  plan: z.enum(PLAN_CYCLES, { error: "plan" }),
-  units: z.coerce
-    .number({ error: "units" })
-    .int("units")
-    .min(UNITS_MIN, "units")
-    .max(UNITS_MAX, "units"),
+  plan: z.enum(PLAN_KEYS, { error: "plan" }),
+  cycle: z.enum(PLAN_CYCLES, { error: "cycle" }),
+  trial: z
+    .unknown()
+    .transform((value) => value === "1" || value === true || value === "true"),
 })
 
 /**
@@ -129,11 +132,17 @@ export type PlanSelection = z.infer<typeof planSelectionSchema>
 export type CheckoutDetails = z.infer<typeof detailsSchema>
 export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>
 
+/** The chooser's selection as a query string's worth of fields. */
+export const selectionQuery = (selection: PlanSelection): Record<string, string> => ({
+  plan: selection.plan,
+  cycle: selection.cycle,
+  ...(selection.trial ? { trial: "1" } : {}),
+})
+
 /** The request as a query string's worth of fields — every step's URL. */
 export function requestQuery(request: CheckoutRequest): Record<string, string> {
   return {
-    plan: request.plan,
-    units: String(request.units),
+    ...selectionQuery(request),
     officeName: request.officeName,
     subdomain: request.subdomain,
     contactName: request.contactName,

@@ -175,11 +175,10 @@ describe("admin_revenue_summary", () => {
     expect(n(summary.locked_in_month_baisa)).toBe(0)
     expect(n(summary.at_risk_month_baisa)).toBe(0)
 
-    // Three orgs, each with an active monthly 'property' row of 24 units.
-    expect(n(summary.monthly_orgs)).toBe(3)
+    // Three orgs on the monthly rental plan; the read-only one has stopped
+    // paying, so the paying fleet is the two active ones (0071).
+    expect(n(summary.monthly_orgs)).toBe(2)
     expect(n(summary.annual_orgs)).toBe(0)
-    expect(n(summary.monthly_units)).toBe(72)
-    expect(n(summary.annual_units)).toBe(0)
 
     // All three organisations were created inside this month by definition of
     // the fixture, org B carries the standing intent §2 above wrote, and
@@ -217,14 +216,11 @@ describe("admin_revenue_summary", () => {
     )
 
     // The year's payment landed this month, and the term it bought locks in
-    // its monthly equivalent: 24 units bill 24 × 950 = 22.800, ten paid
-    // months spread over twelve — 22,800 × 10 / 12 = 19 000 (0068).
+    // its monthly equivalent: the rental plan's year, 490.000 ÷ 12 = 40.833 (0071).
     expect(n(summary.collected_month_baisa)).toBe(156_000)
-    expect(n(summary.locked_in_month_baisa)).toBe(156_000 + 19_000)
-    expect(n(summary.monthly_orgs)).toBe(2)
+    expect(n(summary.locked_in_month_baisa)).toBe(156_000 + 40_833)
+    expect(n(summary.monthly_orgs)).toBe(1)
     expect(n(summary.annual_orgs)).toBe(1)
-    expect(n(summary.monthly_units)).toBe(48)
-    expect(n(summary.annual_units)).toBe(24)
     // Nothing is due, so no org holds an open invoice to be at risk with.
     expect(n(summary.at_risk_month_baisa)).toBe(0)
   })
@@ -259,7 +255,7 @@ describe("admin_revenue_summary", () => {
     // which is why at_risk is intersected per organisation instead.
     expect(n(summary.collected_month_baisa)).toBe(0)
     expect(n(summary.due_month_baisa)).toBe(15_600)
-    expect(n(summary.locked_in_month_baisa)).toBe(19_000)
+    expect(n(summary.locked_in_month_baisa)).toBe(40_833)
     expect(n(summary.at_risk_month_baisa)).toBe(15_600)
   })
 
@@ -289,10 +285,8 @@ describe("admin_revenue_summary", () => {
     // cancel_subscription() never touches org_products, so org B's product
     // row still says 'active' — the organisations filter is what drops the
     // org from the fleet instead of counting it forever.
-    expect(n(summary.monthly_orgs)).toBe(1)
-    expect(n(summary.monthly_units)).toBe(24)
+    expect(n(summary.monthly_orgs)).toBe(0)
     expect(n(summary.annual_orgs)).toBe(1)
-    expect(n(summary.annual_units)).toBe(24)
     // The standing intent was retired, and the cancellation landed this month.
     expect(n(summary.pending_cancellations)).toBe(0)
     expect(n(summary.cancelled_month)).toBe(1)
@@ -342,8 +336,8 @@ describe("0041's lifecycle doors, probed with a foreign scope", () => {
     const requestId = crypto.randomUUID()
     await svc((tx) =>
       tx.query(
-        `insert into public.checkout_requests (id, office_name, contact_name, email, plan_cycle, units)
-         values ($1, 'Probe Office', 'Probe Buyer', 'buyer@probe.test', 'monthly', 5)`,
+        `insert into public.checkout_requests (id, office_name, contact_name, email, plan_cycle, plan)
+         values ($1, 'Probe Office', 'Probe Buyer', 'buyer@probe.test', 'monthly', 'rental')`,
         [requestId]
       )
     )
@@ -354,7 +348,7 @@ describe("0041's lifecycle doors, probed with a foreign scope", () => {
         actor,
         `select public.provision_subscription(
            $1, 'probe-office', 'Probe EN', 'بروب', 'buyer@probe.test',
-           5, 'monthly'::public.billing_cycle, 'en'::public.language_code)`,
+           'rental', 'monthly'::public.billing_cycle, 'en'::public.language_code)`,
         [requestId]
       )
       expect(message).toMatch(/billing job|insufficient/i)

@@ -33,44 +33,36 @@ export type RequestExtras = {
  * On any failure (missing env, missing table, outage) the full payload is
  * written to the server log so no request is ever silently lost.
  *
- * Returns the row's id when the full-shaped insert lands, so the caller can
- * stamp it into Tap's charge metadata (request_id) and the provisioner can
- * find its way back to this exact row. The id is minted HERE with
- * randomUUID rather than read back — the anon role gets INSERT only, so a
- * .select() would fail — which is why migration 0041 re-issues the anon
- * grant to name the id column. Until that migration lands, the shaped
- * insert errors on the ungranted new columns; the retry below falls back
- * to the legacy row (exactly the seven columns 0038 granted anon) so a
- * stale schema still captures the lead, and returns null because the id
- * it minted never reached a row.
+ * Returns the row's id when the insert lands, so the caller can stamp it into
+ * Tap's charge metadata (request_id), hand it to the free week's
+ * provisioning, and the provisioner can find its way back to this exact row.
+ * The id is minted HERE with randomUUID rather than read back — the anon role
+ * gets INSERT only, so a .select() would fail.
  *
- * NEITHER shape names status. Postgres column-level INSERT privilege
- * rejects any insert naming an ungranted column, and status is in neither
- * 0038's nor 0041's anon grant — the column's default fills in
- * 'requested', and that default-filled row is what the RLS WITH CHECK
- * evaluates.
+ * The row never names status. Postgres column-level INSERT privilege rejects
+ * any insert naming an ungranted column, and status is not in anon's grant —
+ * the column's default fills in 'requested', and that default-filled row is
+ * what the RLS WITH CHECK evaluates (0071: it must also name a plan).
  */
 export async function recordCheckoutRequest(
   request: CheckoutRequest,
   locale: string,
   extras: RequestExtras = {}
 ): Promise<string | null> {
-  const legacyRow = {
+  const id = extras.id ?? crypto.randomUUID()
+  const row = {
+    id,
+    requested_slug: request.subdomain,
     office_name: request.officeName,
     contact_name: request.contactName,
     email: request.email,
     phone: request.phone,
-    plan_cycle: request.plan,
-    units: request.units,
+    // 0071: the plan the office chose, the cycle, and whether it asked for
+    // the free week (the platform provisions that without a payment)
+    plan: request.plan,
+    plan_cycle: request.cycle,
+    trial: request.trial,
     locale: locale === "ar" ? "ar" : "en",
-  }
-  const id = extras.id ?? crypto.randomUUID()
-  const row = { id, requested_slug: request.subdomain, ...legacyRow }
-  // 0047's four columns, only when there is something to put in them — a
-  // plain request stays the 0041 shape and so keeps working on a database
-  // that predates 0047.
-  const extended = {
-    ...row,
     ...(extras.referral
       ? { referral_code: extras.referral.code, referral_source: extras.referral.source }
       : {}),
@@ -88,31 +80,9 @@ export async function recordCheckoutRequest(
   try {
     const supabase = createClient(url, key, { auth: { persistSession: false } })
     // No .select() — the anon role gets INSERT only, a read-back would fail.
-    if (Object.keys(extended).length > Object.keys(row).length) {
-      const { error: extendedError } = await supabase.from("checkout_requests").insert(extended)
-      if (!extendedError) return id
-      // 42703/42501 before 0047: fall back to the 0041 shape below.
-      console.warn("[checkout] 0047-shaped insert failed:", extendedError.code, extendedError.message)
-    }
     const { error } = await supabase.from("checkout_requests").insert(row)
-    if (!error) {
-      return id
-    }
-    // e.g. 42703/42501 while 0041 hasn't landed — the new columns (or the
-    // re-issued grant naming them) don't exist yet. Log, then retry once
-    // with the legacy shape: exactly the seven columns 0038 granted anon.
+    if (!error) return id
     console.error("[checkout] insert failed:", error.code, error.message, row)
-    const { error: legacyError } = await supabase
-      .from("checkout_requests")
-      .insert(legacyRow)
-    if (legacyError) {
-      console.error(
-        "[checkout] legacy-shape insert failed too:",
-        legacyError.code,
-        legacyError.message,
-        legacyRow
-      )
-    }
   } catch (caught) {
     console.error("[checkout] insert threw:", caught, row)
   }

@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server"
 
 import type { Locale } from "@/i18n/config"
 import { getTaskQueueCached } from "@/lib/dashboard"
-import { formatDate, formatMoney } from "@/lib/format"
+import { formatMoney } from "@/lib/format"
 
 import { CardCount, DashCard, DashCardHeader } from "../shell/card"
-import { QUEUE_META, queueMessageValues } from "./queue-meta"
+import { QUEUE_META } from "./queue-meta"
 import { QueueRow } from "./queue-row"
 
 /**
@@ -109,14 +109,10 @@ export const TaskQueue = async ({
                 <QueueRow
                   Icon={meta.Icon}
                   tone={meta.tone}
-                  problem={t(
-                    `item.${meta.msg}`,
-                    queueMessageValues(
-                      row,
-                      (iso) => formatDate(iso, locale),
-                      (baisa) => formatMoney(baisa, locale)
-                    )
-                  )}
+                  problem={t(`item.${meta.msg}`, {
+                    count: row.count,
+                    n: String(row.count),
+                  })}
                   verb={t(`verb.${meta.msg}`)}
                   money={total !== null ? formatMoney(total, locale) : null}
                   href={row.href}

@@ -46,8 +46,6 @@ const ORG_COMMERCIAL = [
   "custom_domain",
   "subscription_status",
   "billing_cycle",
-  "billed_units",
-  "unit_rate_baisa",
   "trial_ends_at",
   "current_period_start",
   "current_period_end",
@@ -55,8 +53,16 @@ const ORG_COMMERCIAL = [
 ] as const
 
 const PRODUCT_COMMERCIAL = [
-  "billed_quantity",
-  "unit_rate_baisa",
+  "plan",
+  "price_baisa",
+  "custom_price_baisa",
+  "discount_reason",
+  "legacy_price_baisa",
+  "legacy_price_until",
+  "trial_started_at",
+  "decision_call_on",
+  "converted_at",
+  "both_modules",
   "billing_cycle",
   "activated_at",
   "current_period_start",
@@ -164,7 +170,7 @@ describe("a landlord and a tenant", () => {
   })
 
   it("find no commercial column on the branding view to ask for", async () => {
-    for (const column of ["slug", "custom_domain", "subscription_status", "billed_units"]) {
+    for (const column of ["slug", "custom_domain", "subscription_status", "trial_ends_at"]) {
       const message = await expectDenied(
         world.db,
         tenant(),
@@ -189,24 +195,28 @@ describe("a landlord and a tenant", () => {
 describe("the gated billing views", () => {
   it("give the org owner their own subscription back", async () => {
     const [row] = await asRole(world.db, owner(), (tx) =>
-      tx.query<{ slug: string; subscription_status: string; billed_units: number }>(
-        `select id, slug, custom_domain, subscription_status, billed_units, unit_rate_baisa
+      tx.query<{ slug: string; subscription_status: string; billing_cycle: string }>(
+        `select id, slug, custom_domain, subscription_status, billing_cycle
            from public.org_billing where id = $1`,
         [world.a.id]
       )
     )
     expect(row.slug).toBe("alpha-estates")
     expect(row.subscription_status).toBe("active")
-    expect(Number(row.billed_units)).toBe(24)
+    expect(row.billing_cycle).toBe("monthly")
 
     const products = await asRole(world.db, owner(), (tx) =>
-      tx.query<{ product: string; unit_rate_baisa: number }>(
-        "select product, billed_quantity, unit_rate_baisa from public.org_product_billing where org_id = $1",
+      tx.query<{ product: string; plan: string; price_baisa: unknown; current_price_baisa: unknown; decision_call_on: unknown }>(
+        "select product, plan, price_baisa, current_price_baisa, decision_call_on from public.org_product_billing where org_id = $1",
         [world.a.id]
       )
     )
     expect(products).toHaveLength(1)
-    expect(Number(products[0].unit_rate_baisa)).toBe(950)
+    expect(products[0].plan).toBe("rental")
+    expect(Number(products[0].price_baisa)).toBe(49000)
+    expect(Number(products[0].current_price_baisa)).toBe(49000)
+    // the founder's own note about the office is Lucent's alone
+    expect(products[0].decision_call_on).toBeNull()
   })
 
   it("give a manager and a staff member nothing", async () => {
@@ -231,7 +241,7 @@ describe("the gated billing views", () => {
     // The admin app is a client token like any other: without this clause the
     // fix would have taken Lucent's own billing screen dark.
     const rows = await asRole(world.db, platformAdmin(), (tx) =>
-      tx.query<{ id: string }>("select id, slug, billed_units from public.org_billing")
+      tx.query<{ id: string }>("select id, slug, billing_cycle from public.org_billing")
     )
     expect(rows.length).toBeGreaterThanOrEqual(3)
   })

@@ -5,15 +5,17 @@ import { getTranslations } from "next-intl/server"
 
 import {
   getOrganization,
-  getSubscriptionTerms,
   listOrgInvoices,
-  listRampUps,
-  listSubscriptionMeters,
   parseCancellationReason,
+  subscriptionOf,
   type SubscriptionStatus,
 } from "@/components/admin/data"
-import { CustomRateDialog } from "@/components/admin/custom-rate-dialog"
-import { RampUpDialog } from "@/components/admin/ramp-up-dialog"
+import {
+  CustomPriceDialog,
+  DecisionCallField,
+  ExtendTrialDialog,
+  PlanDialog,
+} from "@/components/admin/subscription-dialogs"
 import {
   reactivateOrganization,
   setProductStatus,
@@ -29,6 +31,7 @@ import { PdfOptionsButton } from "@/components/shared/pdf-options-button"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
 import { PRODUCT } from "@/lib/auth"
+import { monthlyEquivalentBaisa } from "@/lib/billing/pricing"
 import { displayName, formatDate, formatMoney } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
@@ -42,19 +45,8 @@ export default async function AdminOrganizationDetailPage({
   const org = await getOrganization(id)
   if (!org) notFound()
 
-  const [invoices, meters, terms, rampUps] = await Promise.all([
-    listOrgInvoices(org.id),
-    listSubscriptionMeters(),
-    getSubscriptionTerms(org.id),
-    listRampUps(),
-  ])
-  // 0066: this client's ramp-up, if one was ever granted (once, ever)
-  const rampUp = rampUps?.find((r) => r.orgId === org.id) ?? null
-  const tRamp = await getTranslations("admin.ramp")
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Muscat" }).format(new Date())
-  // 0064: this client's meter — the count this month bills, the rate it got
-  // (the private bracket, or an agreed rate) and the month it comes to.
-  const meter = meters?.get(org.id) ?? null
+  const invoices = await listOrgInvoices(org.id)
+  const tPlan = await getTranslations("admin.plan")
 
   const t = await getTranslations("admin.detail")
   const tStatus = await getTranslations("admin.status")
@@ -76,22 +68,43 @@ export default async function AdminOrganizationDetailPage({
   // UI). Any other historical rows are ignored rather than surfaced.
   const workspace = org.products.find((p) => p.product === PRODUCT) ?? null
 
-  const tRate = await getTranslations("admin.rate")
+  // 0071: the office's plan and what it pays. The price the next invoice
+  // bills can differ from today's — an old per-unit price runs to its date.
+  const sub = subscriptionOf(org)
+  // A free week, running or run out (read-only with no paid period yet).
+  const inFreeWeek = org.status === "trial" || (org.status === "read_only" && !org.currentPeriodEnd)
+  const per = (baisa: number) =>
+    tPlan("pricePer", { amount: formatMoney(baisa, locale), cycle: sub?.billingCycle ?? org.billingCycle })
+  const priceText = !sub
+    ? "—"
+    : sub.legacyPriceUntil && sub.renewalPriceBaisa !== sub.currentPriceBaisa
+      ? tPlan("priceOld", {
+          price: per(sub.currentPriceBaisa),
+          date: formatDate(sub.legacyPriceUntil, locale),
+          next: formatMoney(sub.renewalPriceBaisa, locale),
+        })
+      : sub.customPriceBaisa !== null
+        ? tPlan("priceAgreed", { price: per(sub.currentPriceBaisa), list: formatMoney(sub.priceBaisa, locale) })
+        : per(sub.currentPriceBaisa)
+
   const facts: { label: string; value: string }[] = [
     {
-      label: t("billedUnits"),
-      value:
-        meter && meter.liveActive !== meter.basisActive
-          ? tRate("unitsToday", { counted: String(meter.basisActive), today: String(meter.liveActive) })
-          : String(meter ? meter.basisActive : org.billedUnits),
+      label: t("plan"),
+      value: sub
+        ? sub.bothModules
+          ? tPlan("withBoth", { plan: tPlan(sub.plan === "sales" ? "planSales" : "planRental") })
+          : tPlan(sub.plan === "sales" ? "planSales" : "planRental")
+        : "—",
     },
-    {
-      label: t("unitRate"),
-      value: meter
-        ? `${formatMoney(meter.rateBaisa, locale)} · ${tRate(meter.rateSource === "custom" ? "sourceCustom" : "sourceBracket")}`
-        : formatMoney(org.unitRateBaisa, locale),
-    },
-    ...(meter ? [{ label: tRate("month"), value: formatMoney(meter.monthBaisa, locale) }] : []),
+    { label: t("price"), value: priceText },
+    ...(sub && !inFreeWeek
+      ? [
+          {
+            label: t("monthlyEquivalent"),
+            value: formatMoney(monthlyEquivalentBaisa(sub.currentPriceBaisa, sub.billingCycle), locale),
+          },
+        ]
+      : []),
     {
       label: t("cycle"),
       value:
@@ -217,88 +230,52 @@ export default async function AdminOrganizationDetailPage({
           ))}
         </section>
 
-        {/* 0064: the agreed rate — a negotiated price outside the ladder,
-            never without its reason. */}
-        {terms && (
-          <section aria-labelledby="admin-rate" className="flex flex-col gap-3">
+        {/* 0071: the plan, its price and — in a free week — the decision
+            call. Every change waits for the next invoice; nothing is
+            repriced mid-period. */}
+        {sub && (
+          <section aria-labelledby="admin-plan" className="flex flex-col gap-3">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="flex flex-col gap-1">
-                <h2 id="admin-rate" className="heading text-base">
-                  {tRate("sectionTitle")}
+                <h2 id="admin-plan" className="heading text-base">
+                  {tPlan("sectionTitle")}
                 </h2>
-                <p className="text-sm text-muted-foreground">
-                  {tRate("sectionBody", {
-                    floor: formatMoney(terms.floorBaisa, locale),
-                    cap: formatMoney(terms.capBaisa, locale),
-                  })}
-                </p>
+                <p className="max-w-prose text-sm text-muted-foreground">{tPlan("sectionBody")}</p>
               </div>
-              <CustomRateDialog
-                orgId={org.id}
-                currentRateOmr={
-                  terms.customRateBaisa === null ? "" : (terms.customRateBaisa / 1000).toFixed(3)
-                }
-                currentReason={terms.discountReason ?? ""}
-                currentUntil={terms.customRateUntil ?? ""}
-              />
-            </div>
-            <div className="flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3">
-              {terms.customRateBaisa === null ? (
-                <span className="text-sm text-muted-foreground">{tRate("none")}</span>
-              ) : (
-                <>
-                  <span className="numeric text-sm text-foreground">
-                    {terms.customRateUntil
-                      ? tRate("agreedUntil", {
-                          rate: formatMoney(terms.customRateBaisa, locale),
-                          until: formatDate(terms.customRateUntil, locale),
-                        })
-                      : tRate("agreedOpen", { rate: formatMoney(terms.customRateBaisa, locale) })}
-                  </span>
-                  {terms.discountReason && (
-                    <span className="max-w-prose text-sm text-muted-foreground">{terms.discountReason}</span>
-                  )}
-                </>
+              {!org.isDemo && (
+                <div className="flex flex-wrap gap-2">
+                  <PlanDialog
+                    orgId={org.id}
+                    plan={sub.plan}
+                    cycle={sub.billingCycle}
+                    bothModules={sub.bothModules}
+                  />
+                  <CustomPriceDialog
+                    orgId={org.id}
+                    plan={sub.plan}
+                    cycle={sub.billingCycle}
+                    currentBaisa={sub.customPriceBaisa}
+                    currentReason={sub.discountReason ?? ""}
+                  />
+                  {inFreeWeek && <ExtendTrialDialog orgId={org.id} />}
+                </div>
               )}
             </div>
-          </section>
-        )}
-
-        {/* 0066: the ramp-up offer — granted once, ever, from here only */}
-        {rampUps && terms && (
-          <section aria-labelledby="admin-ramp" className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div className="flex flex-col gap-1">
-                <h2 id="admin-ramp" className="heading text-base">
-                  {tRamp("sectionTitle")}
-                </h2>
-                <p className="text-sm text-muted-foreground">{tRamp("sectionBody")}</p>
-              </div>
-              {!rampUp && <RampUpDialog orgId={org.id} today={today} />}
-            </div>
             <div className="flex flex-col gap-1 rounded-lg border border-border bg-card px-4 py-3">
-              {rampUp ? (
-                <>
-                  <span className="numeric text-sm text-foreground">
-                    {tRamp(`state.${rampUp.state}`, {
-                      months: String(rampUp.months),
-                      start: formatDate(rampUp.startedAt, locale),
-                      until: formatDate(rampUp.fullPriceFrom, locale),
-                    })}
-                  </span>
-                  {rampUp.savingBaisa !== null && (
-                    <span className="numeric text-sm text-muted-foreground">
-                      {tRamp("savingNow", { amount: formatMoney(rampUp.savingBaisa, locale) })}
-                    </span>
-                  )}
-                  {rampUp.reason && (
-                    <span className="max-w-prose text-sm text-muted-foreground">{rampUp.reason}</span>
-                  )}
-                </>
-              ) : (
-                <span className="text-sm text-muted-foreground">{tRamp("none")}</span>
+              <span className="numeric text-sm text-foreground">{priceText}</span>
+              {sub.customPriceBaisa !== null && sub.discountReason && (
+                <span className="max-w-prose text-sm text-muted-foreground">{sub.discountReason}</span>
               )}
             </div>
+            {inFreeWeek && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-sm font-medium text-foreground">{tPlan("callLabel")}</span>
+                  <span className="text-xs text-muted-foreground">{tPlan("callHint")}</span>
+                </div>
+                <DecisionCallField orgId={org.id} current={sub.decisionCallOn} />
+              </div>
+            )}
           </section>
         )}
 

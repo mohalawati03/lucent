@@ -29,7 +29,7 @@ export function RequestFields({ request }: { request: CheckoutRequest }) {
   return (
     <>
       <input type="hidden" name="plan" value={request.plan} />
-      <input type="hidden" name="units" value={request.units} />
+      <input type="hidden" name="cycle" value={request.cycle} />
       <input type="hidden" name="officeName" value={request.officeName} />
       <input type="hidden" name="subdomain" value={request.subdomain} />
       <input type="hidden" name="contactName" value={request.contactName} />

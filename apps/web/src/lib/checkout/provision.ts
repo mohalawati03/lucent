@@ -43,3 +43,38 @@ export async function nudgeProvision(body: Record<string, string>): Promise<void
     console.error("[checkout] provision handoff threw (the hourly sweep will catch up):", label, caught)
   }
 }
+
+/**
+ * The free week's door (0071): no payment to verify, so the platform is asked
+ * to provision the recorded request itself — {trial_request_id} — and the
+ * answer is READ, because one case needs saying to the visitor: an email
+ * that has already had its free week ("trialUsed"). Everything else that is
+ * not a clean start is "pending": the row is recorded, and the platform's
+ * hourly sweep provisions any free week still standing, so the visitor is
+ * told their invitation is on its way either way.
+ */
+export async function provisionFreeWeek(requestId: string): Promise<"started" | "trialUsed" | "pending"> {
+  const platformUrl = process.env.PLATFORM_INTERNAL_URL
+  const webhookSecret = process.env.PROVISION_WEBHOOK_SECRET
+  if (!platformUrl || !webhookSecret) return "pending"
+
+  try {
+    const response = await fetch(`${platformUrl}/api/internal/provision`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${webhookSecret}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ trial_request_id: requestId }),
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    })
+    const body = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null
+    if (body?.ok) return "started"
+    if (body?.error === "trialUsed") return "trialUsed"
+    console.error("[checkout] free week not provisioned yet (the hourly sweep will retry):", requestId, response.status, body?.error)
+  } catch (caught) {
+    console.error("[checkout] free week handoff threw (the hourly sweep will retry):", requestId, caught)
+  }
+  return "pending"
+}

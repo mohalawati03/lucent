@@ -3,10 +3,9 @@ import * as React from "react"
 import { getTranslations } from "next-intl/server"
 
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
+import { PlanCards } from "@/components/sections/property/plan-cards"
 import { PricingCompare } from "@/components/sections/property/pricing-compare"
-import { ArchivedProof, PricingExamples } from "@/components/sections/property/pricing-extras"
 import { PricingLight } from "@/components/sections/property/pricing-light"
-import { PricingStage } from "@/components/sections/property/pricing-stage"
 import { Section } from "@/components/shared/section"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
@@ -14,11 +13,10 @@ import { Link } from "@/i18n/navigation"
 const INCLUDES = ["i1", "i2", "i3", "i4", "i5"] as const
 
 /**
- * The signature moment in two acts: Act I is the sticky PricingStage (the
- * price condenses out of light on scroll); Act II lands as one staggered
- * group. overflow-clip, not overflow-hidden — a hidden overflow makes the
- * section a scroll container and position:sticky would pin to it instead
- * of the viewport.
+ * The signature moment in two acts: Act I is the two plans (0071) — each
+ * price condensing out of light as its card comes into view, "two months
+ * free" inked by hand; Act II lands as one staggered group. overflow-clip,
+ * not overflow-hidden, so nothing inside becomes a scroll container.
  */
 export async function PropertyPricing() {
   const t = await getTranslations("property.pricing")
@@ -27,7 +25,7 @@ export async function PropertyPricing() {
   return (
     <Section
       id="pricing"
-      /* the sticky stage must not sit inside a transformed wrapper */
+      /* the cards' light must not sit inside a transformed wrapper */
       drift={false}
       className="grain overflow-clip"
       innerClassName="flex flex-col items-center text-center"
@@ -37,13 +35,13 @@ export async function PropertyPricing() {
           scroll-linked yet read as static — a 30rem blur does not show a
           44px slide. PricingLight binds the layer's OPACITY and rise to its
           own transit of the viewport, so the light visibly kindles as the
-          visitor scrolls toward the price. Only the glow moves; the sticky
-          stage stays outside any transform. */}
+          visitor scrolls toward the price. Only the glow moves; the cards
+          stay outside any transform. */}
       <PricingLight />
 
-      <PricingStage />
+      <PlanCards />
 
-      <StaggerGroup stagger={0.07} className="-mt-8 flex w-full flex-col items-center sm:-mt-32">
+      <StaggerGroup stagger={0.07} className="mt-12 flex w-full flex-col items-center">
         <StaggerItem className="w-full">
           {/* The features are one centred LINE OF TEXT, not a measured flex
               row (founder, fourth time on the dots). Each feature is an
@@ -73,14 +71,9 @@ export async function PropertyPricing() {
           </p>
         </StaggerItem>
 
-        {/* The pricing update's three additions (founder doc §6, 2026-10-04:
-            "you see what's better and do"): the archived-units input that
-            computes to zero, the worked examples at today's figures, and the
-            comparison on what Lucent does — never on being cheaper. Below the
-            stage, so its choreography is untouched. */}
+        {/* the comparison on what Lucent does — never on being cheaper
+            (the pricing doc, 0071) */}
         <StaggerItem className="mt-10 flex w-full flex-col gap-5 text-start">
-          <ArchivedProof />
-          <PricingExamples />
           <PricingCompare />
         </StaggerItem>
 

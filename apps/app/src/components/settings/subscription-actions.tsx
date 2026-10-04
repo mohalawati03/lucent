@@ -105,9 +105,15 @@ const composeCancelReason = (
  */
 export const SubscriptionActions = ({
   canRenew,
+  canSubscribe = false,
+  canCancel = true,
   periodEndLabel,
 }: {
   canRenew: boolean
+  /** A free week, running or run out (0071): the first invoice, then pay it. */
+  canSubscribe?: boolean
+  /** A free week has no paid period to end: there is nothing to cancel. */
+  canCancel?: boolean
   periodEndLabel: string
 }) => {
   const { t, pending, act } = useSubscriptionAct()
@@ -139,18 +145,29 @@ export const SubscriptionActions = ({
           {t("renew")}
         </Button>
       )}
-      <Button
-        type="button"
-        variant="destructive"
-        onClick={() => {
-          // A fresh opening starts a fresh survey — the textarea already
-          // remounts empty, so the picked code must not outlive it.
-          setReasonCode(null)
-          setCancelOpen(true)
-        }}
-      >
-        {t("cancel")}
-      </Button>
+      {canSubscribe && (
+        <Button
+          type="button"
+          loading={pending && !cancelOpen}
+          onClick={() => act(generateRenewalInvoice, t("toasts.subscribed"))}
+        >
+          {t("subscribe")}
+        </Button>
+      )}
+      {canCancel && (
+        <Button
+          type="button"
+          variant="destructive"
+          onClick={() => {
+            // A fresh opening starts a fresh survey — the textarea already
+            // remounts empty, so the picked code must not outlive it.
+            setReasonCode(null)
+            setCancelOpen(true)
+          }}
+        >
+          {t("cancel")}
+        </Button>
+      )}
 
       <Modal
         open={cancelOpen}

@@ -467,7 +467,7 @@ describe("a pin becomes a prospect", () => {
       phone: "9600 1122",
       area: "الخوض",
       unit_count: 24,
-      interest: "rental",
+      plan_interest: "rental",
       source: "field_map",
       stage: "lead",
     })
@@ -516,11 +516,11 @@ describe("a pin becomes a prospect", () => {
       [office.id]
     )
     const p = await svc((tx) =>
-      tx.query<Record<string, unknown>>("select office_name, interest, source from public.prospects where id = $1", [
+      tx.query<Record<string, unknown>>("select office_name, plan_interest, source from public.prospects where id = $1", [
         made.id,
       ])
     )
-    expect(p[0]).toEqual({ office_name: "مكتب الأمانة العقاري", interest: "rental", source: "field_map" })
+    expect(p[0]).toEqual({ office_name: "مكتب الأمانة العقاري", plan_interest: "rental", source: "field_map" })
   })
 })
 

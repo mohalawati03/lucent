@@ -136,14 +136,17 @@ export async function ProspectsBoard({
 
       {due > 0 ? <p className="mb-4 text-sm text-muted-foreground">{t("dueLine", { count: due })}</p> : null}
 
-      {/* 0064: what the open pipeline would bring each month at today's list
-          price — 0.950 a unit, the minimum and the maximum applied. */}
+      {/* 0071: what the open pipeline would bring each month, every prospect
+          at the plan it was asked about — 29 selling, 49 managing rentals, 39
+          for one not asked yet. */}
       {forecast.open > 0 ? (
         <p className="mb-4 text-sm text-muted-foreground">
           {t("forecastLine", {
             count: forecast.open,
-            units: formatNumber(forecast.units, locale),
             amount: formatMoney(forecast.monthBaisa, locale),
+            sales: formatNumber(forecast.sales, locale),
+            rental: formatNumber(forecast.rental, locale),
+            unknown: formatNumber(forecast.unknown, locale),
           })}
         </p>
       ) : null}
@@ -158,7 +161,7 @@ export async function ProspectsBoard({
                 <th className={th}>{t("columns.prospect")}</th>
                 <th className={th}>{t("columns.contact")}</th>
                 <th className={`${th} text-end`}>{t("columns.units")}</th>
-                <th className={th}>{t("columns.interest")}</th>
+                <th className={th}>{t("columns.plan")}</th>
                 <th className={th}>{t("columns.source")}</th>
                 <th className={th}>{t("columns.stage")}</th>
                 <th className={th}>{t("columns.next")}</th>
@@ -201,7 +204,7 @@ export async function ProspectsBoard({
                   <td className={`${td} numeric text-end`}>
                     {p.unit_count === null ? "–" : formatNumber(p.unit_count, locale)}
                   </td>
-                  <td className={td}>{p.interest ? t(`interest.${p.interest}`) : "–"}</td>
+                  <td className={td}>{t(`plan_interest.${p.plan_interest ?? "unknown"}`)}</td>
                   <td className={td}>
                     {t(`source.${p.source}`)}
                     <span className="block text-xs text-muted-foreground">{formatDate(p.created_at, locale)}</span>

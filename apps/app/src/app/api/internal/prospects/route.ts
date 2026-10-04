@@ -32,6 +32,8 @@ const FIELDS = [
   "email",
   "area",
   "unit_count",
+  // 0071: the plan the visitor asked about; "interest" is an older form's word for it
+  "plan_interest",
   "interest",
   "current_system",
   "message",

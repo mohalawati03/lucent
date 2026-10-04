@@ -97,12 +97,6 @@ describe("the table list under test", () => {
         // they are anybody's office. No org_id, no client grant; every door is
         // a definer function. Exercised by prospects.test.ts.
         "prospects",
-        // 0066: a person's workspace sign-ins (keyed to the person, read only
-        // by Lucent's admin) and Lucent's own review notes ABOUT an office
-        // (subject_org_id, the demo_sandboxes precedent). Exercised by
-        // ramp-and-archive.test.ts.
-        "sign_in_events",
-        "account_flag_reviews",
         // 0067: the Oman buildings map — Lucent's own field survey. No org_id,
         // read only by Lucent's admin, every write a definer function.
         // Exercised by oman-map.test.ts.
