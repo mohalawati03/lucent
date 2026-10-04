@@ -66,15 +66,20 @@ const config = (phase: string): NextConfig => {
             },
           ],
         },
-        // The field map (0067) is the one page that locates the phone and
-        // records a voice note. Listed after the rule above so its policy is
-        // the one that wins on these paths (a later match overrides a key).
+        // The field map (0067) locates the phone and records a voice note.
+        // A Permissions-Policy belongs to the DOCUMENT, and a client-side
+        // navigation keeps the document it started in — so opening the map
+        // from the admin rail kept the overview's `geolocation=()` and every
+        // fix came back denied. The whole admin surface (Lucent's own, the
+        // only place /admin/* serves) carries the map's policy instead.
+        // Listed after the rule above so its policy is the one that wins on
+        // these paths (a later match overrides a key).
         {
-          source: "/admin/map",
+          source: "/admin",
           headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self)" }],
         },
         {
-          source: "/admin/map/:path*",
+          source: "/admin/:path*",
           headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self)" }],
         },
       ]
