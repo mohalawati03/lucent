@@ -78,6 +78,15 @@ type DupPrompt = { newId: string; existing: { t: "b" | "o"; id: string; name: st
 
 const MUSCAT = { lat: 23.588, lng: 58.3829 }
 
+/* Google Maps when a browser key is configured (brief §5); the free MapLibre
+   map otherwise. Both behind the same MapHandle. */
+const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY
+const GOOGLE_MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAP_ID
+/* Google refused the key once in this page load (wrong referrer, no billing):
+   every later visit to the map starts on MapLibre instead of trying again —
+   Google does not report a refusal twice, it would just sit there broken. */
+const googleState = { refused: false }
+
 const readPref = <T,>(key: string, fallback: T): T => {
   try {
     const raw = window.localStorage.getItem(key)
@@ -108,6 +117,10 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   const containerRef = useRef<HTMLDivElement>(null)
   const handleRef = useRef<MapHandle | null>(null)
   const [mapState, setMapState] = useState<"loading" | "ready" | "failed">("loading")
+  /** bumps whenever a new map handle is live (a provider switch), so everything bound to the old one re-binds */
+  const [mapGen, setMapGen] = useState(0)
+  /** Google when its key is set and it has not refused it; MapLibre otherwise */
+  const [provider, setProvider] = useState<"google" | "maplibre">(GOOGLE_KEY && !googleState.refused ? "google" : "maplibre")
   const [view, setView] = useState<MapView | null>(null)
   const [filters, setFiltersState] = useState<MapFilters>(() => readPref("lucent-map-filters", {}))
   const [layer, setLayerState] = useState<LayerMode>(() => readPref("lucent-map-layer", "map"))
@@ -160,16 +173,40 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     let cancelled = false
     let handle: MapHandle | null = null
     const saved = readPref<{ lat: number; lng: number; zoom: number } | null>("lucent-map-view", null)
-    import("./maplibre-map")
-      .then(({ createMapLibreMap }) =>
-        createMapLibreMap(containerRef.current!, {
-          locale: locale === "ar" ? "ar" : "en",
-          center: arrival ?? saved ?? MUSCAT,
-          zoom: arrival ? 17 : (saved?.zoom ?? 12),
-          layer: readPref("lucent-map-layer", "map"),
-        })
-      )
+    const settings = {
+      locale: (locale === "ar" ? "ar" : "en") as "ar" | "en",
+      center: arrival ?? saved ?? MUSCAT,
+      zoom: arrival ? 17 : (saved?.zoom ?? 12),
+      layer: readPref<LayerMode>("lucent-map-layer", "map"),
+    }
+    const maplibre = () =>
+      import("./maplibre-map").then(({ createMapLibreMap }) => createMapLibreMap(containerRef.current!, settings))
+    const create: Promise<MapHandle | null> =
+      provider === "google" && GOOGLE_KEY
+        ? import("./google-map")
+            .then(({ createGoogleMap }) =>
+              createGoogleMap(containerRef.current!, {
+                ...settings,
+                key: GOOGLE_KEY,
+                mapId: GOOGLE_MAP_ID ?? null,
+                // Google refused the key (wrong referrer, no billing): the free map instead
+                onAuthFailure: () => {
+                  googleState.refused = true
+                  setProvider("maplibre")
+                },
+              })
+            )
+            .catch((error) => {
+              // a refusal rebuilds through the provider switch above; anything
+              // else (offline, a blocked script) falls back right here
+              if (googleState.refused) return null
+              console.error("[map] Google Maps unavailable, using MapLibre", error)
+              return maplibre()
+            })
+        : maplibre()
+    create
       .then((h) => {
+        if (!h) return
         if (cancelled) {
           h.destroy()
           return
@@ -178,6 +215,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
         handleRef.current = h
         h.setHeat(readPref("lucent-map-heat", false))
         setMapState("ready")
+        setMapGen((n) => n + 1)
         setView(h.view())
       })
       .catch((error) => {
@@ -186,10 +224,15 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       })
     return () => {
       cancelled = true
-      handle?.destroy()
+      try {
+        handle?.destroy()
+      } catch (error) {
+        // a library's own teardown must never take the page down with it
+        console.error("[map] teardown", error)
+      }
       handleRef.current = null
     }
-  }, [locale, arrival])
+  }, [locale, arrival, provider])
 
   // the page is the map: nothing behind it scrolls
   useEffect(() => {
@@ -332,11 +375,11 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     return () => {
       offView()
     }
-  }, [mapState, loadView, loadTracks])
+  }, [mapState, mapGen, loadView, loadTracks])
 
   useEffect(() => {
     handleRef.current?.setLiveTrack(drive.live)
-  }, [drive.live, mapState])
+  }, [drive.live, mapState, mapGen])
 
   const toggleDrive = async () => {
     if (drive.active) {
@@ -401,11 +444,11 @@ export default function MapScreen({ transcription }: { transcription: boolean })
 
   useEffect(() => {
     handleRef.current?.setItems(data?.items ?? [], pending)
-  }, [data, pending, mapState])
+  }, [data, pending, mapState, mapGen])
 
   useEffect(() => {
     handleRef.current?.setSelected(selection?.id ?? null)
-  }, [selection, mapState])
+  }, [selection, mapState, mapGen])
 
   // The streets around wherever the phone is are fetched once in a while —
   // about 13 km square, every street-level tile — so the map still draws when
@@ -427,7 +470,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       .finally(() => {
         cachingArea.current = false
       })
-  }, [gps.fix, mapState])
+  }, [gps.fix, mapState, mapGen])
 
   // where I am, and following it while driving
   useEffect(() => {
@@ -435,13 +478,13 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     if (!h) return
     h.setMe(gps.fix)
     if (follow && gps.fix) h.jumpTo(gps.fix.lat, gps.fix.lng, Math.max(h.view().zoom, 16))
-  }, [gps.fix, follow, mapState])
+  }, [gps.fix, follow, mapState, mapGen])
 
   useEffect(() => {
     const h = handleRef.current
     if (!h) return
     return h.onUserMove(() => setFollow(false))
-  }, [mapState])
+  }, [mapState, mapGen])
 
   // The very first visit has no remembered view: go to where the phone is
   // the moment GPS answers, instead of leaving the founder over Muscat.
@@ -461,7 +504,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       setPanel(null)
       setSelection({ kind: item.t === "o" ? "office" : "building", id: item.id, pending: pendingIds.has(item.id) })
     })
-  }, [mapState, pendingIds])
+  }, [mapState, mapGen, pendingIds])
 
   const statusCounts = useMemo(() => {
     const counts: Partial<Record<MapStatus, number>> = {}
@@ -706,7 +749,9 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           production CSS order that wins over `absolute` — the box collapsed
           to 0 px and the map drew into nothing. The positioning lives on a
           wrapper the library never touches; the container just fills it. */}
-      <div className="absolute inset-0">
+      {/* `isolate`: whatever the map library stacks inside (Google's own
+          notices carry huge z-indexes) stays under the controls. */}
+      <div className="absolute inset-0 isolate">
         <div ref={containerRef} className="size-full" aria-label={t("title")} role="application" />
       </div>
 
