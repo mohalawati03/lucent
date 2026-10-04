@@ -46,6 +46,7 @@ import { startDrive, stopDrive, subscribeDrive, type DriveState } from "./drive-
 import { activeFilterCount, FiltersPanel } from "./filters-panel"
 import type { LayerMode, MapHandle, MapView } from "./map-provider"
 import { MenuPanel } from "./menu-panel"
+import { planOfflineArea, saveOfflineArea } from "./offline-area"
 import { discard, enqueue, newId, onOutboxSent, rewrite, subscribeOutbox, type OutboxState } from "./outbox"
 import { OutboxPanel } from "./outbox-panel"
 import { audioExtension, preparePhoto } from "./photo"
@@ -406,6 +407,28 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     handleRef.current?.setSelected(selection?.id ?? null)
   }, [selection, mapState])
 
+  // The streets around wherever the phone is are fetched once in a while —
+  // about 13 km square, every street-level tile — so the map still draws when
+  // the signal goes (brief §3.5, "cache the tiles for the current wilayat").
+  // Once per ~10 km cell a week, only online, and quietly.
+  const cachingArea = useRef(false)
+  useEffect(() => {
+    const fix = gps.fix
+    if (!fix || cachingArea.current || mapState !== "ready" || !navigator.onLine) return
+    const cell = `${Math.floor(fix.lat * 10)}:${Math.floor(fix.lng * 10)}`
+    const done = readPref<Record<string, number>>("lucent-map-area-cache", {})
+    if (done[cell] && Date.now() - done[cell] < 7 * 86_400_000) return
+    cachingArea.current = true
+    const box = { west: fix.lng - 0.06, south: fix.lat - 0.06, east: fix.lng + 0.06, north: fix.lat + 0.06 }
+    void planOfflineArea(box, false)
+      .then((urls) => saveOfflineArea(urls.slice(0, 600), () => undefined))
+      .then(() => writePref("lucent-map-area-cache", { ...done, [cell]: Date.now() }))
+      .catch(() => undefined)
+      .finally(() => {
+        cachingArea.current = false
+      })
+  }, [gps.fix, mapState])
+
   // where I am, and following it while driving
   useEffect(() => {
     const h = handleRef.current
@@ -492,6 +515,10 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       ...fields,
     }
     await enqueue("capture", { kind: "building", payload })
+    if (!follow) {
+      const h = handleRef.current
+      if (h) h.jumpTo(where.lat, where.lng, Math.max(h.view().zoom, 16))
+    }
     if (!fix) toast(t("gps.none"))
     else if (poor) toast(t("gps.poor", { m: Math.round(accuracy ?? 0) }))
     const near = nearestOnScreen(where, id)
@@ -595,6 +622,14 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     const queued = outbox.entries.find((e) => e.op === "capture" && (e.body.payload as { id?: string })?.id === d.newId)
     if (queued) await discard(queued.key)
     else await enqueue("delete", { kind: "building", id: d.newId })
+    await enqueue("visit", {
+      payload: {
+        id: newId(),
+        [d.existing.t === "o" ? "office_id" : "building_id"]: d.existing.id,
+        kind: "drive_by",
+        occurred_at: new Date().toISOString(),
+      },
+    })
     setSelection({ kind: d.existing.t === "o" ? "office" : "building", id: d.existing.id })
     toast(t("dup.merged"))
   }

@@ -697,7 +697,9 @@ export function DetailPanel({
                 <li key={v.id} className="flex gap-3 text-sm">
                   <span className="w-24 shrink-0 tabular-nums text-muted-foreground">{formatDate(v.occurred_at, locale)}</span>
                   <span className="min-w-0">
-                    <span className="font-medium">{t(`visit.${v.kind}`)}</span>
+                    <span className="font-medium">
+                      {v.kind === "drive_by" && v.note === "pinned" ? t("visit.pinned") : t(`visit.${v.kind}`)}
+                    </span>
                     {v.kind === "status" && v.note ? (
                       <span className="text-muted-foreground">
                         {" — "}
