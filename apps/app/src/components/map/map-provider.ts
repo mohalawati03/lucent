@@ -22,6 +22,10 @@ export interface MapHandle {
   /** What the database returned for the view, plus captures still waiting in the outbox. */
   setItems(items: ViewportItem[], pending: PinItem[]): void
   setSelected(id: string | null): void
+  /** The roads already driven (0069), as lines of [lng, lat], under the pins. */
+  setTracks(lines: [number, number][][]): void
+  /** The drive being recorded right now, drawn stronger. */
+  setLiveTrack(pieces: [number, number][][]): void
   setLayer(mode: LayerMode): void
   setHeat(on: boolean): void
   setMe(fix: MeFix | null): void

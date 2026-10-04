@@ -137,6 +137,33 @@ export const GET = async (request: Request, ctx: { params: Promise<{ op: string 
       return json(data ?? [])
     }
 
+    case "tracks": {
+      // the roads already driven, crossing the view (0069)
+      const west = num(q.get("w"))
+      const south = num(q.get("s"))
+      const east = num(q.get("e"))
+      const north = num(q.get("n"))
+      const zoom = num(q.get("z"))
+      if (west === null || south === null || east === null || north === null || zoom === null) {
+        return json({ ok: false, error: "bad_request" }, 400)
+      }
+      const { data, error } = await supabase.rpc("map_tracks_viewport", {
+        p_west: Math.max(-180, west),
+        p_south: Math.max(-90, south),
+        p_east: Math.min(180, east),
+        p_north: Math.min(90, north),
+        p_zoom: Math.max(0, Math.min(22, Math.floor(zoom))),
+      })
+      if (error) return fail(error)
+      return json(data ?? { lines: [] })
+    }
+
+    case "drives": {
+      const { data, error } = await supabase.rpc("map_tracks_list", { p_limit: 30 })
+      if (error) return fail(error)
+      return json(data ?? { drives: [], total_m: 0, count: 0 })
+    }
+
     case "review": {
       const { data, error } = await supabase.rpc("map_review_queue", { p_limit: 200 })
       if (error) return fail(error)
@@ -301,6 +328,21 @@ export const POST = async (request: Request, ctx: { params: Promise<{ op: string
       const { data, error } = await supabase.rpc("map_convert_to_prospect", { p_kind: kindOf(body.kind), p_id: id })
       if (error) return fail(error)
       return json(data)
+    }
+
+    case "track": {
+      // one chunk of a recorded drive, from the outbox (0069)
+      const { data, error } = await supabase.rpc("map_track_upload", { p: body })
+      if (error) return fail(error)
+      return json(data)
+    }
+
+    case "track-delete": {
+      const id = String(body.id ?? "")
+      if (!UUID.test(id)) return json({ ok: false, error: "bad_request" }, 400)
+      const { error } = await supabase.rpc("map_track_delete", { p_id: id })
+      if (error) return fail(error)
+      return json({ ok: true })
     }
 
     case "transcribe": {

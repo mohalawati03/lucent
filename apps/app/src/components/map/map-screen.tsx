@@ -14,6 +14,7 @@ import {
   LocateIcon,
   MenuIcon,
   MicIcon,
+  RouteIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   SquareIcon,
@@ -41,6 +42,7 @@ import {
 import { cn } from "@/lib/utils"
 
 import { DetailPanel, type Selection } from "./detail-panel"
+import { startDrive, stopDrive, subscribeDrive, type DriveState } from "./drive-track"
 import { activeFilterCount, FiltersPanel } from "./filters-panel"
 import type { LayerMode, MapHandle, MapView } from "./map-provider"
 import { MenuPanel } from "./menu-panel"
@@ -127,6 +129,8 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   const [follow, setFollow] = useState(false)
   const [dup, setDup] = useState<DupPrompt | null>(null)
   const [moving, setMoving] = useState<Selection | null>(null)
+  const [drive, setDrive] = useState<DriveState>({ active: false, trackId: null, startedAt: null, distanceM: 0, live: [] })
+  const [showDrives, setShowDrivesState] = useState<boolean>(() => readPref("lucent-map-drives", true))
   const gps = useGps()
   const recorder = useRecorder()
   const photoInput = useRef<HTMLInputElement>(null)
@@ -203,6 +207,7 @@ export default function MapScreen({ transcription }: { transcription: boolean })
   }, [])
 
   useEffect(() => subscribeOutbox(setOutbox), [])
+  useEffect(() => subscribeDrive(setDrive), [])
 
   // the arrival link has done its job: a reload should not reopen it
   useEffect(() => {
@@ -259,6 +264,59 @@ export default function MapScreen({ transcription }: { transcription: boolean })
     [filtersKey]
   )
 
+  // ── the roads already driven (0069), read with the view ──────────────────
+  const tracksFetch = useRef<{ key: string; bounds: Bounds; at: number } | null>(null)
+  const tracksInflight = useRef<AbortController | null>(null)
+  const tracksDebounce = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const loadTracks = useCallback(
+    (v: MapView, force = false) => {
+      if (!showDrives) return
+      const z = Math.floor(v.zoom)
+      const key = String(z >= 14 ? 14 : z >= 12 ? 12 : z >= 10 ? 10 : 8)
+      const last = tracksFetch.current
+      if (!force && last && last.key === key && contains(last.bounds, v.bounds) && Date.now() - last.at < 120_000) return
+      if (tracksDebounce.current) clearTimeout(tracksDebounce.current)
+      tracksDebounce.current = setTimeout(
+        async () => {
+          tracksInflight.current?.abort()
+          const ctrl = new AbortController()
+          tracksInflight.current = ctrl
+          const padded = padBounds(v.bounds, 0.25)
+          const qs = new URLSearchParams({
+            w: padded.west.toFixed(5),
+            s: padded.south.toFixed(5),
+            e: padded.east.toFixed(5),
+            n: padded.north.toFixed(5),
+            z: String(z),
+          })
+          try {
+            const res = await fetch(`/admin/map/api/tracks?${qs.toString()}`, { signal: ctrl.signal })
+            if (!res.ok) throw new Error(String(res.status))
+            const json = (await res.json()) as { lines?: [number, number][][] }
+            tracksFetch.current = { key, bounds: padded, at: Date.now() }
+            handleRef.current?.setTracks(json.lines ?? [])
+          } catch {
+            /* offline, or superseded: the roads already drawn stay */
+          }
+        },
+        force ? 0 : 350
+      )
+    },
+    [showDrives]
+  )
+
+  const setShowDrives = (on: boolean) => {
+    setShowDrivesState(on)
+    writePref("lucent-map-drives", on)
+    tracksFetch.current = null
+    if (!on) handleRef.current?.setTracks([])
+    else {
+      const v = handleRef.current?.view()
+      if (v) setTimeout(() => loadTracks(v, true), 0)
+    }
+  }
+
   useEffect(() => {
     const h = handleRef.current
     if (!h || mapState !== "ready") return
@@ -266,17 +324,38 @@ export default function MapScreen({ transcription }: { transcription: boolean })
       setView(v)
       writePref("lucent-map-view", { lat: v.center.lat, lng: v.center.lng, zoom: v.zoom })
       loadView(v)
+      loadTracks(v)
     })
     loadView(h.view(), true)
+    loadTracks(h.view(), true)
     return () => {
       offView()
     }
-  }, [mapState, loadView])
+  }, [mapState, loadView, loadTracks])
+
+  useEffect(() => {
+    handleRef.current?.setLiveTrack(drive.live)
+  }, [drive.live, mapState])
+
+  const toggleDrive = async () => {
+    if (drive.active) {
+      const metres = await stopDrive()
+      toast.success(t("drive.saved", { km: formatNumber(metres / 1000, locale, 1) }))
+      const v = handleRef.current?.view()
+      if (v) setTimeout(() => loadTracks(v, true), 2500)
+      return
+    }
+    await startDrive()
+    setFollow(true)
+    if (gps.fix) handleRef.current?.flyTo(gps.fix.lat, gps.fix.lng, Math.max(handleRef.current.view().zoom, 16))
+    toast.success(t("drive.started"))
+  }
 
   // after anything is sent, the view is read again so colours and pins catch up
   useEffect(
     () =>
       onOutboxSent(({ entry, response }) => {
+        if (entry.op === "track") return
         const v = handleRef.current?.view()
         if (v) setTimeout(() => loadView(v, true), 600)
         const pinId =
@@ -641,6 +720,12 @@ export default function MapScreen({ transcription }: { transcription: boolean })
                 ? t("gps.waiting")
                 : t("gps.accuracy", { m: formatNumber(accuracy, locale, 0) })}
           </span>
+          {drive.active && (
+            <span className={cn(roundBtn, "pointer-events-none h-9 gap-2 px-3 text-sm font-medium")}>
+              <span className="map-breathe size-2.5 rounded-full bg-brand-ink" aria-hidden />
+              {t("drive.recording", { km: formatNumber(drive.distanceM / 1000, locale, 1) })}
+            </span>
+          )}
           {loading && <span className={cn(roundBtn, "pointer-events-none h-9 px-3 text-sm text-muted-foreground")}>{t("loading")}</span>}
           {data?.truncated && (
             <span className={cn(roundBtn, "pointer-events-none h-9 px-3 text-sm text-muted-foreground")}>{t("truncated")}</span>
@@ -689,15 +774,26 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           <div className="flex w-full max-w-md items-end justify-between">
             <span className="w-16" />
             <span className="w-16" />
-            <button
-              type="button"
-              onClick={locateMe}
-              className={cn(roundBtn, "mb-2 size-14", follow && "bg-ink text-ink-foreground")}
-              aria-label={follow ? t("follow.off") : t("follow.on")}
-              aria-pressed={follow}
-            >
-              {follow ? <LocateFixedIcon className="size-6" aria-hidden /> : <LocateIcon className="size-6" aria-hidden />}
-            </button>
+            <div className="mb-2 flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void toggleDrive()}
+                className={cn(roundBtn, "size-14", drive.active && "bg-ink text-ink-foreground")}
+                aria-label={drive.active ? t("drive.stop") : t("drive.start")}
+                aria-pressed={drive.active}
+              >
+                <RouteIcon className="size-6" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={locateMe}
+                className={cn(roundBtn, "size-14", follow && "bg-ink text-ink-foreground")}
+                aria-label={follow ? t("follow.off") : t("follow.on")}
+                aria-pressed={follow}
+              >
+                {follow ? <LocateFixedIcon className="size-6" aria-hidden /> : <LocateIcon className="size-6" aria-hidden />}
+              </button>
+            </div>
           </div>
           <div className="flex w-full max-w-md items-center justify-between gap-4">
             <button
@@ -783,6 +879,12 @@ export default function MapScreen({ transcription }: { transcription: boolean })
           onClose={() => setPanel(null)}
           layer={layer}
           onLayer={setLayer}
+          showDrives={showDrives}
+          onShowDrives={setShowDrives}
+          onDrivesChanged={() => {
+            const v = handleRef.current?.view()
+            if (v) loadTracks(v, true)
+          }}
           heat={heat}
           onHeat={setHeat}
           bounds={view?.bounds ?? null}

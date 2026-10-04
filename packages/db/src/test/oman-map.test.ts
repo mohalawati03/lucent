@@ -524,6 +524,83 @@ describe("a pin becomes a prospect", () => {
   })
 })
 
+describe("drive tracks (0069)", () => {
+  const TRACK = randomUUID()
+  const CHUNK_1 = randomUUID()
+  const CHUNK_2 = randomUUID()
+  // a drive east along a Muscat street, a point every ~20 m
+  const street = (from: number, count: number): [number, number][] =>
+    Array.from({ length: count }, (_, i) => [58.3 + (from + i) * 0.0002, 23.6] as [number, number])
+
+  const upload = (chunkId: string, seq: number, points: [number, number][]) =>
+    asAdmin<{ created: boolean; distance_m: number }>("select public.map_track_upload($1::jsonb) as r", [
+      JSON.stringify({
+        track_id: TRACK,
+        chunk_id: chunkId,
+        seq,
+        started_at: "2026-10-04T08:00:00Z",
+        ended_at: "2026-10-04T08:10:00Z",
+        points,
+      }),
+    ])
+
+  it("records a drive chunk by chunk, once each however often the outbox sends it", async () => {
+    const first = await upload(CHUNK_1, 0, street(0, 50))
+    expect(first.created).toBe(true)
+    // 49 steps of 0.0002° of longitude at 23.6° N ≈ 49 × 20.4 m
+    expect(first.distance_m).toBeGreaterThan(950)
+    expect(first.distance_m).toBeLessThan(1050)
+    expect((await upload(CHUNK_1, 0, street(0, 50))).created).toBe(false)
+    // the next chunk starts on the last point of the one before: no gap on the map
+    await upload(CHUNK_2, 1, street(49, 51))
+
+    const list = await asAdmin<{ drives: { id: string; distance_m: number; points: number }[]; count: number }>(
+      "select public.map_tracks_list(10) as r"
+    )
+    const drive = list.drives.find((d) => d.id === TRACK)!
+    expect(drive.points).toBe(101)
+    expect(drive.distance_m).toBeGreaterThan(1950)
+    expect(drive.distance_m).toBeLessThan(2100)
+  })
+
+  it("draws only the roads crossing the view, thinner when zoomed out", async () => {
+    const view = (west: number, zoom: number) =>
+      asAdmin<{ lines: [number, number][][] }>("select public.map_tracks_viewport($1, 23.5, $2, 23.7, $3) as r", [
+        west,
+        west + 0.05,
+        zoom,
+      ])
+    const near = await view(58.29, 15)
+    expect(near.lines).toHaveLength(2)
+    expect(near.lines.map((l) => l.length).sort((a, b) => a - b)).toEqual([50, 51])
+    const far = await view(59.5, 15)
+    expect(far.lines).toEqual([])
+    const zoomedOut = await view(58.29, 9)
+    // every 8th point, plus the last, so the chunks still meet
+    expect(zoomedOut.lines.map((l) => l.length).sort((a, b) => a - b)).toEqual([8, 8])
+  })
+
+  it("refuses a chunk that is not a path", async () => {
+    await expect(upload(randomUUID(), 5, [[58.3, 23.6]])).rejects.toThrow(/2 to 600 points/)
+    await expect(upload(randomUUID(), 6, [[58.3, 23.6], [258.3, 23.6]])).rejects.toThrow(/not a position/)
+  })
+
+  it("is Lucent's admin's alone, and a drive can come off the map", async () => {
+    for (const actor of [{ userId: world.a.owner.authId }, { role: "anon" as const }]) {
+      await expectDenied(world.db, actor, "select public.map_tracks_viewport(58, 23, 59, 24, 15)")
+      await expectDenied(world.db, actor, "select public.map_track_delete($1::uuid)", [TRACK])
+      const rows = await asRole(world.db, actor, (tx) => tx.query("select id from public.map_track_chunks")).catch(
+        () => []
+      )
+      expect(rows).toEqual([])
+    }
+    await expectDenied(world.db, aal1Admin(), "select public.map_track_delete($1::uuid)", [TRACK])
+    await asAdmin("select public.map_track_delete($1::uuid) as r", [TRACK])
+    const after = await asAdmin<{ lines: unknown[] }>("select public.map_tracks_viewport(58.29, 23.5, 58.34, 23.7, 15) as r")
+    expect(after.lines).toEqual([])
+  })
+})
+
 describe("Lucent's admin only", () => {
   let pin: string
   let office: string

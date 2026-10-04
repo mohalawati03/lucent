@@ -101,7 +101,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(request, SHELL))
     return
   }
-  if (own && /^\/admin\/map\/api\/(viewport|detail|places|search|review|route)$/.test(url.pathname)) {
+  if (own && /^\/admin\/map\/api\/(viewport|detail|places|search|review|route|tracks|drives)$/.test(url.pathname)) {
     event.respondWith(networkFirst(request, DATA, 8000))
     return
   }

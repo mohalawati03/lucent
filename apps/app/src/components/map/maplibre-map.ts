@@ -30,7 +30,12 @@ import type { LayerMode, MapHandle, MapView, MeFix } from "./map-provider"
 // @types/geojson (a dependency of the library, not of this app).
 type PointGeometry = { type: "Point"; coordinates: [number, number] }
 type PolygonGeometry = { type: "Polygon"; coordinates: [number, number][][] }
-type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: PointGeometry | PolygonGeometry }
+type MultiLineGeometry = { type: "MultiLineString"; coordinates: [number, number][][] }
+type Feature = {
+  type: "Feature"
+  properties: Record<string, unknown>
+  geometry: PointGeometry | PolygonGeometry | MultiLineGeometry
+}
 type FeatureCollection = { type: "FeatureCollection"; features: Feature[] }
 
 /** MapLibre counts zoom on 512-px tiles; the map's contract is the 256-px numbering. */
@@ -184,6 +189,33 @@ export const createMapLibreMap = async (
   const empty: FeatureCollection = { type: "FeatureCollection", features: [] }
   map.addSource("pins", { type: "geojson", data: empty })
   map.addSource("me", { type: "geojson", data: empty })
+  map.addSource("tracks", { type: "geojson", data: empty })
+  map.addSource("track-live", { type: "geojson", data: empty })
+
+  // the roads already driven (0069): soft brand-blue under everything else,
+  // and the drive being recorded now a shade stronger on top of them
+  map.addLayer({
+    id: "tracks-line",
+    type: "line",
+    source: "tracks",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: {
+      "line-color": "#4f6bd8",
+      "line-opacity": 0.42,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2, 13, 4, 16, 7],
+    },
+  })
+  map.addLayer({
+    id: "track-live-line",
+    type: "line",
+    source: "track-live",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: {
+      "line-color": "#3049c4",
+      "line-opacity": 0.85,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 13, 4.5, 16, 7.5],
+    },
+  })
 
   const isType = (t: string): ExpressionSpecification => ["==", ["get", "t"], t]
 
@@ -482,6 +514,24 @@ export const createMapLibreMap = async (
     },
     setSelected(id) {
       map.setFilter("selected", ["==", ["get", "id"], id ?? "__none__"])
+    },
+    setTracks(lines) {
+      const usable = lines.filter((l) => l.length >= 2)
+      void (map.getSource("tracks") as GeoJSONSource | undefined)?.setData({
+        type: "FeatureCollection",
+        features: usable.length
+          ? [{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: usable } }]
+          : [],
+      })
+    },
+    setLiveTrack(pieces) {
+      const usable = pieces.filter((l) => l.length >= 2)
+      void (map.getSource("track-live") as GeoJSONSource | undefined)?.setData({
+        type: "FeatureCollection",
+        features: usable.length
+          ? [{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: usable } }]
+          : [],
+      })
     },
     setLayer(mode) {
       applyLayer(mode)

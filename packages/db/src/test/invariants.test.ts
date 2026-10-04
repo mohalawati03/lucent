@@ -909,6 +909,9 @@ describe("the ladder each policy answers to", () => {
     map_visits: "as above: the calls, visits and status changes against a pin (0067)",
     map_geocode_cache:
       "as above: reverse-geocoded place names by rounded coordinate (0067), written only by the server's service-role door map_set_place",
+    map_tracks:
+      "the founder's recorded drives on the field map (0069): Lucent's own survey data, no org_id, read only by app.is_platform_admin(), written only by map_track_upload / map_track_delete gated on app.require_affiliate_admin. Exercised by oman-map.test.ts",
+    map_track_chunks: "as above: the drives' paths, chunk by chunk (0069)",
   }
 
   const ORG_WIDE = ["has_org_role", "can_write_shared", "max_org_role"] as const
