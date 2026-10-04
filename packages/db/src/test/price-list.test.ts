@@ -646,7 +646,7 @@ describe("a unit restored from the archive", () => {
     const inside = await archivedLastMonth()
     await as(managerA(), "select public.unarchive_unit($1)", [inside])
     const [floor] = await adjustments()
-    expect(n(floor.amount_baisa)).toBe(0) // 10 → 11 units: both bill the 25 OMR minimum
+    expect(n(floor.amount_baisa)).toBe(0) // 10 → 11 units: both bill the 15 OMR minimum
 
     await service(
       "update public.org_products set billing_cycle = 'annual' where org_id = $1 and product = 'property'",
@@ -750,9 +750,9 @@ describe("an annual term's mid-term additions", () => {
     await count("2026-07-31T20:00:00Z", 101)
     expect(await run("2026-07-31T20:05:00Z")).toHaveLength(0)
 
-    // under the floor: 10 → 20 units both bill 25 OMR
+    // under the floor: 10 → 15 units both bill the 15 OMR minimum (0068)
     await term(10)
-    await count("2026-08-31T20:00:00Z", 20)
+    await count("2026-08-31T20:00:00Z", 15)
     expect(await run("2026-08-31T20:05:00Z")).toHaveLength(0)
   })
 
@@ -812,7 +812,7 @@ describe("the warning before a rate rises", () => {
     expect(n(v.next_rate_baisa)).toBe(950)
     expect(v.rate_rise).toBe(true)
     expect(n(v.live_active)).toBeLessThan(101)
-    expect(n(v.floor_baisa)).toBe(25_000)
+    expect(n(v.floor_baisa)).toBe(15_000)
     expect(n(v.cap_baisa)).toBe(250_000)
 
     const sent = await scalar("select public.generate_billing_notices() as v")
@@ -863,7 +863,7 @@ describe("Lucent's admin reads every client's meter", () => {
     )
     expect(meters.length).toBeGreaterThan(0)
     for (const m of meters) {
-      expect(n(m.month_baisa)).toBeGreaterThanOrEqual(25_000)
+      expect(n(m.month_baisa)).toBeGreaterThanOrEqual(15_000)
       expect(n(m.month_baisa)).toBeLessThanOrEqual(250_000)
     }
     const [metrics] = await as<{ mrr_baisa: unknown }>(admin(), "select * from public.admin_metrics_summary()")

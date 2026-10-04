@@ -100,8 +100,8 @@ describe("the quarantine, before and after the flag", () => {
     const metrics = await summaryRow("public.admin_metrics_summary()")
     expect(n(metrics.orgs_total)).toBe(3)
     expect(n(metrics.units_under_management)).toBe(72)
-    // 24 units each sit on the 25 OMR monthly minimum (0064)
-    expect(n(metrics.mrr_baisa)).toBe(3 * 25_000)
+    // 24 units each bill 24 × 950 = 22.800, above the 15 OMR minimum (0068)
+    expect(n(metrics.mrr_baisa)).toBe(3 * 22_800)
 
     const revenue = await summaryRow("public.admin_revenue_summary()")
     expect(n(revenue.monthly_orgs)).toBe(3)
@@ -134,8 +134,8 @@ describe("the quarantine, before and after the flag", () => {
     const metrics = await summaryRow("public.admin_metrics_summary()")
     expect(n(metrics.orgs_total)).toBe(2)
     expect(n(metrics.units_under_management)).toBe(48)
-    expect(n(metrics.mrr_baisa)).toBe(2 * 25_000)
-    expect(n(metrics.arr_baisa)).toBe(2 * 25_000 * 12)
+    expect(n(metrics.mrr_baisa)).toBe(2 * 22_800)
+    expect(n(metrics.arr_baisa)).toBe(2 * 22_800 * 12)
     // Org A was the 'active' third; the status counts move with the total.
     expect(n(metrics.orgs_active)).toBe(1)
     expect(n(metrics.orgs_read_only)).toBe(1)
@@ -230,11 +230,11 @@ describe("the quarantine, before and after the flag", () => {
     const revenue = await summaryRow("public.admin_revenue_summary()")
     expect(n(revenue.collected_month_baisa)).toBe(0)
     expect(n(revenue.due_month_baisa)).toBe(15_600)
-    // Org C's 24 annual units: the 25 OMR minimum for ten paid months of
-    // twelve, so 25,000 × 10 / 12 = 20 833 a month is banked, locked in (0064).
-    expect(n(revenue.locked_in_month_baisa)).toBe(20_833)
+    // Org C's 24 annual units: 22,800 a month for ten paid months of
+    // twelve, so 22,800 × 10 / 12 = 19 000 a month is banked, locked in (0068).
+    expect(n(revenue.locked_in_month_baisa)).toBe(19_000)
     // THE PIN: bucket subtraction — expected (15 600) minus locked_in
-    // (20 833) — would read 0 here, letting org C's prepaid year hide org B's
+    // (19 000) — would read 0 here, letting org C's prepaid year hide org B's
     // unpaid invoice. The per-org intersection keeps the whole 15 600 at risk.
     expect(n(revenue.at_risk_month_baisa)).toBe(15_600)
   })
@@ -261,9 +261,9 @@ describe("the quarantine, before and after the flag", () => {
 
     const after = await summaryRow("public.admin_metrics_summary()")
     expect(n(after.units_under_management)).toBe(n(before.units_under_management) - billed)
-    // org B's monthly 24 units bill the 25 OMR minimum (0064)
+    // org B's monthly 24 units bill 24 × 950 = 22.800 (0068)
     expect(billed).toBe(24)
-    expect(n(after.mrr_baisa)).toBe(n(before.mrr_baisa) - 25_000)
+    expect(n(after.mrr_baisa)).toBe(n(before.mrr_baisa) - 22_800)
     expect(n(after.orgs_cancelled)).toBe(n(before.orgs_cancelled) + 1)
 
     // The tile and the donut agree BY CONSTRUCTION: the summary's units and the

@@ -19,7 +19,7 @@ import { createWorld, n, type World } from "./world"
  *
  * The October 2026 price list these tests lock:
  *   • 950 baisa per active unit a month; archived units free;
- *   • a 25 OMR monthly minimum and a 250 OMR monthly maximum (× 10 a year);
+ *   • a 15 OMR monthly minimum (0068) and a 250 OMR monthly maximum (× 10 a year);
  *   • annual: ten months charged for twelve;
  *   • the private brackets, 950 / 850 / 750 / 650, on the WHOLE count;
  *   • annual mid-term additions: the month's increase × months left (≤ 10),
@@ -81,13 +81,13 @@ const dbLine = (units: number, cycle: "monthly" | "annual") =>
 const d = (iso: string) => new Date(iso)
 
 describe("the price list, as constants", () => {
-  it("states 950, 25 / 250 OMR a month and ten months a year in both mirrors", async () => {
+  it("states 950, 15 / 250 OMR a month and ten months a year in both mirrors", async () => {
     expect(LIST_RATE_BAISA).toBe(950)
     expect(WEB_UNIT_PRICE_BAISA).toBe(950)
     expect(await sql("select app.subscription_unit_rate_baisa('monthly') as v")).toBe(LIST_RATE_BAISA)
 
-    expect(MIN_MONTHLY_BAISA).toBe(25_000)
-    expect(WEB_MIN_MONTHLY_BAISA).toBe(25_000)
+    expect(MIN_MONTHLY_BAISA).toBe(15_000)
+    expect(WEB_MIN_MONTHLY_BAISA).toBe(15_000)
     expect(await sql("select app.subscription_floor_baisa('monthly') as v")).toBe(MIN_MONTHLY_BAISA)
     expect(await sql("select app.subscription_floor_baisa('annual') as v")).toBe(MIN_ANNUAL_BAISA)
     expect(WEB_MIN_ANNUAL_BAISA).toBe(MIN_ANNUAL_BAISA)
@@ -104,9 +104,9 @@ describe("the price list, as constants", () => {
 })
 
 describe("the platform mirror agrees with the database, count for count", () => {
-  // Every boundary the meter has: the floor (26/27), the brackets (100/101,
+  // Every boundary the meter has: the floor (15/16), the brackets (100/101,
   // 250/251, 500/501), the cap at 750 (333/334) and far past it.
-  const COUNTS = [0, 1, 8, 20, 26, 27, 40, 50, 60, 99, 100, 101, 120, 150, 250, 251, 300, 333, 334, 500, 501, 600, 10_000]
+  const COUNTS = [0, 1, 8, 15, 16, 20, 26, 27, 40, 50, 60, 99, 100, 101, 120, 150, 250, 251, 300, 333, 334, 500, 501, 600, 10_000]
 
   it("bills every boundary to the same baisa, both cycles", async () => {
     for (const units of COUNTS) {
@@ -127,7 +127,8 @@ describe("the platform mirror agrees with the database, count for count", () => 
   })
 
   it("names the floor and the cap when they decide", () => {
-    expect(meterMonth(8)).toMatchObject({ amountBaisa: 25_000, floorApplied: true, capApplied: false })
+    expect(meterMonth(8)).toMatchObject({ amountBaisa: 15_000, floorApplied: true, capApplied: false })
+    expect(meterMonth(16)).toMatchObject({ amountBaisa: 15_200, floorApplied: false, capApplied: false })
     expect(meterMonth(600)).toMatchObject({
       rateBaisa: 650,
       subtotalBaisa: 390_000,
@@ -153,7 +154,7 @@ describe("the platform mirror agrees with the database, count for count", () => 
       [10, 700],
     ] as const) {
       expect(meterMonth(units, { customRateBaisa: rate }).amountBaisa, `${units} × ${rate}`).toBe(
-        await sql("select app.subscription_month_baisa($1, $2, 25000, 250000) as v", [units, rate])
+        await sql("select app.subscription_month_baisa($1, $2, 15000, 250000) as v", [units, rate])
       )
     }
   })
@@ -178,7 +179,7 @@ describe("the website quote agrees with the invoice it leads to", () => {
       }
     }
     // and the database, at the edges of that range
-    for (const units of [1, 26, 27, 100]) {
+    for (const units of [1, 15, 16, 100]) {
       expect(webTotalBaisa("monthly", units)).toBe(await dbLine(units, "monthly"))
       expect(webTotalBaisa("annual", units)).toBe(await dbLine(units, "annual"))
     }
@@ -190,10 +191,10 @@ describe("the website quote agrees with the invoice it leads to", () => {
     expect(webClampUnits(0)).toBe(1)
   })
 
-  it("says the minimum out loud below 27 units and the maximum from 264", () => {
-    expect(webIsBelowMinimum("monthly", 26)).toBe(true)
-    expect(webIsBelowMinimum("monthly", 27)).toBe(false)
-    expect(webIsBelowMinimum("annual", 26)).toBe(true)
+  it("says the minimum out loud below 16 units and the maximum from 264", () => {
+    expect(webIsBelowMinimum("monthly", 15)).toBe(true)
+    expect(webIsBelowMinimum("monthly", 16)).toBe(false)
+    expect(webIsBelowMinimum("annual", 15)).toBe(true)
     expect(webIsAboveMaximum("monthly", 263)).toBe(false)
     expect(webIsAboveMaximum("monthly", 264)).toBe(true)
     // the list figure the site would show above the self-serve range
@@ -223,7 +224,10 @@ describe("an annual term's mid-term additions", () => {
     expect(midtermChargeBaisa(40, 200, 1)).toBe(0) // the renewal counts them
     expect(midtermChargeBaisa(400, 450, 8)).toBe(0) // already at the cap
     expect(midtermChargeBaisa(100, 101, 8)).toBe(0) // the cliff: the month goes DOWN
-    expect(midtermChargeBaisa(10, 20, 8)).toBe(0) // both under the floor
+    expect(midtermChargeBaisa(10, 15, 8)).toBe(0) // both under the floor
+    // crossing the floor charges only what the month rises ABOVE it:
+    // 10 units bill the 15.000 minimum, 20 bill 19.000 → 4.000 × 8
+    expect(midtermChargeBaisa(10, 20, 8)).toBe(32_000)
     expect(midtermChargeBaisa(80, 40, 8)).toBe(0) // removals wait for the renewal
   })
 })

@@ -17,7 +17,7 @@ import { createWorld, n, type World } from "./world"
  *   4. Invoice numbers are race-safe unique (sequence-backed trigger).
  *   5. RLS holds: an org owner reads only THEIR subscription invoices; a platform
  *      admin reads across; a non-billing caller cannot run any engine RPC.
- *   6. The 25 OMR monthly minimum and the 250 OMR monthly maximum.
+ *   6. The 15 OMR monthly minimum (0068) and the 250 OMR monthly maximum.
  *   7. Archived units are free, and the archive keeps them that way only when
  *      nothing is happening in them.
  *
@@ -103,7 +103,7 @@ describe("invoice totals, exact to the baisa", () => {
 
   it("bills a monthly product at 950 baisa per active unit per month", async () => {
     // Org A: property, monthly (the world default), at 60 units — above the
-    // 25 OMR minimum, inside the first bracket.
+    // 15 OMR minimum, inside the first bracket.
     await svc((tx) =>
       tx.query(
         "update public.org_products set billed_quantity = 60 where org_id = $1 and product = 'property'",
@@ -461,7 +461,7 @@ describe("billing authorisation and isolation", () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 6. The 25 OMR monthly minimum, and the 250 OMR monthly maximum (0064)
+// 6. The 15 OMR monthly minimum (0068), and the 250 OMR monthly maximum (0064)
 // ═══════════════════════════════════════════════════════════════════════════
 //
 // The floor keeps the smallest office's bill above the cost of collecting it;
@@ -471,7 +471,7 @@ describe("billing authorisation and isolation", () => {
 // (apps/web/src/lib/checkout/plan.ts, apps/app/src/lib/billing/pricing.ts)
 // land on these same figures, which pricing.test.ts proves.
 
-describe("the 25 OMR minimum and the 250 OMR maximum (0064)", () => {
+describe("the 15 OMR minimum and the 250 OMR maximum (0064, 0068)", () => {
   const scalar = (sql: string, params: unknown[] = []) =>
     svc((tx) => tx.query<{ v: string }>(sql, params).then((r) => n(r[0].v)))
 
@@ -481,39 +481,39 @@ describe("the 25 OMR minimum and the 250 OMR maximum (0064)", () => {
       cycle,
     ])
 
-  it("states the figures: 25 OMR / 250 OMR a month, ten months a year", async () => {
-    expect(await scalar("select app.subscription_floor_baisa('monthly') as v")).toBe(25_000)
-    expect(await scalar("select app.subscription_floor_baisa('annual') as v")).toBe(250_000)
+  it("states the figures: 15 OMR / 250 OMR a month, ten months a year", async () => {
+    expect(await scalar("select app.subscription_floor_baisa('monthly') as v")).toBe(15_000)
+    expect(await scalar("select app.subscription_floor_baisa('annual') as v")).toBe(150_000)
     expect(await scalar("select app.subscription_cap_baisa('monthly') as v")).toBe(250_000)
     expect(await scalar("select app.subscription_cap_baisa('annual') as v")).toBe(2_500_000)
     expect(await scalar("select app.subscription_unit_rate_baisa('monthly') as v")).toBe(950)
     expect(await scalar("select app.subscription_unit_rate_baisa('annual') as v")).toBe(950)
   })
 
-  it("floors a MONTHLY line up to 26 units and prices per unit from 27", async () => {
-    // A one-unit office: 950 baisa of arithmetic, 25,000 baisa of invoice.
-    expect(await lineBaisa(1, "monthly")).toBe(25_000)
-    // The boundary, from below: 26 × 950 = 24,700 → still the floor.
-    expect(await lineBaisa(26, "monthly")).toBe(25_000)
-    // The boundary, from above: 27 × 950 = 25,650 → the floor is invisible.
-    expect(await lineBaisa(27, "monthly")).toBe(25_650)
+  it("floors a MONTHLY line up to 15 units and prices per unit from 16", async () => {
+    // A one-unit office: 950 baisa of arithmetic, 15,000 baisa of invoice.
+    expect(await lineBaisa(1, "monthly")).toBe(15_000)
+    // The boundary, from below: 15 × 950 = 14,250 → still the floor.
+    expect(await lineBaisa(15, "monthly")).toBe(15_000)
+    // The boundary, from above: 16 × 950 = 15,200 → the floor is invisible.
+    expect(await lineBaisa(16, "monthly")).toBe(15_200)
     expect(await lineBaisa(40, "monthly")).toBe(38_000)
   })
 
-  it("floors an ANNUAL line up to 26 units and prices per unit from 27", async () => {
-    expect(await lineBaisa(1, "annual")).toBe(250_000)
-    expect(await lineBaisa(26, "annual")).toBe(250_000)
-    expect(await lineBaisa(27, "annual")).toBe(256_500)
+  it("floors an ANNUAL line up to 15 units and prices per unit from 16", async () => {
+    expect(await lineBaisa(1, "annual")).toBe(150_000)
+    expect(await lineBaisa(15, "annual")).toBe(150_000)
+    expect(await lineBaisa(16, "annual")).toBe(152_000)
     expect(await lineBaisa(40, "annual")).toBe(380_000)
   })
 
   it("bills the floor even with no active unit — an all-archived office keeps its record", async () => {
-    // The update's own worked example: 0 active, 100 archived → 15.000 in the
-    // document, 25.000 since the founder kept the minimum at 25. A negative
+    // The update's own worked example: 0 active, 100 archived → 15.000 (the
+    // document's figure, which 0068 restored after a day at 25). A negative
     // count is no count.
-    expect(await lineBaisa(0, "monthly")).toBe(25_000)
-    expect(await lineBaisa(0, "annual")).toBe(250_000)
-    expect(await lineBaisa(-5, "monthly")).toBe(25_000)
+    expect(await lineBaisa(0, "monthly")).toBe(15_000)
+    expect(await lineBaisa(0, "annual")).toBe(150_000)
+    expect(await lineBaisa(-5, "monthly")).toBe(15_000)
   })
 
   it("caps a month at 250 OMR whatever the count", async () => {
@@ -527,7 +527,7 @@ describe("the 25 OMR minimum and the 250 OMR maximum (0064)", () => {
     // The bare meter, at a flat rate — the negotiated rate a client keeps
     // regardless of the brackets (§8's 0.650 clients among them).
     const month = (units: number, rate: number) =>
-      scalar("select app.subscription_month_baisa($1, $2, 25000, 250000) as v", [units, rate])
+      scalar("select app.subscription_month_baisa($1, $2, 15000, 250000) as v", [units, rate])
     expect(await month(263, 950)).toBe(249_850) // 263 × 950, under the cap
     expect(await month(264, 950)).toBe(250_000) // 250,800 → capped
     expect(await month(384, 650)).toBe(249_600) // 384 × 650, under the cap
@@ -564,10 +564,10 @@ describe("the 25 OMR minimum and the 250 OMR maximum (0064)", () => {
     expect(n(daycare.quantity)).toBe(2)
     expect(n(daycare.unit_rate_baisa)).toBe(950)
     expect(n(daycare.monthly_subtotal_baisa)).toBe(1_900)
-    expect(n(daycare.amount_baisa)).toBe(25_000)
+    expect(n(daycare.amount_baisa)).toBe(15_000)
     expect(daycare.floor_applied).toBe(true)
     expect(daycare.cap_applied).toBe(false)
-    expect(daycare.description).toMatch(/monthly minimum applied: 25\.000 OMR/)
+    expect(daycare.description).toMatch(/monthly minimum applied: 15\.000 OMR/)
 
     // 600 units fall in the private 501+ bracket: 600 × 650 = 390,000 before
     // the cap, 250,000 billed.
@@ -636,10 +636,10 @@ describe("archived units — free, counted, history kept", () => {
     // [active, archived, monthly]: the archived count is in the table because
     // it is on the invoice; it is free, so the meter never reads it.
     const examples: [number, number, number][] = [
-      [8, 0, 25_000], // a small landlord: the minimum
-      [0, 100, 25_000], // a fully sold building, all paid: the minimum
+      [8, 0, 15_000], // a small landlord: the minimum
+      [0, 100, 15_000], // a fully sold building, all paid: the minimum
       [40, 60, 38_000], // 40 still paying instalments
-      [20, 80, 25_000], // 20 rented, 80 sold and paid: 19.000, so the minimum
+      [20, 80, 19_000], // 20 rented, 80 sold and paid
       [50, 50, 47_500], // 20 rented, 30 on instalments
       [50, 500, 47_500], // an old office with a long history
       [150, 100, 127_500], // mid-size: the 0.850 bracket
@@ -770,6 +770,6 @@ describe("archived units — free, counted, history kept", () => {
     expect(n(property.archived_units)).toBe(1)
     expect(property.description).toMatch(/1 archived units free/)
     // a handful of active units: the annual minimum, whatever is archived
-    expect(n(property.amount_baisa)).toBe(250_000)
+    expect(n(property.amount_baisa)).toBe(150_000)
   })
 })

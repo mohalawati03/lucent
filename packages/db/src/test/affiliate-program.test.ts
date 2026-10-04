@@ -264,16 +264,16 @@ describe("the commission", () => {
   })
 
   it("is 15% of the first annual payment's net, capped at 50 OMR, payable a month later", async () => {
-    // 10 units annual pays the yearly minimum (0051): 250.000 OMR → 15% = 37.500 OMR.
+    // 10 units annual pays the yearly minimum (0068): 150.000 OMR → 15% = 22.500 OMR.
     const small = await checkoutRequest({ email: "small@office.test", cycle: "annual", units: 10, slug: "annual-small" })
     await attach(small, partner.code)
     await provision(small, "annual-small", "annual", 10, "chg_annual_small")
     const smallRef = await referralFor(small)
     const smallCom = await commissionFor(smallRef.id)
     expect(smallRef.status).toBe("converted")
-    expect(n(smallCom.gross_baisa)).toBe(250000)
+    expect(n(smallCom.gross_baisa)).toBe(150000)
     expect(n(smallCom.rate_bps)).toBe(1500)
-    expect(n(smallCom.amount_baisa)).toBe(37500)
+    expect(n(smallCom.amount_baisa)).toBe(22500)
     expect(smallCom.status).toBe("pending")
     const held = new Date(String(smallCom.eligible_at)).getTime() - new Date(String(smallCom.payment_cleared_at)).getTime()
     expect(held / 86_400_000).toBeGreaterThanOrEqual(28)
@@ -329,7 +329,7 @@ describe("the commission", () => {
     await provision(req, "annual-fallback", "annual", 10, "chg_fallback")
     const ref = await referralFor(req)
     expect(ref).toMatchObject({ status: "converted", source: "code" })
-    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(37500)
+    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(22500)
   })
 
   it("becomes payable only once its month has passed, and only for an active partner and office", async () => {

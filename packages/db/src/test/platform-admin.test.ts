@@ -163,10 +163,10 @@ describe("the metrics an admin may read", () => {
     // The money now comes from public.org_products (the §4 billing source of
     // truth), not organizations.billed_units: each of the three world orgs holds
     // one ACTIVE 'property' product billing 24 units on the monthly cycle.
-    // 24 × 950 = 22.800 sits under the 25 OMR monthly minimum (0064), so each
-    // bills 25.000 and MRR = 3 × 25,000; units under management = 3 × 24.
+    // 24 × 950 = 22.800 sits above the 15 OMR monthly minimum (0068), so each
+    // bills 22.800 and MRR = 3 × 22,800; units under management = 3 × 24.
     // Sourcing it here is what makes it reconcile with what invoicing prices.
-    expect(n(row.mrr_baisa)).toBe(3 * 25_000)
+    expect(n(row.mrr_baisa)).toBe(3 * 22_800)
     expect(n(row.arr_baisa)).toBe(n(row.mrr_baisa) * 12)
     expect(n(row.units_under_management)).toBe(72)
     expect(n(row.orgs_total)).toBe(3)
@@ -191,10 +191,10 @@ describe("the metrics an admin may read", () => {
     // generate_subscription_invoice prices from) and NOT organizations.billed_units,
     // which nothing keeps in sync: move one active property row's billed_quantity
     // under service_role and the headline figures move by exactly what the
-    // invoice would: 24 units bill the 25 OMR minimum, 30 bill 30 × 950 = 28.500
-    // (0064), so the month moves by 3.500.
+    // invoice would: 24 units bill 24 × 950 = 22.800, 30 bill 30 × 950 = 28.500
+    // (0064, 0068), so the month moves by 5.700.
     const addedUnits = 6
-    const monthDelta = 30 * 950 - 25_000
+    const monthDelta = 30 * 950 - 24 * 950
 
     const before = await asRole(world.db, admin(), (tx) =>
       tx.query<Record<string, unknown>>("select * from public.admin_metrics_summary()")

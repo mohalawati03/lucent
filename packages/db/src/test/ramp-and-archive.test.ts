@@ -388,10 +388,10 @@ describe("a monthly ramp-up invoice", () => {
     expect(n(l.quantity)).toBe(20)
     expect(n(l.earning_units)).toBe(20)
     expect(n(l.total_active_units)).toBe(60)
-    // 20 × 950 = 19.000, so the 25 OMR minimum; full price would be 57.000
-    expect(n(l.amount_baisa)).toBe(25_000)
-    expect(n(l.ramp_up_saving_baisa)).toBe(57_000 - 25_000)
-    expect(l.description).toMatch(/ramp-up offer, saving 32\.000 OMR/)
+    // 20 × 950 = 19.000, above the 15 OMR minimum (0068); full price would be 57.000
+    expect(n(l.amount_baisa)).toBe(19_000)
+    expect(n(l.ramp_up_saving_baisa)).toBe(57_000 - 19_000)
+    expect(l.description).toMatch(/ramp-up offer, saving 38\.000 OMR/)
   })
 
   it("prices the bracket of the BILLED count, and never more than full price", async () => {
@@ -444,7 +444,7 @@ describe("an annual ramp-up, credited at renewal", () => {
       "select amount_baisa from public.subscription_adjustments where org_id = $1 and kind = 'ramp_credit'",
       [world.b.id]
     )
-    expect(n(credit.amount_baisa)).toBe(57_000 - 25_000)
+    expect(n(credit.amount_baisa)).toBe(57_000 - 19_000)
 
     const [{ id }] = await service<{ id: string }>("select public.generate_subscription_invoice($1, '2037-01-01') as id", [
       world.b.id,
@@ -454,8 +454,8 @@ describe("an annual ramp-up, credited at renewal", () => {
       [id]
     )
     // the term itself is billed whole: ten months of 57.000
-    expect(n(invoice.discount_baisa)).toBe(32_000)
-    expect(n(invoice.total_baisa)).toBe(n(invoice.subtotal_baisa) - 32_000)
+    expect(n(invoice.discount_baisa)).toBe(38_000)
+    expect(n(invoice.total_baisa)).toBe(n(invoice.subtotal_baisa) - 38_000)
     expect(n(invoice.subtotal_baisa)).toBeGreaterThanOrEqual(570_000)
   })
 
