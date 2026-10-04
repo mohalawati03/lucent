@@ -3,6 +3,8 @@ import * as React from "react"
 import { getTranslations } from "next-intl/server"
 
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group"
+import { PricingCompare } from "@/components/sections/property/pricing-compare"
+import { ArchivedProof, PricingExamples } from "@/components/sections/property/pricing-extras"
 import { PricingLight } from "@/components/sections/property/pricing-light"
 import { PricingStage } from "@/components/sections/property/pricing-stage"
 import { Section } from "@/components/shared/section"
@@ -69,6 +71,17 @@ export async function PropertyPricing() {
               </React.Fragment>
             ))}
           </p>
+        </StaggerItem>
+
+        {/* The pricing update's three additions (founder doc §6, 2026-10-04:
+            "you see what's better and do"): the archived-units input that
+            computes to zero, the worked examples at today's figures, and the
+            comparison on what Lucent does — never on being cheaper. Below the
+            stage, so its choreography is untouched. */}
+        <StaggerItem className="mt-10 flex w-full flex-col gap-5 text-start">
+          <ArchivedProof />
+          <PricingExamples />
+          <PricingCompare />
         </StaggerItem>
 
         <StaggerItem className="w-full">
