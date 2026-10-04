@@ -1,6 +1,8 @@
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { cache } from "react"
 
+import { getRequestPath } from "@/lib/org"
+import { safeReturnPath } from "@/lib/preferences"
 import { createServerSupabase } from "@/lib/supabase/server"
 
 /**
@@ -24,13 +26,13 @@ export type PlatformAdmin = { userId: string; email: string }
  * schema's is_platform_admin() is off the Data API by design, so the check runs
  * against the public table instead.
  */
-export const getPlatformAdmin = cache(async (): Promise<PlatformAdmin | null> => {
+const readAdminSession = cache(async (): Promise<{ signedIn: boolean; admin: PlatformAdmin | null }> => {
   const supabase = await createServerSupabase()
 
   const {
     data: { user },
   } = await supabase.auth.getUser()
-  if (!user) return null
+  if (!user) return { signedIn: false, admin: null }
 
   const { data } = await supabase
     .from("platform_admins")
@@ -38,9 +40,11 @@ export const getPlatformAdmin = cache(async (): Promise<PlatformAdmin | null> =>
     .eq("user_id", user.id)
     .maybeSingle()
 
-  if (!data || data.is_active !== true) return null
-  return { userId: user.id, email: user.email ?? "" }
+  if (!data || data.is_active !== true) return { signedIn: true, admin: null }
+  return { signedIn: true, admin: { userId: user.id, email: user.email ?? "" } }
 })
+
+export const getPlatformAdmin = async (): Promise<PlatformAdmin | null> => (await readAdminSession()).admin
 
 /**
  * Whether the caller has cleared 2FA this session. Spec line 898/906 requires a
@@ -63,13 +67,21 @@ export type AdminGate =
   | { ok: false; reason: "two_factor_required" }
 
 /**
- * The gate every admin route calls. A non-admin is given a plain 404 — the
- * surface does not announce itself to people who may not use it — and an admin
+ * The gate every admin route calls. A SIGNED-IN non-admin is given a plain 404
+ * — the surface does not announce itself to people who may not use it. A
+ * visitor with no session at all is sent to the host's own sign-in page and
+ * brought back afterwards: that page is already public on this host, so the
+ * redirect reveals nothing, and the founder opening the field map from a
+ * phone's home screen meets the door instead of "page not found". An admin
  * who has not cleared 2FA is refused with a reason the layout renders as a
  * block, not a silent pass.
  */
 export const requirePlatformAdmin = async (): Promise<AdminGate> => {
-  const admin = await getPlatformAdmin()
+  const { signedIn, admin } = await readAdminSession()
+  if (!signedIn) {
+    const back = safeReturnPath(await getRequestPath(), "/")
+    redirect(back === "/" ? "/login" : `/login?next=${encodeURIComponent(back)}`)
+  }
   if (!admin) notFound()
 
   if (!(await platformTwoFactorSatisfied())) {

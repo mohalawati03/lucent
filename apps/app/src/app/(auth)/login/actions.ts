@@ -161,10 +161,12 @@ const signInPlatformAdmin = async (ip: string, formData: FormData): Promise<Logi
     return { status: "error", code: "wrongWorkspace" }
   }
 
-  // The host rewrite lands / on /admin, where the layout enforces 2FA
-  // enrolment or step-up before anything renders. No users row to reconcile:
-  // a platform admin holds no org identity, which is why this branch exists.
-  redirect("/")
+  // Back to where the admin was going (the field map from a phone's home
+  // screen), or / — which the host rewrite lands on /admin. Either way the
+  // layout enforces 2FA enrolment or step-up before anything renders. No users
+  // row to reconcile: a platform admin holds no org identity, which is why
+  // this branch exists.
+  redirect(safeNext(formData.get("next")))
 }
 
 export async function signIn(_previous: LoginState, formData: FormData): Promise<LoginState> {
