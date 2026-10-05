@@ -493,6 +493,31 @@ export async function extendTrial(orgId: string, days: number, reason: string): 
   return { ok: true }
 }
 
+/**
+ * A yearly subscription refunded inside its first 30 days (0072): it ends now
+ * — a refund and continued access exchange for each other (the refund
+ * policy) — the refund is recorded as due, and any referral payout on the
+ * office is cancelled. The money goes back through the payment provider or
+ * by bank transfer, by hand. public.admin_cancel_with_refund checks it all again.
+ */
+export async function cancelWithRefund(orgId: string, reason: string): Promise<ActionResult> {
+  const blocked = await requireStepUp()
+  if (blocked) return blocked
+  const why = requireReason(reason)
+  if (!why) return { ok: false, error: "reason" }
+
+  const supabase = await createServerSupabase()
+  const { error } = await supabase.rpc("admin_cancel_with_refund", { p_org_id: orgId, p_reason: why })
+  if (error) return { ok: false, error: error.hint === "outside_refund_window" ? "window" : error.message }
+
+  // the office's context carries its status: it is read-only from now
+  forgetOrg(orgId)
+  revalidateOrg(orgId)
+  revalidatePath("/admin/subscribers")
+  revalidatePath("/admin/affiliates")
+  return { ok: true }
+}
+
 /** The founder's decision call with a trial office (§3), or none. */
 export async function setDecisionCall(orgId: string, day: string): Promise<ActionResult> {
   const blocked = await requireStepUp()

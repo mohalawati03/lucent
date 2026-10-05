@@ -28,7 +28,7 @@ export async function generateMetadata({
 
 /**
  * The referral programme's front page (founder, 2026-09-27). The offer is the
- * headline — up to 50 OMR for every client — and the terms are all here,
+ * headline — 50 OMR for every client — and the terms are all here,
  * stated plainly, but folded beneath it rather than shouting over it. The
  * call to action opens the partner portal on its own host, in the visitor's
  * language.

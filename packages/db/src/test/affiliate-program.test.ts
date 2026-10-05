@@ -6,15 +6,16 @@ import { asRole, expectDenied } from "../migrations"
 import { createWorld, n, type World } from "./world"
 
 /**
- * 0047 — the referral programme.
+ * 0047 — the referral programme, on 0072's offer.
  *
- * The founder's offer, defended rule by rule: 20% of the first-year
- * subscription, capped at 50 OMR; annual only; payable a month after the
- * payment clears; on the NET that reached Lucent; no self-referrals; void on
- * fraud; every state change in the trail. And the privacy promise: a partner
- * sees a client as a first name and an office — never an email, a phone, a
- * unit count or what they pay — and nobody but Lucent reads the programme's
- * tables at all.
+ * The founder's offer, defended rule by rule: 50 OMR per referred client, the
+ * same on either plan; yearly subscriptions only; payable a month after the
+ * yearly payment clears and never inside its 30-day refund window; once per
+ * client, never again on a renewal; cancelled when the client is refunded; no
+ * self-referrals; void on fraud; every state change in the trail. And the
+ * privacy promise: a partner sees a client as a first name and an office —
+ * never an email, a phone, a unit count or what they pay — and nobody but
+ * Lucent reads the programme's tables at all.
  */
 
 let world: World
@@ -263,22 +264,24 @@ describe("the commission", () => {
     expect(await commissionFor(ref.id)).toBeUndefined()
   })
 
-  it("is 15% of the first annual payment's net, capped at 50 OMR, payable a month later", async () => {
-    // The sales plan, annual (0071): 290.000 OMR → 15% = 43.500 OMR.
+  it("is 50 OMR on either plan, payable a month after the yearly payment and never inside its refund window", async () => {
+    // The sales plan, annual (290 OMR) and the rental plan, annual (490 OMR): the same 50.
     const small = await checkoutRequest({ email: "small@office.test", cycle: "annual", plan: "sales", slug: "annual-small" })
     await attach(small, partner.code)
     await provision(small, "annual-small", "annual", "sales", "chg_annual_small")
     const smallRef = await referralFor(small)
     const smallCom = await commissionFor(smallRef.id)
     expect(smallRef.status).toBe("converted")
-    expect(n(smallCom.gross_baisa)).toBe(290000)
-    expect(n(smallCom.rate_bps)).toBe(1500)
-    expect(n(smallCom.amount_baisa)).toBe(43500)
+    expect(n(smallCom.amount_baisa)).toBe(50000)
     expect(smallCom.status).toBe("pending")
-    const held = new Date(String(smallCom.eligible_at)).getTime() - new Date(String(smallCom.payment_cleared_at)).getTime()
-    expect(held / 86_400_000).toBeGreaterThanOrEqual(28)
+    const cleared = new Date(String(smallCom.payment_cleared_at)).getTime()
+    const windowEnds = new Date(String(smallCom.refund_window_ends_at)).getTime()
+    const payable = new Date(String(smallCom.eligible_at)).getTime()
+    expect((payable - cleared) / 86_400_000).toBeGreaterThanOrEqual(28)
+    // the refund window is the term's first 30 days, and nothing is payable inside it
+    expect(Math.round((windowEnds - cleared) / 86_400_000)).toBe(30)
+    expect(payable).toBeGreaterThanOrEqual(windowEnds)
 
-    // The rental plan, annual = 490.000 OMR (0071) → 15% = 73.500 OMR → capped at 50.000.
     const big = await checkoutRequest({ email: "big@office.test", cycle: "annual", plan: "rental", slug: "annual-big" })
     await attach(big, partner.code)
     await provision(big, "annual-big", "annual", "rental", "chg_annual_big")
@@ -286,40 +289,27 @@ describe("the commission", () => {
     expect(n(bigCom.amount_baisa)).toBe(50000)
   })
 
-  it("follows what actually reached Lucent once the gateway settles", async () => {
-    const req = await checkoutRequest({ email: "paypal@office.test", cycle: "annual", plan: "sales", slug: "annual-paypal" })
+  it("is paid once per client, ever — a renewal earns nothing more", async () => {
+    const req = await checkoutRequest({ email: "renews@office.test", cycle: "annual", plan: "rental", slug: "annual-renews" })
     await attach(req, partner.code)
-    await provision(req, "annual-paypal", "annual", "sales", "CAPTURE-PAYPAL-1")
-    // PayPal kept 4.4% + a fixed fee: 65.000 OMR arrived as 61.500.
-    await svc((tx) =>
-      tx.query(
-        "select public.record_subscription_settlement('CAPTURE-PAYPAL-1', 'paypal', 61500, false, 'USD', 16905, 15995)"
-      )
-    )
-    const com = await commissionFor((await referralFor(req)).id)
-    expect(n(com.net_baisa)).toBe(61500)
-    expect(n(com.amount_baisa)).toBe(9225)
-  })
-
-  it("keeps the rate it was written with when the gateway settles after a rate change", async () => {
-    const req = await checkoutRequest({ email: "legacy@office.test", cycle: "annual", plan: "sales", slug: "annual-legacy" })
-    await attach(req, partner.code)
-    await provision(req, "annual-legacy", "annual", "sales", "CAPTURE-LEGACY-1")
+    const org = await provision(req, "annual-renews", "annual", "rental", "chg_annual_renews")
     const ref = await referralFor(req)
-    // A commission written while the programme paid 20% (before 0050).
-    await svc((tx) =>
-      tx.query("update public.affiliate_commissions set rate_bps = 2000, amount_baisa = 13000 where referral_id = $1", [ref.id])
-    )
-    await svc((tx) =>
-      tx.query(
-        "select public.record_subscription_settlement('CAPTURE-LEGACY-1', 'paypal', 61500, false, 'USD', 16905, 15995)"
+    const first = await commissionFor(ref.id)
+
+    // the next year, invoiced and paid
+    const next = await svc((tx) =>
+      tx.query<{ v: string }>(
+        "select public.generate_subscription_invoice($1, (current_date + interval '12 months')::date) as v",
+        [org]
       )
     )
-    const com = await commissionFor(ref.id)
-    expect(n(com.net_baisa)).toBe(61500)
-    expect(n(com.rate_bps)).toBe(2000)
-    // 20% of the settled 61.500 — its own rate, not today's 15% (9.225).
-    expect(n(com.amount_baisa)).toBe(12300)
+    await svc((tx) => tx.query("select public.mark_subscription_invoice_paid($1, 'chg_renewal')", [next[0].v]))
+
+    const all = await svc((tx) =>
+      tx.query<{ id: string }>("select id from public.affiliate_commissions where referral_id = $1", [ref.id])
+    )
+    expect(all).toHaveLength(1)
+    expect(all[0].id).toBe(first.id)
   })
 
   it("is attached from the request row itself when the server-to-server call never landed", async () => {
@@ -329,18 +319,28 @@ describe("the commission", () => {
     await provision(req, "annual-fallback", "annual", "sales", "chg_fallback")
     const ref = await referralFor(req)
     expect(ref).toMatchObject({ status: "converted", source: "code" })
-    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(43500)
+    expect(n((await commissionFor(ref.id)).amount_baisa)).toBe(50000)
   })
 
-  it("becomes payable only once its month has passed, and only for an active partner and office", async () => {
+  it("becomes payable only once its month and refund window have passed, and only for an active partner and office", async () => {
     await svc((tx) => tx.query("select public.affiliate_promote_eligible()"))
     const before = await svc((tx) =>
       tx.query("select id from public.affiliate_commissions where affiliate_id = $1 and status = 'eligible'", [partner.affiliateId])
     )
     expect(before).toHaveLength(0)
 
+    // a month on, but the refund window still open: nothing moves
     await svc((tx) =>
       tx.query("update public.affiliate_commissions set eligible_at = now() - interval '1 day' where affiliate_id = $1", [partner.affiliateId])
+    )
+    const early = await svc((tx) => tx.query<{ c: number }>("select public.affiliate_promote_eligible() as c"))
+    expect(n(early[0].c)).toBe(0)
+
+    await svc((tx) =>
+      tx.query(
+        "update public.affiliate_commissions set refund_window_ends_at = now() - interval '1 day' where affiliate_id = $1",
+        [partner.affiliateId]
+      )
     )
     const moved = await svc((tx) => tx.query<{ c: number }>("select public.affiliate_promote_eligible() as c"))
     expect(n(moved[0].c)).toBeGreaterThan(0)
@@ -348,6 +348,85 @@ describe("the commission", () => {
       tx.query("select id from public.affiliate_commissions where affiliate_id = $1 and status = 'eligible'", [partner.affiliateId])
     )
     expect(after.length).toBe(n(moved[0].c))
+  })
+
+  it("is cancelled when the client is refunded inside its 30 days", async () => {
+    const req = await checkoutRequest({ email: "refunded@office.test", cycle: "annual", plan: "sales", slug: "annual-refunded" })
+    await attach(req, partner.code)
+    const org = await provision(req, "annual-refunded", "annual", "sales", "chg_annual_refunded")
+    const ref = await referralFor(req)
+
+    // only Lucent's admin, with two factors and a reason
+    await expectDenied(world.db, { userId: world.a.owner.authId }, "select public.admin_cancel_with_refund($1, 'asked')", [org])
+    await expectDenied(world.db, aal1Admin(), "select public.admin_cancel_with_refund($1, 'asked')", [org])
+    expect(await expectDenied(world.db, aal2Admin(), "select public.admin_cancel_with_refund($1, ' ')", [org])).toMatch(/reason/)
+
+    const result = await asRole(world.db, aal2Admin(), (tx) =>
+      tx.query<{ r: { refund_due: boolean; refund_baisa: number } }>(
+        "select public.admin_cancel_with_refund($1, 'changed their mind on day 10') as r",
+        [org]
+      )
+    )
+    expect(result[0].r.refund_due).toBe(true)
+    expect(n(result[0].r.refund_baisa)).toBe(290000)
+    const com = await commissionFor(ref.id)
+    expect(com).toMatchObject({ status: "void", void_reason: "client_refunded" })
+    const office = await svc((tx) =>
+      tx.query<{ subscription_status: string }>("select subscription_status from public.organizations where id = $1", [org])
+    )
+    expect(office[0].subscription_status).toBe("cancelled")
+    // a refunded client never earns its partner a second time: the invoice
+    // trigger re-evaluates the office on a later payment, and finds the
+    // cancelled payout already written
+    const again = await svc((tx) =>
+      tx.query<{ id: string }>("select id from public.subscription_invoices where org_id = $1 and status = 'paid'", [org])
+    )
+    await svc((tx) => tx.query("update public.subscription_invoices set status = 'paid' where id = $1", [again[0].id]))
+    const all = await svc((tx) =>
+      tx.query<{ status: string }>("select status from public.affiliate_commissions where referral_id = $1", [ref.id])
+    )
+    expect(all.map((row) => row.status)).toEqual(["void"])
+  })
+
+  it("refunds only a yearly subscription inside its window", async () => {
+    const monthly = await checkoutRequest({ email: "monthly-refund@office.test", cycle: "monthly", plan: "sales", slug: "monthly-refund" })
+    const monthlyOrg = await provision(monthly, "monthly-refund", "monthly", "sales", "chg_monthly_refund")
+    const late = await checkoutRequest({ email: "late-refund@office.test", cycle: "annual", plan: "rental", slug: "late-refund" })
+    await attach(late, partner.code)
+    const lateOrg = await provision(late, "late-refund", "annual", "rental", "chg_late_refund")
+    await svc((tx) =>
+      tx.query("update public.organizations set current_period_start = now() - interval '31 days' where id = $1", [lateOrg])
+    )
+    for (const org of [monthlyOrg, lateOrg]) {
+      const message = await expectDenied(world.db, aal2Admin(), "select public.admin_cancel_with_refund($1, 'asked')", [org])
+      expect(message).toMatch(/first 30 days/)
+    }
+    // the payout outlived the window, so it stands
+    expect((await commissionFor((await referralFor(late)).id)).status).toBe("pending")
+  })
+
+  it("waits for Lucent when the office asked to cancel while it could still be refunded", async () => {
+    const req = await checkoutRequest({ email: "wavering@office.test", cycle: "annual", plan: "sales", slug: "annual-wavering" })
+    await attach(req, partner.code)
+    const org = await provision(req, "annual-wavering", "annual", "sales", "chg_annual_wavering")
+    const ref = await referralFor(req)
+    const com = await commissionFor(ref.id)
+    // the window closed yesterday; the office asked to cancel five days ago,
+    // inside it — and the daily step runs
+    await svc((tx) =>
+      tx.query(
+        "update public.affiliate_commissions set eligible_at = now() - interval '1 day', refund_window_ends_at = now() - interval '1 day' where id = $1",
+        [com.id]
+      )
+    )
+    await svc((tx) =>
+      tx.query(
+        "update public.organizations set cancel_at_period_end = true, cancellation_requested_at = now() - interval '5 days' where id = $1",
+        [org]
+      )
+    )
+    await svc((tx) => tx.query("select public.affiliate_promote_eligible()"))
+    expect((await commissionFor(ref.id)).status).toBe("pending")
   })
 })
 
@@ -396,7 +475,7 @@ describe("what a partner sees", () => {
   it("never opens the programme's tables to a client", async () => {
     for (const table of [
       "affiliates", "affiliate_clicks", "affiliate_referrals", "affiliate_commissions",
-      "affiliate_payouts", "affiliate_events", "admin_notifications", "subscription_settlements",
+      "affiliate_payouts", "affiliate_events", "admin_notifications",
     ]) {
       for (const actor of [{ userId: partner.userId }, { userId: world.a.owner.authId }, { role: "anon" as const }]) {
         const message = await expectDenied(world.db, actor, `select * from public.${table} limit 1`)
@@ -442,7 +521,7 @@ describe("Lucent's admin", () => {
       ["select public.admin_referral_void($1, 'probe reason')", [ref.id]],
       ["select public.admin_commission_approve($1, 'probe reason')", [com]],
       ["select public.admin_commission_void($1, 'probe reason')", [com]],
-      ["select public.admin_commission_set_net($1, 1000, 'probe reason')", [com]],
+      ["select public.admin_cancel_with_refund($1, 'probe reason')", [world.a.id]],
       [
         "select public.admin_affiliate_record_payout($1, $2::uuid[], 'bank_transfer', 'x', 'probe reason')",
         [partner.affiliateId, [com]],
@@ -477,22 +556,6 @@ describe("Lucent's admin", () => {
     await expectDenied(world.db, aal1Admin(), "select public.admin_commission_void($1, 'duplicate client')", [first])
     const noReason = await expectDenied(world.db, aal2Admin(), "select public.admin_commission_void($1, '')", [first])
     expect(noReason).toMatch(/reason/)
-  })
-
-  it("corrects a net, and the amount follows at the commission's own rate and cap", async () => {
-    const [first] = await eligibleIds(partner.affiliateId)
-    await asRole(world.db, aal2Admin(), (tx) =>
-      tx.query("select public.admin_commission_set_net($1, 60000, 'Tap settlement report: fee 5.000')", [first])
-    )
-    const row = await svc((tx) =>
-      tx.query<{ net_baisa: string; amount_baisa: string; net_overridden: boolean }>(
-        "select net_baisa, amount_baisa, net_overridden from public.affiliate_commissions where id = $1",
-        [first]
-      )
-    )
-    expect(n(row[0].net_baisa)).toBe(60000)
-    expect(n(row[0].amount_baisa)).toBe(9000)
-    expect(row[0].net_overridden).toBe(true)
   })
 
   it("records a payout that covers only this partner's ready commissions", async () => {
@@ -564,11 +627,11 @@ describe("Lucent's admin", () => {
     const actions = trail.map((e) => e.action)
     for (const action of [
       "affiliate.registered", "referral.signed_up", "referral.subscribed", "commission.created",
-      "commission.recalculated", "commission.eligible", "commission.net_set", "payout.recorded",
+      "commission.eligible", "commission.voided", "payout.recorded",
     ]) {
       expect(actions, action).toContain(action)
     }
-    expect(trail.find((e) => e.action === "commission.net_set")?.reason).toMatch(/Tap settlement/)
+    expect(trail.find((e) => e.action === "commission.voided")?.reason).toBe("client_refunded")
     const rivalTrail = await events(rival.affiliateId)
     expect(rivalTrail.find((e) => e.action === "affiliate.suspended")?.reason).toBe("fraud under review")
   })

@@ -110,10 +110,10 @@ export const ReferralsTable = async ({
 
 /**
  * What Lucent has paid, one row per bank transfer — and, since 0049, WHICH
- * clients each transfer paid (founder, 2026-09-28). The programme's cap is
- * 50 OMR per client, so a transfer that settles two clients at once is rightly
- * more than 50; listing the clients under it, each with their own commission,
- * is what keeps such a row from reading as a breach of the cap.
+ * clients each transfer paid (founder, 2026-09-28). The programme pays 50 OMR
+ * once per client (0072), so a transfer that settles two clients at once is
+ * rightly more than 50; listing the clients under it, each with their own
+ * commission, is what keeps such a row from reading as an overpayment.
  */
 export const PayoutsTable = async ({
   payouts,

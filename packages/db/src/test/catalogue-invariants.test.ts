@@ -528,8 +528,8 @@ describe("a function a client token can call that takes an id", () => {
       "affiliate-program.test.ts: a partner and an office owner each handed admin_commission_approve a commission id, refused by app.require_affiliate_admin, leaving it pending; an aal2 admin moves a pending commission to eligible early with a reason",
     "public.admin_commission_void(uuid,text)":
       "affiliate-program.test.ts: a partner, an office owner and an aal1 admin each handed admin_commission_void a commission id, refused — the aal1 roster member by the aal2 half of app.require_affiliate_admin — and an empty reason refused by app.require_reason",
-    "public.admin_commission_set_net(uuid,bigint,text)":
-      "affiliate-program.test.ts: a partner and an office owner refused admin_commission_set_net by app.require_affiliate_admin; an aal2 admin's correction recomputes the amount at the commission's own rate and cap and records net_overridden",
+    "public.admin_cancel_with_refund(uuid,text)":
+      "affiliate-program.test.ts (0072): a partner, an office owner and an aal1 admin each handed admin_cancel_with_refund a real office id are refused before anything changes; an aal2 admin refunds only a yearly subscription inside its first 30 days, and the office's referral payout is cancelled with it",
     "public.admin_affiliate_record_payout(uuid,uuid[],text,text,text)":
       "affiliate-program.test.ts: a partner and an office owner refused admin_affiliate_record_payout by app.require_affiliate_admin; an aal2 admin naming one partner with ANOTHER partner's commission ids is refused (every commission must be this partner's and ready), and a real payout marks exactly its commissions paid",
     "public.map_detail(text,uuid)":

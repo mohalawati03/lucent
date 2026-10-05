@@ -82,31 +82,6 @@ export async function voidCommission(
   return run(affiliateId, "admin_commission_void", { p_commission: commissionId, p_reason: r })
 }
 
-/** The net as the admin typed it, in OMR ("61.500"), to integer baisa. */
-const omrToBaisa = (value: string): number | null => {
-  const clean = value.trim().replace(/,/g, "")
-  if (!/^\d+(\.\d{1,3})?$/.test(clean)) return null
-  const [whole, fraction = ""] = clean.split(".")
-  return Number(whole) * 1000 + Number(fraction.padEnd(3, "0"))
-}
-
-export async function setCommissionNet(
-  affiliateId: string,
-  commissionId: string,
-  netOmr: string,
-  reason: string
-): Promise<ActionResult> {
-  const r = await gate(reason)
-  if (typeof r !== "string") return r
-  const net = omrToBaisa(netOmr)
-  if (net === null) return { ok: false, error: "amount" }
-  return run(affiliateId, "admin_commission_set_net", {
-    p_commission: commissionId,
-    p_net_baisa: net,
-    p_reason: r,
-  })
-}
-
 export async function recordPayout(
   affiliateId: string,
   commissionIds: string[],

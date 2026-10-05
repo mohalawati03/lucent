@@ -92,7 +92,6 @@ describe("the table list under test", () => {
         "affiliate_payouts",
         "affiliate_events",
         "admin_notifications",
-        "subscription_settlements",
         // 0052: Lucent's sales pipeline — people who asked for a demo, before
         // they are anybody's office. No org_id, no client grant; every door is
         // a definer function. Exercised by prospects.test.ts.

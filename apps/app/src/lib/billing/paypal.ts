@@ -31,16 +31,7 @@ export const USD_PER_OMR = 2.6008
 /** Integer baisa → integer US cents at the peg (half away from zero). */
 export const baisaToUsdCents = (baisa: number): number => Math.round((baisa * USD_PER_OMR) / 10)
 
-/** Integer US cents → integer baisa at the peg. */
-export const usdCentsToBaisa = (cents: number): number => Math.round((cents * 10) / USD_PER_OMR)
-
 export const usdFromCents = (cents: number): string => (cents / 100).toFixed(2)
-
-const cents = (value: unknown): number | null => {
-  if (typeof value !== "string" && typeof value !== "number") return null
-  const n = Number(value)
-  return Number.isFinite(n) ? Math.round(n * 100) : null
-}
 
 let cachedToken: { value: string; expiresAt: number } | null = null
 
@@ -149,7 +140,7 @@ export const createPayPalOrder = async (
   return { id, approveUrl, usdCents }
 }
 
-/** An order as the settlement code needs it. */
+/** An order as provisioning and the payment return need it. */
 export interface PayPalOrderState {
   orderId: string
   status: string
@@ -158,9 +149,6 @@ export interface PayPalOrderState {
   customId: string | null
   referenceId: string | null
   captureId: string | null
-  grossCents: number | null
-  feeCents: number | null
-  netCents: number | null
 }
 
 const readOrder = (orderId: string, body: Record<string, unknown> | null): PayPalOrderState => {
@@ -169,7 +157,6 @@ const readOrder = (orderId: string, body: Record<string, unknown> | null): PayPa
     (((unit.payments as Record<string, unknown> | undefined)?.captures as Record<string, unknown>[] | undefined) ??
       [])
   const capture = captures.find((c) => c.status === "COMPLETED") ?? captures[0]
-  const breakdown = (capture?.seller_receivable_breakdown as Record<string, { value?: string }> | undefined) ?? {}
   const status = typeof body?.status === "string" ? body.status : "UNKNOWN"
   return {
     orderId,
@@ -183,9 +170,6 @@ const readOrder = (orderId: string, body: Record<string, unknown> | null): PayPa
           : null,
     referenceId: typeof unit.reference_id === "string" ? unit.reference_id : null,
     captureId: typeof capture?.id === "string" ? (capture.id as string) : null,
-    grossCents: cents(breakdown.gross_amount?.value ?? (capture?.amount as { value?: string } | undefined)?.value),
-    feeCents: cents(breakdown.paypal_fee?.value),
-    netCents: cents(breakdown.net_amount?.value),
   }
 }
 

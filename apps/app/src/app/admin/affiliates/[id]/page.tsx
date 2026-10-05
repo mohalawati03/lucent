@@ -6,18 +6,17 @@ import {
   approveCommission,
   recordPayout,
   setAffiliateStatus,
-  setCommissionNet,
   voidCommission,
   voidReferral,
 } from "@/components/admin/affiliate-actions"
-import { NetDialog, PayoutDialog } from "@/components/admin/affiliate-dialogs"
+import { PayoutDialog } from "@/components/admin/affiliate-dialogs"
 import { ReasonDialog } from "@/components/admin/reason-dialog"
 import { PageHeader } from "@/components/shared/page-header"
 import { Badge } from "@/components/ui/badge"
 import type { Locale } from "@/i18n/config"
 import { resolveLocale } from "@/i18n/locale"
 import { getAffiliateDetail, type AdminCommission } from "@/lib/admin-affiliates"
-import { formatBaisa, formatDate, formatMoney } from "@/lib/format"
+import { formatDate, formatMoney } from "@/lib/format"
 
 const th = "border-b border-border px-3 py-2 text-start text-xs font-semibold text-muted-foreground"
 const td = "border-b border-border px-3 py-2.5 align-top"
@@ -30,11 +29,12 @@ const COMMISSION_TONE: Record<AdminCommission["status"], "pending" | "cleared" |
 }
 
 /**
- * One partner, whole (0047): identity and payout details in full (Lucent pays
- * them), every referral with the office it became, what that office's payment
- * actually netted and the commission calculated from it, and the acts —
- * approve early, void, correct the net, record a payout, suspend. Each asks
- * for a reason, and each reason lands in the trail at the foot of the page.
+ * One partner, whole (0047; the flat 50 since 0072): identity and payout
+ * details in full (Lucent pays them), every referral with the office it
+ * became, when its yearly payment cleared and when that payment's refund
+ * window closes, the commission, and the acts — approve early, void, record a
+ * payout, suspend. Each asks for a reason, and each reason lands in the trail
+ * at the foot of the page.
  */
 export default async function AdminAffiliatePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -142,7 +142,7 @@ export default async function AdminAffiliatePage({ params }: { params: Promise<{
                   <tr>
                     <th className={th}>{t("client")}</th>
                     <th className={th}>{t("referralState")}</th>
-                    <th className={`${th} text-end`}>{t("netReceived")}</th>
+                    <th className={th}>{t("yearlyPayment")}</th>
                     <th className={`${th} text-end`}>{t("commission")}</th>
                     <th className={th} />
                   </tr>
@@ -182,14 +182,12 @@ export default async function AdminAffiliatePage({ params }: { params: Promise<{
                           </span>
                           {r.void_reason ? <div className="pt-1 text-xs text-muted-foreground">{r.void_reason}</div> : null}
                         </td>
-                        <td className={`${td} numeric text-end`} dir="ltr">
+                        <td className={td}>
                           {c ? (
                             <>
-                              <div>{formatMoney(c.net_baisa, locale)}</div>
+                              <div>{t("clearedOn", { date: formatDate(c.payment_cleared_at, locale) })}</div>
                               <div className="text-xs text-muted-foreground">
-                                {t("grossOf", { amount: formatBaisa(c.gross_baisa) })}
-                                {c.provider ? ` · ${c.provider}` : ""}
-                                {c.net_is_estimate ? ` · ${t("estimate")}` : ""}
+                                {t("refundWindowCloses", { date: formatDate(c.refund_window_ends_at, locale) })}
                               </div>
                             </>
                           ) : (
@@ -230,18 +228,6 @@ export default async function AdminAffiliatePage({ params }: { params: Promise<{
                             ) : null}
                             {c && (c.status === "pending" || c.status === "eligible") ? (
                               <>
-                                <NetDialog
-                                  triggerLabel={t("setNet")}
-                                  currentNetOmr={formatBaisa(c.net_baisa).replace(/,/g, "")}
-                                  grossOmr={formatBaisa(c.gross_baisa)}
-                                  labels={{
-                                    title: t("setNet"),
-                                    body: t("setNetBody"),
-                                    net: t("netReceived"),
-                                    reason: t("reason"),
-                                  }}
-                                  action={setCommissionNet.bind(null, affiliate.id, c.id)}
-                                />
                                 <ReasonDialog
                                   triggerLabel={t("voidCommission")}
                                   triggerVariant="ghost"

@@ -14,7 +14,6 @@ import { flushAdminNotifications } from "./admin-notify"
 import { adminPaymentEvent, buildWorkspaceInviteEmail } from "./emails"
 import { capturePayPalOrder, getPayPalOrder, paypalConfigured } from "./paypal"
 import { planPriceBaisa, type BillingCycle, type Plan } from "./pricing"
-import { paypalSettlement, recordSettlement, tapSettlement, type Settlement } from "./settlement"
 import { listRecentCharges, tapConfigured } from "./subscription-tap"
 
 /**
@@ -101,15 +100,6 @@ export type ProvisionInput = {
   trial?: boolean | null
   ownerEmail?: string | null
   officeName?: string | null
-  /**
-   * What the payment netted Lucent (0047), recorded against paymentReference
-   * once the organisation exists — the figure a referral commission is
-   * calculated on. "tap" asks for the estimate from Lucent's Tap pricing on
-   * the invoice this provisioning issues; a PayPal caller passes the exact
-   * settlement PayPal reported. Omitted (an admin provisioning a bank
-   * transfer by hand): the invoice is taken at face value.
-   */
-  settlement?: Settlement | "tap"
 }
 
 /** True when the slug is free as far as a direct probe can tell; null when the
@@ -271,16 +261,6 @@ export const provisionCheckoutRequest = async (
     return { ok: true, already: true, orgId }
   }
 
-  // ── what the payment netted Lucent (0047) — best-effort, never fails ────────
-  if (input.settlement && input.paymentReference) {
-    await recordSettlement(
-      input.paymentReference,
-      input.settlement === "tap"
-        ? tapSettlement(planPriceBaisa(plan, cycle))
-        : input.settlement
-    )
-  }
-
   // ── the slug the org actually got ───────────────────────────────────────────
   // Read back rather than inferred from the loop: the row is the truth.
   const { data: orgRow } = await admin
@@ -422,7 +402,6 @@ export const sweepCapturedCheckoutCharges = async (): Promise<{
       requestId,
       auto: true,
       paymentReference: charge.id,
-      settlement: "tap",
     })
     if (outcome.ok) {
       if (!outcome.already) provisioned += 1
@@ -495,7 +474,6 @@ export const sweepPayPalCheckouts = async (): Promise<{
         requestId: row.id,
         auto: true,
         paymentReference: order.captureId ?? order.orderId,
-        settlement: paypalSettlement(order),
       })
       if (outcome.ok && !outcome.already) provisioned += 1
       if (!outcome.ok) {

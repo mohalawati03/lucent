@@ -4373,9 +4373,9 @@
       "error": "Something went wrong. Try again.",
       "cycleMonthly": "Monthly",
       "cycleAnnual": "Annual",
-      "amountInvalid": "Enter an amount in OMR, e.g. 61.500.",
       "selectionRequired": "Select at least one commission.",
-      "twoFactor": "Two-factor authentication is required for this action."
+      "twoFactor": "Two-factor authentication is required for this action.",
+      "refundWindow": "Only a yearly subscription in its first 30 days is refunded."
     },
     "create": {
       "title": "New organization",
@@ -4643,7 +4643,7 @@
       "noReferrals": "No referrals yet.",
       "client": "Client",
       "referralState": "Referral",
-      "netReceived": "Net received",
+      "yearlyPayment": "Yearly payment",
       "commission": "Commission",
       "sources": {
         "link": "via link",
@@ -4660,8 +4660,8 @@
         "same_device": "Partner's device",
         "self_referral": "Self-referral"
       },
-      "grossOf": "of {amount}",
-      "estimate": "estimate",
+      "clearedOn": "Cleared {date}",
+      "refundWindowCloses": "Refund window closes {date}",
       "commissionStatuses": {
         "pending": "Pending",
         "eligible": "Ready to pay",
@@ -4673,9 +4673,7 @@
       "noCommission": "No yearly payment yet",
       "approve": "Approve early",
       "approveTitle": "Approve this commission now",
-      "approveBody": "Moves it to ready for payout before its one-month hold ends.",
-      "setNet": "Set net received",
-      "setNetBody": "Correct what the client's payment actually netted Lucent (from the gateway's settlement report). The commission is recalculated at the rate it was earned at (15% since 28 Sept 2026, 20% before), capped at 50 OMR.",
+      "approveBody": "Moves it to ready for payout before its one-month hold ends. Until the client's 30-day refund window closes, a refund still cancels it — but not once it has been paid.",
       "voidCommission": "Void commission",
       "voidCommissionTitle": "Void this commission",
       "voidCommissionBody": "For fraud, duplication, cancellation or charge-back. The partner sees it as void.",
@@ -5262,6 +5260,10 @@
       "extendBody": "Adds days to the free week — and reopens one that has run out. Not for an office that has paid.",
       "daysLabel": "Days to add",
       "extendReasonPlaceholder": "e.g. decision call moved to Thursday",
+      "refund": "Cancel and refund",
+      "refundTitle": "Cancel and refund this subscription",
+      "refundBody": "For a yearly subscription in its first 30 days. It ends today and a refund of {amount} is recorded as due — return the money through the payment provider or by bank transfer. The office becomes read-only, and any unpaid referral payout on it is cancelled.",
+      "refundPlaceholder": "e.g. the office asked for its money back on day 12",
       "callLabel": "Decision call",
       "callHint": "The day you call to hear their decision. Day 5 and day 7 of the free week remind you.",
       "callSave": "Save",
@@ -6489,7 +6491,7 @@
     },
     "signUp": {
       "title": "Become a Lucent partner",
-      "body": "Earn 15% of a referred client's first year, up to 50 OMR per client.",
+      "body": "Earn 50 OMR for every client you refer who takes a yearly plan — once per client, on either plan.",
       "account": "Your account",
       "payout": "How we pay you",
       "terms": "I accept the <terms>programme terms</terms>.",
@@ -6539,7 +6541,7 @@
         "pending": "Pending",
         "ready": "Ready for payout",
         "paid": "Paid",
-        "note": "A commission becomes ready one month after the client's yearly payment clears.",
+        "note": "A commission becomes ready one month after the client's yearly payment clears, once its 30-day refund window has closed. If the client is refunded within those 30 days, it is cancelled.",
         "seePayouts": "See payouts",
         "total": "Total earned",
         "aria": "Earnings: {pending} pending, {ready} ready for payout, {paid} paid.",
@@ -6593,7 +6595,7 @@
           "other": "Other"
         },
         "emptyTitle": "No payouts yet",
-        "note": "Commissions that are ready for payout are paid to the IBAN on your profile. One transfer can pay several clients at once; each client's commission is capped at OMR 50.",
+        "note": "Commissions that are ready for payout are paid to the IBAN on your profile. One transfer can pay several clients at once; each client earns you 50 OMR, once.",
         "clients": "Clients"
       },
       "title": "Dashboard",
@@ -6619,7 +6621,7 @@
       "payoutTitle": "Payout details"
     },
     "auth": {
-      "line": "Earn up to 50 OMR for every property office you bring to Lucent.",
+      "line": "Earn 50 OMR for every property office you bring to Lucent on a yearly plan.",
       "toSignUpTitle": "New to the programme?",
       "toSignUpBody": "Get your own link in two minutes, free.",
       "toSignUpCta": "Become a partner",

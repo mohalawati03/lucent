@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils"
 import type { ActionResult } from "./actions"
 
 /*
- * The two referral-programme admin acts that need more than a reason (0047):
- * correcting what a payment actually netted, and recording a payout. Same
- * native <dialog>, same dress and the same reason-first rule as ReasonDialog —
- * the reason is what lands in the programme's trail.
+ * The referral-programme admin act that needs more than a reason (0047):
+ * recording a payout. Same native <dialog>, same dress and the same
+ * reason-first rule as ReasonDialog — the reason is what lands in the
+ * programme's trail.
  */
 
 const fieldClass = cn(
@@ -24,111 +24,11 @@ const fieldClass = cn(
 const errorText = (t: (key: string) => string, error: string | undefined) =>
   error === "reason"
     ? t("reasonRequired")
-    : error === "amount"
-      ? t("amountInvalid")
-      : error === "selection"
-        ? t("selectionRequired")
-        : error === "twoFactor"
-          ? t("twoFactor")
-          : t("error")
-
-export function NetDialog({
-  triggerLabel,
-  currentNetOmr,
-  grossOmr,
-  labels,
-  action,
-}: {
-  triggerLabel: string
-  currentNetOmr: string
-  grossOmr: string
-  labels: { title: string; body: string; net: string; reason: string }
-  action: (netOmr: string, reason: string) => Promise<ActionResult>
-}) {
-  const t = useTranslations("admin.actions")
-  const router = useRouter()
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const id = useId()
-  const [net, setNet] = useState(currentNetOmr)
-  const [reason, setReason] = useState("")
-  const [error, setError] = useState<string | null>(null)
-  const [pending, start] = useTransition()
-
-  const submit = () =>
-    start(async () => {
-      const result = await action(net, reason)
-      if (!result.ok) {
-        setError(errorText(t, result.error))
-        return
-      }
-      dialogRef.current?.close()
-      router.refresh()
-    })
-
-  return (
-    <>
-      <Button type="button" variant="ghost" size="sm" onClick={() => { setError(null); dialogRef.current?.showModal() }}>
-        {triggerLabel}
-      </Button>
-      <dialog
-        ref={dialogRef}
-        className="m-auto w-[min(30rem,92vw)] rounded-lg border border-border bg-card p-0 text-start text-card-foreground shadow-lg backdrop:bg-foreground/40"
-      >
-        <form
-          method="dialog"
-          className="flex flex-col gap-4 p-5"
-          onSubmit={(event) => {
-            event.preventDefault()
-            submit()
-          }}
-        >
-          <div className="flex flex-col gap-1.5">
-            <h2 className="heading text-base">{labels.title}</h2>
-            <p className="text-sm text-muted-foreground">{labels.body}</p>
-          </div>
-          <label className="flex flex-col gap-1.5 text-sm font-medium" htmlFor={`${id}-net`}>
-            {labels.net}
-            <input
-              id={`${id}-net`}
-              inputMode="decimal"
-              dir="ltr"
-              value={net}
-              onChange={(event) => setNet(event.target.value)}
-              className={fieldClass}
-              aria-describedby={`${id}-gross`}
-            />
-            <span id={`${id}-gross`} className="text-xs font-normal text-muted-foreground" dir="ltr">
-              ≤ {grossOmr} OMR
-            </span>
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm font-medium" htmlFor={`${id}-reason`}>
-            {labels.reason}
-            <textarea
-              id={`${id}-reason`}
-              rows={3}
-              value={reason}
-              onChange={(event) => setReason(event.target.value)}
-              className={cn(fieldClass, "resize-y")}
-            />
-          </label>
-          {error ? (
-            <p role="alert" className="text-xs text-destructive-ink">
-              {error}
-            </p>
-          ) : null}
-          <div className="flex items-center justify-end gap-2">
-            <Button type="button" variant="ghost" size="sm" onClick={() => dialogRef.current?.close()} disabled={pending}>
-              {t("cancel")}
-            </Button>
-            <Button type="submit" size="sm" disabled={pending}>
-              {pending ? t("saving") : labels.title}
-            </Button>
-          </div>
-        </form>
-      </dialog>
-    </>
-  )
-}
+    : error === "selection"
+      ? t("selectionRequired")
+      : error === "twoFactor"
+        ? t("twoFactor")
+        : t("error")
 
 export function PayoutDialog({
   triggerLabel,

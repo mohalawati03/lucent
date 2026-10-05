@@ -89,7 +89,13 @@ export function ReasonDialog({
     startTransition(async () => {
       const result = await action(reason.trim())
       if (result && result.ok === false) {
-        setError(result.error === "reason" ? t("reasonRequired") : t("error"))
+        setError(
+          result.error === "reason"
+            ? t("reasonRequired")
+            : result.error === "window"
+              ? t("refundWindow")
+              : t("error")
+        )
         return
       }
       close()

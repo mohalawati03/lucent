@@ -3,7 +3,6 @@ import { NextResponse } from "next/server"
 
 import { getPayPalOrder, paypalConfigured } from "@/lib/billing/paypal"
 import { provisionCheckoutRequest, type ProvisionOutcome } from "@/lib/billing/provisioning"
-import { paypalSettlement } from "@/lib/billing/settlement"
 import {
   retrieveSubscriptionCharge,
   tapConfigured,
@@ -107,7 +106,6 @@ export const POST = async (request: Request) => {
       requestId: order.customId,
       auto: true,
       paymentReference: order.captureId ?? order.orderId,
-      settlement: paypalSettlement(order),
     })
     return answer(outcome, order.customId, `PayPal ${paypalOrderId}`)
   }
@@ -150,7 +148,6 @@ export const POST = async (request: Request) => {
     requestId,
     auto: true,
     paymentReference: tapId,
-    settlement: "tap",
   })
   return answer(outcome, requestId, `charge ${tapId}`)
 }

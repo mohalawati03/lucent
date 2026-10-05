@@ -6,7 +6,6 @@ import { getSessionUser, hasProductRole } from "@/lib/auth"
 import { sendAdminNotification } from "@/lib/billing/dispatch"
 import { adminPaymentEvent } from "@/lib/billing/emails"
 import { capturePayPalOrder, paypalConfigured } from "@/lib/billing/paypal"
-import { paypalSettlement, recordSettlement, tapSettlement } from "@/lib/billing/settlement"
 import {
   retrieveSubscriptionCharge,
   tapConfigured,
@@ -141,16 +140,6 @@ export const GET = async (request: Request) => {
     }
   }
 
-  // What the charge netted Lucent (0047): an estimate from the Tap pricing,
-  // recorded against the charge id the invoice was just marked paid with.
-  const { data: settled } = await admin
-    .from("subscription_invoices")
-    .select("total_baisa")
-    .eq("id", invoiceId)
-    .maybeSingle()
-  const total = Number((settled as { total_baisa?: unknown } | null)?.total_baisa ?? 0)
-  if (total > 0) await recordSettlement(tapId, tapSettlement(total))
-
   revalidatePath("/settings/subscription")
   return back("paid")
 }
@@ -199,7 +188,6 @@ const settlePayPal = async (
     return back("paidPending")
   }
 
-  await recordSettlement(reference, paypalSettlement(order))
   revalidatePath("/settings/subscription")
   return back("paid")
 }

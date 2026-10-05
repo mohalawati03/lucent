@@ -28,23 +28,16 @@ export type AdminAffiliateRow = {
   paid_baisa: number
 }
 
+/** 0072: 50 OMR once, on the first yearly payment — nothing counted or netted. */
 export type AdminCommission = {
   id: string
   status: "pending" | "eligible" | "paid" | "void"
-  gross_baisa: number
-  net_baisa: number
-  net_is_estimate: boolean
-  net_overridden: boolean
-  rate_bps: number
-  cap_baisa: number
   amount_baisa: number
   payment_cleared_at: string
+  refund_window_ends_at: string
   eligible_at: string
   paid_at: string | null
   void_reason: string | null
-  provider: string | null
-  settlement_currency: string | null
-  settlement_net_minor: number | null
 }
 
 export type AdminReferral = {

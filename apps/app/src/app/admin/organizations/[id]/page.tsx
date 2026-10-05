@@ -17,6 +17,7 @@ import {
   PlanDialog,
 } from "@/components/admin/subscription-dialogs"
 import {
+  cancelWithRefund,
   reactivateOrganization,
   setProductStatus,
   startImpersonation,
@@ -73,6 +74,14 @@ export default async function AdminOrganizationDetailPage({
   const sub = subscriptionOf(org)
   // A free week, running or run out (read-only with no paid period yet).
   const inFreeWeek = org.status === "trial" || (org.status === "read_only" && !org.currentPeriodEnd)
+  // 0072: a yearly subscription inside its first 30 days can be refunded —
+  // the amount is the term's paid invoice.
+  const inRefundWindow =
+    org.billingCycle === "annual" &&
+    (org.status === "active" || org.status === "past_due") &&
+    org.currentPeriodStart !== null &&
+    new Date().getTime() - new Date(org.currentPeriodStart).getTime() <= 30 * 86_400_000
+  const refundBaisa = invoices.find((invoice) => invoice.status === "paid")?.totalBaisa ?? 0
   const per = (baisa: number) =>
     tPlan("pricePer", { amount: formatMoney(baisa, locale), cycle: sub?.billingCycle ?? org.billingCycle })
   const priceText = !sub
@@ -258,6 +267,19 @@ export default async function AdminOrganizationDetailPage({
                     currentReason={sub.discountReason ?? ""}
                   />
                   {inFreeWeek && <ExtendTrialDialog orgId={org.id} />}
+                  {inRefundWindow && (
+                    <ReasonDialog
+                      triggerLabel={tPlan("refund")}
+                      triggerVariant="outline"
+                      title={tPlan("refundTitle")}
+                      body={tPlan("refundBody", { amount: formatMoney(refundBaisa, locale) })}
+                      confirmLabel={tPlan("refund")}
+                      confirmVariant="destructive"
+                      reasonLabel={tActions("reason")}
+                      reasonPlaceholder={tPlan("refundPlaceholder")}
+                      action={cancelWithRefund.bind(null, org.id)}
+                    />
+                  )}
                 </div>
               )}
             </div>

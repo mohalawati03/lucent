@@ -6,8 +6,8 @@ import { FreeInk } from "@/components/motion/free-ink"
 import { useCurrency, type CurrencyCode } from "@/lib/currency"
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe"
 
-/** The programme's cap, in OMR — the contractual currency (0047: 50,000 baisa). */
-const CAP_OMR = 50
+/** What the programme pays per client, in OMR — the contractual currency (0072: a flat 50,000 baisa). */
+const PER_CLIENT_OMR = 50
 
 /* Arabic reads the amount with the currency's name, not its ISO code; OMR
    keeps the plain «ريال» of the original headline. */
@@ -23,10 +23,10 @@ const AR_NAMES: Record<CurrencyCode, string> = {
 }
 
 /**
- * «Earn up to 50 OMR for every client!» with the amount hand-underlined in
- * the brand's signature stroke (founder, 2026-09-27), and spoken in whatever
+ * «Earn 50 OMR for every client!» with the amount hand-underlined in the
+ * brand's signature stroke (founder, 2026-09-27), and spoken in whatever
  * currency the visitor picked. Converted amounts round DOWN to a whole
- * number, so the headline's "up to" never promises more than the cap.
+ * number, so the headline never promises more than the 50 OMR paid.
  */
 export function ReferralHeadline() {
   const t = useTranslations("referral.hero")
@@ -34,7 +34,7 @@ export function ReferralHeadline() {
   const { code, convert } = useCurrency()
   const reduced = useReducedMotionSafe()
 
-  const whole = code === "OMR" ? CAP_OMR : Math.floor(Number(convert(CAP_OMR)))
+  const whole = code === "OMR" ? PER_CLIENT_OMR : Math.floor(Number(convert(PER_CLIENT_OMR)))
   const isArabic = locale === "ar"
   const amount = isArabic ? `${whole} ${AR_NAMES[code]}` : `${whole} ${code}`
 
